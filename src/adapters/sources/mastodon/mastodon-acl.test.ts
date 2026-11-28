@@ -184,6 +184,18 @@ describe('stripStatusHtml (HTML → corroboration text, Art. XIV)', () => {
     );
     expect(stripStatusHtml('<p>&amp;lt;p&amp;gt;</p>')).toBe('&lt;p&gt;');
   });
+
+  it('drops an unclosed tag instead of leaving its fragment in the text', () => {
+    // No ">" ever closes it, so the tag pattern cannot match it; a browser would discard it too.
+    expect(stripStatusHtml('<p>Road closed at km 12</p><script src=//example.test/x')).toBe(
+      'Road closed at km 12',
+    );
+    expect(stripStatusHtml('<p>Bridge out</p><b><img src=x onerror=alert(1)')).toBe('Bridge out');
+  });
+
+  it('keeps a "<" the author wrote, which the server sends encoded', () => {
+    expect(stripStatusHtml('<p>river &lt; 2 m and rising</p>')).toBe('river < 2 m and rising');
+  });
 });
 
 describe('mastodonMapper.toCanonical (golden round-trip)', () => {

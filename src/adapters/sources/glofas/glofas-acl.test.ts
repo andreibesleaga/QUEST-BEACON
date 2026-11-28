@@ -63,6 +63,22 @@ describe('parseGlofasFeatureInfo (recorded live responses)', () => {
     expect(p?.river).toBeUndefined();
     expect(parseGlofasFeatureInfo(INACTIVE)[0]?.stationId).toBe('G0041');
   });
+
+  it('decodes each entity once: an encoded entity stays the text the source wrote', () => {
+    const table = (name: string): string =>
+      '<table summary="Point Information"><tr><th>Station Name</th><th>River</th></tr>' +
+      `<tr><td>${name}</td><td>Mures</td></tr></table>`;
+    // "&amp;nbsp;" is the five characters "&nbsp;" written out, not a space.
+    expect(parseGlofasFeatureInfo(table('Arad&amp;nbsp;Nord'))[0]?.stationName).toBe(
+      'Arad&nbsp;Nord',
+    );
+    expect(parseGlofasFeatureInfo(table('A &amp;lt; B'))[0]?.stationName).toBe('A &lt; B');
+    expect(
+      parseGlofasFeatureInfo(table('Arad&nbsp;&amp;&nbsp;Nord &lt;1&gt;'))[0]?.stationName,
+    ).toBe('Arad & Nord <1>');
+    // An entity outside the template's four is not guessed at.
+    expect(parseGlofasFeatureInfo(table('Caf&eacute;'))[0]?.stationName).toBe('Caf&eacute;');
+  });
 });
 
 describe('alert level → ordered FloodCategory (closed vocabulary)', () => {

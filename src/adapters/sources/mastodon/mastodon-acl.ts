@@ -163,8 +163,25 @@ export function stripStatusHtml(html: string): string {
     isMentionAnchor(attrs) ? ' ' : whole,
   );
   const withBreaks = withoutMentions.replace(/<\/p\s*>|<br\s*\/?>/gi, ' ');
-  const text = decodeEntities(withBreaks.replace(/<[^>]*>/g, ''));
+  const text = decodeEntities(stripTags(withBreaks));
   return normalizeWhitespace(text.replace(BARE_HANDLE_RE, '$1'));
+}
+
+/**
+ * Remove markup and return what is left as text. Complete tags go first, repeated until a pass changes
+ * nothing, so that removing one tag can never leave another behind. A "<" that still remains opens a tag
+ * nothing closes; the server sends a "<" the author typed as "&lt;", so the text is cut there, as a
+ * browser would discard it.
+ */
+function stripTags(html: string): string {
+  let current = html;
+  let previous: string;
+  do {
+    previous = current;
+    current = current.replace(/<[^>]*>/g, '');
+  } while (current !== previous);
+  const unclosed = current.indexOf('<');
+  return unclosed === -1 ? current : current.slice(0, unclosed);
 }
 
 const ANCHOR_RE = /<a\b([^>]*)>[\s\S]*?<\/a>/gi;

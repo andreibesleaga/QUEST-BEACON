@@ -164,6 +164,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Two text helpers no longer leave markup or decode an entity twice (2026-11-28).** Both were
+  reported by code scanning. `stripStatusHtml` (Mastodon) left an unclosed tag such as a trailing
+  `<script src=…` in the text, because the tag pattern needs a closing `>`; it now strips complete tags
+  to a fixed point and cuts the text at an unclosed one. The GloFAS cell reader decoded `&amp;` before
+  `&nbsp;`, so the written-out `&amp;nbsp;` became a space; entities are now decoded in one pass. The
+  text was never rendered as HTML (the interface escapes all source text), so this is hygiene, with
+  tests seen failing first. Recorded real responses map exactly as before.
 - **Road routing answered with the straight-line fallback everywhere (2026-11-28).** The routing
   provider retired `api.openrouteservice.org` on 2026-11-24 (HTTP 410; deprecated since 2026-04-28) in
   favour of `api.heigit.org/openrouteservice`. The adapter's base address now names the new host; paths,
