@@ -550,7 +550,7 @@ the build-time flag differs.
 | ADR-006 realtime-sse | **SSE** realtime (delta + heartbeat, `Last-Event-ID` backfill) → polling fallback | Accepted | §D; Q7 |
 | ADR-007 ai-litellm-provider-ladder | (As built: the project's own OpenAI-compatible client, no LiteLLM — see the ADR's as-built note.) LiteLLM `LLMPort` ladder Groq → OpenRouter/Claude Haiku → Ollama → **deterministic-only**; LLM never computes numbers | Accepted | §D; Q10; Art. XII/XVI |
 | ADR-008 vision-port | `VisionPort` ladder cloud → local LLaVA → skip (advisory, off by default) | Accepted | Q11; Art. XII/XIV |
-| ADR-008a vision-provider-profiles | Env-switchable vision/LLM provider profiles behind one LiteLLM client (incl. Google Gemma vision; local Gemma/PaliGemma/LLaVA via Ollama) — companion to ADR-008, additive | Accepted | Art. XV/XVI; CONFIGURATION §4/§5 |
+| ADR-008a vision-provider-profiles | (As built: the project's own OpenAI-compatible client, no LiteLLM; the Google/Gemma profile is roadmap — see the ADR's as-built note.) Env-switchable vision/LLM provider profiles behind one LiteLLM client (incl. Google Gemma vision; local Gemma/PaliGemma/LLaVA via Ollama) — companion to ADR-008, additive | Accepted | Art. XV/XVI; CONFIGURATION §4/§5 |
 | ADR-009 total-redundancy-offline-first | Article XVI fallback ladders on every layer; air-gapped ↔ cloud parity (`DEPLOY_MODE`); 3 acceptance tests | Accepted | NFR; Art. XVI |
 | ADR-010 interop-cap-edxl-geojson | CAP v1.2 + **full EDXL-RM mutual-aid round-trip** + EDXL-SitRep + GeoJSON/OGC/GLIDE via `AlertSinkPort` | Accepted | U1; PRD FR-9/EV10 |
 | ADR-011 multi-region-registry | Region registry + adapter `coverage` + global-equivalent adapters (CA live + 1 non-US cached) | Accepted | Q9; OP4 |
