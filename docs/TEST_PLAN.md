@@ -240,7 +240,7 @@ golden-only `.feature` is treated as an incomplete gate — `docs/CI_CD.md` §2)
 | `freshness.feature` | FR-2 | each layer shows source + last-updated; stale/unavailable marked |
 | `exposure.feature` | FR-3 | hazard-geometry intersection computes infra/people exposure |
 | `sitrep.feature` | FR-4 | cited SitRep + ranked priorities + escalation trend |
-| `report-triage.feature` | FR-5 | consented report → UNVERIFIED + confidence components |
+| `report-triage.feature` | FR-5 | consented report → UNVERIFIED + confidence components. **Not written** — as built a report is stored UNVERIFIED with no confidence (SPEC §5.4 note); intake is covered by `command-router.test.ts` and the two report-store tests |
 | `verify.feature` | FR-6 | VERIFIER approves → may emit DRAFT CAP; reject → misinformation |
 | `routing.feature` | FR-7 | evac route avoids hazard + nearest shelters |
 | `resource-task.feature` | FR-8 | register/locate/task resources; shelter capacity |

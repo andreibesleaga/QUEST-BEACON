@@ -229,8 +229,10 @@ live-production posture — those live in the database and are untouched.
 ## 4. AI — text LLM (env-driven model & provider; full fallback ladder)
 
 > The app's `LLMPort` uses its own OpenAI-compatible client (LiteLLM is not a dependency; ADR-007
-> as-built note). Each **tier** independently configures provider + model + API base +
-> key, so you can point any tier at any OpenAI-compatible endpoint. The ladder degrades
+> as-built note). Each **tier** independently configures model + API base + key — the three variables
+> the resolver reads (`LLM_TIER_*_MODEL`, `_BASE`, `_KEY`; `src/adapters/ai/llm/ladder-config.ts`) — so
+> you can point any tier at any OpenAI-compatible endpoint. The `_PROVIDER`, `_API_BASE` and
+> `OLLAMA_BASE_URL` rows below are human-facing labels that **no code reads**. The ladder degrades
 > cloud → alt → local Ollama → **deterministic-only**.
 
 | Var | Values (default first) | Purpose |
@@ -238,12 +240,12 @@ live-production posture — those live in the database and are untouched.
 | `AI_MODE` | `off` \| `cloud` \| `local` | `off` = deterministic-only (no narrative); `local` = Ollama only; `cloud` = full ladder. **Default corrected 2026-08-02 (lens-7): this row read `cloud \| local \| off`, i.e. default `cloud`. The code default is `off`** — `featureFlag(['cloud','local','off'], 'off')` at `src/config/index.ts:80`, and `resolveAi` (`src/main/build-core.ts:66-77`) wires the LLM ladder **only** when the RAW env explicitly says `cloud` or `local`, so an unset `AI_MODE` yields deterministic-only. Off-by-default is the offline-first posture the whole document promises; the old row promised the opposite. ⚠️ **`.env.example:52` still ships `AI_MODE=cloud`** (another lane's file — reported, not changed here): copying `.env.example` to `.env` therefore turns cloud AI ON, which is a deliberate demo convenience but is **not** the code default and should not be quoted as one |
 | `AI_NARRATION_DEADLINE_MS` | integer ms | **ADR-038 (V2).** How long a SitRep **read** may wait for narration. Positive ⇒ the model is raced against this deadline: prose that arrives in time is used as before; prose that does not leaves the report `deterministic-only` while the call continues in the background and lands in the narration memo, so the next read serves it. `0` ⇒ fully synchronous (pre-V2). Read from RAW env in `resolveAi` (`src/main/build-core.ts`), consulted only when `AI_MODE=cloud\|local`. **Default `1500`** — on by default because a synchronous cloud call exceeds the platform's 60 s edge timeout, which showed the operator an error instead of the deterministic report they already had |
 | `AI_NARRATION_CACHE_TTL_SEC` | integer seconds | Narration-memo TTL (`src/adapters/compliance/narration-memo.ts`). An identical (role, tier, operation, facts) request inside the window is served from cache — no tokens, no audit record, because no model was reached. The memo also **single-flights**: concurrent identical requests join one upstream call (ADR-038). `0` ⇒ memoization disabled, gateway returned unwrapped. Default `120` |
-| `LLM_TIER_DEFAULT_PROVIDER` | `groq` | Primary provider (LiteLLM provider id) |
+| `LLM_TIER_DEFAULT_PROVIDER` | `groq` | Label only — **not read** by the resolver |
 | `LLM_TIER_DEFAULT_MODEL` | `openai/gpt-oss-120b` | Primary model — current Groq-served open-weight id (cheap tier uses `openai/gpt-oss-20b`) |
-| `LLM_TIER_DEFAULT_API_BASE` | _(provider default)_ | OpenAI-compatible base URL override |
-| `LLM_TIER_FALLBACK_PROVIDER` | `openrouter` | Second rung |
+| `LLM_TIER_DEFAULT_API_BASE` | _(provider default)_ | Label only — **not read**; the resolver reads `LLM_TIER_DEFAULT_BASE` |
+| `LLM_TIER_FALLBACK_PROVIDER` | `openrouter` | Second rung — label only, **not read** |
 | `LLM_TIER_FALLBACK_MODEL` | `anthropic/claude-haiku-4-5` | Second-rung model |
-| `LLM_TIER_LOCAL_PROVIDER` | `ollama` | Offline rung |
+| `LLM_TIER_LOCAL_PROVIDER` | `ollama` | Offline rung — label only, **not read** |
 | `LLM_TIER_LOCAL_MODEL` | `llama3` | Offline model |
 | `OLLAMA_BASE_URL` | `http://localhost:11434` | Local Ollama endpoint (human-facing; the resolver reads `LLM_TIER_LOCAL_BASE`) |
 | `LLM_TIER_DEFAULT_BASE` | _(unset → tier skipped)_ | **Resolver-read** OpenAI-compatible base for the default (Groq) rung, e.g. `https://api.groq.com/openai/v1` |
@@ -316,44 +318,48 @@ live-production posture — those live in the database and are untouched.
 
 ## 5. AI — multi-modal / vision (`VisionPort`) — env-switchable provider profiles (ADR-008a)
 
-> **⚠ HONESTY NOTE — what is actually wired today.** Only **`FEATURE_VISION`** and its browser mirror
-> **`NEXT_PUBLIC_FEATURE_VISION`** are read by code. The `VISION_MODE` / `VISION_PROVIDER` /
-> `VISION_MODEL` / `VISION_API_BASE` / `VISION_LOCAL_MODEL` / `VISION_MAX_IMAGE_MB` /
-> `VISION_PII_SCREEN` ladder below is a **roadmap design** — no code reads any of them; the running
-> provider is the deterministic recorded-fixture **MockVision** (`src/main/build-vision.ts`). Setting
-> these variables changes nothing today.
+> **As-built note (corrected 2026-11-28).** `FEATURE_VISION` and its browser mirror
+> `NEXT_PUBLIC_FEATURE_VISION` switch the feature. Since 2026-08-08 the seven `VISION_*` variables are
+> read (`src/adapters/ai/vision/vision-config.ts`; `imagery/resolver.ts` for `VISION_MAX_IMAGE_MB` and
+> `VISION_PII_SCREEN`). `VISION_MODE=off`, the default, is the deterministic recorded-fixture
+> **MockVision**; `cloud` calls one implemented provider, OpenRouter or an OpenAI-compatible endpoint,
+> through the project's own client, and reuses the fallback tier's key; `local` calls an
+> OpenAI-compatible endpoint at `VISION_API_BASE`. Any other `VISION_PROVIDER` value is named in the
+> degraded label and does nothing. An earlier note here said no code reads these variables; that was
+> true before 2026-08-08. LiteLLM is not used (ADR-007 as-built note).
 
 > The vision provider/model/base/key are **entirely env-driven** — switching provider (OpenRouter/Qwen-VL,
 > Google Gemma, any OpenAI-compatible endpoint, or local Gemma/PaliGemma/LLaVA on Ollama) is a `.env`
-> edit, **zero code change** (ADR-008a; Article XV/XVI). One LiteLLM/OpenRouter abstraction serves both
-> text (§4) and vision; OpenRouter and a Google/Gemma route are interchangeable rungs of the same ladder
+> edit, **zero code change** (ADR-008a; Article XV/XVI). One OpenAI-compatible client serves both
+> text (§4) and vision; OpenRouter is the implemented cloud rung, a Google/Gemma route is a roadmap
+> profile of the same ladder
 > (cloud → local → skip, advisory/cited only). Vision stays **off by default** so the golden path never
 > depends on it (ADR-008).
 
 | Var | Values (default first) | Purpose |
 |---|---|---|
 | `FEATURE_VISION` | `off` \| `on` | Vision is a stretch layer; off by default for the golden path. **The only wired server var in this table** |
-| `VISION_MODE` | `cloud` \| `local` \| `off` | **ROADMAP — not wired.** Ladder: cloud → local (LLaVA/Gemma/PaliGemma) → skip (advisory only) |
-| `VISION_PROVIDER` | `openrouter` \| `google` \| `openai` | Vision provider (LiteLLM provider id). `google` selects the Gemma vision profile |
+| `VISION_MODE` | `off` \| `cloud` \| `local` | Read since 2026-08-08. `off` (default) = recorded-fixture MockVision; cloud → labelled mock; local → labelled mock (advisory only) |
+| `VISION_PROVIDER` | `openrouter` \| `google` \| `openai` | Vision provider. Only `openrouter` (and OpenAI-compatible endpoints) is implemented; `google` (Gemma profile) is roadmap and is named in the degraded label |
 | `VISION_MODEL` | `qwen/qwen2.5-vl-72b-instruct` (or any vision model) | Cloud vision model (id verified 2026-06-29). Gemma profile uses `gemma-3-4b-it` / `gemma-3-12b-it` / `gemma-3-27b-it` (multimodal Gemma 3; 1B is text-only) |
 | `VISION_API_BASE` | _(provider default)_ | OpenAI-compatible base URL override (point any vision rung at any compatible endpoint) |
 | `VISION_LOCAL_MODEL` | `llava` (or `gemma3` / a PaliGemma tag) | Local vision model on Ollama (key-less, air-gapped rung) |
 | `VISION_MAX_IMAGE_MB` | `8` | Reject larger uploads |
 | `VISION_PII_SCREEN` | `on` | Mandatory PII screen before any image processing/storage (Article XIV) |
 
-### Provider profiles (ROADMAP — not wired; illustrative — confirm current model ids against official Google/Gemma + LiteLLM docs at wiring time, Research Gate)
+### Provider profiles (illustrative; the OpenRouter and OpenAI-compatible profiles are implemented, the Google/Gemma profile is ROADMAP — confirm current model ids against the official Google/Gemma docs at wiring time, Research Gate)
 
 | Profile | Env (illustrative) | Notes |
 |---|---|---|
 | OpenRouter / Qwen-VL (default cloud) | `VISION_PROVIDER=openrouter`, `VISION_MODEL=qwen/qwen2.5-vl-72b-instruct` | Default cloud rung; `OPENROUTER_API_KEY` (id verified 2026-06-29) |
-| **Google Gemma vision** | `VISION_PROVIDER=google`, `VISION_MODEL=gemma-3-4b-it` (or `gemma-3-12b-it` / `gemma-3-27b-it`) | Multimodal Gemma 3 via an OpenAI-compatible endpoint behind LiteLLM; `GOOGLE_API_KEY`. 1B is text-only; Gemma 4 (2026-04) may be preferred |
+| **Google Gemma vision** | `VISION_PROVIDER=google`, `VISION_MODEL=gemma-3-4b-it` (or `gemma-3-12b-it` / `gemma-3-27b-it`) | Multimodal Gemma 3 via an OpenAI-compatible endpoint (roadmap); `GOOGLE_API_KEY`. 1B is text-only; Gemma 4 (2026-04) may be preferred |
 | Local Gemma / PaliGemma (offline) | `VISION_MODE=local`, `VISION_LOCAL_MODEL=gemma3` (or a PaliGemma tag), `OLLAMA_BASE_URL=...` | Runs on local Ollama; no key; air-gapped rung |
 | Local LLaVA (offline, ADR-008 baseline) | `VISION_MODE=local`, `VISION_LOCAL_MODEL=llava` | ADR-008's named local rung |
 | OpenAI-compatible (any) | `VISION_PROVIDER=openai`, `VISION_API_BASE=<endpoint>`, `VISION_MODEL=<model>` | Point any rung at any OpenAI-compatible base |
 
-> **Text-LLM tiers (§4) mirror this same machinery.** A Google/Gemma text route is just another LiteLLM
-> tier — e.g. `LLM_TIER_FALLBACK_PROVIDER=google` + `LLM_TIER_FALLBACK_MODEL=gemma-3-12b-it` (with
-> `GOOGLE_API_KEY`; `gemma-3-1b-it` is text-only), or `LLM_TIER_LOCAL_MODEL=gemma3` (Ollama local tag).
+> **Text-LLM tiers (§4) mirror this same machinery.** A Google/Gemma text route is just another
+> tier — e.g. `LLM_TIER_FALLBACK_MODEL=gemma-3-12b-it` with `LLM_TIER_FALLBACK_BASE` set to an
+> OpenAI-compatible Gemma endpoint and `LLM_TIER_FALLBACK_KEY` (not tested; `gemma-3-1b-it` is text-only), or `LLM_TIER_LOCAL_MODEL=gemma3` (Ollama local tag).
 > OpenRouter, Google/Gemma, and any OpenAI-compatible endpoint are interchangeable rungs; switching is
 > config, not code (ADR-007/008a).
 

@@ -47,7 +47,7 @@ C4Context
 
     Person(em, "Emergency Manager (EOC)", "Synthesized cited picture, ranked priorities, resource posture")
     Person(fr, "First Responder / IC", "Hazard geometry, exposed assets, hazard-avoiding routes — on/offline")
-    Person(pub, "Public reporter", "Consented web/SMS distress report")
+    Person(pub, "Public reporter", "Consented web distress report (SMS intake: roadmap)")
     Person(intg, "Integrator (agency)", "Adds a regional adapter; consumes CAP / EDXL")
 
     System(beacon, "BEACON", "Local-first near-real-time COP for wildfires & floods (cited AI SitRep + logistics)")
@@ -63,7 +63,7 @@ C4Context
 
     Rel(em, beacon, "Monitors, decides, approves", "HTTPS")
     Rel(fr, beacon, "Routes & tasks", "HTTPS / offline")
-    Rel(pub, beacon, "Submits consented report", "HTTPS / SMS")
+    Rel(pub, beacon, "Submits consented report", "HTTPS")
     Rel(intg, beacon, "Adds adapter, consumes CAP/EDXL", "HTTPS")
 
     Rel(beacon, hazard, "Pulls (adapters)", "HTTPS")
@@ -94,7 +94,7 @@ scraping ToS-protected platforms.
 C4Container
     title Container Diagram — BEACON (LOCKED stack, scale rungs flagged)
 
-    Person(user, "Responders / EOC / Public", "Browser (desktop/tablet/phone) · SMS gateway")
+    Person(user, "Responders / EOC / Public", "Browser (desktop/tablet/phone) · CLI · Telegram bot")
 
     System_Boundary(beacon, "BEACON") {
         Container(web, "Web UI", "Next.js (App Router) + MapLibre GL JS + deck.gl + Tailwind + Zustand + TanStack Query", "Responsive COP, AI intel panel, logistics board; SSE delta subscriber")
@@ -176,7 +176,7 @@ flowchart TB
       UC5["CapacityMatch (shelter vs demand)"]
       UC6["ResourceAssignment (need↔availability)"]
       UC7["SitRepSynthesis orchestration"]
-      UC8["ReportTriage (confidence blend, Q4)"]
+      UC8["Report intake (UNVERIFIED; confidence blend planned, Q4)"]
       UC9["PredictionProjection (cone, NWPS∩NFHL)"]
     end
 
@@ -221,7 +221,7 @@ flowchart TB
     subgraph ADP["src/adapters — swappable plugins (registry + manifest, coverage-aware)"]
       A1["FIRMS"]; A2["NIFC / EFFIS"]; A3["NWS / MeteoAlarm / Open-Meteo"]; A4["NWPS / USGS / GloFAS"]
       A5["Overpass / HIFLD / WorldPop"]; A6["EAGLE-I (derived outage)"]; A7["ReliefWeb / GDACS / GDELT / RSS"]
-      A8["Crowdsource intake (web/SMS)"]; A9["ORS / Valhalla / OSRM / heuristic"]; A10["CAP / EDXL-RM sink"]
+      A8["Crowdsource intake (web / API / CLI / Telegram)"]; A9["ORS / Valhalla / OSRM / heuristic"]; A10["CAP / EDXL-RM sink"]
       A11["LLM client (text)"]; A12["Vision client / LLaVA"]; A13["Postgres repo"]; A14["CRON / BullMQ worker"]; A15["mem / Redis bus"]
     end
 
@@ -548,7 +548,7 @@ the build-time flag differs.
 | ADR-004 queue-cron-bullmq-flag | **CRON default ↔ Redis/BullMQ flag** ingestion workers (`QueuePort`) | Accepted | §D; C7; Art. XVI |
 | ADR-005 persistence-postgres-turf-postgis-flag | Postgres canonical store; **Turf.js default ↔ PostGIS flag** (`SpatialPort`); incl. in-memory↔Redis cache | Accepted | §D; C2/C3; Art. XVI |
 | ADR-006 realtime-sse | **SSE** realtime (delta + heartbeat, `Last-Event-ID` backfill) → polling fallback | Accepted | §D; Q7 |
-| ADR-007 ai-litellm-provider-ladder | LiteLLM `LLMPort` ladder Groq → OpenRouter/Claude Haiku → Ollama → **deterministic-only**; LLM never computes numbers | Accepted | §D; Q10; Art. XII/XVI |
+| ADR-007 ai-litellm-provider-ladder | (As built: the project's own OpenAI-compatible client, no LiteLLM — see the ADR's as-built note.) LiteLLM `LLMPort` ladder Groq → OpenRouter/Claude Haiku → Ollama → **deterministic-only**; LLM never computes numbers | Accepted | §D; Q10; Art. XII/XVI |
 | ADR-008 vision-port | `VisionPort` ladder cloud → local LLaVA → skip (advisory, off by default) | Accepted | Q11; Art. XII/XIV |
 | ADR-008a vision-provider-profiles | Env-switchable vision/LLM provider profiles behind one LiteLLM client (incl. Google Gemma vision; local Gemma/PaliGemma/LLaVA via Ollama) — companion to ADR-008, additive | Accepted | Art. XV/XVI; CONFIGURATION §4/§5 |
 | ADR-009 total-redundancy-offline-first | Article XVI fallback ladders on every layer; air-gapped ↔ cloud parity (`DEPLOY_MODE`); 3 acceptance tests | Accepted | NFR; Art. XVI |
