@@ -91,8 +91,8 @@ EFFIS CACHED-only, EAGLE-I "assumed-offline", ORS route not yet UI-distinguished
 > [`docs/audit/UNIMPLEMENTED_REGISTER.md`](audit/UNIMPLEMENTED_REGISTER.md).
 
 **Locked stack:** Next.js/TS + MapLibre/deck.gl; Next API routes; hexagonal ports-and-adapters + ACL;
-**CRON↔BullMQ**, **Postgres+Turf↔PostGIS**, **in-memory↔Redis**, **SSE** (all feature-flagged); LiteLLM
-ladder (Groq→Claude Haiku→Ollama→deterministic-only) + VisionPort (cloud→LLaVA→skip); **Drizzle** ORM;
+**CRON↔BullMQ**, **Postgres+Turf↔PostGIS**, **in-memory↔Redis**, **SSE** (all feature-flagged); LLM
+ladder on an OpenAI-compatible client (Groq→Claude Haiku→Ollama→deterministic-only) + VisionPort (cloud→LLaVA→skip); **Drizzle** ORM;
 latest Node LTS; 12-factor config.
 
 **Artifact set (all committed, validated):** `docs/requirements/PRD.md` (FR-1…16 + EARS); `docs/discovery/*`;
@@ -131,7 +131,7 @@ hard guarantees:
 | Contracts | route list, one sample CAP JSON, ER diagrams | **OpenAPI 3.1**, **9 JSON-Schemas** (CAP/EDXL-RM/EDXL-SitRep/source-ref/sitrep/threshold-rule/adapter-manifest/policies/sustainability), **19-table DDL**, adapter contract |
 | EDXL logistics | "ships lighter" (subset) | **Strengthened → full mutual-aid round-trip** (request/commit/response + correlation) |
 | Redundancy | "graceful degradation" mentioned | **Constitutional (Art. XVI)** fallback ladders on every layer + offline/air-gapped + **3 mandatory acceptance tests** |
-| AI grounding | "cited SitRep", anti-hallucination | **Structurally enforced**: SitRep schema requires non-empty `citations[]`; deterministic formulas (priority 0.45/0.35/0.20, confidence 0.40/0.30/0.20/0.10); works fully AI-off |
+| AI grounding | "cited SitRep", anti-hallucination | **Structurally enforced**: SitRep schema requires non-empty `citations[]`; deterministic formulas (priority 0.45/0.35/0.20; the report-confidence blend 0.40/0.30/0.20/0.10 is defined, not yet applied at intake); works fully AI-off |
 | Multi-modal/vision | mentioned (Sentinel-2 NBR) | First-class **VisionPort** (advisory/stretch; cloud→LLaVA→skip) |
 | Data sources | catalog, liveness partly sandbox-blocked | **Verified** LIVE/CACHED/MOCK per source + deprecations (OpenFEMA per-dataset versioning, HIFLD closure, USGS legacy → Q1 2027, etc.) + license caveats (xView2 CC-BY-NC-SA 4.0) + free-world global-equivalents for the non-US region |
 | Config | n/a | **Everything env-driven** (`CONFIGURATION.md` + `.env.example`); fail-fast at boot |

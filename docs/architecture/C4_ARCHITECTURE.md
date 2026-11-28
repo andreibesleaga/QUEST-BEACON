@@ -104,7 +104,7 @@ C4Container
         ContainerDb(pg, "Canonical store", "PostgreSQL + Turf.js geo-compute (default) ↔ PostGIS (flag)", "REGION, INCIDENT, HAZARD_GEOMETRY, EXPOSURE, PUBLIC_REPORT, ALERT, RESOURCE, AUDIT_EVENT, SOURCE_RECORD …")
         Container(bus, "Cache / event bus", "In-memory (default) ↔ Redis Streams (flag)", "Last-known-good cache, region-keyed delta bus")
         Container(proxy, "AI Compliance Proxy", "AICompliancePort gateway (in-process, ADR-017)", "MANDATORY chokepoint for every LLM+Vision call: JWT/role → breaker → semantic firewall → policy-as-code → PII redact → cost guardrails (ADR-018) → hash-chained audit + OTel GenAI spans (ADR-022). Safety fail-closed; availability degrades the ladder")
-        Container(llm, "LLM / Vision router", "LiteLLM (LLMPort + VisionPort)", "Groq → OpenRouter/Claude Haiku → Ollama → deterministic-only; vision: cloud → LLaVA → skip — reachable ONLY via the proxy (adapters reject un-stamped calls)")
+        Container(llm, "LLM / Vision router", "OpenAI-compatible client (LLMPort + VisionPort)", "Groq → OpenRouter/Claude Haiku → Ollama → deterministic-only; vision: cloud → LLaVA → skip — reachable ONLY via the proxy (adapters reject un-stamped calls)")
     }
 
     System_Ext(sources, "Data sources (adapters)", "FIRMS, NWS, Overpass, NWPS, USGS, GloFAS, EFFIS, ReliefWeb, GDELT …")
@@ -222,7 +222,7 @@ flowchart TB
       A1["FIRMS"]; A2["NIFC / EFFIS"]; A3["NWS / MeteoAlarm / Open-Meteo"]; A4["NWPS / USGS / GloFAS"]
       A5["Overpass / HIFLD / WorldPop"]; A6["EAGLE-I (derived outage)"]; A7["ReliefWeb / GDACS / GDELT / RSS"]
       A8["Crowdsource intake (web/SMS)"]; A9["ORS / Valhalla / OSRM / heuristic"]; A10["CAP / EDXL-RM sink"]
-      A11["LiteLLM (text)"]; A12["LiteLLM vision / LLaVA"]; A13["Postgres repo"]; A14["CRON / BullMQ worker"]; A15["mem / Redis bus"]
+      A11["LLM client (text)"]; A12["Vision client / LLaVA"]; A13["Postgres repo"]; A14["CRON / BullMQ worker"]; A15["mem / Redis bus"]
     end
 
     MAP --- INTEL --- LOGB
@@ -254,7 +254,7 @@ app/ (Next.js)     Delivery only: route/SSE handlers + UI; delegate straight to 
 ```
 
 **AI Compliance Proxy interposition (ADR-017):** the `LLMPort` (P11) and `VisionPort` calls do **not**
-reach the LiteLLM adapters directly — they route through the `AICompliancePort` gateway, which runs the
+reach the model adapters directly — they route through the `AICompliancePort` gateway, which runs the
 fixed `JWT/role → circuit-breaker → semantic-firewall → policy-as-code → PII-redact → cost-guardrails
 (ADR-018) → hash-chained-audit + OTel GenAI spans (ADR-022) → upstream` pipeline. Safety controls are
 **fail-closed** (a control error short-circuits `403`); availability **degrades** down the ADR-007/008

@@ -22,7 +22,7 @@
 ## AI, safety, observability
 | Capability | Library / standard | License | Note |
 |---|---|---|---|
-| LLM provider routing | **LiteLLM** (self-hosted OpenAI-compatible gateway) + **openai** TS client | MIT / Apache-2.0 | one client, provider-agnostic; Ollama's OpenAI-compatible API for local (ADR-007) |
+| LLM provider routing | none — the project's own client over `fetch` (`src/adapters/ai/llm/openai-compatible-provider.ts`), speaking the OpenAI-compatible protocol | — | one client, provider-agnostic; Ollama's OpenAI-compatible API for local. ADR-007 planned LiteLLM and the `openai` TS client; neither is installed (as-built note there) |
 | Local LLM / vision | **Ollama** (llama3, LLaVA), **Gemma** via Ollama | MIT / Gemma terms | offline rung (ADR-008/008a) |
 | Compliance proxy | *(app code, thin)* over the above | — | our `AICompliancePort` governs every call (ADR-017); not a 3rd-party product |
 | Hash-chained audit | **Node.js `crypto`** (SHA-256) | Node (MIT) | deterministic; no dep (Art. XII) |

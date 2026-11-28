@@ -79,7 +79,7 @@ criteria-by-criteria evidence map in [`JUDGE_MATRIX.md`](JUDGE_MATRIX.md).
    freshness badges.
 2. **AI situational-intelligence fusion** — news + vetted signals + geospatial risk → a ranked, **cited**
    SitRep with escalation trend and threshold-triggered DRAFT alerts; misinformation flagged, never trusted.
-3. **Responsible crowdsourced SOS + evacuation routing** — consent → AI triage/confidence → human
+3. **Responsible crowdsourced SOS + evacuation routing** — consent → unverified report → human
    verification → CAP alert; hazard-avoiding routes + shelter capacity.
 4. **Responder logistics** — live resource registry, tasking, shelter capacity-vs-demand, full
    **EDXL-RM mutual-aid round-trip** + CAP v1.2 interop.
@@ -215,6 +215,9 @@ what still needs setup, what the data allows, and what is not done. Full lists:
 - Automated browser tests run without WebGL. One test confirms the map renders on all four device types, and unit tests check the layers and shapes. (Live Operator Browser working tests and visual inspections were done on multiple devices and screens).
 - **Rumor board, mutual aid, and reunification links** are built but not yet switched on in the app, by plan.
 - **The check on how the AI words likelihood** works for English text only.
+- **A new public report has no confidence score yet.** The four-part blend is defined and shown on the
+  seeded sample reports; nothing computes it when a report arrives, and no model triages a report.
+  Reports come by the web form, the API, the CLI and (allow-listed operators) Telegram; not by SMS.
 
 
 Gates above ran offline, on MOCK sources, with AI off — deliberately, so the numbers reproduce on

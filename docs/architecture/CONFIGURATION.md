@@ -228,7 +228,8 @@ live-production posture — those live in the database and are untouched.
 
 ## 4. AI — text LLM (env-driven model & provider; full fallback ladder)
 
-> The app's `LLMPort` uses LiteLLM. Each **tier** independently configures provider + model + API base +
+> The app's `LLMPort` uses its own OpenAI-compatible client (LiteLLM is not a dependency; ADR-007
+> as-built note). Each **tier** independently configures provider + model + API base +
 > key, so you can point any tier at any OpenAI-compatible endpoint. The ladder degrades
 > cloud → alt → local Ollama → **deterministic-only**.
 
