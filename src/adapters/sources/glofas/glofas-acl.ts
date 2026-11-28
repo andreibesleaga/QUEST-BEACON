@@ -216,14 +216,23 @@ function glyph(cell: string | undefined): string | undefined {
   return cell === undefined ? undefined : (IMG_SRC_RE.exec(cell)?.[1] ?? undefined);
 }
 
-/** Strip tags + entities and collapse whitespace, so a label matches however the template wrapped it. */
+/** The entities the service's template uses. Any other entity is left as the source wrote it. */
+const ENTITY_TEXT: Readonly<Record<string, string>> = {
+  '&gt;': '>',
+  '&lt;': '<',
+  '&amp;': '&',
+  '&nbsp;': ' ',
+};
+
+/**
+ * Strip tags + entities and collapse whitespace, so a label matches however the template wrapped it.
+ * Entities are decoded in ONE pass: decoding "&amp;" in a pass of its own before another entity would
+ * turn the written-out "&amp;nbsp;" into a space instead of the text "&nbsp;".
+ */
 function text(html: string): string {
   return html
     .replace(/<[^>]*>/g, ' ')
-    .replace(/&gt;/g, '>')
-    .replace(/&lt;/g, '<')
-    .replace(/&amp;/g, '&')
-    .replace(/&nbsp;/g, ' ')
+    .replace(/&[a-z]+;/g, (entity) => ENTITY_TEXT[entity] ?? entity)
     .replace(/\s+/g, ' ')
     .trim();
 }
