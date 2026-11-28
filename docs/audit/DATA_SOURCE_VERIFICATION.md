@@ -280,7 +280,7 @@ source-capability tiers and remain unchanged — this table records the *manifes
 | **US Census / ACS** | ✅ | `api.census.gov` | Free key | US public domain | US | **CACHED** | Demographics; survey lag. |
 | **OpenFEMA** | ✅ | `fema.gov/api/open/{vN}/...` | Free | US public domain | US | **CACHED** | **Per-dataset versioning** (v1/v2/v3 coexist) — only *specific* dataset v1's reach EOL on dated schedules (e.g. 2025-08-18); there is **no API-wide v1 cutoff**. Declarations/context. (Corrected 2026-06-29.) |
 | **FEMA National Risk Index** | ✅ | `hazards.fema.gov/nri` | Free | US public domain | US | **CACHED** | Baseline hazard-vulnerability layer. |
-| **OpenRouteService** | ✅ | `api.openrouteservice.org` | Free key (rate-limited) | open | **Global** | **LIVE** | Hazard-avoidance routing. Self-host **Valhalla/OSRM** removes limits (ladder). |
+| **OpenRouteService** | ✅ | `api.heigit.org/openrouteservice` (was `api.openrouteservice.org`; the provider retired that host on 2026-11-24, same key and paths) | Free key (rate-limited) | open | **Global** | **LIVE** | Hazard-avoidance routing. Self-host **Valhalla/OSRM** removes limits (ladder). |
 | **Turf.js / PostGIS** | ✅ | library / DB | OSS | MIT / PostGIS | n/a | n/a | **LIVE** | Derived layers; compute-bound at high feature counts. |
 
 ## 8. Imagery/compute & damage assessment (vision layer — stretch)

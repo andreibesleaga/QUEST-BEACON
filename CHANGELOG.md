@@ -164,6 +164,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Road routing answered with the straight-line fallback everywhere (2026-11-28).** The routing
+  provider retired `api.openrouteservice.org` on 2026-11-24 (HTTP 410; deprecated since 2026-04-28) in
+  favour of `api.heigit.org/openrouteservice`. The adapter's base address now names the new host; paths,
+  request shape and key are unchanged. Verified against the live service: Oroville to Sacramento, 110 km
+  on roads. The ladder had degraded as designed (labelled `heuristic`, cause in the log).
 - **Docs: as-built corrections (2026-11-28).** Three statements said more than the code does and are
   corrected wherever they stood. A new public report carries no confidence score: the ADR-015 blend is
   defined and shown on seeded sample reports, not computed at intake, and no model triages a report
