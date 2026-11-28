@@ -324,8 +324,10 @@ live-production posture — those live in the database and are untouched.
 > `VISION_PII_SCREEN`). `VISION_MODE=off`, the default, is the deterministic recorded-fixture
 > **MockVision**; `cloud` calls one implemented provider, OpenRouter or an OpenAI-compatible endpoint,
 > through the project's own client, and reuses the fallback tier's key; `local` calls an
-> OpenAI-compatible endpoint at `VISION_API_BASE`. Any other `VISION_PROVIDER` value is named in the
-> degraded label and does nothing. An earlier note here said no code reads these variables; that was
+> OpenAI-compatible endpoint at `VISION_API_BASE` with `VISION_LOCAL_MODEL`. Each live rung is followed
+> by a labelled mock, used only when the rung does not answer. `VISION_PROVIDER` selects no backend:
+> cloud mode calls the OpenRouter-compatible client whatever its value (`google` included), and the value
+> appears only in the degraded label. An earlier note here said no code reads these variables; that was
 > true before 2026-08-08. LiteLLM is not used (ADR-007 as-built note).
 
 > The vision provider/model/base/key are **entirely env-driven** — switching provider (OpenRouter/Qwen-VL,
@@ -338,10 +340,10 @@ live-production posture — those live in the database and are untouched.
 
 | Var | Values (default first) | Purpose |
 |---|---|---|
-| `FEATURE_VISION` | `off` \| `on` | Vision is a stretch layer; off by default for the golden path. **The only wired server var in this table** |
-| `VISION_MODE` | `off` \| `cloud` \| `local` | Read since 2026-08-08. `off` (default) = recorded-fixture MockVision; cloud → labelled mock; local → labelled mock (advisory only) |
-| `VISION_PROVIDER` | `openrouter` \| `google` \| `openai` | Vision provider. Only `openrouter` (and OpenAI-compatible endpoints) is implemented; `google` (Gemma profile) is roadmap and is named in the degraded label |
-| `VISION_MODEL` | `qwen/qwen2.5-vl-72b-instruct` (or any vision model) | Cloud vision model (id verified 2026-06-29). Gemma profile uses `gemma-3-4b-it` / `gemma-3-12b-it` / `gemma-3-27b-it` (multimodal Gemma 3; 1B is text-only) |
+| `FEATURE_VISION` | `off` \| `on` | Vision is a stretch layer; off by default for the golden path. The server gate; the `VISION_*` rows below are read only when it is `on` |
+| `VISION_MODE` | `off` \| `cloud` \| `local` | Read since 2026-08-08. `off` (default) = recorded-fixture MockVision. `cloud` = a live call to OpenRouter or an OpenAI-compatible endpoint, then a labelled mock only if it does not answer. `local` = a live call to `VISION_API_BASE` with `VISION_LOCAL_MODEL`, then a labelled mock. Advisory only |
+| `VISION_PROVIDER` | `openrouter` \| `google` \| `openai` | A label, not a switch: only the OpenRouter-compatible client exists, and cloud mode calls it whatever this value is. A Google/Gemma backend is roadmap; the value appears only in the degraded label |
+| `VISION_MODEL` | _(unset → `DEFAULT_VISION_MODEL` in `openrouter-vision.ts`, `nvidia/nemotron-nano-12b-v2-vl:free` on 2026-11-28)_ or any vision model, e.g. `qwen/qwen2.5-vl-72b-instruct` | Cloud vision model (the Qwen id was verified 2026-06-29). Gemma profile uses `gemma-3-4b-it` / `gemma-3-12b-it` / `gemma-3-27b-it` (multimodal Gemma 3; 1B is text-only) |
 | `VISION_API_BASE` | _(provider default)_ | OpenAI-compatible base URL override (point any vision rung at any compatible endpoint) |
 | `VISION_LOCAL_MODEL` | `llava` (or `gemma3` / a PaliGemma tag) | Local vision model on Ollama (key-less, air-gapped rung) |
 | `VISION_MAX_IMAGE_MB` | `8` | Reject larger uploads |

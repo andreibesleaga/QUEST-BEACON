@@ -136,8 +136,8 @@ The profiles were implemented **without LiteLLM**: one client of the project's o
 the OpenAI-compatible protocol for text (ADR-007 as-built note) and for vision
 (`src/adapters/ai/vision/openrouter-vision.ts`, resolved by `vision-config.ts`). Implemented vision
 rungs: OpenRouter or any OpenAI-compatible endpoint (cloud), an OpenAI-compatible local endpoint, then
-a labelled mock. The Google/Gemma profile is not implemented; setting `VISION_PROVIDER=google` is named
-in the degraded label and does nothing. Read "LiteLLM" in the text above as the design of June 2026.
+a labelled mock. There is no Google/Gemma backend: `VISION_PROVIDER` selects nothing, cloud mode calls the
+OpenRouter-compatible client whatever its value, and the value appears only in the degraded label. Read "LiteLLM" in the text above as the design of June 2026.
 
 ## Review
 
