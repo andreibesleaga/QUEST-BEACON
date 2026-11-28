@@ -164,6 +164,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Road routing answered with the straight-line fallback everywhere (2026-11-28).** The routing
+  provider retired `api.openrouteservice.org` on 2026-11-24 (HTTP 410; deprecated since 2026-04-28) in
+  favour of `api.heigit.org/openrouteservice`. The adapter's base address now names the new host; paths,
+  request shape and key are unchanged. Verified against the live service: Oroville to Sacramento, 110 km
+  on roads. The ladder had degraded as designed (labelled `heuristic`, cause in the log).
+- **Docs: as-built corrections (2026-11-28).** Three statements said more than the code does and are
+  corrected wherever they stood. A new public report carries no confidence score: the ADR-015 blend is
+  defined and shown on seeded sample reports, not computed at intake, and no model triages a report
+  (`JUDGE_MATRIX.md`, `README.md`, `docs/SPEC.md` §2.2 and §5.4, `docs/RESPONSIBLE_DATA.md`,
+  `docs/SUMMARY.md`, ADR-015). The model ladder runs on the project's own OpenAI-compatible client, not
+  LiteLLM (`docs/LIBRARIES.md`, `docs/SPEC.md` §6.1, `docs/architecture/CONFIGURATION.md`,
+  `C4_ARCHITECTURE.md`, ADR-007). There is no SMS intake. Three rows added to
+  `docs/audit/UNIMPLEMENTED_REGISTER.md`; one `happy-dom` advisory (Medium, test tooling) recorded in
+  `osv-scanner.toml` and `SECURITY.md`. No code changed.
 - **A report whose narration failed showed a summary with its figures cut out, labelled `cloud`
   (2026-11-21).** When no model rung answered, the ladder's last-resort text — built from the
   figure-free claims the model is given — was accepted as narration: "winds /h from the N". The ladder

@@ -118,7 +118,7 @@ Reproduce the gates yourself: `npm install && npx tsc --noEmit && npx eslint . &
 | Anti-corruption layer → one canonical model; CAP/EDXL interchange | Hexagonal ACL: every source normalized into one domain model; **CAP v1.2 + EDXL-RM + EDXL-SitRep round-trips** schema-validated | dependency-cruiser gate (0 violations) · `POST /api/v1/edxl/*` |
 | AI report where every claim links to its data; numbers from deterministic computation, LLM narrates, never invents | **Structurally enforced**: `citations[]` is required — an uncited SitRep field renders as an error; the news-fusion field is minted by a deterministic authority-ranked pass **before** the LLM; the **F3 contract** proves AI-on and AI-off produce identical numbers | AI probe against a **real cloud model** 2026-08-25: 28 citations, prose carries no figure, **F3 PASS** ([docs/audit/LIVE_VERIFICATION.md](docs/audit/LIVE_VERIFICATION.md)) · SitRep UI |
 | Provenance on every datum | Every API response is a `{ data, provenance[], freshness }` envelope; every datum carries source, fetch time, adapter | API envelope · provenance popovers |
-| Consent, confidence, human-in-the-loop, no PII, flag-don't-merge | Consent at the **type level** (`consent: true` or the report cannot exist); confidence decomposed (geocode/authority/classifier/corroboration) and shown; **no CAP/EDXL from an unverified report**; misinformation flagged and rejectable with no outbound action; PII-free broadcasts; hash-chained audit | Art. XIII/XIV tests · verifier queue UI |
+| Consent, confidence, human-in-the-loop, no PII, flag-don't-merge | Consent at the **type level** (`consent: true` or the report cannot exist); a new report is stored `UNVERIFIED` and reaches the verifier with its text; the confidence blend (geocode/authority/classifier/corroboration) is defined and shown on the seeded sample reports, and is not yet computed for a new report (§9); **no CAP/EDXL from an unverified report**; misinformation flagged and rejectable with no outbound action; PII-free broadcasts; hash-chained audit | Art. XIII/XIV tests · verifier queue UI |
 | **Beyond the promise** | Fail-closed **AI compliance proxy** (governance tier); DRILL_MODE structurally cannot reach a real channel; role-scoped geometry (public sees generalized positions, responders see precise) | `config/governance.json` · `src/main/build-drill.ts` |
 
 ### 2.4 Usability, Clarity & Operational Readiness — Phase-2: 4.3
@@ -149,7 +149,7 @@ Reproduce the gates yourself: `npm install && npx tsc --noEmit && npx eslint . &
 |---|---|---|
 | 1 | Unified live geospatial COP — region selector, toggleable timestamped layers (fire, perimeters, gauges, forecasts, weather, alerts, infrastructure, outages, cell) | ✅ Shipped — 14 layers, per-layer freshness, 5 regions, accessible fallback |
 | 2 | AI situational-intelligence fusion — ranked, cited SitRep + escalation trend + threshold early-warning; misinformation flagged, never auto-trusted | ✅ Shipped — deterministic-first citations, F3 no-LLM-numbers contract, flag-not-merge, threshold → **DRAFT-only** alerts |
-| 3 | Responsible crowdsourced SOS + evacuation routing — consent → AI geocode/triage/confidence → human verification → CAP; hazard-avoidance routes + shelters | ✅ Shipped — consent at type level, confidence components, HITL verify, CAP v1.2 export, ORS + labelled fallback routing |
+| 3 | Responsible crowdsourced SOS + evacuation routing — consent → AI geocode/triage/confidence → human verification → CAP; hazard-avoidance routes + shelters | ✅ Shipped, one part open — consent at type level, HITL verify, CAP v1.2 export, ORS + labelled fallback routing. Not built: AI geocoding/triage of a report, and the confidence blend at intake (seeded sample reports carry one) — §9 |
 | 4 | Responder comms, logistics & resource management — live registry, tasking, shelter capacity-vs-demand, pre-positioning, EDXL-RM/SitRep/CAP interop | ✅ Shipped — forward-only tasking lifecycle, capacity widget, pre-positioning advisories, full interop round-trips, durable under Postgres |
 
 The Phase-2 disclaimer explicitly allowed source substitution and mock/cache tiers; §7 lists exactly
@@ -460,6 +460,13 @@ The authoritative ledgers are `docs/SPEC.md` §13 and `docs/audit/UNIMPLEMENTED_
 - Logistics, reports, audit, SitRep history and provenance are durable only under
   `FEATURE_STORE=postgres`; the memory posture derives everything fresh per read.
 - Text-to-speech playback of alerts (FOP-3) was specified and **never built**; no `FEATURE_TTS` exists.
+- A new public report carries **no confidence score**: the four-part blend (ADR-015) is defined and
+  displayed for the seeded sample reports, but nothing computes it at intake, and no model geocodes or
+  triages a report. A person verifies every report; nothing unverified can raise an alert or a task.
+- Reports arrive by the web form, the API, the CLI and, for allow-listed operators, the Telegram bot.
+  There is **no SMS gateway** (`SMS` is a channel value in the data model only).
+- The model ladder (ADR-007) runs on the project's own OpenAI-compatible client; **LiteLLM is not a
+  dependency**.
 
 Each limitation is labelled **in the running product** wherever it surfaces — the app never claims
 LIVE for CACHED/MOCK, and no figure appears without its method and unit.

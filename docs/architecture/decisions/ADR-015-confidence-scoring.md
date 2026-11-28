@@ -53,5 +53,12 @@ geocode + intent-classification sub-signals. Feeds the verify pipeline (never au
 - `docs/audit/v1/CLARIFICATIONS.md` §B.Q4; PRD EARS EV4; Constitution Art. XI, XII, XIV.
 - `../DOMAIN_MODEL.md` (PUBLIC_REPORT.confidence_components); `../C4_ARCHITECTURE.md` Flow B.
 
+## As-built note (2026-11-28)
+
+Option A's weights and the UI that shows the components exist; the computation at intake does not. A
+report submitted through any channel is stored `UNVERIFIED` with no `confidence`; only seeded sample
+reports carry a score. No model supplies `geocode` or `classifier_score`. Registered in
+`docs/audit/UNIMPLEMENTED_REGISTER.md`.
+
 ## Review
 **Approved by:** human, 2026-06-27 · **Revisit:** post-demo (consider Option C with real labels).

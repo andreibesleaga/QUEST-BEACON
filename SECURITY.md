@@ -60,3 +60,8 @@ no high or critical advisory in a runtime dependency (`zod` is now 4.6.7). The f
 happy-dom 21 were both tried that day and are held for measured reasons (coverage remapping below three
 enforced floors; unhandled animation rejections); each advisory is listed in `osv-scanner.toml` with
 its reason and an expiry of 2027-02-01, and OSV-Scanner over the lockfile reports nothing unrecorded.
+
+Re-run 2026-11-28: OSV-Scanner showed one advisory without an entry — GHSA-5fpq-26gf-qwcr, `happy-dom`
+cookie-scope forgery (Medium, test tooling only, fixed in 20.14.6). It is now listed with its reason;
+the entry for the withdrawn `braces` advisory was removed the same day. Ten accepted advisories remain,
+all in development tools.

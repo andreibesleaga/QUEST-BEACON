@@ -84,7 +84,16 @@ model/provider/key/cap env-driven and fail-fast validated.
 - **Decision source:** CLARIFICATIONS §B Q10 / Q12 / §D.
 - **Related ADRs:** ADR-001 (LLMPort in the hexagon), ADR-008 (VisionPort, same ladder shape), ADR-009 (total redundancy), ADR-012 (config), ADR-005 (Turf/SQL do the math, not the LLM).
 - **Official docs:** docs.litellm.ai; ollama.com; Groq / OpenRouter docs. Groq model ids verified 2026-06-29 (Groq's deprecation page is authoritative — pin a currently-served id at build): default `openai/gpt-oss-120b`, cheap `openai/gpt-oss-20b`; `llama-3.1-70b-versatile` is decommissioned. Claude Haiku 4.5 id `claude-haiku-4-5`, $1/$5 per 1M tokens (in/out) — per the claude-api skill (2026-06).
-- **Implementation:** S05 (`src/adapters` LiteLLM `LLMPort`) — pending S04 gate.
+- **Implementation:** planned as S05 (`src/adapters` LiteLLM `LLMPort`); built as `src/adapters/ai/llm/` on the project's own client (as-built note below).
+
+## As-built note (2026-11-28)
+
+The ladder was implemented as decided — three env-configured tiers, then deterministic-only — but
+**without LiteLLM**: `src/adapters/ai/llm/openai-compatible-provider.ts` is a small client over `fetch`
+that speaks the OpenAI-compatible protocol to each tier's API base. LiteLLM and the `openai` TS client
+are not dependencies, so no gateway process is needed locally or air-gapped. A LiteLLM gateway can
+still serve as a tier's API base, since it exposes the same protocol (not tested). ADR-008 and
+ADR-008a name LiteLLM for the same historical reason; the vision tier uses the same kind of client.
 
 ## Review
 **Approved by:** prod-architect + human, 2026-06-27 · **Implementation complete:** Yes (Phase-B/C/D) · **Revisit:** S02 model-pin finalization, then S05/S06 (re-check provider matrix + model ids against the current LiteLLM matrix and the latest Claude/Groq/Ollama model catalogs).

@@ -37,6 +37,11 @@ ignoreUntil = 2027-02-01
 reason = "happy-dom <21.0.0 SSRF via iframe/link stylesheet when parsing untrusted HTML (CVSS 8.6, High). DEV-ONLY test DOM that parses only this project's own components; same upgrade blocker as GHSA-834v-8h66-3h79."
 
 [[IgnoredVulns]]
+id = "GHSA-5fpq-26gf-qwcr"
+ignoreUntil = 2027-02-01
+reason = "happy-dom <20.14.6 cookie scope forgery on Domain= matching (CVSS 6.5, Medium), fixed in 20.14.6. DEV-ONLY test DOM: never in the runtime image (`npm ci --omit=dev`); the tests render this project's own components and exchange no cookies with another origin. Below the documented high+ gate. Recorded 2026-11-28; the fix is a minor bump inside the pinned major (package.json pins ~20.10.6), scheduled with the next dependency window."
+
+[[IgnoredVulns]]
 id = "GHSA-3g3m-2fjr-6pw4"
 ignoreUntil = 2027-02-01
 reason = "glob 10.x (CVSS 6.3, Medium), fixed in 14.0.2. DEV-ONLY transitive dependency of the coverage toolchain (@vitest/coverage-v8 3.x); below the documented high+ gate and removed by the Vitest upgrade."

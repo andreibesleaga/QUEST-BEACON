@@ -32,7 +32,9 @@ import type {
 import type { RoutingPort, RouteRequest } from '@/ports/logistics.js';
 import type { HttpClient } from '@/adapters/ai/http-client.js';
 
-const DEFAULT_BASE_URL = 'https://api.openrouteservice.org';
+// HeiGIT moved the public API on 2026-04-28 and switched the old host (api.openrouteservice.org) off on
+// 2026-11-24 (HTTP 410). Paths below the base are unchanged; the same key works.
+const DEFAULT_BASE_URL = 'https://api.heigit.org/openrouteservice';
 const DEFAULT_PROFILE = 'driving-car';
 
 export interface OrsRoutingAdapterDeps {

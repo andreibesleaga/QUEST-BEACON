@@ -84,5 +84,11 @@ privacy guarantee structural, not optional (Art. XIV).
 - **Official docs:** ollama.com (LLaVA); docs.litellm.ai (vision); Copernicus/Sentinel-2 imagery sources.
 - **Implementation:** S05 (`src/adapters` VisionPort) — pending S04 gate; stretch layer.
 
+## As-built note (2026-11-28)
+
+The port and its ladder are built; the "LiteLLM vision tier" named above is the project's own
+OpenAI-compatible client (ADR-007 and ADR-008a as-built notes). `VISION_MODE=off`, the default, is the
+recorded-fixture MockVision.
+
 ## Review
 **Approved by:** prod-architect + human, 2026-06-27 · **Implementation complete:** Yes (Phase-D W4c — composed in `src/main/build-vision.ts`, `FEATURE_VISION`-gated, MockVision default) · **Revisit:** S05/S06 (confirm local LLaVA performance; re-check open vision-model options).

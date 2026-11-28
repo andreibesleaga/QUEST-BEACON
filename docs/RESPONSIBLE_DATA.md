@@ -8,7 +8,7 @@
 | # | Rule | Enforced by |
 |---|---|---|
 | 1 | **Consent before intake.** No public/SOS report is accepted without explicit consent; submit is blocked without it. | Constitution **Art. XIV** · DB CHECK `consent=true` · E8 T-376 · `report-triage.feature` |
-| 2 | **Unverified is visible.** Every crowdsourced/social item carries an "Unverified" badge + numeric confidence until a human verifies. | Art. XIV · FR-5 · E8 T-356/T-377 · F12 |
+| 2 | **Unverified is visible.** Every crowdsourced/social item carries an "Unverified" badge until a human verifies; a numeric confidence is shown where the report carries one (the seeded sample reports today — the blend is not yet computed for a new report, `docs/audit/UNIMPLEMENTED_REGISTER.md`). | Art. XIV · FR-5 · E8 T-356/T-377 · F12 |
 | 3 | **Human before public action.** No UNVERIFIED report emits CAP/EDXL or tasks a resource; threshold fires are DRAFT-only. | **Art. XIII** · DB CHECK (ACTUAL⇒approved_by) · **F8** contract test |
 | 4 | **No PII retention.** Reporter PII is purged after the incident lifecycle (`purgeAfter`); no PII in logs/exports/EDXL. | Art. XIV · COMPLIANCE_MATRIX C8 (detect/redact, fail-closed) · E7 T-308 PII-screen · pino redaction |
 | 5 | **Precise location is responder-only.** Public views get generalized geometry; `geomPrecise` requires RESPONDER+ auth. | ST3 · RBAC (E7 T-323) · E8 T-370 |

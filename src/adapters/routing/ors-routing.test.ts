@@ -89,7 +89,7 @@ describe('makeOrsRoutingAdapter.route', () => {
     expect(r.value.geom.coordinates[0]).toEqual([8.681495, 49.41461]);
     expect(r.value.geom.coordinates.at(-1)).toEqual([8.687872, 49.420318]);
     expect(calls[0]?.url).toBe(
-      'https://api.openrouteservice.org/v2/directions/driving-car/geojson',
+      'https://api.heigit.org/openrouteservice/v2/directions/driving-car/geojson',
     );
     expect(calls[0]?.headers.Authorization).toBe('test-ors-key');
   });

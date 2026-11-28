@@ -53,7 +53,7 @@ FR-16 (CAMARA telecom) are **optional plugins**.
 | **FR-2** | Each layer shows source + last-updated; stale/unavailable marked | U4 | envelope serializer `provenance[]+freshness` (all data endpoints) | `provenance.contract` (F1); `freshness.feature` |
 | **FR-3** | Exposure via hazard-geometry intersection | EV2 | `RiskIntersection`/`Exposure` (SpatialPort) → **served as `exposure[]` on `GET /regions/:id/map`** (`feature-router.ts:551` → `routes/map.ts:38` → `map-projection.ts:511`). ⚠️ **The dedicated `GET /incidents/:id/exposure` route named by this thread is NOT SERVED — it 404s** (`routing.ts:111,119-120`); see §13.11 | unit `risk-intersection`; `exposure.feature` |
 | **FR-4** | Cited AI SitRep + ranked priorities + escalation trend | EV3, U2 | `SitRepSynthesis` + `PriorityRanking` (LLMPort) → `GET /incidents/:id/sitrep` | `citation.contract` (F2); `sitrep.feature` |
-| **FR-5** | Public consented report → UNVERIFIED + confidence | EV4 | `ReportTriage` (PublicReportPort, LLMPort) → `POST /reports` | `report-triage.feature`; unit `confidence-blend` |
+| **FR-5** | Public consented report → UNVERIFIED + confidence | EV4 | As built: `handleReport` (`src/application/interaction/command-router.ts`) → `PublicReportPort.intake` → `POST /reports`, no LLM on the path. The planned `ReportTriage` use-case (confidence blend) is not built (§5.4 note) | `command-router.test.ts`, `memory-core.test.ts`, `read-models.test.ts`; the planned `report-triage.feature` was not written |
 | **FR-6** | Verifier approves/rejects; approval may emit CAP | EV5, ST1 | report state machine + AlertSink → `PATCH /reports/:id`, `POST /alerts` | `hitl.contract` (F8); `verify.feature` |
 | **FR-7** | Evac routes avoiding hazard + nearest shelters | EV7 | `EvacRouting` + `CapacityMatch` (RoutingPort) → `POST /routes` | unit `evac-routing`; `routing.feature` |
 | **FR-8** | Register/locate/task resources; shelter capacity | EV9 | `ResourceAssignment` + `CapacityMatch` → `GET/POST /resources`, `POST /resource-tasks` | `resource-task.feature`; integ logistics |
@@ -151,7 +151,7 @@ THREAT_MODEL §7); `–` = public/anonymous.
 | `GET /incidents/:id` | Incident detail + hazard geometry, gauges, predictions | EV1/EV8 / FR-1,12 | – | **🚫 NOT SERVED (v1) — 404.** A 2-segment GET matches nothing: `matchGet` handles only 1- and 3-segment paths (`routing.ts:117-121`) and the feature router likewise (`feature-router.ts:559-563`). Design intent kept for a later version; the same data is reachable today via `GET /regions/:id/incidents` + `GET /regions/:id/map` |
 | `GET /incidents/:id/sitrep` | Cited AI SitRep + ranked priorities + trend | EV3,U2 / FR-4,13 | – | `data` + **`citations[]`**; `ai_mode` echoes ladder rung used |
 | `GET /incidents/:id/exposure` | Deterministic exposure (nodes in/near hazard) | EV2 / FR-3 | – (precise=RESPONDER+) | **🚫 NOT SERVED (v1) — 404.** `matchGetNested` accepts only `…/sitrep` as the 3rd segment (`routing.ts:111-113`); `matchGetTriple` accepts only `map` / `edxl/rm` / `summary` (`feature-router.ts:550-555`). ⚠️ **This row is inside the FR-3 golden thread (§1.1)** — the exposure ENGINE ships and is served as `exposure[]` on `GET /regions/:id/map` (`map-projection.ts:511`), but this dedicated route is not wired. See §13.11 |
-| `POST /reports` | Submit consented public SOS report | EV4 / FR-5 | – | consent + PII-screen gate; returns `UNVERIFIED` + confidence components |
+| `POST /reports` | Submit consented public SOS report | EV4 / FR-5 | – | consent gate; returns `UNVERIFIED` (confidence components only where a report carries them — §5.4 note) |
 | `PATCH /reports/:id` | Triage/verify/reject a report | EV5,ST1 / FR-6 | VERIFIER | state transition (UNVERIFIED→TRIAGED→VERIFIED\|REJECTED); writes `AUDIT_EVENT`. Returns **202 Accepted** with the responder view; on VERIFIED with request field **`emitCap=true`** a DRAFT CAP alert is emitted and referenced in **`meta.emittedAlert`** (never auto-promoted to ACTUAL — Art. XIII) |
 | `POST /routes` | Hazard-avoiding evac route + nearest shelters | EV7 / FR-7 | – | RoutingPort; returns route + shelter matches (capacity) |
 | `GET /resources` | List resources (status+location) | EV9 / FR-8 | RESPONDER | org-scoped for RESPONDER; EM sees all in region |
@@ -628,6 +628,12 @@ confidence = 0.40 · geocode_precision   // exact/street/area/centroid
 The LLM supplies **only** `geocode` + `classifier_score` (each cited); the blend is computed in code so
 it is reproducible and testable (Art. XII). The API surfaces `confidence_components`, not just the number.
 
+> **As-built note (2026-11-28).** The weights exist (`DEFAULT_CONFIDENCE_WEIGHTS`,
+> `src/application/shared/config.ts`) and the verifier queue renders a score with its components, but
+> nothing computes the blend at intake: a report submitted through any channel is stored `UNVERIFIED`
+> with its text and position and **no** `confidence`. Only seeded sample reports carry one. No model
+> geocodes or classifies a report. Registered in `docs/audit/UNIMPLEMENTED_REGISTER.md`.
+
 ### 5.5 Hazard-avoiding routing (FR-7, EV7, ADR-016)
 
 `EvacRouting` (RoutingPort ladder ORS → Valhalla/OSRM → straight-line+avoid heuristic — §8) requests a
@@ -691,7 +697,8 @@ unit-tested.
 
 ### 6.1 LLMPort ladder (text — ADR-007)
 
-`LLMPort` via LiteLLM. Each tier is fully env-configured (provider/model/API base/key — CONFIGURATION §4),
+`LLMPort` via the project's own OpenAI-compatible client (`src/adapters/ai/llm/openai-compatible-provider.ts`;
+LiteLLM is not a dependency — ADR-007 as-built note). Each tier is fully env-configured (provider/model/API base/key — CONFIGURATION §4),
 so any tier can point at any OpenAI-compatible endpoint. The ladder degrades:
 
 ```
