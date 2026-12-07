@@ -1,5 +1,8 @@
 # V2 — Production-Readiness & Internationalisation Audit
 
+> **Archived record.** Correct on its own date; not maintained since. The current documents are listed in
+> [`docs/README.md`](../../README.md); what to read instead of this one is in [`docs/archive/README.md`](../README.md).
+
 **Date** 2026-09-11 · **Branch** `feat/v2-live-production` · **Method** read-only, evidence-led (grep/rg sweeps, scripted catalogue analysis, one test run)
 **Scope** the *runtime* (Part A) and the *14 locale catalogues + the surfaces that render them* (Part B).
 **Out of scope by agreement (sibling audits own these):** `infra/**`, Dockerfile, compose, k8s, `.github/workflows/**`, `next.config.mjs`, Railway config; security/authz/PII/rate-limiting/dependencies; the `app/**` accessibility pass (ARIA, focus, keyboard, colour-only, headings, live regions, the map's non-visual equivalent).

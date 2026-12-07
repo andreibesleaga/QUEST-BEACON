@@ -1,5 +1,8 @@
 # Epic E10 — Multi-channel interaction (CLI + messaging comm adapters)
 
+> **Archived record.** Correct on its own date; not maintained since. The current documents are listed in
+> [`docs/README.md`](../../../README.md); what to read instead of this one is in [`docs/archive/README.md`](../../README.md).
+
 > Owner personas: **eng-backend · eng-api** (channels), **ops-security** (inbound trust), tests **eng-qa** ·
 > Waves W3-b–W4 · IDs `E10·T-450…T-479` · Source: **ADR-023** (channel-agnostic core). User-directed
 > (2026-07-06): the system must be operable **independently of the web frontend** via CLI + messaging

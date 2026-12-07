@@ -179,7 +179,7 @@ The product was built under **GABBE**, the author's agentic-SDLC governance fram
 *deterministic → AI → human* principle the product itself enforces, applied to its own construction:
 
 - **Structured SDLC**: S00 discovery → requirements (EARS) → architecture (C4 + 50 ADR files) → spec →
-  task decomposition (~500 atomic tasks, `project/TASKS*.md`) → test-first build waves → audits →
+  task decomposition (~500 atomic tasks, `docs/archive/project/TASKS*.md`) → test-first build waves → audits →
   go-live — the full golden thread *requirement → ADR → spec → test → code* is preserved in this repo.
 - **AI-assisted, never AI-trusted**: agents wrote code under frozen operational law, with quality gates
   (types, lint, 99 % coverage floors, boundary checks, golden tests) that no change may weaken; every

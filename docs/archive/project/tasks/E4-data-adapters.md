@@ -1,5 +1,8 @@
 # Epic E4 — Adapter framework + source adapters (redundancy ladder)
 
+> **Archived record.** Correct on its own date; not maintained since. The current documents are listed in
+> [`docs/README.md`](../../../README.md); what to read instead of this one is in [`docs/archive/README.md`](../../README.md).
+
 > Owner personas: **eng-data · eng-backend** · Waves W1–W2 · IDs `E4·T-130…T-189`
 > Every source = a swappable adapter behind a port: **ACL mapping → last-known-good cache → recorded-mock
 > → circuit breaker**, live/cached/mock by config flag (`SOURCE_*_MODE`). Fitness fns **F1** (provenance),

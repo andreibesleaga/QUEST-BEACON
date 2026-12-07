@@ -344,7 +344,7 @@ adapter directory (acl + adapter + fixtures + tests) + one `config/adapters.json
 gated/paid source ships MOCK/CACHED and flips LIVE per-deployment when the operator has the rights/key.
 The ONLY permanent exclusion is the constitutional one: unsecured/non-consenting camera aggregators
 (Insecam-class) are banned regardless of technical feasibility. (Mirrored from
-`docs/features/LIVE_VIEWS_FEATURE_PLAN.md` + SPEC §12.8.)
+`docs/archive/features/LIVE_VIEWS_FEATURE_PLAN.md` + SPEC §12.8.)
 
 ---
 

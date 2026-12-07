@@ -1,5 +1,8 @@
 # Messaging-Channel Options — Open-Source IM vs. Telegram (Possibility Report)
 
+> **Archived record.** Correct on its own date; not maintained since. The current documents are listed in
+> [`docs/README.md`](../../README.md); what to read instead of this one is in [`docs/archive/README.md`](../README.md).
+
 > Phase-D W5 evaluation (2026-07-15). Question: now that the Telegram channel is REAL end-to-end
 > (ADR-023 addendum, ADR-026), would a fully open-source instant-messaging protocol (XMPP, Matrix, …)
 > — free software, free API usage, cross-platform (desktop/mobile/web) — be a better demo channel?

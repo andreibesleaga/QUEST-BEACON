@@ -1,7 +1,7 @@
 # BEACON — Master Technical Specification (S03)
 
 <!-- Derived from: docs/requirements/PRD.md (S01, approved) · docs/architecture/{C4_ARCHITECTURE,DOMAIN_MODEL,
-     CONFIGURATION,THREAT_MODEL}.md + ADR-001..022 (+ADR-008a) (S02) · docs/audit/v1/CLARIFICATIONS.md (locked decisions). -->
+     CONFIGURATION,THREAT_MODEL}.md + ADR-001..022 (+ADR-008a) (S02) · docs/archive/audit/v1/CLARIFICATIONS.md (locked decisions). -->
 <!-- Created by: prod-tech-lead (GABBE SDLC S03 — Specification) · Date: 2026-06-27 -->
 <!-- Extended by: §12 "Phase-D delivery addendum" (2026-07-15) covers ADR-023..026 (+ADR-024's Phase-B rung),
      added post-S04 as the implementation caught up to the S03 spec of record; the original S03 body above
@@ -1053,7 +1053,7 @@ secrets/availability.
 ## 11. References & approval
 
 **Binding inputs:** `docs/requirements/PRD.md` (S01, approved) · `docs/architecture/{C4_ARCHITECTURE,
-DOMAIN_MODEL,CONFIGURATION,THREAT_MODEL}.md` + `decisions/ADR-001..022 (+ADR-008a)` (S02) · `docs/audit/v1/CLARIFICATIONS.md`
+DOMAIN_MODEL,CONFIGURATION,THREAT_MODEL}.md` + `decisions/ADR-001..022 (+ADR-008a)` (S02) · `docs/archive/audit/v1/CLARIFICATIONS.md`
 (locked) · `agents/CONSTITUTION.md` (Art. I–XVI). **Sibling S03 artifacts (other authors):**
 `docs/api/openapi.yaml` (machine API spec) · `schemas/` (CAP v1.2, EDXL-RM, EDXL-SitRep, adapter-manifest,
 sitrep, threshold-rule JSON-Schemas). **Constitution articles cited:** I (test-first), II/VIII
@@ -1272,7 +1272,7 @@ sitrep-synthesis,map-projection,evac-routing}`, `src/adapters/routing/ors-routin
 > existed the only consolidated list was `CHANGELOG.md [0.1.0]`, and the localization limitations lived
 > only as a labelled block inside §3.5 (finding F-41). This section does not repeat that block's prose —
 > it indexes it (§13.9) — and otherwise states, in one place, every limitation this project's own findings
-> register (`project/TASKS-FINAL-VERSION.md` §0–§0m, extended to **§0o** by the 2026-08-01 E3 re-audit —
+> register (`docs/archive/project/TASKS-FINAL-VERSION.md` §0–§0m, extended to **§0o** by the 2026-08-01 E3 re-audit —
 see §13.11 and the new WebGL bullet in §13.8) and `docs/FINAL_LIVE_TEST_AND_DEMO.md` §5b already
 > established through direct code inspection. **Stating a limitation openly is a graded rubric item, not a
 > weakness to hide** (Art. XVI; AGENTS.md §14 "Honest limitations"). Every item below was verified against
@@ -1710,11 +1710,11 @@ is a claim with a short half-life; prefer citing a **symbol name** and use the l
 
 ---
 
-*§13 author: E1 docs-truth-up lane · Date: 2026-07-31 · sourced from `project/TASKS-FINAL-VERSION.md`
+*§13 author: E1 docs-truth-up lane · Date: 2026-07-31 · sourced from `docs/archive/project/TASKS-FINAL-VERSION.md`
 §0–§0m and `docs/FINAL_LIVE_TEST_AND_DEMO.md` §5b; every item verified against the code directly by this
 pass, not carried over on report alone.*
 
 *§13.11 and the §13.8 WebGL bullet added by the **E3 docs-truth lane · 2026-08-01**, from
-`project/TASKS-FINAL-VERSION.md` §0o findings **F-322 / F-323 / F-324 / F-401**. Both were verified against
+`docs/archive/project/TASKS-FINAL-VERSION.md` §0o findings **F-322 / F-323 / F-324 / F-401**. Both were verified against
 the routing/e2e code directly (`resolveRoute` + `handleFeatureRoute` executed on each path; `disableWebGL`
 call sites counted with `grep`), not carried over from a lane report.*

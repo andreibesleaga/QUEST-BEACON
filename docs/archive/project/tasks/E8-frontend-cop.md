@@ -1,5 +1,8 @@
 # Epic E8 — Frontend Common Operating Picture (MapLibre + deck.gl)
 
+> **Archived record.** Correct on its own date; not maintained since. The current documents are listed in
+> [`docs/README.md`](../../../README.md); what to read instead of this one is in [`docs/archive/README.md`](../../README.md).
+
 > Owner personas: **eng-frontend · ui-design** (tests **eng-qa**) · Waves W3–W4 · IDs `E8·T-345…T-394`
 > Next.js App Router + MapLibre GL + deck.gl; Zustand + TanStack Query; SSE client (polling fallback).
 > Crisis-first UX; per-layer freshness + "Unverified" badges structural (FR-2); SitRep shows citations[]

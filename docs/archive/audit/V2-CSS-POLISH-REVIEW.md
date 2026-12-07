@@ -1,5 +1,8 @@
 # V2 CSS-POLISH REVIEW (WS-B) — evidence package for owner sign-off
 
+> **Archived record.** Correct on its own date; not maintained since. The current documents are listed in
+> [`docs/README.md`](../../README.md); what to read instead of this one is in [`docs/archive/README.md`](../README.md).
+
 **Work package:** `docs/features/V2-LIVE-OPS-COMMAND-PLAN.md` §3 (B-1 / B0 / B2 / B3)
 **Branch:** `feat/v2-live-production` · **Date:** 2026-09-11 · **Role:** implementer-b
 **Prime directive under test:** *a judge who saw V1 must recognise V2 instantly as the same product,

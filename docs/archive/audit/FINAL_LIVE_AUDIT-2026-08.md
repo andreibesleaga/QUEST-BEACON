@@ -1,10 +1,13 @@
 # BEACON — Final Live Audit (S00→S09 multi-lens)
 
+> **Archived record.** Correct on its own date; not maintained since. The current documents are listed in
+> [`docs/README.md`](../../README.md); what to read instead of this one is in [`docs/archive/README.md`](../README.md).
+
 *IEEE Response Quest 2026 · Phase 3 · Phase-C re-sweep after go-live. This is the authoritative,
 independently-audited record of what is **built + live** vs **planned**, the findings from a 6-lens
 adversarial audit, their resolutions, and the honest limitations. Companion to
-[`LIVE_VERIFICATION.md`](LIVE_VERIFICATION.md) (captured live evidence) and
-[`../E2E_TESTING_PLAYBOOK.md`](../E2E_TESTING_PLAYBOOK.md) (reproduce it all).*
+[`LIVE_VERIFICATION.md`](../../audit/LIVE_VERIFICATION.md) (captured live evidence) and
+[`../E2E_TESTING_PLAYBOOK.md`](../../E2E_TESTING_PLAYBOOK.md) (reproduce it all).*
 
 **Method.** Six independent read-only adversarial audit lenses — requirements/traceability, architecture/
 contract-parity, security, test-quality, data-source-fit, docs/Phase-2-consistency — each producing a

@@ -1,5 +1,8 @@
 # Epic E0 — Project Scaffold · Config · CI/CD · Governance · Observability bootstrap
 
+> **Archived record.** Correct on its own date; not maintained since. The current documents are listed in
+> [`docs/README.md`](../../../README.md); what to read instead of this one is in [`docs/archive/README.md`](../../README.md).
+
 > Owner personas: **eng-infra · ops-devops · ops-release** · Waves W0–W3 · IDs `E0·T-001…T-039`
 > Change rule: every task carries a **Trace** key (ADR/§doc/Fnn/command) — edit a task freely; keep its Trace
 > pointing at the governing artifact so a spec/arch change propagates here (and vice-versa). See master

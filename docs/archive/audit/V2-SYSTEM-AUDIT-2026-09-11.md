@@ -1,5 +1,8 @@
 # BEACON V2 — full system audit, 2026-09-11
 
+> **Archived record.** Correct on its own date; not maintained since. The current documents are listed in
+> [`docs/README.md`](../../README.md); what to read instead of this one is in [`docs/archive/README.md`](../README.md).
+
 Commissioned by the owner with one bar: **what stands between this repository and a 5/5?** Phase 2 scored
 4.48. The instruction was to be rigorous rather than flattering, and to avoid manufacturing findings to
 look thorough.

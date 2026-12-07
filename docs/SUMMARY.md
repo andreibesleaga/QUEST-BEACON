@@ -10,7 +10,7 @@ S00→S09 of the SDLC are done, and three further delivery phases (Phase-B go-li
 Phase-D "deliver the over-claims" full delivery) are complete and merged to `main`. This summary compares the
 final build to the accepted Phase-2 concept and states what remains (a human sign-off, a demo video, and the
 portal submission — no further engineering). ~2 pages. Authoritative build-state detail:
-[`docs/audit/FINAL_LIVE_AUDIT-2026-08.md`](audit/FINAL_LIVE_AUDIT-2026-08.md); this file's §5 pre-implementation checklist is
+[`docs/archive/audit/FINAL_LIVE_AUDIT-2026-08.md`](archive/audit/FINAL_LIVE_AUDIT-2026-08.md); this file's §5 pre-implementation checklist is
 retained below as the historical readiness record.*
 
 ---
@@ -108,9 +108,9 @@ and say so in the file itself via `x-status: planned` + "NOT YET SERVED (v1)": `
 `/incidents/{id}/exposure`, `/threshold-rules`, `/audit-events`, `/health/adapters` — see `docs/SPEC.md`
 §13.11, findings F-323/F-401); `schemas/` (9 JSON-Schemas + `schema.sql`
 19 tables + `MIGRATION_PLAN.md` + `adapter-contract.md`) + `config/{policies.yml,adapters.json}`;
-`docs/audit/v1/{PHASE2_AUDIT,CLARIFICATIONS}.md` + `docs/audit/DATA_SOURCE_VERIFICATION.md` +
+`docs/archive/audit/v1/{PHASE2_AUDIT,CLARIFICATIONS}.md` + `docs/audit/DATA_SOURCE_VERIFICATION.md` +
 `docs/archive/audit/FINAL_AUDIT-2026-06-29.md`.
-The SDLC's governance and memory files are not part of the repository; their durable output is committed under `docs/` and `project/`.
+The SDLC's governance and memory files are not part of the repository; their durable output is committed under `docs/` (the task ledgers are in `docs/archive/project/`).
 
 **Audit verdict (`archive/audit/FINAL_AUDIT-2026-06-29.md`):** sound, internally consistent, **standards-current**, build-ready.
 Golden thread complete (FR→EARS→component→schema→test); Constitution Articles XI–XVI **enforced** (DB CHECK
@@ -167,7 +167,7 @@ insights ("weather impact on operations", "radio/TV broadcast outage" — road a
 - [x] Config + redundancy ladders + 3 acceptance tests specified; offline/air-gapped path defined.
 - [x] Full informational/logic/semantic + simplification audit; all 🔴/🟡 fixed.
 - [x] **S04** — SPEC decomposed into **~496 atomic tasks** + wave DAG + parallel groups + persona
-      assignment (`project/TASKS.md` + `project/tasks/E0…E9`); orch-judge gate **PASS**.
+      assignment (`docs/archive/project/TASKS.md` + `docs/archive/project/tasks/E0…E9`); orch-judge gate **PASS**.
 - [x] Data-source completeness: DSV **§10** deep catalog (US + Romania + worldwide fallbacks, citizen/news
       corroboration, incident-search ladder); `config/regions.json` (CA LIVE + RO CACHED).
 - [x] **S05** — scaffold repo (package.json, tsconfig, Docker Compose, CI), then TDD per task; ≥99% coverage.

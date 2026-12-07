@@ -1,5 +1,8 @@
 # BEACON — what it is, what it is for, and what it does not claim
 
+> **Archived record.** Correct on its own date; not maintained since. The current documents are listed in
+> [`docs/README.md`](../README.md); what to read instead of this one is in [`docs/archive/README.md`](README.md).
+
 Owner goal, recorded 2026-09-11: BEACON should read to a jury as **exceeding every criterion**, and should
 be genuinely adoptable by real emergency-management organisations — governments, NGOs, civil-protection
 agencies — so the work ends up being used to save lives rather than filed as a contest entry.

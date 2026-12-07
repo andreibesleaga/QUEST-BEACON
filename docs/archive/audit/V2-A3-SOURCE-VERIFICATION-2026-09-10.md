@@ -1,5 +1,8 @@
 # V2 · WP A3 — source truth-ups for "all possible live"
 
+> **Archived record.** Correct on its own date; not maintained since. The current documents are listed in
+> [`docs/README.md`](../../README.md); what to read instead of this one is in [`docs/archive/README.md`](../README.md).
+
 **Verification date: 2026-09-10** (all probes below were made on this date, from this WSL box, against the
 live production services — no credentials of any kind were sent except where a row says otherwise).
 **Branch:** `feat/v2-live-production` · **Scope:** verification + honesty only. **No source file was changed

@@ -1,5 +1,8 @@
 # Epic E9 — Cross-cutting Test / Eval harness + suites (day-one matrix)
 
+> **Archived record.** Correct on its own date; not maintained since. The current documents are listed in
+> [`docs/README.md`](../../../README.md); what to read instead of this one is in [`docs/archive/README.md`](../../README.md).
+
 > Owner persona: **eng-qa** (CI wiring **ops-devops**) · Waves W1–W5 · IDs `E9·T-395…T-444(+a–e)`
 > Per-feature TDD tests live in E1–E8; E9 owns the **shared harness + cross-feature suites**. Full matrix
 > mandatory (ADR-019): unit/integration/contract/BDD/e2e/visual/property/metamorphic/mutation/chaos +

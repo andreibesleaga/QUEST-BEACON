@@ -7,7 +7,7 @@
    set, or removed, and no component/markup/IA changed. Every colour that carries TEXT was re-tuned to
    clear 7:1 (WCAG AAA body) against every background it is actually rendered on, in BOTH themes, with
    HUE HELD (saturation raised, never lowered, where lightness had to move). Evidence + the full
-   before/after ratio table: docs/audit/V2-CSS-POLISH-REVIEW.md. */
+   before/after ratio table: docs/archive/audit/V2-CSS-POLISH-REVIEW.md. */
 @import 'tailwindcss';
 
 /* Theme toggling: [data-theme] on <html> wins in both directions; default (no attr) = dark (EOC night ops). */

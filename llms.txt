@@ -57,7 +57,7 @@ release (`docs/RELEASE_GUIDE.md` §2). The final audit of code and documentation
   everything declared-but-not-real.
 
 The governed, AI-assisted SDLC that built the product kept its working files (agent governance,
-memory ledgers) outside the repository; their durable output is committed under `docs/` and `project/`.
+memory ledgers) outside the repository; their durable output is committed under `docs/` (the task ledgers are in `docs/archive/project/`).
 
 ## Commands (exact)
 

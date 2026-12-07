@@ -1,12 +1,15 @@
 # BEACON — Phase 2 Audit & Verification
 
+> **Archived record.** Correct on its own date; not maintained since. The current documents are listed in
+> [`docs/README.md`](../../../README.md); what to read instead of this one is in [`docs/archive/README.md`](../../README.md).
+
 *Prepared at the start of Phase 3, before any product development. Phase 2 was submitted and accepted;
 this is an **additive** audit — no Phase-2 file is modified. Goal: verify correctness, remove ambiguity,
 cut redundancy, simplify, and surface every gap so Phase 3 specs start from a clean, unambiguous base.*
 
 - **Scope audited:** `Phase2/submission/{CONCEPT,PRD,ARCHITECTURE,DESIGN,DATA_SOURCES,RESPONSIBLE_DATA,AUDIT,FORM_ANSWERS,SUMMARY,ONE_PAGER}.md`,
   13 `submission/diagrams/*.png`, 3 `submission/mockups/*.png`, and `Phase2/project/*.md` research files.
-- **Companion docs:** [`../DATA_SOURCE_VERIFICATION.md`](../DATA_SOURCE_VERIFICATION.md) (authoritative live source checks),
+- **Companion docs:** [`../DATA_SOURCE_VERIFICATION.md`](../../../audit/DATA_SOURCE_VERIFICATION.md) (authoritative live source checks),
   [`CLARIFICATIONS.md`](CLARIFICATIONS.md) (every ambiguity resolved with a recommended decision).
 
 ---
@@ -200,7 +203,7 @@ that Phase 3 is meant to close (C2–C3, Q1–Q10), and the **expected absence o
 feed directly into Phase-3 specs:
 
 - Contradictions → resolved in [`CLARIFICATIONS.md`](CLARIFICATIONS.md).
-- Data claims → verified in [`../DATA_SOURCE_VERIFICATION.md`](../DATA_SOURCE_VERIFICATION.md).
+- Data claims → verified in [`../DATA_SOURCE_VERIFICATION.md`](../../../audit/DATA_SOURCE_VERIFICATION.md).
 - Gaps → assigned to S01–S04 deliverables (§5 table).
 - Simplifications → become S02 ADRs (§7).
 

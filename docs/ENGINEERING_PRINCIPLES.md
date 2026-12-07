@@ -64,7 +64,7 @@ enforced** so it is testable, not aspirational.*
   domain+application; deterministic, fast, isolated tests. *Enforced:* coverage gate, triad gate, BDD/e2e.
 - **Easy to work with & adjust mid-build:** modular epic files, label-based cross-epic deps, feature flags,
   and Trace links so **any piece can change without cascade**; every change classified (task / spec / arch)
-  and propagated. *Enforced:* `project/TASKS.md §1` change-management model.
+  and propagated. *Enforced:* `docs/archive/project/TASKS.md §1` change-management model.
 
 ## 7. Usable & innovative
 - **Usable:** crisis-first, **modern** UX per `docs/UI_UX_DESIGN.md` (dark-first tokens, Radix primitives,

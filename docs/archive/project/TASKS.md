@@ -1,5 +1,8 @@
 # BEACON — S04 Task Decomposition (build backlog)
 
+> **Archived record.** Correct on its own date; not maintained since. The current documents are listed in
+> [`docs/README.md`](../../README.md); what to read instead of this one is in [`docs/archive/README.md`](../README.md).
+
 > **Historical record (2026-09-16 note).** This ledger is preserved as authored. It links to the SDLC's
 > private memory files and to internal delivery plans that are not part of the repository; those links
 > are intentionally left as written and do not resolve here. The current state of the product is
@@ -33,7 +36,7 @@ across S05 implementation waves + three post-S09 delivery phases (Phase-B/C/D), 
 superseded by this wave-level delivery record** — do NOT hand-mark 496 rows retroactively; this ledger + the
 `Trace` column on each row (which still points to the governing FR/ADR/schema/test) is the traceability
 mechanism going forward. The authoritative build-state record is
-[`docs/audit/FINAL_LIVE_AUDIT-2026-08.md`](../docs/audit/FINAL_LIVE_AUDIT-2026-08.md) §6 (Phase-D addendum) and
+[`docs/audit/FINAL_LIVE_AUDIT-2026-08.md`](../audit/FINAL_LIVE_AUDIT-2026-08.md) §6 (Phase-D addendum) and
 [`agents/memory/RESUME_POINTER.md`](../agents/memory/RESUME_POINTER.md) resume-15…18 (Phase-D) /
 resume-3…7 (S05→S09). Session dates below reference `agents/memory/AUDIT_LOG.md`.
 
@@ -249,8 +252,8 @@ approves.** No auto-commit; AGENTS.md/CONSTITUTION.md FROZEN; Phase-2 untouched.
 ## 8. E12 — Live-Demo Delivery Increment (post-S08, 2026-08-07)
 
 Plan of record: [`docs/LIVE_DEMO_DELIVERY_PLAN.md`](../docs/LIVE_DEMO_DELIVERY_PLAN.md) (20 locked
-decisions in §0). Requirements: [`docs/requirements/EARS_ADDENDUM_LIVE_DEMO.md`](../docs/requirements/EARS_ADDENDUM_LIVE_DEMO.md)
-(FR-LD-1…). Decision record: [`ADR-037`](../docs/architecture/decisions/ADR-037-live-demo-delivery-increment.md).
+decisions in §0). Requirements: [`docs/requirements/EARS_ADDENDUM_LIVE_DEMO.md`](../../requirements/EARS_ADDENDUM_LIVE_DEMO.md)
+(FR-LD-1…). Decision record: [`ADR-037`](../../architecture/decisions/ADR-037-live-demo-delivery-increment.md).
 
 Tracked per SESSION rather than per atomic task — the increment's GABBE cadence is batched by explicit
 entrant decision (plan §1.8, decision 20), with Article I enforced at each session gate: nothing ships

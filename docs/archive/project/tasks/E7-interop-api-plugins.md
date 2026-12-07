@@ -1,5 +1,8 @@
 # Epic E7 — Interop (CAP/EDXL) · API layer (22 operations / 21 paths) · out-of-core plugins
 
+> **Archived record.** Correct on its own date; not maintained since. The current documents are listed in
+> [`docs/README.md`](../../../README.md); what to read instead of this one is in [`docs/archive/README.md`](../../README.md).
+
 > Owner personas: **eng-api · eng-backend** (tests **eng-qa**) · Waves W2–W3 · IDs `E7·T-290…T-344`
 > API routes are THIN (validate → delegate to E5 use-cases → envelope). Envelope `{data, provenance[],
 > freshness, meta?, errors?}` mandatory (**F1**); SitRep adds citations[] (**F2**). Interop via EdxlPort

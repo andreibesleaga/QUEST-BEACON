@@ -1,5 +1,8 @@
 # Epic E1 — Domain Core (19 entities + value objects) · Port interfaces (~20)
 
+> **Archived record.** Correct on its own date; not maintained since. The current documents are listed in
+> [`docs/README.md`](../../../README.md); what to read instead of this one is in [`docs/archive/README.md`](../../README.md).
+
 > Owner persona: **eng-backend** (tests **eng-qa**) · Wave W1 · IDs `E1·T-040…T-093`
 > `src/domain` is PURE TS (no framework/HTTP/DB imports — fitness fn **F9**). Every entity task is
 > TDD-first (invariant test → type). Change rule: keep each task's **Trace** on its entity/ADR so a

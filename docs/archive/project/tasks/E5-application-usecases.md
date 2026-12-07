@@ -1,5 +1,8 @@
 # Epic E5 — Application use-cases (deterministic engine + AI orchestration)
 
+> **Archived record.** Correct on its own date; not maintained since. The current documents are listed in
+> [`docs/README.md`](../../../README.md); what to read instead of this one is in [`docs/archive/README.md`](../../README.md).
+
 > Owner personas: **eng-backend · eng-ml** (tests **eng-qa**) · Waves W2–W3 · IDs `E5·T-190…T-249`
 > Use-cases import **ports only** (never adapters). Keystone: **deterministic → AI → human**. ALL numbers
 > from deterministic code (**F3**); SitRep fields carry citations[] (**F2**); AI-off degrades to

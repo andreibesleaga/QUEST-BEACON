@@ -67,7 +67,6 @@ contest entry is the tag
 | [discovery/MARKET_SCAN.md](discovery/MARKET_SCAN.md) | Related tools and where this one stands |
 | [discovery/OPPORTUNITY_ASSESSMENT.md](discovery/OPPORTUNITY_ASSESSMENT.md) | Why the product is worth building |
 | [features/ROADMAP-POST-V1.md](features/ROADMAP-POST-V1.md) | Ideas kept out of the build, for later |
-| [features/LIVE_VIEWS_FEATURE_PLAN.md](features/LIVE_VIEWS_FEATURE_PLAN.md) | The plan of the camera and outside-link feature (built) |
 | [features/DIFFERENTIATORS_RESEARCH.md](features/DIFFERENTIATORS_RESEARCH.md) | Findings from authoritative sources behind the impact estimates |
 | [features/GLOBAL_ZONE_SOURCE_RESEARCH.md](features/GLOBAL_ZONE_SOURCE_RESEARCH.md) | Verified source dossiers for the regions outside the United States |
 
@@ -87,7 +86,6 @@ contest entry is the tag
 | [../SECURITY.md](../SECURITY.md) | How to report a vulnerability; what is and is not protected |
 | [architecture/THREAT_MODEL.md](architecture/THREAT_MODEL.md) | The threat model |
 | [SECURITY_BASELINE.md](SECURITY_BASELINE.md) | Controls mapped to the OWASP lists |
-| [security/SECURITY_REVIEW.md](security/SECURITY_REVIEW.md) | The security review of July 2026 |
 | [architecture/COMPLIANCE_MATRIX.md](architecture/COMPLIANCE_MATRIX.md) | Governance and compliance, control by control |
 
 ## Tests and delivery
@@ -104,15 +102,12 @@ contest entry is the tag
 | Document | What it gives you |
 |---|---|
 | [audit/FINAL-AUDIT-2026-09-16.md](audit/FINAL-AUDIT-2026-09-16.md) | The final audit of code and documents |
-| [audit/FINAL_LIVE_AUDIT-2026-08.md](audit/FINAL_LIVE_AUDIT-2026-08.md) | Built and live against planned, with findings and resolutions |
-| [audit/LIVE_VERIFICATION.md](audit/LIVE_VERIFICATION.md) | The first live verification |
-| [audit/V2-A4-SEED-SOURCING-2026-09-10.md](audit/V2-A4-SEED-SOURCING-2026-09-10.md) | Where the shelter and resource seed data come from |
-| [audit/V2-CSS-POLISH-REVIEW.md](audit/V2-CSS-POLISH-REVIEW.md) | The review of the visual polish, with before and after pictures |
-| [audit/v1/PHASE2_AUDIT.md](audit/v1/PHASE2_AUDIT.md) | The review of the Phase 2 concept at the start of the build |
-| [audit/v1/CLARIFICATIONS.md](audit/v1/CLARIFICATIONS.md) | The decisions that clarified the concept |
+| [audit/LIVE_VERIFICATION.md](audit/LIVE_VERIFICATION.md) | An older record, kept at this path: the first live verification, July 2026. The current state is [LIVE_STATUS_SOURCE_OF_TRUTH.md](LIVE_STATUS_SOURCE_OF_TRUTH.md) |
+| [audit/UNIMPLEMENTED_REGISTER.md](audit/UNIMPLEMENTED_REGISTER.md) and [audit/DATA_SOURCE_VERIFICATION.md](audit/DATA_SOURCE_VERIFICATION.md) | The two living registers, listed above |
 
 ## History
 
-[`archive/`](archive/README.md) holds ten earlier records, unchanged: seven dated audits, an early positioning
-note, a feature-plan pointer and an options report. Nothing in the code refers to them. The build backlog is
-in [`../project/`](../project/TASKS.md) and the delivery history in [`../CHANGELOG.md`](../CHANGELOG.md).
+[`archive/`](archive/README.md) holds the older records, each with a note at its top and a line that says
+what to read instead: twelve dated audits and reviews, the build backlog with its ten epic files, the backlog
+of the final version, an early positioning note, two feature plans, the security review of July 2026 and an
+options report. Nothing that runs reads them. The delivery history is [`../CHANGELOG.md`](../CHANGELOG.md).

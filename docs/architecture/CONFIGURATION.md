@@ -647,7 +647,7 @@ exists so nobody demos it as "the AI report arrives in Telegram".
 
 > **Shelters are POLLED, not seeded — and that was a decision, not a convenience.** WP A4 originally
 > proposed seeding `config/shelters.json` from published lists. The evidence pack
-> (`docs/audit/V2-A4-SEED-SOURCING-2026-09-10.md`) found real, citable rosters for California and Romania
+> (`docs/archive/audit/V2-A4-SEED-SOURCING-2026-09-10.md`) found real, citable rosters for California and Romania
 > and **none** for Spain, Greece or the Philippines, and refused to invent the rest. Shelters are also not
 > a static roster: they open and close during an incident. The feed proves it — the A4 research recorded
 > **zero** open California shelters on 2026-09-10; re-probing the same service on **2026-09-11** returned
