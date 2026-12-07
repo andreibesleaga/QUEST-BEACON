@@ -291,6 +291,7 @@
     "panelsLabel": "态势图面板",
     "expand": "展开{label}",
     "collapse": "折叠{label}",
+    "resizePanels": "调整面板大小",
     "region": {
       "us-ca": "加利福尼亚（美国）",
       "ro": "罗马尼亚（欧盟）",

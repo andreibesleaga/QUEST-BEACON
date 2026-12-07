@@ -291,6 +291,7 @@
     "panelsLabel": "Панели COP",
     "expand": "Развернуть {label}",
     "collapse": "Свернуть {label}",
+    "resizePanels": "Изменить размер панелей",
     "region": {
       "us-ca": "Калифорния (США)",
       "ro": "Румыния (ЕС)",

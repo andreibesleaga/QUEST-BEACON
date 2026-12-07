@@ -291,6 +291,7 @@
     "panelsLabel": "Paneles del COP",
     "expand": "Expandir {label}",
     "collapse": "Contraer {label}",
+    "resizePanels": "Cambiar el tamaño de los paneles",
     "region": {
       "us-ca": "California (EE. UU.)",
       "ro": "Rumanía (UE)",

@@ -102,10 +102,12 @@ The image runs unchanged anywhere that runs a container and injects environment 
 
 `NEXT_PUBLIC_*` flags are **inlined by `next build`**, so they must reach the *build* (Docker
 `--build-arg`, or the platform's build-time variables), and changing one requires a rebuild. Everything
-else is read at runtime. `infra/Dockerfile` declares seven of them as an `ARG`:
+else is read at runtime. `infra/Dockerfile` declares eight of them as an `ARG`:
 `NEXT_PUBLIC_AUTH_TOKEN_LOGIN`, `NEXT_PUBLIC_DEPLOY_POSTURE`, `NEXT_PUBLIC_FEATURE_OUTLOOK_PANEL`,
-`NEXT_PUBLIC_FEATURE_CITIZEN_STREAM`, `NEXT_PUBLIC_FEATURE_VISION`, `NEXT_PUBLIC_FEATURE_EXTERNAL_VIEWS`
-and `NEXT_PUBLIC_PWA`. Any other `NEXT_PUBLIC_*` flag (for example `NEXT_PUBLIC_DRILL_MODE`, the
+`NEXT_PUBLIC_FEATURE_CITIZEN_STREAM`, `NEXT_PUBLIC_FEATURE_VISION`, `NEXT_PUBLIC_FEATURE_EXTERNAL_VIEWS`,
+`NEXT_PUBLIC_PWA` and, since 2026-12-07, `NEXT_PUBLIC_FEATURE_ANTICIPATORY_PANEL` (without it a Docker
+build never showed the anticipatory tab, and a deployment that set the variable at run time logged a
+hydration mismatch on every page load). Any other `NEXT_PUBLIC_*` flag (for example `NEXT_PUBLIC_DRILL_MODE`, the
 `NEXT_PUBLIC_BASEMAP_*` settings or the D4/D6 panel mirrors) does not reach a Docker build until an `ARG`
 and `ENV` line for it is added there.
 

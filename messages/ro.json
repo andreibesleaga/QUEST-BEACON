@@ -291,6 +291,7 @@
     "panelsLabel": "Panourile COP",
     "expand": "Extinde {label}",
     "collapse": "Restrânge {label}",
+    "resizePanels": "Redimensionează panourile",
     "region": {
       "us-ca": "California (SUA)",
       "ro": "România (UE)",

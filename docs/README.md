@@ -38,7 +38,7 @@ contest entry is the tag
 | [RELEASE_GUIDE.md](RELEASE_GUIDE.md) | Release steps, every supported variable, what a live deployment must set |
 | [CLOUD_DEPLOY_RAILWAY.md](CLOUD_DEPLOY_RAILWAY.md) | The Railway deployment and reviewer access |
 | [DEMO_INFRA_RAILWAY.md](DEMO_INFRA_RAILWAY.md) | The demonstration services on Railway: app, database, database admin |
-| [LIVE_STATUS_SOURCE_OF_TRUTH.md](LIVE_STATUS_SOURCE_OF_TRUTH.md) | What was live on the reference deployment on 15 September 2026 |
+| [LIVE_STATUS_SOURCE_OF_TRUTH.md](LIVE_STATUS_SOURCE_OF_TRUTH.md) | What was live on the reference deployment on 15 September 2026, and its update of 7 December 2026: the state of every source and what each one that is not live needs |
 | [architecture/CONFIGURATION.md](architecture/CONFIGURATION.md) | Every setting and feature flag |
 
 ## Understand how it is built

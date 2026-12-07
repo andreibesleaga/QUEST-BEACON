@@ -33,8 +33,9 @@ the map and cited report appear **within 2 s** on seed data in CI (20 runs).
 
 Beyond the brief entirely — all working in the live demo: early warning, COP, cited synthesis and
 logistics on **one model** · anticipatory-action protocols as config · live cameras and external context
-deep-links · cross-domain corroboration · a drill mode that *cannot* reach a real channel · a sustainability
-disclosure endpoint. → **[JUDGE_MATRIX.md](JUDGE_MATRIX.md)** for the evidence behind each.
+deep-links · cross-domain corroboration · a sustainability disclosure endpoint. Built and tested in code,
+with no screen yet: a drill mode that *cannot* reach a real channel (the build fails if it could).
+→ **[JUDGE_MATRIX.md](JUDGE_MATRIX.md)** for the evidence behind each.
 
 ## Why it matters
 During a wildfire or flood an emergency manager juggles half a dozen sites and stitches the picture
@@ -53,7 +54,7 @@ and reproducible on any machine with one command.
 | **45 source adapters** registered, 41 consumed | fire, flood, weather, alerts, infrastructure, outages, cell, air quality, population, news, vetted social, cameras |
 | **15 COP map layers** | 14 data layers, each with its own LIVE/CACHED/MOCK freshness badge, plus a satellite precipitation overlay labelled as an estimate (ADR-048) |
 | **5 regions · 14 locales** (RTL: ar, ur) | three continents, added by configuration — no code change |
-| **5,474 tests** passing, 0 boundary violations (926 modules) | plus Playwright across 5 zones × 4 devices, axe WCAG 2.2 AA, a real offline reload |
+| **5,494 tests** passing, 0 boundary violations (929 modules) | plus Playwright across 5 zones × 4 devices, axe WCAG 2.2 AA, a real offline reload |
 | **36 API paths**, zero documented-but-unserved | CAP v1.2 (JSON and XML) + EDXL-RM + EDXL-SitRep round-trips |
 | **≈ $0 to run** | free/open data, open-source stack, one machine or free-tier cloud |
 
@@ -147,14 +148,14 @@ Backend Database is already populated with demo/mock/real data, and it can alway
 |---|---|---|
 | Lint | `./node_modules/.bin/eslint .` | **0** |
 | Types | `./node_modules/.bin/tsc --noEmit` | **0** |
-| Unit/integration | `./node_modules/.bin/vitest run` | **5474 passed / 6 skipped (5480), exit 0** (2026-12-07, in CI; one of them, `tests/architecture/dependency-tree.test.ts`, shells out to `npm ls --long --all` and fails on npm 11.16.0, whose long listing crashes on this tree — the tree itself is valid) |
+| Unit/integration | `./node_modules/.bin/vitest run` | **5494 passed / 6 skipped (5500), exit 0** (2026-12-07, in CI; one of them, `tests/architecture/dependency-tree.test.ts`, shells out to `npm ls --long --all` and fails on npm 11.16.0, whose long listing crashes on this tree — the tree itself is valid) |
 | Integration (real Postgres) | `npm run test:integration` | **18 passed** against PostgreSQL 16 (2026-09-11). Opt-in via `DATABASE_URL_TEST`; absent ⇒ skipped, so `npm test` and CI are unaffected. It applies the REAL migration files rather than pushing the schema, because the defect it was built for lived in a migration the schema definition knew nothing about |
 | …with coverage | `./node_modules/.bin/vitest run --coverage` | **green, every floor met (2026-11-21: 95.92 % statements / 91.03 % branches overall; 2026-09-15: 96.0 % / 90.9 %)** — and now enforced on every PR by CI. Its first CI run *failed* at 98.97% branch coverage against the 99% `src/application/**` floor: real drift accumulated since 2026-08-02, closed by covering `newsOutletProvenance`'s degrade branches. The floor was **not** lowered |
-| Architecture boundaries | `./node_modules/.bin/depcruise src app` | **0 violations across 926 modules** (2026-11-21) |
+| Architecture boundaries | `./node_modules/.bin/depcruise src app` | **0 violations across 929 modules** (2026-12-07) |
 | API contract | `npm run docs` (`tests/api/openapi-contract.test.ts`) | **36 paths · 39 operations · 66 schemas**; every operation with an id, summary and responses; every operation but the unauthenticated `/health` liveness probe declares its minimum role; every `$ref` resolves (2026-09-15) |
 | Dependencies | `npm audit --omit=dev --audit-level=high` (what CI runs) | **exit 0 — 0 high / 0 critical in runtime dependencies** (re-measured **2026-11-21**, after `zod` 3 → 4 cleared the one runtime advisory). The full tree, test tools included, reports 2 critical and 1 high — `tinypool` under Vitest 3 and `happy-dom`, neither of which is installed in the runtime image — each recorded with its reason and an expiry in `osv-scanner.toml`; OSV-Scanner over the lockfile reports no unrecorded issue. History kept, because a gate that was red is a fact about the project: the unfiltered gate was **RED** on 2026-09-11: 2 critical (unauthenticated RCE in Next.js ×2, and an XSS sanitizer bypass in the library that renders the map) and 3 high. Cleared by patching the non-breaking set and taking `maplibre-gl` 5→6 for the critical, which needed a source change for its v6 named export. Recorded here rather than quietly re-measured, because a gate that was red is a fact about the project |
 | Build | `./node_modules/.bin/next build` | ✅ (2026-11-21; client JavaScript 926.8 KB gzipped against the 950 KB ceiling in `e2e/perf.spec.ts`) |
-| Browser | `./node_modules/.bin/playwright test` | **214 passed / 26 skipped / 0 failed** (2026-09-15; the same count on 2026-11-21 after the dependency update), run on every PR by CI on a clean runner across 4 device projects × 5 zones, including a real offline reload through the service worker (`e2e/pwa-offline.spec.ts`). The 2026-08-10 "mid-re-baseline" state (5 moved visual baselines + 2 flake classes) is fully resolved: baselines re-minted, and the flakes root-caused to a stale reused web server (`reuseExistingServer` now off by default). Read the WebGL caveat above before quoting this |
+| Browser | `./node_modules/.bin/playwright test` | **220 passed / 32 skipped / 0 failed** (2026-12-07; 214 / 26 before the divider spec of that day), run on every PR by CI on a clean runner across 4 device projects × 5 zones, including a real offline reload through the service worker (`e2e/pwa-offline.spec.ts`). The 2026-08-10 "mid-re-baseline" state (5 moved visual baselines + 2 flake classes) is fully resolved: baselines re-minted, and the flakes root-caused to a stale reused web server (`reuseExistingServer` now off by default). Read the WebGL caveat above before quoting this |
 
 Every row was re-run on **2026-09-15**, and the rows dated 2026-11-21 again on that day; each carries its own
 machine-produced date rather than being restated as fresh, because *"an unverified thing is
@@ -163,7 +164,7 @@ be re-produced on the tagged commit; a stale gate figure in a README is precisel
 project has been fighting, and it has bitten here before** (`depcruise 0/723`, `301 files / 3615 tests`,
 `Playwright 86 passed` were all wrong at the time they were displayed).
 **Hexagonal boundaries are machine-enforced, not merely described** — the rules live in
-[`.dependency-cruiser.cjs`](.dependency-cruiser.cjs) and "0 violations across 926 modules" is the claim.
+[`.dependency-cruiser.cjs`](.dependency-cruiser.cjs) and "0 violations across 929 modules" is the claim.
 
 ## Repo layout note
 `docs/audit/` holds the audits of record: the **Phase-2 carry-over** (Phase-2 review and clarified
@@ -184,8 +185,9 @@ OSM, UN OCHA, and more — all verified + attributed).
 build are produced with LLM agents under a governed SDLC with human gates — the same
 deterministic→AI→human principle the product itself implements.*
 
-*Phase-3 product is implemented and deployed live on production environment for testing with all Phase-2
-specs implemented and additional exceeding initial criterias*
+*Phase-3 product is implemented and deployed live on production environment for testing with the Phase-2
+specs implemented, except the items listed under "Not done yet" below, and additional features exceeding
+the initial criteria*
 
 ---
 
@@ -208,7 +210,8 @@ what still needs setup, what the data allows, and what is not done. Full lists:
 **Limited by the data sources**
 - **38 of 45 data sources serve live data, 29 of them with no key.** The other 7 cannot on free public
   routes: ITU and CAMARA (operator access only), EAGLE-I (agency access only), USGS Water (its move to a
-  new API is unfinished), CNADNR (no machine-readable feed), EFFIS (map images, not data) and HIFLD
+  new API is unfinished), CNADNR (no machine-readable feed), EFFIS (its adapter does not read the open
+  feature service found on 2026-12-07 yet) and HIFLD
   (a 2019 snapshot, not used). They fall back to cached or sample data, labelled as such. Details:
   [docs/LIVE_PRODUCTION_GUIDE.md §1](docs/LIVE_PRODUCTION_GUIDE.md).
 - **Power outages are estimated, not observed.** Areas where a hazard meets infrastructure are marked

@@ -291,6 +291,7 @@
     "panelsLabel": "Πίνακες COP",
     "expand": "Ανάπτυξη {label}",
     "collapse": "Σύμπτυξη {label}",
+    "resizePanels": "Αλλαγή μεγέθους πάνελ",
     "region": {
       "us-ca": "Καλιφόρνια (ΗΠΑ)",
       "ro": "Ρουμανία (ΕΕ)",

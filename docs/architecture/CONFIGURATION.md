@@ -51,7 +51,7 @@ Enumerated flags list the **default first**.
 | `DATABASE_URL` | `postgres://beacon:beacon@localhost:5432/beacon` | Postgres canonical store |
 | `DATABASE_URL_DEV` | _(=DATABASE_URL)_ | Used by the `postgres-dev` MCP server |
 | `FEATURE_STORE` | `memory` \| `postgres` | Durable store for public reports + hash-chained triage audit + regions + sources. `memory` = offline-first default (Art. XVI); `postgres` moves those stores onto the DB (incidents COP stays in-memory either way). `postgres` **requires a real `DATABASE_URL`** — the placeholder default is rejected fail-fast |
-| `FEATURE_SPATIAL` | `turf` \| `postgis` | Geo-compute engine (Turf = no PostGIS dependency) |
+| `FEATURE_SPATIAL` | `turf` \| `postgis` | Geo-compute engine (Turf = no PostGIS dependency). `postgis` is not built in this release: it selects a stub whose every call returns an error (`src/adapters/spatial/postgis-spatial.ts`). Keep `turf` |
 | `FEATURE_CACHE` | `memory` \| `redis` | Cache backend. `redis` is not built in this release: it selects a stub whose every call returns an error (`src/adapters/cache/redis-cache.ts`) |
 | `REDIS_URL` | _(empty)_ | Required only if `FEATURE_CACHE=redis` or `FEATURE_QUEUE=bullmq` or `FEATURE_REALTIME` uses Redis Streams |
 
