@@ -75,3 +75,43 @@ npm run demo:on && npm run check:live
 
 The gates stay immune to `.env` (`playwright.config.ts` pins the offline profile), so `npm test` and
 `playwright test` mean the same thing on every machine and a test can never message real humans.
+
+## 6. Update 2026-12-07 — source states, and what each source that is not live needs
+
+Measured on the reference deployment on 2026-12-07 with `LIVE_PICTURE=auto` (live data only). §2 above is
+the record of 2026-09-15; this section is the later one.
+
+**38 source rows listed per region: 27 live, 3 cached, 8 labelled sample; the same in all five regions.**
+No incident was discovered in any region that day, so the map showed the layers that had data (shelters,
+cameras, river points, weather, air quality) and no situation report, route or alert.
+
+Two settings changed that day, both after a trial on a local Docker copy:
+
+| Setting | Effect |
+|---|---|
+| `SOURCE_ANM_MODE=live` | The Romanian weather service (ANM) is read live; no key. It was `cached` since September because its host did not answer when the adapter was built |
+| `SOURCE_GLOFAS_POINTS` with 13 reporting points | GloFAS is live in all five regions: Romania 1 (Siret), Spain 3 (Ebro at Zaragoza and at Castejón, Minho), Greece 2 on rivers that enter Greece (Struma, Maritsa/Evros), the Philippines 3 (Cagayan at Tuguegarao and at its mouth, Tineg), California 4 (Sacramento, San Joaquin, Klamath twice). Live coverage is exactly these points; each was confirmed with the adapter's own request |
+
+### What each source that is not live needs
+
+Every row below falls back to recorded sample data, labelled as such on the screen. "Works for" names who
+can run the source live with the code as it is.
+
+| Source | State on 2026-12-07 | What it needs | Works today for |
+|---|---|---|---|
+| Census (US population) | sample; FEMA's county table serves population live | a free key: `CENSUS_API_KEY`, then `SOURCE_CENSUS_MODE=live` | anyone with a Census key. The live path is covered by tests on recorded answers; it was not run on this deployment |
+| EAGLE-I (US power outages) | sample; outages are inferred per county and marked "assumed" | an agency's access to the operational service: its address in `SOURCE_EAGLE_I_URL`, then mode `live` | an agency that holds that access. The public data is a historical download |
+| ITU, CAMARA/GSMA (mobile-network data) | sample only, used by no region | an agreement with a network operator, and an adapter for that operator's interface | nobody on a public route; `live` is refused at start, by design |
+| CNADNR (Romanian road cameras) | a hand-checked list of links | nothing to set: the agency publishes no machine-readable feed | — |
+| OpenCelliD (cell towers) | sample on a quiet map | nothing: the service answers 4 km² at a time, so it is asked only around an incident. Key present | anyone with a free key, around an incident |
+| OSM Overpass (hospitals, substations, masts) | sample on a quiet map | nothing to set: a region-sized request does not return on the public mirrors, so the source is asked for the small areas around incidents. Two further public mirrors were tried on 2026-12-07 and did not serve region-sized requests either | anyone around an incident; an operator with its own Overpass server sets `SOURCE_OSM_OVERPASS_URL` |
+| EFFIS (EU fires) | sample | a code change. An open feature service exists (`maps.effis.emergency.copernicus.eu`, WFS layer `ms:modis.ba.poly`, GeoJSON, no key; found 2026-12-07), but its field names differ from the ones the adapter reads, so a burnt area of any year would be stamped as observed now. It stays `cached` until the mapping and a date filter are written | nobody yet |
+| USGS Water (US river gauges) | sample; NOAA's gauges (NWPS) serve live | a code change: the older service refuses an area as large as a state, and the adapter does not speak the newer interface yet | nobody yet |
+| WMO SWIC (Philippine warnings) | sample | a code change: WMO removed the per-source feed the adapter reads (it answers 404 for every source checked on 2026-12-07); its combined list has another shape | nobody yet |
+| WorldPop (population) | sample; HDX and FEMA's table serve population live | the provider: its service address redirected to a missing page on 2026-12-07 | nobody while the provider's service is down |
+| GDELT (news) | sample on that day | nothing to buy: a free service that limits requests per address; it returns by itself | anyone, when the provider allows |
+| `hifld`, `dot511` | not consulted | `hifld` is a 2019 list held out of every region; `dot511` needs the host and key of the state in question | — |
+
+Not set on the reference deployment, optional: `CENSUS_API_KEY` (a free registration with the US Census
+Bureau). AirNow is read from its keyless file product and needs no key.
+

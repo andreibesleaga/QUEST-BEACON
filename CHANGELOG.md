@@ -24,6 +24,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **A failed narration rung says why, in the deploy log (2026-11-21).** One line per rung that steps
   aside — `[beacon] narration degraded: <model> -> next rung — provider <model> returned 401`, or
   `… narration rejected by the output validator` — in the same form as the routing ladder's line.
+- **Resizable docks (2026-12-07).** A divider between the map and the right-hand docks on desktop:
+  drag it, or use the arrow keys, Home and End on the focused separator; Enter or a double-click resets.
+  The map keeps at least 320 px and the docks at most 92 % of the window. Nothing is stored, and until the
+  divider is used the page is pixel-identical (the visual baselines are unchanged). One new string in all
+  14 catalogues; 18 unit tests and one browser spec (`e2e/dock-resize.spec.ts`).
+- **Docs: source states of 2026-12-07 and three corrected statements (2026-12-07).**
+  `docs/LIVE_STATUS_SOURCE_OF_TRUTH.md` §6 records the reference deployment that day (27 of 38 source rows
+  live after `SOURCE_ANM_MODE=live` and 13 `SOURCE_GLOFAS_POINTS`) and, for every source that is not live,
+  what it needs and who can run it live today. Corrected: drill mode is built, tested and enforced in CI
+  but has no screen or API route, so the front page and the judge matrix no longer list it as part of the
+  live demo; `FEATURE_SPATIAL=postgis` is marked as not built; EFFIS has an open WFS feature service
+  (found 2026-12-07) that the adapter does not read yet.
 - **Docs: one index, one archive (2026-12-07).** `docs/README.md` lists the current documents by what a
   reader wants to do. Ten superseded point-in-time records (seven dated audits, an early positioning note, a
   feature-plan pointer, an options report) moved unchanged to `docs/archive/`; nothing in the code refers to
@@ -171,6 +183,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The anticipatory tab reaches a Docker build (2026-12-07).** `infra/Dockerfile` and
+  `infra/docker-compose.yml` did not pass `NEXT_PUBLIC_FEATURE_ANTICIPATORY_PANEL` to `next build`. A
+  deployment that set the variable only at run time rendered the tab on the server and removed it in the
+  browser: no tab, and a hydration mismatch (React error 418) on every page load. The variable is now a
+  build argument like the other seven; unset it is off, as before.
 - **Two text helpers no longer leave markup or decode an entity twice (2026-11-28).** Both were
   reported by code scanning. `stripStatusHtml` (Mastodon) left an unclosed tag such as a trailing
   `<script src=…` in the text, because the tag pattern needs a closing `>`; it now strips complete tags
