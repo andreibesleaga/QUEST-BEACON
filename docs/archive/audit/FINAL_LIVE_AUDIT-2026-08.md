@@ -7,7 +7,7 @@
 independently-audited record of what is **built + live** vs **planned**, the findings from a 6-lens
 adversarial audit, their resolutions, and the honest limitations. Companion to
 [`LIVE_VERIFICATION.md`](../../audit/LIVE_VERIFICATION.md) (captured live evidence) and
-[`../E2E_TESTING_PLAYBOOK.md`](../../E2E_TESTING_PLAYBOOK.md) (reproduce it all).*
+[`../../E2E_TESTING_PLAYBOOK.md`](../../E2E_TESTING_PLAYBOOK.md) (reproduce it all).*
 
 **Method.** Six independent read-only adversarial audit lenses — requirements/traceability, architecture/
 contract-parity, security, test-quality, data-source-fit, docs/Phase-2-consistency — each producing a
