@@ -108,6 +108,36 @@ function dataAgeMinutes(freshness: string | undefined, nowMs: number): number | 
   return Number.isFinite(t) ? Math.max(0, Math.floor((nowMs - t) / 60_000)) : null;
 }
 
+/**
+ * The instant the data age counts from: the NEWEST live read on the envelope, i.e. when the live picture
+ * was last refreshed.
+ *
+ * Until 2026-12-07 this was the envelope's `freshness`, the OLDEST contributing source. On a deployment
+ * with a database that is the oldest row the provenance table has ever stored: one sample recorded months
+ * ago, or a row written by the database seed, set the strip to more than a million minutes, in red, while
+ * every live source had been read within the last five minutes. An age that is permanently red tells an
+ * operator nothing; the question the strip can answer is "has the live picture stopped refreshing?", and
+ * the newest live read answers it (it turns red when the refresh stops). Each layer still carries its own
+ * badge and age. With no live row at all (an offline or sample build) the envelope's `freshness` is used,
+ * as before, so that build is unchanged.
+ */
+function dataAsOf(
+  envelope:
+    | {
+        readonly provenance?: readonly { readonly mode: string; readonly fetchedAt: string }[];
+        readonly freshness?: string;
+      }
+    | undefined,
+): string | undefined {
+  let newest: string | undefined;
+  for (const row of envelope?.provenance ?? []) {
+    if (row.mode !== 'LIVE' || !Number.isFinite(Date.parse(row.fetchedAt))) continue;
+    if (newest === undefined || Date.parse(row.fetchedAt) > Date.parse(newest))
+      newest = row.fetchedAt;
+  }
+  return newest ?? envelope?.freshness;
+}
+
 /** Beyond this the served picture is called out rather than left to look current beside a ticking clock. */
 const STALE_AFTER_MIN = 30;
 
@@ -287,9 +317,8 @@ function useStripFigures(
       sources.length === 0
         ? null
         : { value: t('liveOfTotal', { live, total: sources.length }), tone: 'ok' },
-    // Freshness is the OLDEST contributing datum on the envelope — the most conservative claim available,
-    // which is the right one to put next to a clock.
-    age: ageCell(dataAgeMinutes(incidents.data?.freshness, nowMs), (m) =>
+    // Counted from the newest live read (see dataAsOf); the envelope's oldest datum when nothing is live.
+    age: ageCell(dataAgeMinutes(dataAsOf(incidents.data), nowMs), (m) =>
       t('minutesAgo', { minutes: m }),
     ),
     degraded: sources.length - live,
