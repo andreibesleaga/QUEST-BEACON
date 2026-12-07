@@ -291,6 +291,7 @@
     "panelsLabel": "COP پینل",
     "expand": "{label} پھیلائیں",
     "collapse": "{label} سمیٹیں",
+    "resizePanels": "پینلز کا سائز تبدیل کریں",
     "region": {
       "us-ca": "کیلیفورنیا (امریکہ)",
       "ro": "رومانیہ (یورپی یونین)",

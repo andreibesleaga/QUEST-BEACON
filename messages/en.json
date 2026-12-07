@@ -290,6 +290,7 @@
     "panelsLabel": "COP panels",
     "expand": "Expand {label}",
     "collapse": "Collapse {label}",
+    "resizePanels": "Resize panels",
     "region": {
       "us-ca": "California (US)",
       "ro": "Romania (EU)",

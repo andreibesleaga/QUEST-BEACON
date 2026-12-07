@@ -37,6 +37,11 @@ Three rules shape everything you see, and they are enforced by the software rath
   not used; the facts are the same.
 - **Logistics (right dock, bottom)** — resources, shelters with capacity, tasking, pre-positioning
   suggestions and the mutual-aid (EDXL-RM) exchange, for signed-in responders and above.
+- **Divider between the map and the docks (desktop)** — drag the line between the map and the right
+  docks to give the panels more room (the map keeps at least 320 px). From the keyboard: Tab to the
+  divider, then the left and right arrow keys, Home and End; Enter or a double-click returns to the
+  default width. The width is not remembered: a reload returns to the default. Each dock also folds
+  with its own button.
 - **Status strip (top)** — active incidents, items waiting on your role, how many sources are live, and
   the age of the data. When the data is old the strip says so.
 - **Region selector** — California, Romania, Spain, Greece, Philippines ship as demo zones; a region is

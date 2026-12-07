@@ -291,6 +291,7 @@
     "panelsLabel": "Panneaux de l''image opérationnelle commune",
     "expand": "Déplier {label}",
     "collapse": "Replier {label}",
+    "resizePanels": "Redimensionner les panneaux",
     "region": {
       "us-ca": "Californie (États-Unis)",
       "ro": "Roumanie (UE)",

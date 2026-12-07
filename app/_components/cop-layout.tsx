@@ -8,6 +8,7 @@ import { useId, useState } from 'react';
 import type { ReactNode } from 'react';
 import { PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import { IconButton } from './ui/index.js';
+import { useDockResize } from './dock-resizer.js';
 import { cn } from '../_lib/cn.js';
 import { useT } from '../_lib/i18n.js';
 
@@ -78,6 +79,7 @@ export function CopLayout({
   const t = useT('shell');
   const sitrepName = sitrepLabel ?? t('sitrepDock');
   const logisticsName = logisticsLabel ?? t('logisticsDock');
+  const dock = useDockResize();
   return (
     <div className={cn('flex h-full w-full flex-col overflow-hidden bg-bg text-fg', className)}>
       {toolbar ? (
@@ -111,14 +113,23 @@ export function CopLayout({
           {map}
         </main>
 
+        {/* The divider sits between map and aside as a zero-width flex item (see dock-resizer.tsx). */}
+        {dock.handle}
+
         <aside
+          id={dock.asideId}
+          ref={dock.asideRef}
+          style={dock.style}
           aria-label={t('panelsLabel')}
           className={cn(
             'flex min-h-0 min-w-0 shrink-0 flex-col gap-3 overflow-y-auto overflow-x-hidden border-t border-line p-3',
             // On the pinned desktop layout the aside itself must NOT scroll — each dock scrolls itself
             // (see DockRegion). Keeping `overflow-y-auto` here too would produce a second, outer scrollbar
             // and the nested-scroller trap where the wheel moves the wrong track.
-            'lg:w-96 lg:max-w-[92vw] lg:overflow-y-hidden lg:border-s lg:border-t-0',
+            // Width: 24rem (= the old lg:w-96) until the divider sets --dock-w inline. The aside must NOT
+            // become a positioned box: `sr-only` content inside it is absolutely positioned, and a new
+            // containing block changes the document's scroll height (caught by the RTL visual baseline).
+            'lg:w-[var(--dock-w,24rem)] lg:max-w-[92vw] lg:overflow-y-hidden lg:border-s lg:border-t-0',
           )}
         >
           <DockRegion label={sitrepName}>{sitrep}</DockRegion>

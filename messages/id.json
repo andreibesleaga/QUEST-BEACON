@@ -291,6 +291,7 @@
     "panelsLabel": "Panel COP",
     "expand": "Perluas {label}",
     "collapse": "Ciutkan {label}",
+    "resizePanels": "Ubah ukuran panel",
     "region": {
       "us-ca": "California (AS)",
       "ro": "Rumania (UE)",
