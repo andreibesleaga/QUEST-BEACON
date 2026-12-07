@@ -1,6 +1,8 @@
 # BEACON — documents
 
-This page lists the current documents, one line each. The project's front page is
+This page lists the current documents by what a reader wants to do. The 50 decision records are listed
+one by one, each with a line, in the index at the end of
+[`architecture/C4_ARCHITECTURE.md`](architecture/C4_ARCHITECTURE.md). The project's front page is
 [`../README.md`](../README.md); the one-page evidence map for reviewers is
 [`../JUDGE_MATRIX.md`](../JUDGE_MATRIX.md).
 
@@ -46,7 +48,7 @@ contest entry is the tag
 | [DEVELOPER_HANDBOOK.md](DEVELOPER_HANDBOOK.md) | The whole system end to end: code map, flows, where to plug in |
 | [architecture/C4_ARCHITECTURE.md](architecture/C4_ARCHITECTURE.md) | Architecture diagrams and the index of decision records |
 | [architecture/DOMAIN_MODEL.md](architecture/DOMAIN_MODEL.md) | The domain model and its state machines |
-| [architecture/decisions/](architecture/decisions/) | The 50 decision records (ADR-001 to ADR-048, 008a, and two files numbered 036) |
+| [architecture/decisions/](architecture/decisions/) | The 50 decision records (ADR-001 to ADR-048, 008a, and two files numbered 036); one line each in the index of `architecture/C4_ARCHITECTURE.md` |
 | [SPEC.md](SPEC.md) | The technical specification; its section 13 is the list of limitations |
 | [SPEC-FINAL-VERSION-DELTA.md](SPEC-FINAL-VERSION-DELTA.md) | What the final version added to the specification |
 | [api/openapi.yaml](api/openapi.yaml) | The API contract: 36 paths |
@@ -61,10 +63,13 @@ contest entry is the tag
 | [requirements/PRD.md](requirements/PRD.md) | The product requirements |
 | [requirements/EARS_FINAL_VERSION.md](requirements/EARS_FINAL_VERSION.md) | Requirements of the final version, each with its test |
 | [requirements/EARS_ADDENDUM_LIVE_DEMO.md](requirements/EARS_ADDENDUM_LIVE_DEMO.md) | Requirements of the live-demonstration increment |
-| [discovery/](discovery/) | Problem statement, market scan and opportunity assessment |
+| [discovery/PROBLEM_STATEMENT.md](discovery/PROBLEM_STATEMENT.md) | The problem the product answers |
+| [discovery/MARKET_SCAN.md](discovery/MARKET_SCAN.md) | Related tools and where this one stands |
+| [discovery/OPPORTUNITY_ASSESSMENT.md](discovery/OPPORTUNITY_ASSESSMENT.md) | Why the product is worth building |
 | [features/ROADMAP-POST-V1.md](features/ROADMAP-POST-V1.md) | Ideas kept out of the build, for later |
 | [features/LIVE_VIEWS_FEATURE_PLAN.md](features/LIVE_VIEWS_FEATURE_PLAN.md) | The plan of the camera and outside-link feature (built) |
-| [features/DIFFERENTIATORS_RESEARCH.md](features/DIFFERENTIATORS_RESEARCH.md) · [features/GLOBAL_ZONE_SOURCE_RESEARCH.md](features/GLOBAL_ZONE_SOURCE_RESEARCH.md) | Source research the code refers to |
+| [features/DIFFERENTIATORS_RESEARCH.md](features/DIFFERENTIATORS_RESEARCH.md) | Findings from authoritative sources behind the impact estimates |
+| [features/GLOBAL_ZONE_SOURCE_RESEARCH.md](features/GLOBAL_ZONE_SOURCE_RESEARCH.md) | Verified source dossiers for the regions outside the United States |
 
 ## Data and responsibility
 
@@ -103,7 +108,8 @@ contest entry is the tag
 | [audit/LIVE_VERIFICATION.md](audit/LIVE_VERIFICATION.md) | The first live verification |
 | [audit/V2-A4-SEED-SOURCING-2026-09-10.md](audit/V2-A4-SEED-SOURCING-2026-09-10.md) | Where the shelter and resource seed data come from |
 | [audit/V2-CSS-POLISH-REVIEW.md](audit/V2-CSS-POLISH-REVIEW.md) | The review of the visual polish, with before and after pictures |
-| [audit/v1/](audit/v1/) | The review of the Phase 2 concept and the decisions that clarified it |
+| [audit/v1/PHASE2_AUDIT.md](audit/v1/PHASE2_AUDIT.md) | The review of the Phase 2 concept at the start of the build |
+| [audit/v1/CLARIFICATIONS.md](audit/v1/CLARIFICATIONS.md) | The decisions that clarified the concept |
 
 ## History
 

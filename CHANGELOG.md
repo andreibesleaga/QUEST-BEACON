@@ -24,8 +24,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **A failed narration rung says why, in the deploy log (2026-11-21).** One line per rung that steps
   aside — `[beacon] narration degraded: <model> -> next rung — provider <model> returned 401`, or
   `… narration rejected by the output validator` — in the same form as the routing ladder's line.
-- **Docs: one index, one archive (2026-12-07).** `docs/README.md` lists every current document with one
-  line each. Ten superseded point-in-time records (seven dated audits, an early positioning note, a
+- **Docs: one index, one archive (2026-12-07).** `docs/README.md` lists the current documents by what a
+  reader wants to do. Ten superseded point-in-time records (seven dated audits, an early positioning note, a
   feature-plan pointer, an options report) moved unchanged to `docs/archive/`; nothing in the code refers to
   them, and links to them were adjusted. The tree before the move is the tag `snapshot-2026-12-07`. The test
   count in the front page, the judge matrix, the summary, the handoff and `llms.txt` is the figure of

@@ -3,14 +3,14 @@
 > **Status: IMPLEMENTED in wave MW-A.** This file is a historical golden-thread pointer, not a live plan.
 > The monorepo-level plan files it links to (`CURRENT-*.md`) are not part of this repository.
 > **Architecture of record: [ADR-030](../../architecture/decisions/ADR-030-i18n-architecture.md).**
-> **Shipped behaviour of record: [`../SPEC.md`](../../SPEC.md) §3.5** (incl. the localization "Known
-> limitations" set) and [`../architecture/CONFIGURATION.md`](../../architecture/CONFIGURATION.md) §12a
+> **Shipped behaviour of record: [`../../SPEC.md`](../../SPEC.md) §3.5** (incl. the localization "Known
+> limitations" set) and [`../../architecture/CONFIGURATION.md`](../../architecture/CONFIGURATION.md) §12a
 > (registry, `beacon-locale` cookie, add-a-language procedure).
 > **EXECUTION DOC OF RECORD: `CURRENT-MASTER-PLAN.md` (entrant planning file, not part of this repository)**
 > (all three features collapsed into one; this i18n content = master §2A / wave MW-A).
 > Detail annex: `CURRENT-PLAN.md` (entrant planning file, not part of this repository). Build order
 > & integration: `CURRENT-PLANS-INTEGRATION.md` (entrant planning file, not part of this repository).
-> Implemented plans are consolidated into `../../CHANGELOG.md`.
+> Implemented plans are consolidated into `../../../CHANGELOG.md`.
 
 Localizes all UI + alerts (nothing else) via translation files. **14 locales shipped:** the 12-locale
 CORE (`en, zh-Hans, hi, es, ar, fr, bn, pt-BR, id, ur, ru, ro` — world top-10 by speakers + Russian +

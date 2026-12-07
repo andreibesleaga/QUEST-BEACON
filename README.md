@@ -89,7 +89,7 @@ criteria-by-criteria evidence map in [`JUDGE_MATRIX.md`](JUDGE_MATRIX.md).
 
 
 ## Orient in 5 minutes
-Every current document, one line each: [docs/README.md](docs/README.md). Older records: [docs/archive/](docs/archive/README.md).
+The current documents, by what you want to do: [docs/README.md](docs/README.md). Older records: [docs/archive/](docs/archive/README.md).
 The repository as it was before the documents were tidied on 7 December 2026: tag [`snapshot-2026-12-07`](https://github.com/andreibesleaga/QUEST-BEACON/tree/snapshot-2026-12-07).
 
 | Read | For |
