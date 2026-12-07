@@ -18,7 +18,7 @@ is frozen at the `v1.0.0-submission` tag; the repository continues as the projec
 | Gate | Result |
 |---|---|
 | `tsc --noEmit` · `eslint .` · `depcruise src app` · `madge --circular src` | **0 · 0 · 0 violations (929 modules) · 0 cycles** |
-| `vitest run --coverage` | **5,494 passed / 6 skipped (412 files), exit 0** (2026-12-07); every floor met (domain + application 99/99/99/99 · main 97/79/96/97 · adapters 90/83/93/90 · app 89/86/89/89); measured 95.92 % statements / 91.03 % branches overall |
+| `vitest run --coverage` | **5,498 passed / 6 skipped (412 files), exit 0** (2026-12-07); every floor met (domain + application 99/99/99/99 · main 97/79/96/97 · adapters 90/83/93/90 · app 89/86/89/89); measured 95.92 % statements / 91.03 % branches overall |
 | `npm run docs` (OpenAPI contract test) | **36 paths / 39 operations / 66 schemas**, every operation with an id, summary and responses; every operation but the unauthenticated `/health` liveness probe declares its minimum role; every `$ref` resolves; nothing marked planned |
 | `next build` | ✅ |
 | Playwright (5 zones × 4 device projects; axe; TTTP; visual; SSE; session; i18n/RTL; WebGL; PWA offline) | see `README.md` § Gates for the run on this commit |
@@ -27,7 +27,7 @@ is frozen at the `v1.0.0-submission` tag; the repository continues as the projec
 | Locales / zones / ADRs | **14 locales** (RTL: ar, ur) · **5 zones** · **50 ADR files** (001–048 + 008a; two share the 036 number — a recorded finding) |
 | Live deployment (`npm run check:live`, 2026-09-15 on main a1c76eb) | us-ca **12 pass / 2 warn / 0 fail** · ro **11 / 2 / 0** (anonymous; warnings = sources not live + signed-in checks skipped). The deployment is switched off between judging windows; re-run on the day it is brought up |
 
-**Method, not just numbers:** the final code-and-docs audit is `docs/audit/FINAL-AUDIT-2026-09-16.md`
+**Method, not just numbers:** the latest audit is `docs/audit/FINAL-AUDIT-2026-12-07.md` (the state on 2026-12-07); the code-and-docs audit of the contest entry is `docs/archive/audit/FINAL-AUDIT-2026-09-16.md`
 (what is implemented and supported, what was found wrong and corrected); correctness audited in `docs/archive/audit/FINAL_AUDIT-2026-06-29.md`, external facts in
 `docs/archive/audit/EXTERNAL_VERIFICATION.md`, live behaviour in `docs/audit/LIVE_VERIFICATION.md` and
 `docs/LIVE_STATUS_SOURCE_OF_TRUTH.md`, data sources per row in `docs/audit/DATA_SOURCE_VERIFICATION.md`,

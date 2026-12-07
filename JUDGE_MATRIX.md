@@ -3,7 +3,12 @@
 > commit (2026-09-15/16). The contest entry as first uploaded is preserved at the immutable
 > `v1.0.0-submission` tag; where a number there differs from this file, the tag is the historical record
 > and this file is the current truth. The final audit that trued every figure and claim up is
-> `docs/audit/FINAL-AUDIT-2026-09-16.md`.
+> `docs/archive/audit/FINAL-AUDIT-2026-09-16.md`.
+>
+> **Latest audit (2026-12-07):** [`docs/audit/FINAL-AUDIT-2026-12-07.md`](docs/audit/FINAL-AUDIT-2026-12-07.md)
+> states the product as it is on `main` on that day: what is built and working, every data source and what
+> the ones that are not live need, the five criteria, and where the scope ends. What is open, what works
+> behind a switch or a key, and what is done: `docs/audit/UNIMPLEMENTED_REGISTER.md`.
 >
 > This file lives in the source repository and is COPIED to the judge repository on export — it is not
 > maintained separately in two places.
@@ -73,7 +78,7 @@ Full detail: **§7 What is genuinely new** · evidence per criterion: **§2**.
 | Data-source adapters | **45 registered** (id↔factory match test-asserted) · 41 consumed · 4 deliberately not (2 MOCK-only by design, 1 held, 1 covers another state — §7) |
 | Map layers | **15**: 14 data layers, each with its own LIVE/CACHED/MOCK freshness badge and a tooltip on every point (the accessible list fallback covers all 14), plus a satellite precipitation overlay (NASA GPM IMERG via NASA GIBS) labelled as an estimate several hours behind (ADR-048) |
 | Regions / locales | **5 zones** (US-CA, RO, ES, GR, PH) · **14 locales** incl. RTL (ar, ur) — region/locale are config, not code |
-| Tests | **5,494 unit/integration tests passed / 6 skipped** (exit 0, 2026-12-07) · Playwright e2e across **5 zones × 4 device projects** incl. axe WCAG 2.2 AA, visual baselines and a real offline reload |
+| Tests | **5,498 unit/integration tests passed / 6 skipped** (exit 0, 2026-12-07) · Playwright e2e across **5 zones × 4 device projects** incl. axe WCAG 2.2 AA, visual baselines and a real offline reload |
 | Coverage floors (CI-enforced) | domain + application **99/99/99/99** · main 97/79/96/97 · adapters 90/83/93/90 · app 89/86/89/89 — floors are never lowered (measured 96.0 % / 90.9 % overall, 2026-09-15) |
 | Architecture | Hexagonal ports & adapters, **0 boundary violations** (dependency-cruiser gate, 929 modules) · **50 ADR files** (001–048 + 008a; two files share the 036 number — a recorded finding) |
 | API | OpenAPI: **36 paths / 39 operations / 66 schemas**, zero `x-status: planned` — everything documented is served; the document is contract-tested (`npm run docs`) |

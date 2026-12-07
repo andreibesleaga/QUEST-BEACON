@@ -82,6 +82,9 @@ Measured on the reference deployment on 2026-12-07 with `LIVE_PICTURE=auto` (liv
 the record of 2026-09-15; this section is the later one.
 
 **38 source rows listed per region: 27 live, 3 cached, 8 labelled sample; the same in all five regions.**
+Four of the 38 are source records that the database has held since it was first filled in September ("NASA
+FIRMS" marked live; "Copernicus GloFAS", "Copernicus EFFIS" and "MeteoAlarm (Romania)" marked cached); the
+other 34 are adapters, of which 26 were live and 8 labelled sample.
 No incident was discovered in any region that day, so the map showed the layers that had data (shelters,
 cameras, river points, weather, air quality) and no situation report, route or alert.
 

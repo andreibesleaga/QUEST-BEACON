@@ -17,6 +17,12 @@
 > **Access.** Repository: https://github.com/andreibesleaga/QUEST-BEACON (public) · Live deployment: https://quest-beacon.up.railway.app (brought online for the judging window and on request; its public picture needs no account, and the operator sign-in accounts are supplied with the entry). No access is needed to evaluate: **the uploaded archive is the complete, self-contained product** — `docker compose -f infra/docker-compose.yml up -d --build` reproduces the full COP with zero keys and zero network.
 >
 > This repository contains the actively developed, latest version, expanding on the Phase 3 contest submission.
+>
+> **State on 7 December 2026.** One page states the product as it is today:
+> [docs/audit/FINAL-AUDIT-2026-12-07.md](docs/audit/FINAL-AUDIT-2026-12-07.md) — what is built and working, the 45
+> source adapters and which ran live on the reference deployment that day, the five judging criteria against
+> the evidence, and where the scope ends. What is open, what works behind a switch or a key, and what is done:
+> [docs/audit/UNIMPLEMENTED_REGISTER.md](docs/audit/UNIMPLEMENTED_REGISTER.md).
 
 ## Why it exceeds the brief
 
@@ -54,7 +60,7 @@ and reproducible on any machine with one command.
 | **45 source adapters** registered, 41 consumed | fire, flood, weather, alerts, infrastructure, outages, cell, air quality, population, news, vetted social, cameras |
 | **15 COP map layers** | 14 data layers, each with its own LIVE/CACHED/MOCK freshness badge, plus a satellite precipitation overlay labelled as an estimate (ADR-048) |
 | **5 regions · 14 locales** (RTL: ar, ur) | three continents, added by configuration — no code change |
-| **5,494 tests** passing, 0 boundary violations (929 modules) | plus Playwright across 5 zones × 4 devices, axe WCAG 2.2 AA, a real offline reload |
+| **5,498 tests** passing, 0 boundary violations (929 modules) | plus Playwright across 5 zones × 4 devices, axe WCAG 2.2 AA, a real offline reload |
 | **36 API paths**, zero documented-but-unserved | CAP v1.2 (JSON and XML) + EDXL-RM + EDXL-SitRep round-trips |
 | **≈ $0 to run** | free/open data, open-source stack, one machine or free-tier cloud |
 
@@ -148,7 +154,7 @@ Backend Database is already populated with demo/mock/real data, and it can alway
 |---|---|---|
 | Lint | `./node_modules/.bin/eslint .` | **0** |
 | Types | `./node_modules/.bin/tsc --noEmit` | **0** |
-| Unit/integration | `./node_modules/.bin/vitest run` | **5494 passed / 6 skipped (5500), exit 0** (2026-12-07, in CI; one of them, `tests/architecture/dependency-tree.test.ts`, shells out to `npm ls --long --all` and fails on npm 11.16.0, whose long listing crashes on this tree — the tree itself is valid) |
+| Unit/integration | `./node_modules/.bin/vitest run` | **5498 passed / 6 skipped (5504), exit 0** (2026-12-07, in CI; one of them, `tests/architecture/dependency-tree.test.ts`, shells out to `npm ls --long --all` and fails on npm 11.16.0, whose long listing crashes on this tree — the tree itself is valid) |
 | Integration (real Postgres) | `npm run test:integration` | **18 passed** against PostgreSQL 16 (2026-09-11). Opt-in via `DATABASE_URL_TEST`; absent ⇒ skipped, so `npm test` and CI are unaffected. It applies the REAL migration files rather than pushing the schema, because the defect it was built for lived in a migration the schema definition knew nothing about |
 | …with coverage | `./node_modules/.bin/vitest run --coverage` | **green, every floor met (2026-11-21: 95.92 % statements / 91.03 % branches overall; 2026-09-15: 96.0 % / 90.9 %)** — and now enforced on every PR by CI. Its first CI run *failed* at 98.97% branch coverage against the 99% `src/application/**` floor: real drift accumulated since 2026-08-02, closed by covering `newsOutletProvenance`'s degrade branches. The floor was **not** lowered |
 | Architecture boundaries | `./node_modules/.bin/depcruise src app` | **0 violations across 929 modules** (2026-12-07) |
@@ -167,7 +173,7 @@ project has been fighting, and it has bitten here before** (`depcruise 0/723`, `
 [`.dependency-cruiser.cjs`](.dependency-cruiser.cjs) and "0 violations across 929 modules" is the claim.
 
 ## Repo layout note
-`docs/audit/` holds the current audit documents: the **latest audit** (`FINAL-AUDIT-2026-09-16.md`), the
+`docs/audit/` holds the current audit documents: the **latest audit** (`FINAL-AUDIT-2026-12-07.md`), the
 **living data-source verification catalog** (`docs/audit/DATA_SOURCE_VERIFICATION.md`), the unimplemented
 register, and the first live verification of July 2026 (an older record, kept at its path). Since
 2026-12-07 every other dated audit, the Phase-2 carry-over (`docs/archive/audit/v1/`) and the task

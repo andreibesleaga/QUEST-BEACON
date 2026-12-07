@@ -101,7 +101,7 @@ contest entry is the tag
 
 | Document | What it gives you |
 |---|---|
-| [audit/FINAL-AUDIT-2026-09-16.md](audit/FINAL-AUDIT-2026-09-16.md) | The final audit of code and documents |
+| [audit/FINAL-AUDIT-2026-12-07.md](audit/FINAL-AUDIT-2026-12-07.md) | The latest audit and the state of the product on 7 December 2026: what is built and working, every data source and what the ones that are not live need, the five judging criteria, where the scope ends. The audit of 16 September 2026 is in [archive/audit/](archive/audit/FINAL-AUDIT-2026-09-16.md) |
 | [audit/LIVE_VERIFICATION.md](audit/LIVE_VERIFICATION.md) | An older record, kept at this path: the first live verification, July 2026. The current state is [LIVE_STATUS_SOURCE_OF_TRUTH.md](LIVE_STATUS_SOURCE_OF_TRUTH.md) |
 | [audit/UNIMPLEMENTED_REGISTER.md](audit/UNIMPLEMENTED_REGISTER.md) and [audit/DATA_SOURCE_VERIFICATION.md](audit/DATA_SOURCE_VERIFICATION.md) | The two living registers, listed above |
 
