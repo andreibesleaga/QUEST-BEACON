@@ -41,7 +41,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   feature-plan pointer, an options report) moved unchanged to `docs/archive/`; nothing in the code refers to
   them, and links to them were adjusted. The tree before the move is the tag `snapshot-2026-12-07`. The test
   count in the front page, the judge matrix, the summary, the handoff and `llms.txt` is the figure of
-  2026-12-07 (5,474 passed / 6 skipped); the decision-record range in the front page reads 001–048. No code,
+  2026-12-07 (5,474 passed / 6 skipped at that point of the day; 5,494 after the tests of the
+  resizable docks, added later the same day); the decision-record range in the front page reads 001–048. No code,
   configuration or behaviour changed.
 - **Docs: audit fixes (2026-10-29).** A root `AGENTS.md`; corrected in the guides: alert-drafting and approval roles, the SitRep narration deadline (ADR-038), what multiple replicas share, the Docker build arguments, the Railway service map with the always-on front, the release workflow's state, and two moved links.
 - **Always-on front for the public address (2026-10-12).** `homepage-offline/`: a zero-dependency Node service that owns https://quest-beacon.up.railway.app, passes traffic through to the deployment when it is up and serves a one-screen status page (project, contest status, how to request access) when it is off; its own tests (`node --test homepage-offline/server.test.mjs`), Dockerfile and `railway.json`. Documented in `homepage-offline/README.md` and `docs/LIVE_PRODUCTION_GUIDE.md`.
