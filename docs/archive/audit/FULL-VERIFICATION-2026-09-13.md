@@ -1,5 +1,8 @@
 # Full verification — 2026-09-13
 
+> **Archived record.** Correct on its own date; not maintained since. The current documents are listed in
+> [`docs/README.md`](../../README.md); what to read instead of this one is in [`docs/archive/README.md`](../README.md).
+
 Every gate the project defines, run on the tree of PR #29 (merged to `main` as `d322258`), plus the
 live deployment measured from outside, plus a lens-by-lens reading of the system. Numbers here were read
 off the runs named beside them; nothing in this document was estimated.

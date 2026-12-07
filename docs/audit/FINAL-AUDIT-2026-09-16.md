@@ -97,7 +97,7 @@ audit 0 high / 0 critical.
 |---|---|---|
 | `agents/*` memory files, `docs/SUBMISSION_CHECKLIST.md`, contest-portal mechanics | `llms.txt` | removed (rewrite) |
 | `agents/memory/PROJECT_STATE.md`, "portal submission … the only remaining item" | `docs/SUMMARY.md` | reworded; checklist item closed |
-| `../agents/memory/RESUME_POINTER.md`, `docs/LIVE_DEMO_DELIVERY_PLAN.md` | `project/TASKS.md` | historical-record note at the top; links left as authored |
+| `../agents/memory/RESUME_POINTER.md`, `docs/LIVE_DEMO_DELIVERY_PLAN.md` | `docs/archive/project/TASKS.md` | historical-record note at the top; links left as authored |
 | `../../../CURRENT-*.md` monorepo plans | `docs/archive/features/LOCALIZATION_FEATURE_PLAN.md` | note added |
 | `docs/ops/DEMO_SWITCH.md` | `docs/RELEASE_GUIDE.md` | pointed at `scripts/demo.mjs` |
 | "AGENTS/CONSTITUTION frozen" (private files) in the iron rules | `docs/QUICK_GUIDE.md` | replaced with the coverage-floor rule |
@@ -254,8 +254,8 @@ tracked, no judge or contest-portal addresses, no entrant-process documents.
 
 | What | Where | Correction |
 |---|---|---|
-| The owner's relocation of five audit files broke 80 references in 40 files | repository-wide | Moves adopted in the monorepo: `docs/audit/v1/{CLARIFICATIONS,PHASE2_AUDIT}.md`, `docs/audit/DATA_SOURCE_VERIFICATION.md` (kept out of `v1/` because it is the current single authority for sources), `docs/archive/audit/FINAL_AUDIT-2026-06-29.md`, `docs/audit/FINAL_LIVE_AUDIT-2026-08.md`; every reference rewritten, every markdown link re-validated |
-| The Phase-2 per-category jury score for Timeliness, quoted in two test-file comments and the task ledger | `e2e/sse-push.spec.ts`, `http-dispatcher.test.ts`, `project/TASKS-FINAL-VERSION.md` | reworded to "the category Phase 2 flagged as weakest"; the overall score stays by the owner's decision |
+| The owner's relocation of five audit files broke 80 references in 40 files | repository-wide | Moves adopted in the monorepo: `docs/archive/audit/v1/{CLARIFICATIONS,PHASE2_AUDIT}.md`, `docs/audit/DATA_SOURCE_VERIFICATION.md` (kept out of `v1/` because it is the current single authority for sources), `docs/archive/audit/FINAL_AUDIT-2026-06-29.md`, `docs/archive/audit/FINAL_LIVE_AUDIT-2026-08.md`; every reference rewritten, every markdown link re-validated |
+| The Phase-2 per-category jury score for Timeliness, quoted in two test-file comments and the task ledger | `e2e/sse-push.spec.ts`, `http-dispatcher.test.ts`, `docs/archive/project/TASKS-FINAL-VERSION.md` | reworded to "the category Phase 2 flagged as weakest"; the overall score stays by the owner's decision |
 | Local machine paths (`/home/<user>/…`) | `.gitignore`, ADR-021, `tests/seed-bundle.test.ts` | replaced with neutral wording |
 | A named third-party address copied verbatim from a public RSS feed into a test fixture | `src/adapters/sources/agency-rss/__fixtures__/feed.xml` | replaced with a placeholder address; no test depends on it |
 | References to three internal, never-committed strategy documents | `docs/DEMO_SCRIPT.md`, `docs/ENGINEERING_PRINCIPLES.md`, `docs/FINAL_LIVE_TEST_AND_DEMO.md`, `docs/requirements/PRD.md` | removed |

@@ -1,5 +1,8 @@
 # Localization (i18n) Feature Plan — pointer
 
+> **Archived record.** Correct on its own date; not maintained since. The current documents are listed in
+> [`docs/README.md`](../../README.md); what to read instead of this one is in [`docs/archive/README.md`](../README.md).
+
 > **Status: IMPLEMENTED in wave MW-A.** This file is a historical golden-thread pointer, not a live plan.
 > The monorepo-level plan files it links to (`CURRENT-*.md`) are not part of this repository.
 > **Architecture of record: [ADR-030](../../architecture/decisions/ADR-030-i18n-architecture.md).**

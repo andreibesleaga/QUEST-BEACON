@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Docs: task ledgers and older audits archived (2026-12-07).** `project/` (the build backlog, its ten
+  epic files and the backlog of the final version), five older audits and reviews with their pictures, the
+  security review of July 2026 and the camera feature plan moved to `docs/archive/`; 23 files. Every archived
+  file, and the ten moved earlier that day, now starts with a note that says it is an archived record;
+  `docs/archive/README.md` names what to read instead of each. `docs/audit/` keeps the latest audit
+  (`FINAL-AUDIT-2026-09-16.md`), the data-source catalog, the unimplemented register and the first live
+  verification, which stays at its path with an "older record" note. References were adjusted in 26 current files,
+  among them three outside the documents, in comments or descriptions only (`app/globals.css`,
+  `gabbe.config.json`, `docs/api/openapi.yaml`). No code, configuration or behaviour changed.
 - **Precipitation map layer (ADR-048, 2026-11-21).** A fifteenth, default-off layer draws NASA GPM
   IMERG's half-hourly precipitation rate from NASA GIBS as keyless raster tiles, for every region. The
   operator's browser fetches the tiles (host named in the content-security policy); the layer carries a

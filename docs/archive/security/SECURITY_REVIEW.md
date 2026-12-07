@@ -1,5 +1,8 @@
 # BEACON — Security Review (S07)
 
+> **Archived record.** Correct on its own date; not maintained since. The current documents are listed in
+> [`docs/README.md`](../../README.md); what to read instead of this one is in [`docs/archive/README.md`](../README.md).
+
 *IEEE Response Quest 2026 · Phase 3 · SDLC phase **S07 (Security Review)** · dated 2026-07-07.*
 *Personas: ops-security (adversarial) + eng-qa (verification). Companion to `docs/architecture/THREAT_MODEL.md`,
 `docs/architecture/COMPLIANCE_MATRIX.md`, and the S05 code audit (`agents/memory/AUDIT_LOG.md`, 2026-07-07).*

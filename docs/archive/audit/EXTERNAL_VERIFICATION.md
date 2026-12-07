@@ -1,5 +1,8 @@
 # BEACON Phase 3 — External Authoritative Verification & Anti-Hallucination Cross-Check
 
+> **Archived record.** Correct on its own date; not maintained since. The current documents are listed in
+> [`docs/README.md`](../../README.md); what to read instead of this one is in [`docs/archive/README.md`](../README.md).
+
 *IEEE Response Quest 2026 · Phase 3 · run 2026-06-29 (GABBE SDLC, persona `prod-research` + integrator).
 After the post-hardening final audit, every external claim, standard, version, endpoint, license, and
 model id across **all Phase-2 and Phase-3 artifacts** was cross-checked online against **authoritative

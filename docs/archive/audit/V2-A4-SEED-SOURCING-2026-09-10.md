@@ -1,5 +1,8 @@
 # V2 · WS-A · A4·3 — Shelter & resource seed sourcing (evidence pack)
 
+> **Archived record.** Correct on its own date; not maintained since. The current documents are listed in
+> [`docs/README.md`](../../README.md); what to read instead of this one is in [`docs/archive/README.md`](../README.md).
+
 > **Status:** RESEARCH ONLY — nothing implemented. This document is the evidence base for
 > `docs/features/V2-LIVE-OPS-COMMAND-PLAN.md` §2·A4 item 3 ("extend `config/shelters.json` + region
 > seeds with **real published shelter/asset lists** … resources seeded per region as

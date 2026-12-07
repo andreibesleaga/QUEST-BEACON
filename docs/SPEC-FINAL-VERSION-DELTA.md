@@ -2,7 +2,7 @@
 
 > **GABBE phase:** S03 (technical spec) for `../../CURRENT-MASTER-PLAN.md`.
 > Requirements: `requirements/EARS_FINAL_VERSION.md` · Architecture: ADR-030…036 · Backlog:
-> `../project/TASKS-FINAL-VERSION.md`. **This file is a DELTA** — `SPEC.md` remains the spec of record and
+> `archive/project/TASKS-FINAL-VERSION.md`. **This file is a DELTA** — `SPEC.md` remains the spec of record and
 > is updated in place at MW-E/E1. Everything below is **additive**: no existing contract is broken.
 > ⛔ Agents never run git commit/push/tag.
 
@@ -160,7 +160,7 @@ worse than none, because it reads as a guarantee.
 ## 8. Verification of this delta
 
 Each row above is bound to at least one test named in `requirements/EARS_FINAL_VERSION.md` §0 and
-`../project/TASKS-FINAL-VERSION.md`. The delta is complete when: every new schema validates its config in a
+`archive/project/TASKS-FINAL-VERSION.md`. The delta is complete when: every new schema validates its config in a
 test · every enum widening appears in both the TS union and the DB CHECK · openapi additions are structurally
 valid and match the served routes · CONFIGURATION and `.env.example` list every new var · the limitations
 above appear verbatim in `SPEC.md`'s consolidated "Known limitations" section.

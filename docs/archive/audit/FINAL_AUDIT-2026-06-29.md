@@ -1,5 +1,8 @@
 # BEACON Phase 3 — Final Project Audit (informational · logic · semantic · simplification)
 
+> **Archived record.** Correct on its own date; not maintained since. The current documents are listed in
+> [`docs/README.md`](../../README.md); what to read instead of this one is in [`docs/archive/README.md`](../README.md).
+
 *Whole-project audit after the S00→S03 spec base + S03 consistency fixes, run 2026-06-27 via three
 parallel read-only auditors (logic/golden-thread, semantic/informational, simplification) over all 40
 committed artifacts (requirements, discovery, architecture + 16 ADRs, SPEC, OpenAPI, schemas, DDL,

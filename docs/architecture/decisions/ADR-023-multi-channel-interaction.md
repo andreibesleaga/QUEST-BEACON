@@ -90,7 +90,7 @@ source of truth, DRY).
 - **A generic third-party chatbot framework** — rejected for the demo: heavyweight dependency, and it
   would own the conversation/state we must keep in the audited core. Revisit post-MVP.
 
-## Implementation (see backlog E10 — `project/tasks/E10-channels-cli-messaging.md`)
+## Implementation (see backlog E10 — `docs/archive/project/tasks/E10-channels-cli-messaging.md`)
 
 - `src/ports/interaction.ts` — `InteractionPort`, `InteractionRequest/Result`, `NotificationPort`,
   `MessagingPort` (interfaces only; Result-returning; import type only).
@@ -153,7 +153,7 @@ deliberate stub, T-457 out of scope). What changed, concretely:
 `actorId?` — **no `locale` and no `args`** (`args` are carried inside the discriminated `Command`
 union, which is the better design and stays). The discrepancy was found by reading the code during the
 S02 pass for the final-version feature and is recorded as finding **F-02** in
-`project/TASKS-FINAL-VERSION.md`. Documenting a field that does not exist is exactly the drift the
+`docs/archive/project/TASKS-FINAL-VERSION.md`. Documenting a field that does not exist is exactly the drift the
 docs-truth audit lens exists to catch, so it is corrected here rather than quietly patched.
 
 **What MW-A adds.** `InteractionRequest.locale?: string` — optional, additive, and deliberately narrow:

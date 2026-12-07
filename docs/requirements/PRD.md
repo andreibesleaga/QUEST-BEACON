@@ -299,7 +299,7 @@ carries `provenance[]` + `freshness`; SitRep carries `citations[]`.
 
 ## 11. Security & privacy considerations
 
-RBAC (PUBLIC/RESPONDER/VERIFIER/EM — matrix in `docs/audit/v1/CLARIFICATIONS.md` §B.Q6); consent before
+RBAC (PUBLIC/RESPONDER/VERIFIER/EM — matrix in `docs/archive/audit/v1/CLARIFICATIONS.md` §B.Q6); consent before
 intake; PII screened (incl. SOS images) and never logged/retained beyond incident; precise location
 responder-only; every state change → AUDIT_EVENT; full threat model at S02. CAP produced+validated, **no
 live IPAWS origination**.

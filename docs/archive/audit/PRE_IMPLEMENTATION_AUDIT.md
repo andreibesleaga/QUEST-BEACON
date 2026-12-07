@@ -1,5 +1,8 @@
 # BEACON — Pre-Implementation Audit (7-lens, before S05)
 
+> **Archived record.** Correct on its own date; not maintained since. The current documents are listed in
+> [`docs/README.md`](../../README.md); what to read instead of this one is in [`docs/archive/README.md`](../README.md).
+
 *IEEE Response Quest 2026 · Phase 3 · run 2026-07-01. A holistic audit across the dimensions the user set —
 correctness · completeness · non-redundancy · simplest-implementation (reuse libs/APIs) · redundancy/
 availability (OSS/free) · scalable/secure/reliable · MVP-out-of-the-box · rubric satisfaction · clean+safe

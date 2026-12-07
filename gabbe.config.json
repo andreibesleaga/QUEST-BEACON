@@ -1,5 +1,5 @@
 {
-  "$comment": "BEACON (IEEE Response Quest 2026, Phase 3) per-project GABBE policy. Pure-markdown operation (the GABBE Python CLI/MCP is optional); these values guide agent self-tuning, budgets, and gates. See docs/audit/v1/CLARIFICATIONS.md for locked technical decisions.",
+  "$comment": "BEACON (IEEE Response Quest 2026, Phase 3) per-project GABBE policy. Pure-markdown operation (the GABBE Python CLI/MCP is optional); these values guide agent self-tuning, budgets, and gates. See docs/archive/audit/v1/CLARIFICATIONS.md for locked technical decisions.",
   "project": {
     "name": "BEACON",
     "description": "Open-source, local-first near-real-time COP for wildfires & floods.",

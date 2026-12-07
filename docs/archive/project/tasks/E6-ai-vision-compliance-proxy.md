@@ -1,5 +1,8 @@
 # Epic E6 — LLM ladder · VisionPort · AI Compliance Proxy · Cost guardrails · Observability
 
+> **Archived record.** Correct on its own date; not maintained since. The current documents are listed in
+> [`docs/README.md`](../../../README.md); what to read instead of this one is in [`docs/archive/README.md`](../../README.md).
+
 > Owner personas: **ops-security · prod-safety-engineer · eng-ml** (tests **eng-qa**) · Wave W2 · IDs
 > `E6·T-240…T-292` · **ALL tasks [SEC]/SECURITY-HIGH.** FR-15 (CORE): a mandatory proxy in front of every
 > LLM+Vision call. Fitness fns **F16** (stamp/fail-closed), **F17** (budget soft/HITL), **F19** (cost

@@ -1,5 +1,10 @@
 # BEACON — LIVE Verification (Phase B)
 
+> **Older record (2026-07-13).** This is the first live verification, kept at this path because the code
+> comments and the contest entry name it. It is not maintained. The current state of the live deployment is
+> [`../LIVE_STATUS_SOURCE_OF_TRUTH.md`](../LIVE_STATUS_SOURCE_OF_TRUTH.md); the latest audit is
+> [`FINAL-AUDIT-2026-09-16.md`](FINAL-AUDIT-2026-09-16.md).
+
 *Phase 3 · captured 2026-07-13 on the `phase-b-live` branch. Evidence that BEACON runs on **real data, real
 persistence, and real auth identity** end-to-end — with the deterministic offline path preserved as the
 redundancy floor (Art. XVI). Companion to `docs/audit/S09_RELEASE_GATE.md` (which documented the pre-Phase-B

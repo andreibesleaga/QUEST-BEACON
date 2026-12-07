@@ -107,7 +107,7 @@ The repository as it was before the documents were tidied on 7 December 2026: ta
 | [docs/SUMMARY.md](docs/SUMMARY.md) | executive summary of the spec base |
 | [docs/requirements/PRD.md](docs/requirements/PRD.md) | requirements (FR-1…16, EARS) |
 | [docs/audit/DATA_SOURCE_VERIFICATION.md](docs/audit/DATA_SOURCE_VERIFICATION.md) | every data source, verified, with fallbacks (US · Romania · worldwide) |
-| [project/TASKS.md](project/TASKS.md) | the build backlog + execution model |
+| [docs/archive/project/TASKS.md](docs/archive/project/TASKS.md) | the build backlog + execution model (archived record) |
 | [docs/ENGINEERING_PRINCIPLES.md](docs/ENGINEERING_PRINCIPLES.md) | the quality bar every phase honors |
 | [JUDGE_MATRIX.md](JUDGE_MATRIX.md) | **the state hub** — verification snapshot, Phase-2 → Phase-3 delivery map, the five judging criteria with evidence, production readiness, honest limitations, innovations, roadmap |
 
@@ -167,13 +167,14 @@ project has been fighting, and it has bitten here before** (`depcruise 0/723`, `
 [`.dependency-cruiser.cjs`](.dependency-cruiser.cjs) and "0 violations across 929 modules" is the claim.
 
 ## Repo layout note
-`docs/audit/` holds the audits of record: the **Phase-2 carry-over** (Phase-2 review and clarified
-decisions under `docs/audit/v1/`), the **living data-source verification catalog**
-(`docs/audit/DATA_SOURCE_VERIFICATION.md`), and the **dated Phase-3 audits of record** (`FINAL_LIVE_AUDIT-2026-08.md`,
-`FINAL-AUDIT-2026-09-16.md`, live verification, the unimplemented register). Seven earlier dated audits
-are kept unchanged under `docs/archive/audit/`; the list of current documents is `docs/README.md`.
+`docs/audit/` holds the current audit documents: the **latest audit** (`FINAL-AUDIT-2026-09-16.md`), the
+**living data-source verification catalog** (`docs/audit/DATA_SOURCE_VERIFICATION.md`), the unimplemented
+register, and the first live verification of July 2026 (an older record, kept at its path). Since
+2026-12-07 every other dated audit, the Phase-2 carry-over (`docs/archive/audit/v1/`) and the task
+ledgers (`docs/archive/project/`) are under `docs/archive/`, each marked as an archived record; the list
+of current documents is `docs/README.md`.
 The product was built with a governed, AI-assisted SDLC whose working files are not part of the
-repository; its durable output — decisions, ADRs, audits, task ledgers — is committed under `docs/` and `project/`. Security disclosures: [SECURITY.md](SECURITY.md). Contributing:
+repository; its durable output — decisions, ADRs, audits, task ledgers — is committed under `docs/` (the task ledgers are in `docs/archive/project/`). Security disclosures: [SECURITY.md](SECURITY.md). Contributing:
 [CONTRIBUTING.md](CONTRIBUTING.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 ## License & attribution

@@ -1,5 +1,8 @@
 # BEACON Feature Plan — "Live Views": cameras + external context links on the map
 
+> **Archived record.** Correct on its own date; not maintained since. The current documents are listed in
+> [`docs/README.md`](../../README.md); what to read instead of this one is in [`docs/archive/README.md`](../README.md).
+
 > **✅ Status: IMPLEMENTED (E11, 2026-07-17 — in CHANGELOG `[0.1.0]`; ADR-027/028/029; kept as the
 > golden-thread plan→ADR→tests traceability record).** Originally: GABBE Loki SDLC S00→S09, fully
 > mapped. Feature: show LIVE CAMERAS (fire-spotting, traffic CCTV, webcams) as icons on the COP with a

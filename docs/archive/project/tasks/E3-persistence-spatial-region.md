@@ -1,5 +1,8 @@
 # Epic E3 — Persistence (Drizzle 19 tables) · Spatial compute · Region registry · Seed
 
+> **Archived record.** Correct on its own date; not maintained since. The current documents are listed in
+> [`docs/README.md`](../../../README.md); what to read instead of this one is in [`docs/archive/README.md`](../../README.md).
+
 > Owner personas: **eng-database · eng-data** (tests **eng-qa**) · Waves W1–W2 · IDs `E3·T-090…T-129`
 > Drizzle behind RepositoryPort; Turf.js default ↔ PostGIS flag (SpatialPort); regions from config
 > (California LIVE + **Romania CACHED**). TDD-first for repo/spatial. Trace keys point at

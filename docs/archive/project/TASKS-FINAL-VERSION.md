@@ -1,7 +1,10 @@
 # BEACON — S04 task decomposition: THE FINAL COMPLETE VERSION
 
+> **Archived record.** Correct on its own date; not maintained since. The current documents are listed in
+> [`docs/README.md`](../../README.md); what to read instead of this one is in [`docs/archive/README.md`](../README.md).
+
 > **GABBE phase:** S04 (task decomposition) for `../../../CURRENT-MASTER-PLAN.md`.
-> Requirements: `../docs/requirements/EARS_FINAL_VERSION.md`. Architecture: ADR-030…036.
+> Requirements: `../../requirements/EARS_FINAL_VERSION.md`. Architecture: ADR-030…036.
 > Status legend: ☐ todo · ◐ in progress · ☑ done · ⚠ blocked/needs decision.
 > ⛔ Agents never run git commit/push/tag. Every wave ends ALL-GATES-GREEN.
 > **This file is the resumable backlog — keep it current; it is what a fresh session executes.**
