@@ -79,7 +79,7 @@ proposed only; the mechanisms already enforce existing Articles V/VI/XIII/XIV/XV
 
 After this audit, a three-pass online cross-check against **authoritative academic / industry /
 government sources** verified every external claim, standard, version, endpoint, license, and model id
-across **all Phase-2 and Phase-3 artifacts** (full record: **`docs/audit/EXTERNAL_VERIFICATION.md`**).
+across **all Phase-2 and Phase-3 artifacts** (full record: **`docs/archive/audit/EXTERNAL_VERIFICATION.md`**).
 Corrections applied to Phase 3 (Phase 2 left verbatim): IETF `.well-known/sustainability` **v05** + **SFC
 profile 1.1** re-framed as **author-originated** (not adopted standards); **EDXL-SitRep 1.0** marked an
 OASIS **Committee Specification (CS02)** vs CAP/EDXL-RM Standards; **MITRE** `AML.T0046`→**T0029** (+T0051/

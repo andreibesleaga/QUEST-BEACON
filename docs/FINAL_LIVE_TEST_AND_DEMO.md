@@ -302,7 +302,7 @@ DATA_SOURCE_COMPOSITION=adapters AUTH_DEV_TRUST_HEADER=on rm -rf .next && npm ru
 2. **You:** run scenarios A→M above with your keys; file anything off as issues.
 3. Record the video per §3 (self-score against the rubric first).
 4. Portal product submission: repo link (public state), video, updated FORM answers; attestations unchanged.
-5. Optional stretch (docs/architecture/MESSAGING_CHANNEL_OPTIONS.md): Matrix OSS channel for the
+5. Optional stretch (docs/archive/architecture/MESSAGING_CHANNEL_OPTIONS.md): Matrix OSS channel for the
    air-gapped-alert on-camera moment.
 
 ---

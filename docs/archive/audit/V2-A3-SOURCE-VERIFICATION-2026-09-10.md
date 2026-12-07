@@ -5,7 +5,7 @@ live production services — no credentials of any kind were sent except where a
 **Branch:** `feat/v2-live-production` · **Scope:** verification + honesty only. **No source file was changed
 by this work package** (see §5 for the code/env changes this evidence *implies*, which are reported, not made).
 
-This document exists because §1 of [`docs/LIVE_PRODUCTION_GUIDE.md`](../LIVE_PRODUCTION_GUIDE.md) makes
+This document exists because §1 of [`docs/LIVE_PRODUCTION_GUIDE.md`](../../LIVE_PRODUCTION_GUIDE.md) makes
 a public, checkable claim about how many adapters can serve live. A claim like that decays: upstreams
 move, hosts come back, TLS stacks change. A3 re-derives every non-live row from a response recorded
 today, and changes the doc — never the claim — where the two disagree.

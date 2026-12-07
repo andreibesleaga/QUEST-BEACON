@@ -108,7 +108,7 @@ confirm endpoint/terms during S05 build.
 >   `{count,next,previous,results[]}` with geometry at `shape`, while `parseEffisFeatures`
 >   (`effis-acl.ts:57-61`) reads a GeoJSON `FeatureCollection` — it would parse **zero** features today.
 >   The blocker moved from "no endpoint" to "our ACL"; full evidence + the proposed ACL port in
->   `docs/audit/V2-A3-SOURCE-VERIFICATION-2026-09-10.md` (PLAN-DELTA §5.1). Not implemented under A3.
+>   `docs/archive/audit/V2-A3-SOURCE-VERIFICATION-2026-09-10.md` (PLAN-DELTA §5.1). Not implemented under A3.
 
 **44 sources are registered as `SourceAdapterPort` adapters — registered in `src/main/adapter-registry.ts`
 + `config/adapters.json` (an exact match: every manifest row has a factory, every factory has a manifest
@@ -152,7 +152,7 @@ source-capability tiers and remain unchanged — this table records the *manifes
 | `agency-rss` | NewsIntel | LIVE | `AGENCYRSS_FEEDS`/`_RO` | ✅ | ✅ (news fusion; incl. InciWeb feed) |
 | `bluesky` | NewsIntel (vetted-social) | MOCK | keyless (LIVE-capable) | ✅ | ✅ (corroboration-only, never auto-trusted) |
 | `nifc` | HazardSource (perimeters) | CACHED | keyless (ArcGIS REST) | ✅ | ✅ (US fire PERIMETER merged beside FIRMS hotspots) |
-| `effis` | HazardSource | CACHED | keyless — **CACHED-only; former endpoint confirmed DEAD 2026-08 (301 → S3 NoSuchKey), re-point is an open item** — **2026-09-10 (WP A3): the re-point TARGET is now known and proven.** `api.effis.emergency.copernicus.eu/rest/2/burntareas/current/` → `200 application/json 509469B`, `count=127594` real burnt-area polygons, `lastupdate 2026-09-10`, no credential. **Still CACHED** because the ACL parses a GeoJSON `FeatureCollection` and the API returns a DRF `{count,…,results[]}` envelope (`effis-acl.ts:57-61`) — zero features would be read. Filter by `country=` (Greece = `EL`); `bbox=` ignored; `US`/`PH` empty. Port proposed as PLAN-DELTA §5.1 in `docs/audit/V2-A3-SOURCE-VERIFICATION-2026-09-10.md` | ✅ | ✅ (EU/global fire merged into the RO hazards + provenance) |
+| `effis` | HazardSource | CACHED | keyless — **CACHED-only; former endpoint confirmed DEAD 2026-08 (301 → S3 NoSuchKey), re-point is an open item** — **2026-09-10 (WP A3): the re-point TARGET is now known and proven.** `api.effis.emergency.copernicus.eu/rest/2/burntareas/current/` → `200 application/json 509469B`, `count=127594` real burnt-area polygons, `lastupdate 2026-09-10`, no credential. **Still CACHED** because the ACL parses a GeoJSON `FeatureCollection` and the API returns a DRF `{count,…,results[]}` envelope (`effis-acl.ts:57-61`) — zero features would be read. Filter by `country=` (Greece = `EL`); `bbox=` ignored; `US`/`PH` empty. Port proposed as PLAN-DELTA §5.1 in `docs/archive/audit/V2-A3-SOURCE-VERIFICATION-2026-09-10.md` | ✅ | ✅ (EU/global fire merged into the RO hazards + provenance) |
 | `osm-overpass` | Infrastructure | CACHED | keyless (ODbL) | ✅ | ✅ |
 | `worldpop` | Population | CACHED | keyless (CC BY 4.0) | ✅ | ✅ (blended exposure) |
 | `census` | Population | CACHED | `CENSUS_API_KEY` for live | ✅ | ✅ |
