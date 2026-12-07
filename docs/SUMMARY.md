@@ -72,7 +72,7 @@ EFFIS CACHED-only, EAGLE-I "assumed-offline", ORS route not yet UI-distinguished
 > round — precipitation layer, CAP XML, narration and routing fixes, dependency update):** **45 registered adapters / 41 consumed / 4 not** (`itu` +
 > `camara-gsma` MOCK-only by design; `hifld` held pending a merge-not-replace slot design; `dot511`
 > covers Georgia only) · OpenAPI **36 paths / 39 operations / 66 schemas**, zero `x-status: planned` ·
-> **50 ADR files** · vitest **5,471 passed / 6 skipped** · dependency-cruiser **0 violations / 926 modules**
+> **50 ADR files** · vitest **5,474 passed / 6 skipped** · dependency-cruiser **0 violations / 926 modules**
 > · **5 zones · 14 locales** · Playwright **214 / 26 skipped / 0 failed**.
 > *Re-produce every figure at tag time rather than quoting these (`docs/RELEASE_GUIDE.md` §2).*
 >
@@ -109,14 +109,14 @@ and say so in the file itself via `x-status: planned` + "NOT YET SERVED (v1)": `
 §13.11, findings F-323/F-401); `schemas/` (9 JSON-Schemas + `schema.sql`
 19 tables + `MIGRATION_PLAN.md` + `adapter-contract.md`) + `config/{policies.yml,adapters.json}`;
 `docs/audit/v1/{PHASE2_AUDIT,CLARIFICATIONS}.md` + `docs/audit/DATA_SOURCE_VERIFICATION.md` +
-`docs/audit/FINAL_AUDIT-2026-06-29.md`.
+`docs/archive/audit/FINAL_AUDIT-2026-06-29.md`.
 The SDLC's governance and memory files are not part of the repository; their durable output is committed under `docs/` and `project/`.
 
-**Audit verdict (`FINAL_AUDIT-2026-06-29.md`):** sound, internally consistent, **standards-current**, build-ready.
+**Audit verdict (`archive/audit/FINAL_AUDIT-2026-06-29.md`):** sound, internally consistent, **standards-current**, build-ready.
 Golden thread complete (FR→EARS→component→schema→test); Constitution Articles XI–XVI **enforced** (DB CHECK
 + API codes + schema-required + 19 fitness functions F1–F19), not merely asserted. All audit 🔴/🟡
 remediated across four lenses (logic, security+AI+test/CI, semantic+simplification, architecture+diagrams).
-A final **external authoritative verification + anti-hallucination** pass (`docs/audit/EXTERNAL_VERIFICATION.md`)
+A final **external authoritative verification + anti-hallucination** pass (`docs/archive/audit/EXTERNAL_VERIFICATION.md`)
 cross-checked every standard/version/endpoint/license/model-id online — **0 fabricated facts, 0
 unpublished-source refs**; author-originated artifacts (IETF v05 draft, SFC profile 1.1) and committee-track
 ones (EDXL-SitRep CS02) are honestly labeled vs adopted standards.
@@ -197,6 +197,6 @@ insights ("weather impact on operations", "radio/TV broadcast outage" — road a
 - **Nothing blocks S05.** The remaining "open questions" are build-time confirmations, not design gaps.
 
 ---
-*Links: `FINAL_AUDIT-2026-06-29.md` + `EXTERNAL_VERIFICATION.md` (audits) · `audit/FINAL-AUDIT-2026-09-16.md` (the
+*Links: `archive/audit/FINAL_AUDIT-2026-06-29.md` + `archive/audit/EXTERNAL_VERIFICATION.md` (audits) · `audit/FINAL-AUDIT-2026-09-16.md` (the
 final code-and-docs audit) · `CLARIFICATIONS.md` (decisions) · `DATA_SOURCE_VERIFICATION.md` (sources) ·
 `SPEC.md` (contract of record).*

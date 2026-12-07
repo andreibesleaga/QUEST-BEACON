@@ -57,7 +57,7 @@ claim than "all of them", because every row of it survives being checked.
 > recorded 200 carrying real data today); `effis` leaves **C** for **D** because its blocker is no longer
 > a missing URL — a free unauthenticated endpoint now demonstrably exists, and what stops us is our own
 > anti-corruption layer. Every probe, with its status line, is in
-> [`docs/audit/V2-A3-SOURCE-VERIFICATION-2026-09-10.md`](audit/V2-A3-SOURCE-VERIFICATION-2026-09-10.md).
+> [`docs/archive/audit/V2-A3-SOURCE-VERIFICATION-2026-09-10.md`](archive/audit/V2-A3-SOURCE-VERIFICATION-2026-09-10.md).
 
 ### A — LIVE now, keyless (26 → **28** as of 2026-09-10, WP A3)
 

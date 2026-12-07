@@ -53,7 +53,7 @@ and reproducible on any machine with one command.
 | **45 source adapters** registered, 41 consumed | fire, flood, weather, alerts, infrastructure, outages, cell, air quality, population, news, vetted social, cameras |
 | **15 COP map layers** | 14 data layers, each with its own LIVE/CACHED/MOCK freshness badge, plus a satellite precipitation overlay labelled as an estimate (ADR-048) |
 | **5 regions · 14 locales** (RTL: ar, ur) | three continents, added by configuration — no code change |
-| **5,471 tests** passing, 0 boundary violations (926 modules) | plus Playwright across 5 zones × 4 devices, axe WCAG 2.2 AA, a real offline reload |
+| **5,474 tests** passing, 0 boundary violations (926 modules) | plus Playwright across 5 zones × 4 devices, axe WCAG 2.2 AA, a real offline reload |
 | **36 API paths**, zero documented-but-unserved | CAP v1.2 (JSON and XML) + EDXL-RM + EDXL-SitRep round-trips |
 | **≈ $0 to run** | free/open data, open-source stack, one machine or free-tier cloud |
 
@@ -89,6 +89,9 @@ criteria-by-criteria evidence map in [`JUDGE_MATRIX.md`](JUDGE_MATRIX.md).
 
 
 ## Orient in 5 minutes
+Every current document, one line each: [docs/README.md](docs/README.md). Older records: [docs/archive/](docs/archive/README.md).
+The repository as it was before the documents were tidied on 7 December 2026: tag [`snapshot-2026-12-07`](https://github.com/andreibesleaga/QUEST-BEACON/tree/snapshot-2026-12-07).
+
 | Read | For |
 |---|---|
 | [docs/QUICK_GUIDE.md](docs/QUICK_GUIDE.md) | one-page map of everything |
@@ -98,7 +101,7 @@ criteria-by-criteria evidence map in [`JUDGE_MATRIX.md`](JUDGE_MATRIX.md).
 | [docs/DEVELOPER_HANDBOOK.md](docs/DEVELOPER_HANDBOOK.md) | **the whole system end to end** — architecture, code map, request and composition flows, plugin points, debugging playbook, failure table, reviewer questions |
 | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | **deploy it anywhere** — laptop, Docker host, Railway (reference), Kubernetes (`infra/k8s/`), Cloud Run/ECS/Fly; the four postures and the build-time-vs-runtime trap |
 | [docs/LIVE_PRODUCTION_GUIDE.md](docs/LIVE_PRODUCTION_GUIDE.md) | **run it for real** — every source live, real Postgres, real AI/alerts/routing, worldwide (and the honest ceiling: **38 of 45** adapters can serve live) |
-| [docs/architecture/C4_ARCHITECTURE.md](docs/architecture/C4_ARCHITECTURE.md) | **architecture diagrams** (C4 L1–L3 + runtime flows) + the ADR index (001–047) |
+| [docs/architecture/C4_ARCHITECTURE.md](docs/architecture/C4_ARCHITECTURE.md) | **architecture diagrams** (C4 L1–L3 + runtime flows) + the ADR index (001–048) |
 | [docs/SPEC.md](docs/SPEC.md) | the contract of record — **§13 is the limitations ledger** |
 | [docs/SUMMARY.md](docs/SUMMARY.md) | executive summary of the spec base |
 | [docs/requirements/PRD.md](docs/requirements/PRD.md) | requirements (FR-1…16, EARS) |
@@ -144,7 +147,7 @@ Backend Database is already populated with demo/mock/real data, and it can alway
 |---|---|---|
 | Lint | `./node_modules/.bin/eslint .` | **0** |
 | Types | `./node_modules/.bin/tsc --noEmit` | **0** |
-| Unit/integration | `./node_modules/.bin/vitest run` | **5471 passed / 6 skipped (5477), exit 0** (2026-11-21, in CI; one of them, `tests/architecture/dependency-tree.test.ts`, shells out to `npm ls --long --all` and fails on npm 11.16.0, whose long listing crashes on this tree — the tree itself is valid) |
+| Unit/integration | `./node_modules/.bin/vitest run` | **5474 passed / 6 skipped (5480), exit 0** (2026-12-07, in CI; one of them, `tests/architecture/dependency-tree.test.ts`, shells out to `npm ls --long --all` and fails on npm 11.16.0, whose long listing crashes on this tree — the tree itself is valid) |
 | Integration (real Postgres) | `npm run test:integration` | **18 passed** against PostgreSQL 16 (2026-09-11). Opt-in via `DATABASE_URL_TEST`; absent ⇒ skipped, so `npm test` and CI are unaffected. It applies the REAL migration files rather than pushing the schema, because the defect it was built for lived in a migration the schema definition knew nothing about |
 | …with coverage | `./node_modules/.bin/vitest run --coverage` | **green, every floor met (2026-11-21: 95.92 % statements / 91.03 % branches overall; 2026-09-15: 96.0 % / 90.9 %)** — and now enforced on every PR by CI. Its first CI run *failed* at 98.97% branch coverage against the 99% `src/application/**` floor: real drift accumulated since 2026-08-02, closed by covering `newsOutletProvenance`'s degrade branches. The floor was **not** lowered |
 | Architecture boundaries | `./node_modules/.bin/depcruise src app` | **0 violations across 926 modules** (2026-11-21) |
@@ -165,9 +168,9 @@ project has been fighting, and it has bitten here before** (`depcruise 0/723`, `
 ## Repo layout note
 `docs/audit/` holds the audits of record: the **Phase-2 carry-over** (Phase-2 review and clarified
 decisions under `docs/audit/v1/`), the **living data-source verification catalog**
-(`docs/audit/DATA_SOURCE_VERIFICATION.md`), and the **dated Phase-3 audits** (`FINAL_AUDIT-2026-06-29.md`,
-`FINAL_LIVE_AUDIT-2026-08.md`, `FINAL-AUDIT-2026-09-16.md`, external and live verification, the
-unimplemented register).
+(`docs/audit/DATA_SOURCE_VERIFICATION.md`), and the **dated Phase-3 audits of record** (`FINAL_LIVE_AUDIT-2026-08.md`,
+`FINAL-AUDIT-2026-09-16.md`, live verification, the unimplemented register). Seven earlier dated audits
+are kept unchanged under `docs/archive/audit/`; the list of current documents is `docs/README.md`.
 The product was built with a governed, AI-assisted SDLC whose working files are not part of the
 repository; its durable output — decisions, ADRs, audits, task ledgers — is committed under `docs/` and `project/`. Security disclosures: [SECURITY.md](SECURITY.md). Contributing:
 [CONTRIBUTING.md](CONTRIBUTING.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).

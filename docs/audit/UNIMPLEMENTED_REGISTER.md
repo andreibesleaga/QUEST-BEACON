@@ -60,4 +60,4 @@ mention a row only with its honest qualifier (planned / roadmap / build-flag gat
   `src/main/build-core.ts` (postgres branch) and `makePgEvacRouteStore` in `src/main/feature-seed.ts`.
   The two latent defects the addendum named (domain incident id → uuid; citation source id → uuid) were
   closed by the durable incident mirror (`incident-snapshot.ts`, natural key) and the provenance mirror
-  (`provenance-sink.ts`, upsert on `source`). Row status: **CLOSED**. Source: `docs/audit/FULL-VERIFICATION-2026-09-13.md` F-14.
+  (`provenance-sink.ts`, upsert on `source`). Row status: **CLOSED**. Source: `docs/archive/audit/FULL-VERIFICATION-2026-09-13.md` F-14.
