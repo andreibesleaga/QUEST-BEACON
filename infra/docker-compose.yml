@@ -63,6 +63,7 @@ services:
         NEXT_PUBLIC_FEATURE_VISION: ${NEXT_PUBLIC_FEATURE_VISION:-}
         NEXT_PUBLIC_FEATURE_EXTERNAL_VIEWS: ${NEXT_PUBLIC_FEATURE_EXTERNAL_VIEWS:-}
         NEXT_PUBLIC_PWA: ${NEXT_PUBLIC_PWA:-}
+        NEXT_PUBLIC_FEATURE_ANTICIPATORY_PANEL: ${NEXT_PUBLIC_FEATURE_ANTICIPATORY_PANEL:-}
     # ⚠️ TWO REAL BUGS WERE FIXED HERE (2026-08-04) — both were why "docker never goes live":
     #
     # 1. `env_file` pointed at ../.env directly. Docker's env-file parser does NOT strip inline comments —
