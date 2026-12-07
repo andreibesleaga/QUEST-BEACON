@@ -21,7 +21,7 @@ does (§3). Where the scope ends, and what would
 extend it, is in §7.
 
 Gates on this tree (CI on the same tree as `main`, 2026-12-07): type check 0 errors · lint 0 · format
-clean · **0 boundary violations in 929 modules** · **5,498 tests passed, 6 skipped** (411 test files),
+clean · **0 boundary violations in 929 modules** · **5,498 tests passed, 6 skipped** (411 test files passed and 1 skipped, of 412),
 every coverage floor met · production build OK · integration against a real PostgreSQL, 23 of 23 tables ·
 **220 browser tests passed, 32 skipped, 0 failed** · 0 known vulnerabilities in production dependencies ·
 0 open code-scanning findings · 0 open secret-scanning findings.
@@ -106,7 +106,7 @@ entry is the tag `v1.0.0-submission`. Every change is dated in [`../../CHANGELOG
 | API paths | 36 | `docs/api/openapi.yaml` |
 | Database tables | 23 | `schemas/schema.sql` |
 | Decision records | 50 files (001–048, 008a, and two that share 036) | `docs/architecture/decisions/` |
-| Tests · test files | 5,498 passed, 6 skipped · 411 | CI, `npm test` |
+| Tests · test files | 5,498 passed, 6 skipped · 411 passed, 1 skipped, of 412 | CI, `npm test` |
 | Browser tests | 220 passed, 32 skipped | CI, Playwright, 4 device sizes × 5 regions |
 | Modules under the boundary rules | 929, 0 violations | `./node_modules/.bin/depcruise src app` |
 
