@@ -1,5 +1,8 @@
 # BEACON — Final audit of code and documentation (2026-09-16)
 
+> **Archived record.** Correct on its own date; not maintained since. The current documents are listed in
+> [`docs/README.md`](../../README.md); what to read instead of this one is in [`docs/archive/README.md`](../README.md).
+
 > **What this is.** The closing audit of the delivered product: an inventory of what is implemented and
 > supported (§4), the method by which every documented claim was checked against the code (§2), every
 > wrong or stale statement that was found and how it was corrected (§3), and what is honestly not

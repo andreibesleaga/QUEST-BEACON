@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Docs: the audit of 2026-12-07, and one register of open and done (2026-12-07).**
+  `docs/audit/FINAL-AUDIT-2026-12-07.md` is the latest audit and states the product as it is on `main`: what
+  is built and working, the 45 adapters and the source states of the reference deployment, the five judging
+  criteria against the Phase-2 concept, where the scope ends and what would extend it, and the commands that
+  produce each figure again. `docs/audit/UNIMPLEMENTED_REGISTER.md` now has three tables: open, working
+  behind a switch or a key, and done; the closed rows are kept word for word. The audit of 2026-09-16 moved
+  to `docs/archive/audit/` with an "archived record" note, and the front page, the judge matrix, the
+  indexes and `llms.txt` point to the new one. The source count is stated precisely: of 38 listed rows, 34
+  are adapters (26 live, 8 labelled sample that day) and 4 are source records the database has held since
+  September. No code, configuration or behaviour changed in this entry.
 - **Docs: task ledgers and older audits archived (2026-12-07).** `project/` (the build backlog, its ten
   epic files and the backlog of the final version), five older audits and reviews with their pictures, the
   security review of July 2026 and the camera feature plan moved to `docs/archive/`; 23 files. Every archived
@@ -193,6 +203,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The header's data age counts from the newest live read (2026-12-07).** The status strip took the age
+  from the envelope's oldest source row. On a deployment with a database that is the oldest row the
+  provenance table has ever stored; four rows written by the database seed with a 2024 time stamp set the
+  strip to 1,191,567 minutes, in red, on a quiet live map, while every live source had been read within five
+  minutes. The age is now counted from the newest row served live, so it says when the live picture was last
+  refreshed and turns red when the refresh stops; with no live row (an offline or sample build) the
+  envelope's oldest datum is used, as before (`app/_components/status-strip.tsx`, four tests).
 - **The anticipatory tab reaches a Docker build (2026-12-07).** `infra/Dockerfile` and
   `infra/docker-compose.yml` did not pass `NEXT_PUBLIC_FEATURE_ANTICIPATORY_PANEL` to `next build`. A
   deployment that set the variable only at run time rendered the tab on the server and removed it in the

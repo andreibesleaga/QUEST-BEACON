@@ -65,7 +65,7 @@
 | `e2e/` | Playwright: golden path, logistics tasking, zones, layers, SSE push, session persistence, a11y (axe), perf (TTTP), visual baselines, i18n/RTL, WebGL smoke, PWA offline |
 | `tests/` | Cross-cutting: `architecture/` fitness functions, `i18n/` catalog parity, `redundancy/` acceptance harness, `zones/`, `geo/`, `integration/` (real Postgres, opt-in), `fixtures/` |
 | `infra/` | `Dockerfile` (multi-stage; runtime image carries migrator + seed), `docker-compose.yml`, `env-for-docker.sh`, `k8s/` (kustomize) |
-| `docs/` | Everything above plus guides: USER, OPERATOR, RELEASE, DEPLOYMENT, CLOUD_DEPLOY_RAILWAY, LIVE_PRODUCTION, SECURITY_BASELINE, RESPONSIBLE_DATA, audits of record under `docs/audit/`; `docs/audit/FINAL-AUDIT-2026-09-16.md` = the final code-and-docs audit (inventory of what is implemented, every corrected claim) |
+| `docs/` | Everything above plus guides: USER, OPERATOR, RELEASE, DEPLOYMENT, CLOUD_DEPLOY_RAILWAY, LIVE_PRODUCTION, SECURITY_BASELINE, RESPONSIBLE_DATA, audits of record under `docs/audit/`; `docs/audit/FINAL-AUDIT-2026-12-07.md` = the latest audit (what is built, every data source, where the scope ends); `docs/archive/audit/FINAL-AUDIT-2026-09-16.md` = the code-and-docs audit of the contest entry (inventory of what is implemented, every corrected claim) |
 
 ## 2. Run it
 

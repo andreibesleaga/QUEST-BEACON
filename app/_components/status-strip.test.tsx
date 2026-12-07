@@ -91,6 +91,84 @@ describe('StatusStrip', () => {
     expect(screen.getByTestId('status-strip-clock')).toBeInTheDocument();
   });
 
+  // 2026-12-07: on the live deployment the provenance table held rows written by the database seed with a
+  // 2024 time stamp, so the envelope's oldest datum set the strip to 1,191,567 minutes, in red, while every
+  // live source had been read within five minutes.
+  describe('data age with source rows on the envelope', () => {
+    const withRows = (
+      rows: readonly { sourceId: string; mode: string; fetchedAt: string }[],
+      freshness: string,
+    ): unknown =>
+      q({
+        data: { regionId: 'us-ca', incidents: [] },
+        provenance: rows,
+        freshness,
+      });
+
+    it('counts from the newest live read, not from an old stored row', () => {
+      useIncidents.mockReturnValue(
+        withRows(
+          [
+            { sourceId: 'NASA FIRMS', mode: 'LIVE', fetchedAt: '2024-09-01T00:00:00.000Z' },
+            { sourceId: 'Copernicus EFFIS', mode: 'CACHED', fetchedAt: '2024-09-01T00:00:00.000Z' },
+            { sourceId: 'gdelt', mode: 'MOCK', fetchedAt: '2026-09-11T11:59:30.000Z' },
+            { sourceId: 'firms', mode: 'LIVE', fetchedAt: '2026-09-11T11:53:00.000Z' },
+            { sourceId: 'nws', mode: 'LIVE', fetchedAt: '2026-09-11T11:57:00.000Z' },
+          ],
+          '2024-09-01T00:00:00.000Z',
+        ),
+      );
+      render(<StatusStrip regionId="us-ca" actorRole="PUBLIC" now={NOW} />);
+      const age = screen.getByTestId('status-strip-age');
+      expect(age).toHaveTextContent(/(^|\D)3 min/);
+      expect(age.querySelector('.text-alert')).toBeNull();
+    });
+
+    it('turns to an alert when the newest live read is older than 30 minutes', () => {
+      useIncidents.mockReturnValue(
+        withRows(
+          [
+            { sourceId: 'firms', mode: 'LIVE', fetchedAt: '2026-09-11T11:15:00.000Z' },
+            { sourceId: 'nws', mode: 'LIVE', fetchedAt: '2026-09-11T10:00:00.000Z' },
+          ],
+          '2026-09-11T10:00:00.000Z',
+        ),
+      );
+      render(<StatusStrip regionId="us-ca" actorRole="PUBLIC" now={NOW} />);
+      const age = screen.getByTestId('status-strip-age');
+      expect(age).toHaveTextContent(/(^|\D)45 min/);
+      expect(age.querySelector('.text-alert')).not.toBeNull();
+    });
+
+    it('uses the envelope freshness when no row is live (offline or sample build)', () => {
+      useIncidents.mockReturnValue(
+        withRows(
+          [
+            { sourceId: 'gdelt', mode: 'MOCK', fetchedAt: '2026-09-11T11:59:00.000Z' },
+            { sourceId: 'effis', mode: 'CACHED', fetchedAt: '2026-09-11T11:58:00.000Z' },
+          ],
+          STALE,
+        ),
+      );
+      render(<StatusStrip regionId="us-ca" actorRole="PUBLIC" now={NOW} />);
+      expect(screen.getByTestId('status-strip-age')).toHaveTextContent(/(^|\D)120 min/);
+    });
+
+    it('skips a live row whose time cannot be read', () => {
+      useIncidents.mockReturnValue(
+        withRows(
+          [
+            { sourceId: 'broken', mode: 'LIVE', fetchedAt: 'not a date' },
+            { sourceId: 'nws', mode: 'LIVE', fetchedAt: FRESH },
+          ],
+          STALE,
+        ),
+      );
+      render(<StatusStrip regionId="us-ca" actorRole="PUBLIC" now={NOW} />);
+      expect(screen.getByTestId('status-strip-age')).toHaveTextContent(/(^|\D)2 min/);
+    });
+  });
+
   it('marks data older than 30 minutes as an alert rather than letting it look current', () => {
     useIncidents.mockReturnValue(incidents(['ACTIVE'], STALE));
     render(<StatusStrip regionId="ro" actorRole="PUBLIC" now={NOW} />);

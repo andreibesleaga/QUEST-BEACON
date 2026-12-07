@@ -12,8 +12,8 @@
 STATUS (2026-09-16, final product state): engineering is complete. The contest entry is frozen at the
 `v1.0.0-submission` tag; `main` carries the final verified product (this file describes `main`). Every
 figure below was machine-produced on the final commit and must be re-produced, not quoted, at the next
-release (`docs/RELEASE_GUIDE.md` §2). The final audit of code and documentation is
-`docs/audit/FINAL-AUDIT-2026-09-16.md`.
+release (`docs/RELEASE_GUIDE.md` §2). The latest audit, of the state on 2026-12-07, is
+`docs/audit/FINAL-AUDIT-2026-12-07.md`; the audit of 2026-09-16 is `docs/archive/audit/FINAL-AUDIT-2026-09-16.md`.
 
 ## Absolute rules (project law — violating any of these is a critical failure)
 
@@ -135,7 +135,7 @@ plus an ACL test.
   browser-fetched NASA GPM IMERG raster with a fixed "satellite estimate, hours behind" caveat (ADR-048).
 - **5 zones** (`us-ca`, `ro`, `es`, `gr`, `ph`) · **14 locales** (RTL: `ar`, `ur`); a zone or a locale
   is configuration, not code (`tests/zones/add-a-zone.test.ts`).
-- **vitest: 5,494 passed / 6 skipped, every floor met** · tsc 0 · eslint 0 · dependency-cruiser 0
+- **vitest: 5,498 passed / 6 skipped, every floor met** · tsc 0 · eslint 0 · dependency-cruiser 0
   violations / 929 modules (`depcruise src app`) · madge 0 cycles · Prettier clean.
 - **OpenAPI: 36 paths / 39 operations / 66 schemas**, zero `x-status: planned`; every operation but the
   unauthenticated `/health` liveness probe declares its minimum role (`npm run docs`).
@@ -164,8 +164,10 @@ plus an ACL test.
   reference deployment, produced by `npm run check:live`.
 - [docs/audit/DATA_SOURCE_VERIFICATION.md](docs/audit/DATA_SOURCE_VERIFICATION.md): per-source verdicts;
   [NOTICE](NOTICE): attribution and licences.
-- [docs/audit/FINAL-AUDIT-2026-09-16.md](docs/audit/FINAL-AUDIT-2026-09-16.md): the final audit —
-  what is implemented and supported, what was found wrong and corrected, what remains.
+- [docs/audit/FINAL-AUDIT-2026-12-07.md](docs/audit/FINAL-AUDIT-2026-12-07.md): the latest audit (2026-12-07) —
+  what is built and working, every data source, the five judging criteria, where the scope ends.
+- [docs/archive/audit/FINAL-AUDIT-2026-09-16.md](docs/archive/audit/FINAL-AUDIT-2026-09-16.md): the audit of
+  2026-09-16 (archived) — what was implemented and supported, what was found wrong and corrected.
 - [CHANGELOG.md](CHANGELOG.md): Keep-a-Changelog history.
 
 ## State

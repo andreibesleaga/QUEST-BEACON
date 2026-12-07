@@ -72,7 +72,7 @@ EFFIS CACHED-only, EAGLE-I "assumed-offline", ORS route not yet UI-distinguished
 > round — precipitation layer, CAP XML, narration and routing fixes, dependency update):** **45 registered adapters / 41 consumed / 4 not** (`itu` +
 > `camara-gsma` MOCK-only by design; `hifld` held pending a merge-not-replace slot design; `dot511`
 > covers Georgia only) · OpenAPI **36 paths / 39 operations / 66 schemas**, zero `x-status: planned` ·
-> **50 ADR files** · vitest **5,494 passed / 6 skipped** · dependency-cruiser **0 violations / 929 modules**
+> **50 ADR files** · vitest **5,498 passed / 6 skipped** · dependency-cruiser **0 violations / 929 modules**
 > · **5 zones · 14 locales** · Playwright **220 / 32 skipped / 0 failed**.
 > *Re-produce every figure at tag time rather than quoting these (`docs/RELEASE_GUIDE.md` §2).*
 >
@@ -197,6 +197,6 @@ insights ("weather impact on operations", "radio/TV broadcast outage" — road a
 - **Nothing blocks S05.** The remaining "open questions" are build-time confirmations, not design gaps.
 
 ---
-*Links: `archive/audit/FINAL_AUDIT-2026-06-29.md` + `archive/audit/EXTERNAL_VERIFICATION.md` (audits) · `audit/FINAL-AUDIT-2026-09-16.md` (the
+*Links: `archive/audit/FINAL_AUDIT-2026-06-29.md` + `archive/audit/EXTERNAL_VERIFICATION.md` (audits) · `audit/FINAL-AUDIT-2026-12-07.md` (the latest audit, 2026-12-07) · `archive/audit/FINAL-AUDIT-2026-09-16.md` (the
 final code-and-docs audit) · `CLARIFICATIONS.md` (decisions) · `DATA_SOURCE_VERIFICATION.md` (sources) ·
 `SPEC.md` (contract of record).*
