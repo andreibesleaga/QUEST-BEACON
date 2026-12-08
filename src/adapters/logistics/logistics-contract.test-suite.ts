@@ -29,6 +29,8 @@ import type { CapacityMatchDirection } from './shelter-ranking.js';
 
 export const CONTRACT_INCIDENT = asId<IncidentId>('inc-verified');
 export const CONTRACT_UNVERIFIED = asId<IncidentId>('inc-unverified');
+/** A SECOND verified incident: the only way to ask whether a task can be advanced under the wrong one. */
+export const CONTRACT_OTHER_INCIDENT = asId<IncidentId>('inc-verified-other');
 const ORG = asId<OrgId>('org-1');
 
 const point = (coordinates: Position) => ({ type: 'Point', coordinates }) as const;
@@ -83,7 +85,7 @@ export const CONTRACT_FIXTURE: LogisticsContractFixture = {
       status: 'CLOSED',
     }),
   ],
-  verifiedIncidents: [CONTRACT_INCIDENT],
+  verifiedIncidents: [CONTRACT_INCIDENT, CONTRACT_OTHER_INCIDENT],
 };
 
 /**
@@ -242,6 +244,24 @@ export function describeLogisticsContract(
       const retried = await store.task(advanceTo('t-5', 'TASKED'));
       expect(isErr(retried)).toBe(true);
       if (isErr(retried)) expect(retried.error.code).toBe('INVALID_TRANSITION');
+    });
+
+    it('refuses, with CONFLICT, to advance a task under ANOTHER verified incident, and leaves it as it was', async () => {
+      // Both incidents pass the verified-source gate, so that gate alone would let a caller who knows a
+      // task id move it while naming a different incident. A task is advanced only under its own.
+      const store = makeStore(CONTRACT_FIXTURE);
+      const created = await store.task(proposedTask('t-6'));
+      if (!isOk(created)) throw new Error('expected ok');
+      const id = String(created.value.id);
+      const foreign = await store.task({
+        ...advanceTo(id, 'TASKED'),
+        incidentId: CONTRACT_OTHER_INCIDENT,
+      });
+      expect(isErr(foreign)).toBe(true);
+      if (isErr(foreign)) expect(foreign.error.code).toBe('CONFLICT');
+      // Still PROPOSED: the one legal hop from PROPOSED succeeds under the task's own incident.
+      const own = await store.task(advanceTo(id, 'TASKED'));
+      expect(isOk(own) && own.value.status).toBe('TASKED');
     });
   });
 }

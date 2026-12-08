@@ -21,7 +21,8 @@
 // while every caller names an incident by its domain id (`us-ca-wildfire-demo`, `discovered:ro:…`). This
 // store translates in both directions (`natural-keys.ts`, the same resolver the SitRep write uses): the row
 // id is what is written, the caller's own id is what is answered. An incident with no stored row is refused
-// with NOT_FOUND — a parent row is never invented to make an insert succeed.
+// with NOT_FOUND — a parent row is never invented to make an insert succeed. An existing task is advanced
+// only under the incident it is stored against (CONFLICT otherwise), in both stores.
 import { eq } from 'drizzle-orm';
 import { InvalidTransition, Unauthorized } from '@/domain/errors.js';
 import { DomainError } from '@/domain/errors.js';
@@ -126,20 +127,15 @@ async function incidentRowIdOf(db: Db, incidentId: IncidentId): Promise<string> 
 }
 
 /**
- * Answer in the id the caller used, when that id names the incident the row is stored against. A stored
- * task carries the incident's row uuid; the page sends its next request with the id it was answered with,
- * so the answer must stay in the caller's terms. A task stored against ANOTHER incident is returned as
- * stored — never relabelled.
+ * A task is advanced only under the incident it is stored against. The verified-source gate is per
+ * incident, so without this a caller who knows a task id could move it while naming a different verified
+ * incident. Checked BEFORE the update: a refused request changes nothing.
  */
-async function inCallerTerms(
-  db: Db,
-  stored: ResourceTask,
-  asked: IncidentId,
-): Promise<ResourceTask> {
+async function assertSameIncident(db: Db, existing: TaskRow, asked: IncidentId): Promise<void> {
   const rowId = await resolveIncidentRowId(db, String(asked));
-  return rowId !== null && rowId === String(stored.incidentId)
-    ? { ...stored, incidentId: asked }
-    : stored;
+  if (rowId === null || rowId !== existing.incidentId) {
+    throw new DomainError('CONFLICT', `resource task ${existing.id} belongs to another incident`);
+  }
 }
 
 /** A brand-new task must enter the lifecycle at PROPOSED (its start state, EV9) — the memory guard, verbatim. */
@@ -216,11 +212,14 @@ export function makePgLogisticsStore(options: PgLogisticsOptions): LogisticsAdap
           );
         }
         const existing = await findTaskRow(db, String(task.id));
+        if (existing !== undefined) await assertSameIncident(db, existing, task.incidentId);
         const stored =
           existing === undefined
             ? await createTask(db, task)
             : await stepTask(db, existing, task.status);
-        return inCallerTerms(db, stored, task.incidentId);
+        // The stored row carries the incident's row uuid; by here it is the row the caller's id names
+        // (written so on create, asserted so on advance), and the caller keeps talking in its own id.
+        return { ...stored, incidentId: task.incidentId };
       }),
 
     register: (entity: Resource) =>

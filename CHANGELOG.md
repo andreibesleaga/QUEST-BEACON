@@ -238,7 +238,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   resolves the incident's row through the resolver the situation-report write already uses
   (`natural-keys.ts`), writes the row id, and answers in the caller's own id. An incident with no stored
   row is refused with `NOT_FOUND` and nothing is written (`src/adapters/logistics/pg-logistics.ts`, three
-  tests that assert on what is written).
+  tests that assert on what is written). Both logistics stores now also refuse, with `409`, to advance an
+  existing task while naming a different incident: the verified-source gate is per incident, so a known
+  task id could be moved under another verified incident (one test in the shared contract suite, run
+  against both stores).
 
 - **The header's data age counts from the newest live read (2026-12-07).** The status strip took the age
   from the envelope's oldest source row. On a deployment with a database that is the oldest row the
