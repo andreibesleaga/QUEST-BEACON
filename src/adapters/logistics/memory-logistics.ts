@@ -89,7 +89,15 @@ function advanceTask(
     );
   }
   const existing = store.get(String(task.id));
-  return existing === undefined ? createTask(task, store) : stepTask(existing, task.status, store);
+  if (existing === undefined) return createTask(task, store);
+  // A task is advanced only under the incident it was created for: the verified-source gate above is per
+  // incident, so without this a known task id could be moved while naming a different verified incident.
+  if (String(existing.incidentId) !== String(task.incidentId)) {
+    return err(
+      new DomainError('CONFLICT', `resource task ${String(task.id)} belongs to another incident`),
+    );
+  }
+  return stepTask(existing, task.status, store);
 }
 
 /** Build the in-memory logistics adapter from a seed. Deterministic; state lives only in this process. */

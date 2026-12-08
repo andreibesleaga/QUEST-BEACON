@@ -16,6 +16,13 @@
 // same call for `public_report`). The observable contract is unchanged — an unknown id CREATES and must
 // start at PROPOSED, a known id ADVANCES exactly one legal hop — because a caller advances the task it was
 // handed, which is what the HTTP client already does (`feature-router.ts` POST /resource-tasks).
+//
+// THE INCIDENT A TASK NAMES (2026-12-08). `resource_task.incident_id` is a uuid foreign key to `incident.id`,
+// while every caller names an incident by its domain id (`us-ca-wildfire-demo`, `discovered:ro:…`). This
+// store translates in both directions (`natural-keys.ts`, the same resolver the SitRep write uses): the row
+// id is what is written, the caller's own id is what is answered. An incident with no stored row is refused
+// with NOT_FOUND — a parent row is never invented to make an insert succeed. An existing task is advanced
+// only under the incident it is stored against (CONFLICT otherwise), in both stores.
 import { eq } from 'drizzle-orm';
 import { InvalidTransition, Unauthorized } from '@/domain/errors.js';
 import { DomainError } from '@/domain/errors.js';
@@ -38,7 +45,7 @@ import {
   resourceTask,
   shelter,
 } from '@/adapters/persistence/schema.js';
-import { resolveRegionRowId } from '@/adapters/persistence/natural-keys.js';
+import { resolveIncidentRowId, resolveRegionRowId } from '@/adapters/persistence/natural-keys.js';
 import type { LogisticsAdapter, LogisticsOptions } from './memory-logistics.js';
 import { DEFAULT_CAPACITY_MATCH_DIRECTION, rankShelters } from './shelter-ranking.js';
 
@@ -107,12 +114,40 @@ async function findTaskRow(db: Db, id: string): Promise<TaskRow | undefined> {
   return row;
 }
 
+/** The uuid `resource_task.incident_id` must carry for the incident a task names, or a typed refusal. */
+async function incidentRowIdOf(db: Db, incidentId: IncidentId): Promise<string> {
+  const rowId = await resolveIncidentRowId(db, String(incidentId));
+  if (rowId === null) {
+    throw new DomainError(
+      'NOT_FOUND',
+      `incident ${String(incidentId)} has no stored row; a resource task needs one`,
+    );
+  }
+  return rowId;
+}
+
+/**
+ * A task is advanced only under the incident it is stored against. The verified-source gate is per
+ * incident, so without this a caller who knows a task id could move it while naming a different verified
+ * incident. Checked BEFORE the update: a refused request changes nothing.
+ */
+async function assertSameIncident(db: Db, existing: TaskRow, asked: IncidentId): Promise<void> {
+  const rowId = await resolveIncidentRowId(db, String(asked));
+  if (rowId === null || rowId !== existing.incidentId) {
+    throw new DomainError('CONFLICT', `resource task ${existing.id} belongs to another incident`);
+  }
+}
+
 /** A brand-new task must enter the lifecycle at PROPOSED (its start state, EV9) — the memory guard, verbatim. */
 async function createTask(db: Db, task: ResourceTask): Promise<ResourceTask> {
   if (task.status !== 'PROPOSED') {
     throw new InvalidTransition(`a new resource task must start at PROPOSED, got ${task.status}`);
   }
-  const rows = await db.insert(resourceTask).values(resourceTaskMapper.toRow(task)).returning();
+  const incidentRowId = await incidentRowIdOf(db, task.incidentId);
+  const rows = await db
+    .insert(resourceTask)
+    .values({ ...resourceTaskMapper.toRow(task), incidentId: incidentRowId })
+    .returning();
   return resourceTaskMapper.fromRow(firstRow(rows, 'resource_task.create'));
 }
 
@@ -177,7 +212,14 @@ export function makePgLogisticsStore(options: PgLogisticsOptions): LogisticsAdap
           );
         }
         const existing = await findTaskRow(db, String(task.id));
-        return existing === undefined ? createTask(db, task) : stepTask(db, existing, task.status);
+        if (existing !== undefined) await assertSameIncident(db, existing, task.incidentId);
+        const stored =
+          existing === undefined
+            ? await createTask(db, task)
+            : await stepTask(db, existing, task.status);
+        // The stored row carries the incident's row uuid; by here it is the row the caller's id names
+        // (written so on create, asserted so on advance), and the caller keeps talking in its own id.
+        return { ...stored, incidentId: task.incidentId };
       }),
 
     register: (entity: Resource) =>
