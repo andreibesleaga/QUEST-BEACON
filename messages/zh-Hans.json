@@ -368,6 +368,7 @@
     "sites": "地点（自行上报）",
     "worstSeverity": "最高严重程度",
     "needs": "需求",
+    "otherIncidents": "其他事件（未计入此处）",
     "asOf": "截至 {when}",
     "provenance": "数据来源"
   },
@@ -413,6 +414,7 @@
     "decisionFailed": "处理失败——报告未更新。请重试。",
     "emptyTitle": "队列已清空",
     "emptyDescription": "没有待分流的未核验报告。",
+    "roleRequired": "请以核验员或应急管理员身份登录后查看队列。",
     "noClaim": "未记录陈述内容（该报告早于文本留存机制）",
     "confidence": "置信度",
     "componentsLabel": "置信度构成",

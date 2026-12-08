@@ -382,3 +382,27 @@ describe('COP page — approval is offered for an OUTSTANDING draft only (2026-1
     expect(countOf('/alerts/alert-approved-1/approve')).toBe(0);
   });
 });
+
+describe('COP page — the "no live incident" notice sits with the Situation report (2026-12-08)', () => {
+  // Owner request: in the toolbar the notice took a full-width block between the menu line and the map
+  // and pushed the search control onto a second line. It qualifies the report, so it sits above it.
+  it('renders the notice inside the SitRep tab, and the toolbar keeps one line of controls', async () => {
+    vi.spyOn(globalThis, 'fetch').mockImplementation((input: RequestInfo | URL) => {
+      const url = String(input);
+      calls.push(url);
+      return Promise.resolve(
+        url.includes('/incidents')
+          ? envelope({ regionId: DEFAULT_REGION_ID, incidents: [] })
+          : routeFetch(url),
+      );
+    });
+    renderCop();
+
+    const notice = await screen.findByTestId('no-live-incidents');
+    expect(notice).toHaveTextContent(/No live incident in this region/);
+    expect(notice.closest('[role="tabpanel"]')).not.toBeNull();
+    // The search control and the notice no longer share a parent: the notice left the toolbar.
+    const search = screen.getByTestId('command-palette-trigger');
+    expect(search.parentElement?.contains(notice) ?? false).toBe(false);
+  });
+});

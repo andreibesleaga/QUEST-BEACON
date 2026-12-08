@@ -368,6 +368,7 @@
     "sites": "Sitios (autodeclarados)",
     "worstSeverity": "Severidad máxima",
     "needs": "Necesidades",
+    "otherIncidents": "Otros incidentes (no contados aquí)",
     "asOf": "A fecha de {when}",
     "provenance": "Procedencia"
   },
@@ -413,6 +414,7 @@
     "decisionFailed": "La decisión falló: el informe no se actualizó. Inténtalo de nuevo.",
     "emptyTitle": "Cola vacía",
     "emptyDescription": "No hay informes sin verificar pendientes de triaje.",
+    "roleRequired": "Inicie sesión como Verificador o Gestor de emergencias para ver la cola.",
     "noClaim": "Sin declaración registrada (el informe es anterior a la retención de texto)",
     "confidence": "Confianza",
     "componentsLabel": "Componentes de la confianza",

@@ -156,6 +156,32 @@ describe('VerifierQueue (over real GET /reports output)', () => {
     expect(screen.queryByRole('button', { name: /Approve$/ })).not.toBeInTheDocument();
   });
 
+  // GET /reports is VERIFIER+. Below that the page holds an empty list because the server refused the
+  // read, so "Queue clear" would state something the page was never told (seen live, 2026-12-08).
+  it.each(['PUBLIC', 'RESPONDER'])(
+    'tells a %s reader to sign in instead of claiming the queue is clear',
+    (role) => {
+      useUiStore.mockImplementation((sel: (s: { actorRole: string }) => unknown) =>
+        sel({ actorRole: role }),
+      );
+      render(<VerifierQueue reports={[]} regionId="us-ca" />);
+      expect(screen.getByTestId('queue-role-required')).toHaveTextContent(
+        /Sign in as a Verifier or Emergency Manager to see the queue/,
+      );
+      expect(screen.queryByText(/Queue clear/i)).not.toBeInTheDocument();
+      expect(screen.queryByText(/No unverified reports awaiting triage/i)).not.toBeInTheDocument();
+    },
+  );
+
+  it.each(['VERIFIER', 'EM'])('says "Queue clear" to a %s only, who really was told so', (role) => {
+    useUiStore.mockImplementation((sel: (s: { actorRole: string }) => unknown) =>
+      sel({ actorRole: role }),
+    );
+    render(<VerifierQueue reports={[]} regionId="us-ca" />);
+    expect(screen.getByText(/Queue clear/i)).toBeInTheDocument();
+    expect(screen.queryByTestId('queue-role-required')).not.toBeInTheDocument();
+  });
+
   it('renders the advisory vision-finding chip on the decided row when the response meta carries one (W4c)', async () => {
     const user = userEvent.setup();
     useVerifyReport.mockReturnValue({

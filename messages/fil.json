@@ -368,6 +368,7 @@
     "sites": "Mga lugar (self-reported)",
     "worstSeverity": "Pinakamataas na tindi",
     "needs": "Mga pangangailangan",
+    "otherIncidents": "Iba pang insidente (hindi binibilang dito)",
     "asOf": "Noong {when}",
     "provenance": "Pinagmulan"
   },
@@ -413,6 +414,7 @@
     "decisionFailed": "Nabigo ang desisyon — hindi na-update ang ulat. Subukang muli.",
     "emptyTitle": "Walang laman ang pila",
     "emptyDescription": "Walang hindi pa napapatunayang ulat na naghihintay ng pagsusuri.",
+    "roleRequired": "Mag-sign in bilang Verifier o Emergency Manager para makita ang pila.",
     "noClaim": "Walang naitalang pahayag (mas maaga ang ulat kaysa sa pag-iimbak ng teksto)",
     "confidence": "Antas ng tiwala",
     "componentsLabel": "Mga sangkap ng antas ng tiwala",

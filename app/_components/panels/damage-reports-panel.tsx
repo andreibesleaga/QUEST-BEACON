@@ -101,6 +101,32 @@ function BucketCard({
   );
 }
 
+/**
+ * The incidents that ALSO have entries on the operator's table, as verbatim `id n` tokens. The cards above
+ * count ONE incident; this line says the other boards exist, so a reader never takes one incident's count
+ * for the whole table (Art. XIII/XVI). Absent from the response ⇒ nothing is rendered.
+ */
+function OtherIncidents({ rows }: { rows: DamageReportsData['otherIncidents'] }): ReactNode {
+  const t = useT('damageReportsPanel');
+  if (rows === undefined || rows.length === 0) return null;
+  return (
+    <p
+      className="flex flex-wrap items-center gap-1 text-[11px] text-fg-muted"
+      data-testid="damage-other-incidents"
+    >
+      {t('otherIncidents')}
+      {rows.map((row) => (
+        <span
+          key={row.incidentId}
+          className="rounded bg-surface-2 px-1.5 py-0.5 font-mono tabular-nums"
+        >
+          {row.incidentId} {row.entries}
+        </span>
+      ))}
+    </p>
+  );
+}
+
 /** True when every bucket is empty — the designed empty state, never a board of zeros with no explanation. */
 function isEmpty(assessment: Assessment): boolean {
   return Object.values(assessment.byTriageStatus).every((bucket) => bucket.entries === 0);
@@ -159,6 +185,7 @@ export function DamageReportsPanel({ enabled, className }: DamageReportsPanelPro
             {assessment.caveat}
             <OriginalLanguageChip />
           </p>
+          <OtherIncidents rows={env.data.otherIncidents} />
           {env.freshness !== undefined ? (
             <p className="text-xs text-fg-muted" data-testid="damage-freshness">
               {t('asOf', { when: env.freshness })}

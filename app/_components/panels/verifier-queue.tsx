@@ -569,6 +569,27 @@ function decisionBody(
   };
 }
 
+/**
+ * What an empty list means depends on who is looking. GET /reports is VERIFIER+ (Art. XIII): for anyone
+ * below that the server REFUSED the read, and the page holds an empty list because it was told nothing —
+ * not because nothing is waiting. Until 2026-12-08 both cases printed "Queue clear", which states a fact
+ * about the queue that a signed-out reader's page never received (Art. XVI: label the gap, never fill it
+ * with a reassuring default). The same account that just sent an SOS, or a tab opened without the
+ * sign-in, read "clear" while reports were waiting.
+ */
+function QueueEmpty({ canRead }: { readonly canRead: boolean }): ReactNode {
+  const t = useT('verifierQueue');
+  const tToolbar = useT('toolbar');
+  if (!canRead) {
+    return (
+      <div data-testid="queue-role-required">
+        <EmptyState title={tToolbar('signIn')} description={t('roleRequired')} icon={ShieldAlert} />
+      </div>
+    );
+  }
+  return <EmptyState title={t('emptyTitle')} description={t('emptyDescription')} icon={FileText} />;
+}
+
 export function VerifierQueue({
   reports,
   regionId,
@@ -630,7 +651,7 @@ export function VerifierQueue({
         </p>
       ) : null}
       {visibleReports.length === 0 ? (
-        <EmptyState title={t('emptyTitle')} description={t('emptyDescription')} icon={FileText} />
+        <QueueEmpty canRead={canAct} />
       ) : (
         <ul className="flex flex-col gap-3">
           {visibleReports.map((r) => (

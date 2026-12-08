@@ -104,6 +104,22 @@ describe('DamageReportsPanel (over real GET /damage-reports output)', () => {
     expect(refetch).toHaveBeenCalledTimes(1);
   });
 
+  it('names the other incidents on the table with their entry counts, verbatim (2026-12-08)', () => {
+    const otherIncidents = [{ incidentId: 'ro-flood-demo', entries: 5 }];
+    useDamageReports.mockReturnValue(
+      state({ data: { ...env, data: { ...env.data, otherIncidents } } }),
+    );
+    render(<DamageReportsPanel enabled />);
+    const line = screen.getByTestId('damage-other-incidents');
+    expect(line).toHaveTextContent('Other incidents (not counted here)');
+    expect(line).toHaveTextContent('ro-flood-demo 5');
+  });
+
+  it('renders no such line when the response names no other incident', () => {
+    render(<DamageReportsPanel enabled />);
+    expect(screen.queryByTestId('damage-other-incidents')).not.toBeInTheDocument();
+  });
+
   it('renders a designed empty state when every bucket is empty', () => {
     const zeroed = Object.fromEntries(
       Object.entries(env.data.assessment.byTriageStatus).map(([status, bucket]) => [

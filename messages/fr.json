@@ -368,6 +368,7 @@
     "sites": "Sites (auto-déclarés)",
     "worstSeverity": "Gravité maximale",
     "needs": "Besoins",
+    "otherIncidents": "Autres incidents (non comptés ici)",
     "asOf": "Au {when}",
     "provenance": "Provenance"
   },
@@ -413,6 +414,7 @@
     "decisionFailed": "Échec de la décision — le signalement n’a pas été mis à jour. Réessayez.",
     "emptyTitle": "File vide",
     "emptyDescription": "Aucun signalement non vérifié en attente de tri.",
+    "roleRequired": "Connectez-vous en tant que Vérificateur ou Gestionnaire d'urgence pour voir la file.",
     "noClaim": "Aucune déclaration enregistrée (le signalement est antérieur à la conservation du texte)",
     "confidence": "Confiance",
     "componentsLabel": "Composantes de la confiance",

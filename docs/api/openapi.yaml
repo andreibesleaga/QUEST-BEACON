@@ -1448,8 +1448,11 @@ paths:
         (the module's own caveat is served verbatim and rendered verbatim, Art. XIII). Aggregates the
         operator-maintained entries or the recorded fixture — NOT the live report store; wiring the report
         pipeline into `DamageAssessmentEntry`s is recorded future work. Gated by `FEATURE_D4_DAMAGE_REPORTS`
-        (default ON). `data.assessment.incidentId` names the single incident assessed; rows belonging to
-        another incident are refused with `409` rather than dropped from the counts.
+        (default ON). `data.assessment.incidentId` names the single incident assessed. When the operator
+        table holds rows of several incidents, the board returned is the one named by `incidentId` (when it
+        has rows), otherwise the one most rows belong to; every row is counted on its own incident's board
+        only, and `data.otherIncidents` lists the other incidents with their entry counts, so no row is
+        dropped from sight. (Until 2026-12-08 such a table was refused with `409`.)
         Two rungs, always labelled (ADR-041): under `FEATURE_STORE=postgres` the rows are read from the
         OPERATOR-MAINTAINED table an emergency manager edits, and `provenance[].mode` is `DB` with
         `fetchedAt` = that row set's LAST EDIT. Otherwise — and whenever the store is unreachable or holds
@@ -1460,9 +1463,19 @@ paths:
       security:
         - sessionAuth: []
         - bearerAuth: []
+      parameters:
+        - name: incidentId
+          in: query
+          required: false
+          description: >-
+            The incident in view. Selects which incident's board is returned when the operator table holds
+            several; ignored on the recorded-fixture rung and when the incident has no rows.
+          schema: { type: string }
       responses:
         '200':
-          description: The assessment buckets in the standard envelope (`data.assessment`).
+          description: >-
+            The assessment buckets in the standard envelope (`data.assessment`), and `data.otherIncidents`
+            (`[{ incidentId, entries }]`) when the table holds rows of other incidents.
           content:
             application/json:
               schema: { $ref: '#/components/schemas/ResponseEnvelope' }

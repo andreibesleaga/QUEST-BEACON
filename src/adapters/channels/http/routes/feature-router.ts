@@ -878,6 +878,7 @@ function panelDeps(deps: HttpDeps): PanelDeps {
 
 async function dockPanelRoute(
   entry: DockPanelRoute,
+  req: HttpRequest,
   role: AppUserRole,
   deps: HttpDeps,
 ): Promise<HttpResponse> {
@@ -888,17 +889,26 @@ async function dockPanelRoute(
       headers: JSON_HEADERS,
     };
   }
-  return toResponse(await entry.handle({ role }, panelDeps(deps)));
+  // `?incidentId=` — the incident the reader has in view. Only GET /damage-reports reads it (which board
+  // to return when the operator table holds several incidents); the other four panels ignore it.
+  const incidentId = optStr(req.query?.['incidentId']);
+  return toResponse(
+    await entry.handle(
+      { role, ...(incidentId !== undefined ? { incidentId } : {}) },
+      panelDeps(deps),
+    ),
+  );
 }
 
 /** The five single-segment dock-panel GETs, matched AFTER matchGetSingle. Null when no panel route matches. */
 function matchGetDockPanel(
   seg: string,
+  req: HttpRequest,
   role: AppUserRole,
   deps: HttpDeps,
 ): Promise<HttpResponse> | null {
   const entry = DOCK_PANEL_ROUTES[seg];
-  return entry === undefined ? null : dockPanelRoute(entry, role, deps);
+  return entry === undefined ? null : dockPanelRoute(entry, req, role, deps);
 }
 
 // ── Route tables ──────────────────────────────────────────────────────────────────────────────
@@ -963,7 +973,9 @@ function matchGet(
   deps: HttpDeps,
 ): Promise<HttpResponse> | null {
   if (segs.length === 1)
-    return matchGetSingle(segs[0]!, req, role, deps) ?? matchGetDockPanel(segs[0]!, role, deps);
+    return (
+      matchGetSingle(segs[0]!, req, role, deps) ?? matchGetDockPanel(segs[0]!, req, role, deps)
+    );
   if (segs.length === 2) return matchGetPair(segs, req, role, deps);
   if (segs.length === 3) return matchGetTriple(segs, req, role, deps);
   return null;

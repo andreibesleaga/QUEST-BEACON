@@ -9,6 +9,7 @@
 // the real Postgres adapter does with a real database (that a plain SELECT returns these rows at all) is
 // the integration lane's job; `src/adapters/persistence/panel-data.test.ts` states the same boundary.
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { createHttpDeps, handleHttp } from '../http-dispatcher.js';
 import type { HttpDeps, HttpRequest } from '../http-types.js';
 import { ok, err } from '@/domain/shared/result.js';
@@ -320,14 +321,91 @@ describe('GET /damage-reports on the DB rung — the table is not single-inciden
     expect(assessment.byTriageStatus.VERIFIED.entries).toBe(1);
   });
 
-  it('refuses a board that spans two incidents rather than silently dropping the minority rows', async () => {
-    const other: PanelDamageEntryRow = { ...DAMAGE, id: 'rep-002', incidentId: 'inc-other' };
+  // Until 2026-12-08 a table holding two incidents was REFUSED whole (409). That is the normal state of a
+  // database-backed deployment — the shipped reference data itself seeds two incidents — so the panel
+  // showed "Damage reports unavailable" on the live site and on the laptop copy, always.
+  const other: PanelDamageEntryRow = { ...DAMAGE, id: 'rep-002', incidentId: 'inc-other' };
+
+  it('returns the board of the incident most rows belong to, and NAMES the other incident with its count', async () => {
     const res = await handleDamageReportsGet(
       { role: 'RESPONDER' },
       deps(stubPort({ damage: [DAMAGE, DAMAGE, other] })),
     );
-    expect(res.status).toBe(409); // CONFLICT — a damage report must never vanish from the count
-    expect((res.body as Envelope).errors?.[0]?.message).toContain('rep-002');
+    expect(res.status).toBe(200);
+    const data = dataOf<DamageReportsGetData>(res);
+    expect(data.assessment.incidentId).toBe('inc-db');
+    expect(data.assessment.byTriageStatus.VERIFIED.entries).toBe(2); // its own rows only — never 3
+    // The minority row is not dropped from sight: it is counted on its own board, and that board is named.
+    expect(data.otherIncidents).toEqual([{ incidentId: 'inc-other', entries: 1 }]);
+  });
+
+  it('returns the board of the incident the reader has in view when it has rows', async () => {
+    const data = dataOf<DamageReportsGetData>(
+      await handleDamageReportsGet(
+        { role: 'RESPONDER', incidentId: 'inc-other' },
+        deps(stubPort({ damage: [DAMAGE, DAMAGE, other] })),
+      ),
+    );
+    expect(data.assessment.incidentId).toBe('inc-other');
+    expect(data.assessment.byTriageStatus.VERIFIED.entries).toBe(1);
+    expect(data.otherIncidents).toEqual([{ incidentId: 'inc-db', entries: 2 }]);
+  });
+
+  it('falls back to the incident with most rows when the incident in view has none (a live-discovered one)', async () => {
+    const data = dataOf<DamageReportsGetData>(
+      await handleDamageReportsGet(
+        { role: 'RESPONDER', incidentId: 'discovered:us-ca:fire-1' },
+        deps(stubPort({ damage: [DAMAGE, DAMAGE, other] })),
+      ),
+    );
+    expect(data.assessment.incidentId).toBe('inc-db');
+  });
+
+  it('carries no otherIncidents key at all for a single-incident table (the shape is unchanged there)', async () => {
+    const data = dataOf<DamageReportsGetData>(
+      await handleDamageReportsGet({ role: 'RESPONDER' }, deps(stubPort({ damage: [DAMAGE] }))),
+    );
+    expect('otherIncidents' in data).toBe(false);
+  });
+
+  // The guard that would have caught the defect: the rows this project SHIPS for the operator table.
+  it('serves the shipped reference rows (config/reference-data.json: more than one incident) with a 200', async () => {
+    const shipped = (
+      JSON.parse(readFileSync('config/reference-data.json', 'utf8')) as {
+        damage_assessment_entries: readonly {
+          domain_id: string;
+          incident_domain_id: string;
+          report_status: string;
+          category: string;
+          severity?: string;
+          need_kind?: string;
+          site_count?: number;
+        }[];
+      }
+    ).damage_assessment_entries;
+    const incidents = new Set(shipped.map((r) => r.incident_domain_id));
+    expect(incidents.size).toBeGreaterThan(1); // the premise: the shipped table is not single-incident
+    const rows: PanelDamageEntryRow[] = shipped.map((r) => ({
+      id: r.domain_id,
+      incidentId: r.incident_domain_id,
+      reportStatus: r.report_status,
+      category: r.category,
+      ...(r.severity !== undefined ? { severity: r.severity } : {}),
+      ...(r.need_kind !== undefined ? { needKind: r.need_kind } : {}),
+      ...(r.site_count !== undefined ? { siteCount: r.site_count } : {}),
+    }));
+    for (const incidentId of incidents) {
+      const res = await handleDamageReportsGet(
+        { role: 'RESPONDER', incidentId },
+        deps(stubPort({ damage: rows })),
+      );
+      expect(res.status, incidentId).toBe(200);
+      const data = dataOf<DamageReportsGetData>(res);
+      expect(data.assessment.incidentId, incidentId).toBe(incidentId);
+      expect(data.otherIncidents?.map((o) => o.incidentId)).toEqual(
+        [...incidents].filter((id) => id !== incidentId).sort(),
+      );
+    }
   });
 });
 
@@ -368,6 +446,19 @@ describe('dock panels through handleHttp — the operator store reaches the hand
       expect(env.provenance[0]?.mode, path).toBe('DB');
       expect(env.freshness, path).toBe(LAST_EDIT);
     }
+  });
+
+  it('carries ?incidentId= from the URL to the damage board (the incident in view picks the board)', async () => {
+    const other: PanelDamageEntryRow = { ...DAMAGE, id: 'rep-002', incidentId: 'inc-other' };
+    const d = routerDeps(stubPort({ ...POPULATED, damage: [DAMAGE, DAMAGE, other] }));
+    const res = await handleHttp(
+      { ...req('/api/v1/damage-reports'), query: { incidentId: 'inc-other' } },
+      d,
+    );
+    expect(res.status).toBe(200);
+    expect((res.body as Envelope<DamageReportsGetData>).data.assessment.incidentId).toBe(
+      'inc-other',
+    );
   });
 
   it('an unreachable store still answers 200 through the router, degraded and labelled', async () => {

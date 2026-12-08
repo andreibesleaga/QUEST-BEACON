@@ -368,6 +368,7 @@
     "sites": "Lokasi (dilaporkan sendiri)",
     "worstSeverity": "Tingkat keparahan tertinggi",
     "needs": "Kebutuhan",
+    "otherIncidents": "Insiden lain (tidak dihitung di sini)",
     "asOf": "Per {when}",
     "provenance": "Asal data"
   },
@@ -413,6 +414,7 @@
     "decisionFailed": "Keputusan gagal — laporan tidak diperbarui. Coba lagi.",
     "emptyTitle": "Antrean kosong",
     "emptyDescription": "Tidak ada laporan belum terverifikasi yang menunggu triase.",
+    "roleRequired": "Masuk sebagai Verifikator atau Manajer Darurat untuk melihat antrean.",
     "noClaim": "Tidak ada pernyataan tercatat (laporan dibuat sebelum teks disimpan)",
     "confidence": "Keyakinan",
     "componentsLabel": "Komponen keyakinan",
