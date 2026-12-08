@@ -230,6 +230,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   module's own refusal of a foreign row is unchanged (`src/adapters/channels/http/routes/panels.ts`, seven
   tests, one of them over `config/reference-data.json` as shipped).
 
+- **Tasking a resource works on a database-backed deployment (2026-12-08).** `resource_task.incident_id` is
+  a uuid foreign key to the incident's row, and the page names an incident by its domain id
+  (`us-ca-wildfire-demo`). The PostgreSQL logistics store wrote the domain id into the uuid column, so
+  every click on "Task" in the Resources tab was refused with a driver error; the in-memory store was not
+  affected, and the unit tests' stand-in database accepts any text, so no test saw it. The store now
+  resolves the incident's row through the resolver the situation-report write already uses
+  (`natural-keys.ts`), writes the row id, and answers in the caller's own id. An incident with no stored
+  row is refused with `NOT_FOUND` and nothing is written (`src/adapters/logistics/pg-logistics.ts`, three
+  tests that assert on what is written).
+
 - **The header's data age counts from the newest live read (2026-12-07).** The status strip took the age
   from the envelope's oldest source row. On a deployment with a database that is the oldest row the
   provenance table has ever stored; four rows written by the database seed with a 2024 time stamp set the

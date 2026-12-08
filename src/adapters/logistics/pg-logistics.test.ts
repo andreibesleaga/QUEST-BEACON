@@ -12,7 +12,7 @@ import { describe, expect, it } from 'vitest';
 import { isErr, isOk } from '@/domain/shared/result.js';
 import { makeResource } from '@/domain/resource.js';
 import { asId } from '@/domain/value-objects/ids.js';
-import type { ResourceId } from '@/domain/value-objects/ids.js';
+import type { IncidentId, ResourceId, ResourceTaskId } from '@/domain/value-objects/ids.js';
 import type { Db } from '@/adapters/persistence/client.js';
 import {
   incident,
@@ -157,6 +157,17 @@ function seededRows(fixture: LogisticsContractFixture): Map<unknown, Row[]> {
       })),
     ],
     [resourceTask, []],
+    // One stored row per incident the fixture verifies: a task is written against the incident's ROW, so an
+    // incident with no row cannot be tasked (the rows carry both the DB column name `eq` matches and the
+    // camelCase field the store reads, as the region rows further down do).
+    [
+      incident,
+      fixture.verifiedIncidents.map((id, n) => ({
+        id: `00000000-0000-4000-8000-00000000f${String(n).padStart(3, '0')}`,
+        domain_id: String(id),
+        domainId: String(id),
+      })),
+    ],
   ]);
 }
 
@@ -170,6 +181,66 @@ const pgStore = (fixture: LogisticsContractFixture) =>
   });
 
 describeLogisticsContract('makePgLogisticsStore', pgStore);
+
+// ── 2026-12-08: a task names its incident by the DOMAIN id; the column holds the row's uuid ──────────────
+//
+// `resource_task.incident_id` is a uuid foreign key to `incident.id`, while the page, the API and the domain
+// name an incident by its natural key (`us-ca-wildfire-demo`, `discovered:ro:…`). The store handed the
+// natural key to the uuid column, so on a real PostgreSQL every "Task" click was refused with a driver
+// error (22P02). The fake above accepts any text in any column, which is why no test saw it: these tests
+// therefore assert on WHAT IS WRITTEN, not only on the answer.
+describe('makePgLogisticsStore — a task is stored against the incident’s row', () => {
+  const INCIDENT_ROW = '00000000-0000-4000-8000-0000000000a1';
+  const DOMAIN_ID = asId<IncidentId>('us-ca-wildfire-demo');
+  const rowsWithIncident = (): Map<unknown, Row[]> => {
+    const m = seededRows(CONTRACT_FIXTURE);
+    m.set(incident, [
+      { id: INCIDENT_ROW, domain_id: String(DOMAIN_ID), domainId: String(DOMAIN_ID) },
+    ]);
+    return m;
+  };
+  const propose = (incidentId: IncidentId) => ({
+    id: asId<ResourceTaskId>('task-1754-1'),
+    resourceId: asId<ResourceId>('res-1'),
+    incidentId,
+    status: 'PROPOSED' as const,
+  });
+
+  it('writes the incident ROW id (a uuid), never the domain id, and answers with the domain id', async () => {
+    const fake = makeFakeDb(rowsWithIncident());
+    const store = makePgLogisticsStore({ db: fake.db, verifiedIncidents: [DOMAIN_ID] });
+    const created = await store.task(propose(DOMAIN_ID));
+    if (!isOk(created)) throw new Error(`expected ok, got ${created.error.message}`);
+    const written = fake.inserts.find((i) => i.table === resourceTask)?.values;
+    expect(written?.['incidentId']).toBe(INCIDENT_ROW);
+    // The caller keeps talking in its own id: the next request it sends names the same incident.
+    expect(String(created.value.incidentId)).toBe(String(DOMAIN_ID));
+  });
+
+  it('advancing that task keeps answering with the domain id', async () => {
+    const fake = makeFakeDb(rowsWithIncident());
+    const store = makePgLogisticsStore({ db: fake.db, verifiedIncidents: [DOMAIN_ID] });
+    const created = await store.task(propose(DOMAIN_ID));
+    if (!isOk(created)) throw new Error('expected ok');
+    const advanced = await store.task({
+      ...propose(DOMAIN_ID),
+      id: created.value.id,
+      status: 'TASKED',
+    });
+    if (!isOk(advanced)) throw new Error(`expected ok, got ${advanced.error.message}`);
+    expect(advanced.value.status).toBe('TASKED');
+    expect(String(advanced.value.incidentId)).toBe(String(DOMAIN_ID));
+  });
+
+  it('refuses, with NOT_FOUND and no write, a verified incident that has no stored row', async () => {
+    const fake = makeFakeDb(seededRows(CONTRACT_FIXTURE)); // holds no row for this incident
+    const store = makePgLogisticsStore({ db: fake.db, verifiedIncidents: [DOMAIN_ID] });
+    const refused = await store.task(propose(DOMAIN_ID));
+    expect(isErr(refused)).toBe(true);
+    if (isErr(refused)) expect(refused.error.code).toBe('NOT_FOUND');
+    expect(fake.inserts.filter((i) => i.table === resourceTask)).toHaveLength(0);
+  });
+});
 
 describe('makePgLogisticsStore — durable-store specifics', () => {
   it('lets the DB mint the surrogate uuid PK and returns the STORED entity', async () => {
