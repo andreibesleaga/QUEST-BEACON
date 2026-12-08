@@ -23,6 +23,10 @@
 > source adapters and which ran live on the reference deployment that day, the five judging criteria against
 > the evidence, and where the scope ends. What is open, what works behind a switch or a key, and what is done:
 > [docs/audit/UNIMPLEMENTED_REGISTER.md](docs/audit/UNIMPLEMENTED_REGISTER.md).
+>
+> **8 December 2026.** Four faults found by a click-through of the running page were fixed (the verifier queue
+> after a report with no incident, the Verify tab when signed out, the damage and needs panel, the place of
+> the "no live incident" notice); see `CHANGELOG.md`, Unreleased.
 
 ## Why it exceeds the brief
 
@@ -60,7 +64,7 @@ and reproducible on any machine with one command.
 | **45 source adapters** registered, 41 consumed | fire, flood, weather, alerts, infrastructure, outages, cell, air quality, population, news, vetted social, cameras |
 | **15 COP map layers** | 14 data layers, each with its own LIVE/CACHED/MOCK freshness badge, plus a satellite precipitation overlay labelled as an estimate (ADR-048) |
 | **5 regions · 14 locales** (RTL: ar, ur) | three continents, added by configuration — no code change |
-| **5,498 tests** passing, 0 boundary violations (929 modules) | plus Playwright across 5 zones × 4 devices, axe WCAG 2.2 AA, a real offline reload |
+| **5,512 tests** passing, 0 boundary violations (929 modules) | plus Playwright across 5 zones × 4 devices, axe WCAG 2.2 AA, a real offline reload |
 | **36 API paths**, zero documented-but-unserved | CAP v1.2 (JSON and XML) + EDXL-RM + EDXL-SitRep round-trips |
 | **≈ $0 to run** | free/open data, open-source stack, one machine or free-tier cloud |
 

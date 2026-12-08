@@ -367,6 +367,7 @@
     "sites": "Sites (self-reported)",
     "worstSeverity": "Worst severity",
     "needs": "Needs",
+    "otherIncidents": "Other incidents (not counted here)",
     "asOf": "As of {when}",
     "provenance": "Provenance"
   },
@@ -412,6 +413,7 @@
     "decisionFailed": "Decision failed — the report was not updated. Try again.",
     "emptyTitle": "Queue clear",
     "emptyDescription": "No unverified reports awaiting triage.",
+    "roleRequired": "Sign in as a Verifier or Emergency Manager to see the queue.",
     "noClaim": "No claim recorded (report predates text retention)",
     "confidence": "Confidence",
     "componentsLabel": "Confidence components",

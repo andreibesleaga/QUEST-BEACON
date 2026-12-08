@@ -177,6 +177,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **The "no live incident" notice sits above the situation report (2026-12-08).** It was a full-width block
+  in the toolbar, between the menu line and the map, and pushed the search control onto a second line. It
+  is now a compact note at the top of the SitRep tab; wording and conditions are unchanged
+  (`app/page.tsx`, one test).
 - **Dependencies (2026-11-21).** Minor and patch updates across the tree; `zod` 3 → 4 (clears the one
   high advisory in a runtime dependency, GHSA-mrhx-c7xc-m3w5). Held, each with its measured reason in
   `.github/dependabot.yml`: `@deck.gl/*` at 9.3 (9.4 takes the client bundle past its 950 KB ceiling),
@@ -202,6 +206,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   annotations, NASA Worldview bbox clamp).
 
 ### Fixed
+
+- **A report sent with no incident selected reaches the verifier queue without a reload (2026-12-08).** The
+  server announces a new report only to the region of the incident it is tied to, and the page's polling
+  read runs only after the push channel has dropped. A report tied to no incident was therefore stored and
+  answered `201`, and the queue on screen stayed as it was until the page was reloaded; on a deployment
+  with no live incident that is every report. The page that sends a report now reads the queue and the map
+  again as soon as the server has stored it, and an open queue reads again every 30 seconds for the two
+  roles that may read it (`app/_lib/hooks.ts`, two tests against the real dispatcher). No data source is
+  called by either read.
+- **The Verify tab no longer says "Queue clear" to a reader the server refused (2026-12-08).** `GET
+  /reports` is for verifier and emergency manager. For any other role the page held an empty list because
+  the read was refused, and printed "Queue clear — No unverified reports awaiting triage". It now says
+  "Sign in as a Verifier or Emergency Manager to see the queue", in all 14 locales
+  (`app/_components/panels/verifier-queue.tsx`, four tests).
+- **The damage and needs panel shows a board when the table holds more than one incident (2026-12-08).**
+  With the operator store on, `GET /damage-reports` handed the whole table to the assessment of the
+  incident with most rows, which refused it with `409` because the other incident's rows were foreign. The
+  shipped reference data seeds two incidents, so every database-backed deployment showed "Damage reports
+  unavailable". The handler now returns the board of the incident in view (`?incidentId=`, otherwise the
+  one with most rows), counts each row on its own incident's board only, and names the other incidents
+  with their entry counts in `otherIncidents`; the panel prints them under the cards. The assessment
+  module's own refusal of a foreign row is unchanged (`src/adapters/channels/http/routes/panels.ts`, seven
+  tests, one of them over `config/reference-data.json` as shipped).
 
 - **The header's data age counts from the newest live read (2026-12-07).** The status strip took the age
   from the envelope's oldest source row. On a deployment with a database that is the oldest row the

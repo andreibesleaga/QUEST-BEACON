@@ -368,6 +368,7 @@
     "sites": "Locais (autodeclarados)",
     "worstSeverity": "Severidade máxima",
     "needs": "Necessidades",
+    "otherIncidents": "Outros incidentes (não contados aqui)",
     "asOf": "Em {when}",
     "provenance": "Proveniência"
   },
@@ -413,6 +414,7 @@
     "decisionFailed": "A decisão falhou — o relato não foi atualizado. Tente novamente.",
     "emptyTitle": "Fila vazia",
     "emptyDescription": "Nenhum relato não verificado aguardando triagem.",
+    "roleRequired": "Entre como Verificador ou Gestor de emergência para ver a fila.",
     "noClaim": "Nenhuma afirmação registrada (o relato é anterior à retenção de texto)",
     "confidence": "Confiança",
     "componentsLabel": "Componentes da confiança",

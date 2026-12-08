@@ -21,10 +21,19 @@ does (§3). Where the scope ends, and what would
 extend it, is in §7.
 
 Gates on this tree (CI on the same tree as `main`, 2026-12-07): type check 0 errors · lint 0 · format
-clean · **0 boundary violations in 929 modules** · **5,498 tests passed, 6 skipped** (411 test files passed and 1 skipped, of 412),
+clean · **0 boundary violations in 929 modules** · **5,512 tests passed, 6 skipped** (411 test files passed and 1 skipped, of 412),
 every coverage floor met · production build OK · integration against a real PostgreSQL, 23 of 23 tables ·
 **220 browser tests passed, 32 skipped, 0 failed** · 0 known vulnerabilities in production dependencies ·
 0 open code-scanning findings · 0 open secret-scanning findings.
+
+**Update of 2026-12-08.** A click-through of the running page in a browser, as each of the four roles, found
+four faults in the page that the server-side checks had not shown. All four were fixed that day, with 14 new
+tests (`CHANGELOG.md`, Unreleased, "Fixed" and "Changed"): a report sent with no incident selected was stored
+but did not appear in the queue on screen until a reload; the Verify tab said "Queue clear" to a reader the
+server had refused; the damage and needs panel refused a table that holds two incidents, which the shipped
+reference data does; and the "no live incident" notice took a full-width block of the toolbar. The test
+count in this document is the one of 8 December (5,512; it was 5,498 on 7 December). Nothing else in the
+audit changed.
 
 ## 2. What was checked, and how
 
@@ -106,7 +115,7 @@ entry is the tag `v1.0.0-submission`. Every change is dated in [`../../CHANGELOG
 | API paths | 36 | `docs/api/openapi.yaml` |
 | Database tables | 23 | `schemas/schema.sql` |
 | Decision records | 50 files (001–048, 008a, and two that share 036) | `docs/architecture/decisions/` |
-| Tests · test files | 5,498 passed, 6 skipped · 411 passed, 1 skipped, of 412 | CI, `npm test` |
+| Tests · test files | 5,512 passed, 6 skipped (2026-12-08) · 411 passed, 1 skipped, of 412 | CI, `npm test` |
 | Browser tests | 220 passed, 32 skipped | CI, Playwright, 4 device sizes × 5 regions |
 | Modules under the boundary rules | 929, 0 violations | `./node_modules/.bin/depcruise src app` |
 
@@ -229,7 +238,7 @@ keys and no network (`README.md`, "Run it").
 npm ci
 npm run typecheck && npm run lint            # 0 and 0
 ./node_modules/.bin/depcruise src app         # 0 violations, 929 modules
-npm test                                      # 5,498 passed, 6 skipped
+npm test                                      # 5,512 passed, 6 skipped
 ./node_modules/.bin/playwright test           # 220 passed, 32 skipped
 npm audit --omit=dev                          # 0 vulnerabilities
 npm run check:live -- --base <address>        # the repository's deployment check of §8, against any running copy

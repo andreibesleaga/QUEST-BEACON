@@ -77,6 +77,8 @@ export const queryKeys = {
     ['reports', regionId ?? null, role] as const,
   /** The INVALIDATION prefix covering every role's copy of one region's verifier queue. */
   reportsScope: (regionId?: string) => ['reports', regionId ?? null] as const,
+  /** Every region's and every role's copy of the verifier queue (a report sent against no incident). */
+  reportsAll: () => ['reports'] as const,
   alerts: (regionId: string | undefined, role: string) =>
     ['alerts', regionId ?? null, role] as const,
   /** The INVALIDATION prefix covering every role's copy of one region's DRAFT alert queue. */
@@ -104,13 +106,16 @@ export const queryKeys = {
   supplies: (role: string) => ['supplies', role] as const,
   volunteerTeams: (role: string) => ['volunteer-teams', role] as const,
   shelterStatus: (role: string) => ['shelter-status', role] as const,
-  damageReports: (role: string) => ['damage-reports', role] as const,
+  damageReports: (role: string, incidentId?: string) =>
+    ['damage-reports', role, incidentId ?? null] as const,
   emsOverlay: (role: string) => ['ems-overlay', role] as const,
   // ── Invalidation PREFIXES (F-320). TanStack matches query keys by prefix, so these name the scopes an
   // SSE delta targets when the delta's `entity` is a wildcard or when the changed entity's parent id is not
   // carried on the wire.
   /** Every role's copy of one region's map projection. */
   mapScope: (regionId: string) => ['map', regionId] as const,
+  /** Every region's and every role's copy of the map projection (a report sent against no incident). */
+  mapAll: () => ['map'] as const,
   /** Every incident's SitRep (used when a delta does not name one). */
   sitrepScope: () => ['sitrep'] as const,
   /** Every incident's, and every role's, resource list. */
@@ -280,13 +285,30 @@ export function usePrePositioning(
 }
 
 /**
+ * How often an OPEN verifier queue reads again on its own. The push channel announces a new report only to
+ * the region of the incident it is tied to (THREAT T13.1: nothing is ever broadcast to a shared topic), so
+ * a report sent against no incident reaches no other page — and the region stream's polling rung runs only
+ * after the channel has dropped. Without this, a verifier in a second tab saw such a report only after a
+ * reload (seen on the live site, 2026-12-08, where no region had an incident and so EVERY report was of
+ * that kind). One small GET of BEACON's own API per half minute per open queue; it calls no data source.
+ */
+export const QUEUE_REFRESH_MS = 30_000;
+
+/** The roles GET /reports answers (VERIFIER+). Below that the read is a 403, and a 403 is not polled. */
+const QUEUE_READER_ROLES: ReadonlySet<string> = new Set(['VERIFIER', 'EM']);
+
+/**
  * GET /reports — the verifier queue (VERIFIER+; each row's precise geometry is RESPONDER+-gated, Art. XIV).
  * Keyed by region so the optimistic verify cache aligns, and by ROLE because the server projects a different
  * row — or a 403 — per role (F-366; the `resources` note above is the same defect, found first).
  */
 export function useReports(regionId?: string): UseQueryResult<Envelope<ReportsData>, ApiError> {
   const role = useActorRole();
-  return useQuery({ queryKey: queryKeys.reports(regionId, role), queryFn: () => api.getReports() });
+  return useQuery({
+    queryKey: queryKeys.reports(regionId, role),
+    queryFn: () => api.getReports(),
+    refetchInterval: QUEUE_READER_ROLES.has(role) ? QUEUE_REFRESH_MS : false,
+  });
 }
 
 /**
@@ -343,9 +365,12 @@ export function useDamageReports(
   enabled?: boolean,
 ): UseQueryResult<Envelope<DamageReportsData>, ApiError> {
   const role = useActorRole();
+  // The incident in view decides WHICH board the server returns when its table holds several, so it is
+  // part of the key: without it, selecting another incident would keep showing the first one's figures.
+  const incidentId = useUiStore((s) => s.selectedIncidentId);
   return useQuery({
-    queryKey: queryKeys.damageReports(role),
-    queryFn: () => api.getDamageReports(),
+    queryKey: queryKeys.damageReports(role, incidentId),
+    queryFn: () => api.getDamageReports(incidentId),
     enabled: enabled !== false,
   });
 }
@@ -391,7 +416,21 @@ export function useSubmitReport(): UseMutationResult<
   ApiError,
   SubmitReportBody
 > {
-  return useMutation({ mutationFn: (body: SubmitReportBody) => api.submitReport(body) });
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: SubmitReportBody) => api.submitReport(body),
+    // The sender's own page reads the queue again as soon as the server has stored the report. The push
+    // channel cannot be relied on for this: the server announces a new report only to the region of the
+    // incident it is tied to, so a report sent with NO incident selected is announced to nobody, and the
+    // polling read runs only after the channel has dropped. With a healthy channel the verifier queue
+    // (and the UNVERIFIED count in the header) stayed as it was until a reload — seen on the live site,
+    // 2026-12-08. Prefixes, not one region's key: the report may belong to no region at all, and every
+    // role's cached copy is stale.
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: queryKeys.reportsAll() });
+      void qc.invalidateQueries({ queryKey: queryKeys.mapAll() });
+    },
+  });
 }
 
 export function useDraftAlert(): UseMutationResult<

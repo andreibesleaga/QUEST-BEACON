@@ -101,6 +101,12 @@ export interface PanelDeps {
 
 export interface PanelGetRequest {
   readonly role: AppUserRole;
+  /**
+   * The incident the reader has in view (`?incidentId=`). Read by GET /damage-reports only, and only on the
+   * operator-store rung: it picks WHICH incident's board is returned when the table holds several. Absent,
+   * or naming an incident with no rows, falls back to the incident most rows belong to.
+   */
+  readonly incidentId?: string;
 }
 
 function fail(error: DomainError): PanelHttpResult {
@@ -358,10 +364,22 @@ export async function handleShelterStatusGet(
 
 // ── GET /damage-reports — damage/needs assessment (FR-D4-4; RESPONDER+) ──────────────────────────────
 
+/** One other incident on the operator's damage table: its id and its number of entries (a count, Art. XII). */
+export interface OtherIncidentEntries {
+  readonly incidentId: string;
+  readonly entries: number;
+}
+
 /** The `data` payload GET /damage-reports returns: one bucket per triage state, NEVER a grand total —
  *  the module's structural verified/unverified split travels to the wire intact (Art. XIII). */
 export interface DamageReportsGetData {
   readonly assessment: DamageAssessment;
+  /**
+   * Incidents that ALSO have entries in the operator table, with how many — present only when there are
+   * any. The assessment above counts ONE incident; this names the rest so no damage report disappears
+   * from sight: it is counted on its own incident's board, and the reader is told that board exists.
+   */
+  readonly otherIncidents?: readonly OtherIncidentEntries[];
 }
 
 interface DamageFixtureRow {
@@ -413,20 +431,75 @@ const DAMAGE_ENTRIES: readonly AggregateDamageEntry[] = DAMAGE_FIXTURE.entries
   .map(damageEntryOf);
 
 /**
- * Which incident an operator-maintained board is FOR. `damage_assessment_entry` is not a single-incident
- * table (an EM curates rows across activations), while the frozen response carries exactly one assessment,
- * so one incident has to be named: the one the most rows belong to, ties broken by id so the choice is
- * deterministic. Rows belonging to any OTHER incident are still passed to `assessDamage`, which refuses the
- * whole request with CONFLICT naming them — the panel must not quietly drop a damage report.
+ * The operator table split by incident. `damage_assessment_entry` is not a single-incident table (an EM
+ * curates rows across activations — and the shipped reference data itself seeds two incidents), while the
+ * frozen response carries exactly one assessment, so one incident has to be named.
+ *
+ * Until 2026-12-08 the whole table was handed to `assessDamage` for the incident with the most rows, which
+ * then refused the request with CONFLICT because the other incident's rows were "foreign". The intent was
+ * right — a damage report must never vanish from a count — but the effect was that a table holding two
+ * incidents, which is the normal state of every database-backed deployment, showed NO board at all
+ * ("Damage reports unavailable", seen on the live site and on the laptop copy). Each row now goes to the
+ * board of the incident it belongs to, and the response names the other boards with their entry counts
+ * (`otherIncidents`), so nothing is dropped and nothing is refused. `assessDamage` keeps its own
+ * fail-closed check unchanged: it still refuses a foreign row, it is just no longer handed one.
  */
-function dominantIncident(entries: readonly AggregateDamageEntry[], fallback: string): string {
-  const counts = new Map<string, number>();
-  for (const e of entries)
-    counts.set(String(e.incidentId), (counts.get(String(e.incidentId)) ?? 0) + 1);
+function byIncident(
+  entries: readonly AggregateDamageEntry[],
+): ReadonlyMap<string, readonly AggregateDamageEntry[]> {
+  const groups = new Map<string, AggregateDamageEntry[]>();
+  for (const e of entries) {
+    const id = String(e.incidentId);
+    const group = groups.get(id);
+    if (group === undefined) groups.set(id, [e]);
+    else group.push(e);
+  }
+  return groups;
+}
+
+/**
+ * Which incident the board is FOR: the one the reader has in view when it has rows, otherwise the one the
+ * most rows belong to — ties broken by id so the choice is deterministic.
+ */
+function boardIncident(
+  groups: ReadonlyMap<string, readonly AggregateDamageEntry[]>,
+  requested: string | undefined,
+  fallback: string,
+): string {
+  if (requested !== undefined && groups.has(requested)) return requested;
   return (
-    [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).at(0)?.[0] ??
-    fallback
+    [...groups.entries()]
+      .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))
+      .at(0)?.[0] ?? fallback
   );
+}
+
+/** One incident's rows out of a rung, plus the other incidents the table holds (empty off the DB rung). */
+interface DamageBoard {
+  readonly incidentId: string;
+  readonly entries: readonly AggregateDamageEntry[];
+  readonly otherIncidents: readonly OtherIncidentEntries[];
+}
+
+/**
+ * Pick the board a rung serves. The seeded rung is one incident by construction and keeps the fixture's
+ * own declared incident — so a fixture row naming another incident still fails loudly in `assessDamage`.
+ * Only the operator rung is split per incident.
+ */
+function damageBoard(
+  rung: PanelRung<AggregateDamageEntry>,
+  requested: string | undefined,
+): DamageBoard {
+  if (rung.mode !== 'DB') {
+    return { incidentId: DAMAGE_FIXTURE.incidentId, entries: rung.rows, otherIncidents: [] };
+  }
+  const groups = byIncident(rung.rows);
+  const incidentId = boardIncident(groups, requested, DAMAGE_FIXTURE.incidentId);
+  const otherIncidents = [...groups.entries()]
+    .filter(([id]) => id !== incidentId)
+    .map(([id, rows]) => ({ incidentId: id, entries: rows.length }))
+    .sort((a, b) => a.incidentId.localeCompare(b.incidentId));
+  return { incidentId, entries: groups.get(incidentId) ?? [], otherIncidents };
 }
 
 /** GET /damage-reports — the per-triage-state damage/needs buckets. RESPONDER+ (counts of triage work). */
@@ -438,18 +511,15 @@ export async function handleDamageReportsGet(
     return fail(new Unauthorized('GET /damage-reports requires RESPONDER+'));
   const rung = await resolveRung(deps, (p) => p.damageEntries(), DAMAGE_ENTRIES, damageEntryOf);
   if (!rung.ok) return fail(rung.error);
-  // The seeded rung keeps the fixture's own declared incident; the operator rung has to derive one.
-  const incidentId =
-    rung.value.mode === 'DB'
-      ? dominantIncident(rung.value.rows, DAMAGE_FIXTURE.incidentId)
-      : DAMAGE_FIXTURE.incidentId;
+  const board = damageBoard(rung.value, req.incidentId);
   const assessment = assessDamage({
-    incidentId: asId<IncidentId>(incidentId),
-    entries: rung.value.rows,
+    incidentId: asId<IncidentId>(board.incidentId),
+    entries: board.entries,
   });
   if (!assessment.ok) return fail(assessment.error);
+  const { otherIncidents } = board;
   return served<DamageReportsGetData>(
-    { assessment: assessment.value },
+    { assessment: assessment.value, ...(otherIncidents.length > 0 ? { otherIncidents } : {}) },
     'damage-assessment',
     rung.value,
   );

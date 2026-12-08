@@ -126,10 +126,13 @@ Three rules that are easy to miss:
 1. **A panel is all-or-nothing.** If one row breaks an invariant the whole panel answers `422` naming the
    invariant. That is deliberate: rendering the other rows and silently dropping one would make a supply lot
    or a shelter disappear from the board without a word.
-2. **`damage_assessment_entry` must hold ONE incident at a time.** The response carries exactly one
-   assessment, so the panel serves the incident the most rows belong to (ties broken by id) and passes every
-   row to `assessDamage` — which refuses the whole request with `409` naming the rows that belong elsewhere.
-   Rows for a finished activation should be removed, not left alongside the current one.
+2. **`damage_assessment_entry` may hold several incidents; the panel shows one board at a time.** The
+   response carries exactly one assessment: the board of the incident in view (`?incidentId=`, sent by the
+   page) when it has rows, otherwise the one the most rows belong to (ties broken by id). Each row is
+   counted on its own incident's board only, and the other incidents are listed with their entry counts
+   (`data.otherIncidents`, printed under the cards). Until 2026-12-08 a table with two incidents was refused
+   with `409`, which the shipped reference rows always triggered. Rows for a finished activation can still
+   be removed; nothing requires it.
 3. **An empty table is not an empty panel.** A table with no rows degrades to the seeded fixture, labelled
    `meta.status: degraded` with a `SOURCE_DEGRADED` warning. So "I deleted every row and still see demo
    data" is the designed behaviour, not a cache — an empty shelter board and a board with no shelters look

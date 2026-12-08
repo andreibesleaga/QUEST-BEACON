@@ -270,8 +270,17 @@ export function getShelterStatus(fetchImpl?: FetchImpl): Promise<Envelope<Shelte
 }
 
 /** GET /damage-reports — per-triage-state damage/needs buckets (FR-D4-4; RESPONDER+, FEATURE_D4_DAMAGE_REPORTS-gated). */
-export function getDamageReports(fetchImpl?: FetchImpl): Promise<Envelope<DamageReportsData>> {
-  return fetchEnvelope<DamageReportsData>('/damage-reports', undefined, fetchImpl);
+export function getDamageReports(
+  incidentId?: string,
+  fetchImpl?: FetchImpl,
+): Promise<Envelope<DamageReportsData>> {
+  // `incidentId` = the incident in view: the server returns THAT incident's board when its table holds
+  // several, and names the others (`otherIncidents`). Absent ⇒ the incident most rows belong to.
+  return fetchEnvelope<DamageReportsData>(
+    `/damage-reports${query({ incidentId })}`,
+    undefined,
+    fetchImpl,
+  );
 }
 
 /** GET /ems-overlay — Copernicus EMS link-only damage products (FR-D4-5; RESPONDER+, FEATURE_D4_EMS_OVERLAY-gated). */

@@ -5,7 +5,6 @@
 'use client';
 
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { EmptyState } from './_components/ui/empty-state';
 import { useUiStore, type DrawnRoute } from './_lib/store.js';
 import { RegionTimeZone, useT } from './_lib/i18n.js';
 import { SHIPPED_REGIONS, regionTimeZone, shippedRegion } from '@/config/regions.js';
@@ -237,11 +236,16 @@ function NoLiveIncidents({
   // nothing; the seeded incidents are not a demo standing in for live data, they are the data.
   if (demo && !live) return null;
   return (
-    <div data-testid="no-live-incidents" data-demo={demo ? 'true' : 'false'}>
-      <EmptyState
-        title={tApp('noLiveIncidentsTitle')}
-        description={tApp(demo ? 'noLiveIncidentsDemoDescription' : 'noLiveIncidentsDescription')}
-      />
+    <div
+      role="note"
+      data-testid="no-live-incidents"
+      data-demo={demo ? 'true' : 'false'}
+      className="mb-3 rounded-lg border border-line bg-surface-2 p-3"
+    >
+      <p className="text-sm font-semibold text-fg">{tApp('noLiveIncidentsTitle')}</p>
+      <p className="mt-1 text-xs text-fg-muted">
+        {tApp(demo ? 'noLiveIncidentsDemoDescription' : 'noLiveIncidentsDescription')}
+      </p>
     </div>
   );
 }
@@ -430,13 +434,6 @@ export default function CopPage(): ReactNode {
           harder to read than a wrapped one. Every figure is a length of a list the server already sent
           (Art. XII); the wall clock and the data's age are shown as separate facts on purpose. */}
       <StatusStrip regionId={activeRegionId} actorRole={actorRole} />
-      {/* ADR-043 — under the live-only picture a region with no live hazard has no incident. Say so, in
-          the reader's words, rather than leaving panels waiting on a selection that will never come. */}
-      <NoLiveIncidents
-        loaded={incidents.isSuccess}
-        live={DEPLOY_POSTURE_LIVE}
-        incidentIds={incidentList.map((i) => String(i.id))}
-      />
       <CommandPalette
         regions={regions.map((r) => ({ id: r.id, label: r.label }))}
         incidents={incidentRefs}
@@ -464,6 +461,16 @@ export default function CopPage(): ReactNode {
         ) : null}
       </TabsList>
       <TabsContent value="sitrep">
+        {/* ADR-043 — under the live-only picture a region with no live hazard has no incident. Say so, in
+            the reader's words, rather than leaving panels waiting on a selection that will never come.
+            Owner request 2026-12-08: the notice sits HERE, above the report it qualifies, as a compact
+            note. In the toolbar it took a full-width block between the menu line and the map and pushed
+            the search control onto a second line. */}
+        <NoLiveIncidents
+          loaded={incidents.isSuccess}
+          live={DEPLOY_POSTURE_LIVE}
+          incidentIds={incidentList.map((i) => String(i.id))}
+        />
         <SitRepPanel />
         {/* S3·U2 — each panel self-gates on its NEXT_PUBLIC_FEATURE_D4_* mirror (null when off), so the
             unconditional mount moves nothing in the pinned gate profile. */}

@@ -70,7 +70,14 @@ describe('the dock-panel query keys are ROLE-scoped (the F-201/F-366 rule)', () 
     expect(queryKeys.supplies('RESPONDER')).toEqual(['supplies', 'RESPONDER']);
     expect(queryKeys.volunteerTeams('RESPONDER')).toEqual(['volunteer-teams', 'RESPONDER']);
     expect(queryKeys.shelterStatus('EM')).toEqual(['shelter-status', 'EM']);
-    expect(queryKeys.damageReports('RESPONDER')).toEqual(['damage-reports', 'RESPONDER']);
+    // The damage board is also keyed by the incident in view (2026-12-08): the server returns that
+    // incident's board when its table holds several, so another selection must be another cache slot.
+    expect(queryKeys.damageReports('RESPONDER')).toEqual(['damage-reports', 'RESPONDER', null]);
+    expect(queryKeys.damageReports('RESPONDER', 'inc-1')).toEqual([
+      'damage-reports',
+      'RESPONDER',
+      'inc-1',
+    ]);
     expect(queryKeys.emsOverlay('PUBLIC')).toEqual(['ems-overlay', 'PUBLIC']);
   });
 });

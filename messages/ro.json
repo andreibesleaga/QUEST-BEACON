@@ -368,6 +368,7 @@
     "sites": "Locații (auto-raportate)",
     "worstSeverity": "Severitate maximă",
     "needs": "Nevoi",
+    "otherIncidents": "Alte incidente (necontorizate aici)",
     "asOf": "La {when}",
     "provenance": "Proveniență"
   },
@@ -413,6 +414,7 @@
     "decisionFailed": "Decizia a eșuat — raportul nu a fost actualizat. Încearcă din nou.",
     "emptyTitle": "Coadă goală",
     "emptyDescription": "Niciun raport neverificat în așteptarea trierii.",
+    "roleRequired": "Autentificați-vă ca Verificator sau Manager de urgență pentru a vedea coada.",
     "noClaim": "Nicio afirmație înregistrată (raportul este anterior păstrării textului)",
     "confidence": "Încredere",
     "componentsLabel": "Componentele scorului de încredere",

@@ -22,6 +22,7 @@ import type { ReactNode } from 'react';
 import { makeQueryClient } from './query-client.js';
 import { useUiStore } from './store.js';
 import {
+  QUEUE_REFRESH_MS,
   queryKeys,
   useAlerts,
   useApproveAlert,
@@ -183,6 +184,86 @@ describe('useSubmitReport', () => {
       await waitFor(() => expect(queue.result.current.isSuccess).toBe(true));
       const row = queue.result.current.data?.data.reports.find((r) => r.id === created.data.id);
       expect(row?.geomPrecise).toEqual({ type: 'Point', coordinates: [SOS_LON, SOS_LAT] });
+    },
+  );
+
+  it(
+    'makes an open verifier queue read again, so a report sent with NO incident selected appears without ' +
+      'a reload (seen on the live site, 2026-12-08)',
+    async () => {
+      // The server announces a new report only to the REGION of the incident it is tied to. A report filed
+      // against no incident is announced to nobody, and the 15-second polling read runs only after the
+      // push channel has dropped — so with a healthy channel the queue stayed as it was until a reload.
+      const h = harness();
+      asRole('EM');
+      const queue = renderHook(() => useReports(CA_REGION), { wrapper: h.wrapper });
+      await waitFor(() => expect(queue.result.current.isSuccess).toBe(true));
+      const readsBefore = h.countOf('/reports?status=pending');
+
+      const submit = renderHook(() => useSubmitReport(), { wrapper: h.wrapper });
+      const created = await actValue(() =>
+        submit.result.current.mutateAsync({
+          consent: true,
+          text: 'Water rising in the street, two people on a roof, no incident selected.',
+        }),
+      );
+
+      await waitFor(() =>
+        expect(h.countOf('/reports?status=pending')).toBeGreaterThan(readsBefore),
+      );
+      // Read from the query cache: that is what every mounted reader of the queue renders from.
+      await waitFor(() => {
+        const cached = h.qc.getQueryData<Envelope<ReportsData>>(queryKeys.reports(CA_REGION, 'EM'));
+        expect(cached?.data.reports.some((r) => r.id === created.data.id)).toBe(true);
+      });
+    },
+  );
+
+  it(
+    'an open queue reads again on its own, so a report sent from ANOTHER page with no incident appears ' +
+      'without a reload — for the roles that may read it, and never for one that may not',
+    async () => {
+      vi.useFakeTimers({ shouldAdvanceTime: true });
+      try {
+        const h = harness();
+        asRole('VERIFIER');
+        const queue = renderHook(() => useReports(CA_REGION), { wrapper: h.wrapper });
+        await waitFor(() => expect(queue.result.current.isSuccess).toBe(true));
+        const readsBefore = h.countOf('/reports?status=pending');
+
+        // "Another page": a plain request, not the hook — nothing on THIS page knows it happened.
+        const sent = await fetch('/api/v1/reports', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            consent: true,
+            text: 'Sent from another page, no incident selected.',
+          }),
+        });
+        expect(sent.status).toBe(201);
+        const id = ((await sent.json()) as Envelope<{ id: string }>).data.id;
+
+        await vi.advanceTimersByTimeAsync(QUEUE_REFRESH_MS);
+        await waitFor(() =>
+          expect(h.countOf('/reports?status=pending')).toBeGreaterThan(readsBefore),
+        );
+        await waitFor(() => {
+          const cached = h.qc.getQueryData<Envelope<ReportsData>>(
+            queryKeys.reports(CA_REGION, 'VERIFIER'),
+          );
+          expect(cached?.data.reports.some((r) => r.id === id)).toBe(true);
+        });
+
+        // A role the server refuses is not polled: its one 403 is the answer until the role changes.
+        asRole('PUBLIC');
+        await vi.advanceTimersByTimeAsync(5_000); // the refused read and its single retry settle
+        const refusedReads = h.countOf('/reports?status=pending');
+        expect(h.qc.getQueryState(queryKeys.reports(CA_REGION, 'PUBLIC'))?.status).toBe('error');
+        await vi.advanceTimersByTimeAsync(QUEUE_REFRESH_MS * 3);
+        expect(h.countOf('/reports?status=pending')).toBe(refusedReads);
+      } finally {
+        vi.useRealTimers();
+      }
     },
   );
 
