@@ -205,8 +205,8 @@ PATCH /reports {actorId:"…"} VERIFIER → 400  {"code":"VALIDATION_ERROR",
 POST /alerts/:id/approve PUBLIC → 403  {"code":"FORBIDDEN","message":"requires VERIFIER, actor is PUBLIC"}
 ```
 
-**Sustainability** — `GET /.well-known/sustainability` → schema-valid modeled report
-(`measurement-method: third-party-modeled`, energy/carbon, methodology URI).
+**Sustainability** — `GET /.well-known/sustainability-data` → the operator's declaration
+(`SUSTAINABILITY_DECLARATION`; media type `application/sustainability-data+json`), or 404 when none is supplied.
 
 ---
 

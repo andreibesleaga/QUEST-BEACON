@@ -9,3 +9,6 @@ pnpm-lock.yaml
 package-lock.json
 # Recorded upstream responses are byte-exact artefacts, never formatted (two GloFAS HTML pages are not even parseable HTML).
 **/__fixtures__/**
+
+# The draft's own schema, kept byte for byte (docs/SUSTAINABILITY.md, "When the draft changes")
+schemas/sustainability-data.jtd.json

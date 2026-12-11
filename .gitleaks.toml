@@ -1,0 +1,10 @@
+# Secret-scan settings (gitleaks reads this file from the repository root).
+# The default rules stay on. One file is exempt: the signed example declaration is public test data,
+# copied unchanged from the repository of draft-besleaga-sustainability-wellknown. Its `signed` member
+# is a JWS signature over that example, made with a throwaway example key; it is not a credential.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "public example declaration: a JWS signature, not a secret"
+paths = ['''(^|/)fixtures/sustainability/declaration-signed-ed25519\.json$''']

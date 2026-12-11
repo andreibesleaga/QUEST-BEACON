@@ -367,18 +367,17 @@ live-production posture — those live in the database and are untouched.
 
 ## 5a. Sustainability reporting (ADR-020)
 
-> BEACON exposes `GET /.well-known/sustainability` (RFC 8615 out-of-band; RFC
-> `draft-besleaga-green-sustainability-wellknown-05`) returning a modeled, schema-validated energy/carbon
-> disclosure (`schemas/sustainability-v05.schema.json`). It adds **zero** per-request overhead (no hot-path
-> burden, Article XVI). Numbers are deterministic/modeled — never LLM-produced (Article XII) — and labeled
-> estimated; methodology is `docs/SUSTAINABILITY.md`.
+> BEACON exposes `GET /.well-known/sustainability-data` (RFC 8615 out-of-band; Internet-Draft
+> `draft-besleaga-sustainability-wellknown-12`) and serves the **operator's own declaration** there,
+> unchanged, with the media type `application/sustainability-data+json`. The text is checked against the
+> draft's schema (`schemas/sustainability-data.jtd.json`). BEACON computes no figure and holds no default
+> one: with the setting empty the address answers 404. It adds **zero** per-request overhead (no hot-path
+> burden, Article XVI) and no figure is LLM-produced (Article XII). How to make a declaration:
+> `docs/SUSTAINABILITY.md`.
 
 | Var | Values (default first) | Purpose |
 |---|---|---|
-| `SUSTAINABILITY_ENABLED` | `on` \| `off` | Serve `GET /.well-known/sustainability` (ADR-020). On by default; the document is heavily cached |
-| `SUSTAINABILITY_MEASUREMENT_METHOD` | `third-party-modeled` \| `hardware-metered` \| `hardware-estimated` \| `cloud-billing` | Reported `measurement-method`. The demo publishes `third-party-modeled` (no real metering); flip to `hardware-metered` only where a deployment has authoritative datacenter metering |
-| `SUSTAINABILITY_METHODOLOGY_URI` | `docs/SUSTAINABILITY.md` (set an absolute address on a deployment, e.g. the file's URL in your repository — the relative default does not resolve on the origin) | Reported `methodology-uri` — the transparent methodology + SFC C1–C4 checklist (anti-greenwashing) |
-| `SUSTAINABILITY_PROVIDER` | `BEACON (sustain@beacon.local)` | Reported `provider` (entity operating the origin) |
+| `SUSTAINABILITY_DECLARATION` | *(empty)* \| the declaration's JSON text on one line | The declaration to serve: one object, or an array of them, signed or not. Empty: `GET /.well-known/sustainability-data` answers 404. A text that is not a declaration is never served: the address answers 500 and names the fault |
 
 ## 6. Data sources (per-adapter: mode + key + interval)
 
@@ -797,8 +796,8 @@ does not get that latitude.
 `DEPLOY_MODE=local` must still serve the COP, deterministic insights, and cached/mock layers with no
 network. Config validation fails fast at boot if a chosen mode lacks its required key/URL. The compliance
 gateway stays on whenever any AI call can be made (`COMPLIANCE_PROXY_ENABLED=on`) — safety controls
-fail-closed in every rung — and `GET /.well-known/sustainability` (`SUSTAINABILITY_ENABLED=on`) serves a
-modeled, cached document with no hot-path or network dependency (works air-gapped).
+fail-closed in every rung — and `GET /.well-known/sustainability-data` (`SUSTAINABILITY_DECLARATION` set) serves the
+operator's declaration with no hot-path or network dependency (works air-gapped).
 
 ---
 

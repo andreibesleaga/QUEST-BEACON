@@ -62,7 +62,7 @@ FR-16 (CAMARA telecom) are **optional plugins**.
 | **FR-11** | Threshold-triggered early-warning alerts (DRAFT) | EV6 | `ThresholdEval` (ADR-014) → DRAFT `ALERT` | unit `threshold-eval`; `threshold.feature` |
 | **FR-12** | Predictive layer (labeled first-order; method+inputs+uncertainty) | EV8 | `PredictionProjection` (ADR Q8) | unit `prediction-cone`; `prediction.feature` |
 | **FR-13** | Decision support (deterministic numbers + AI narration, human-approved) | U3, EV3 | engine + SitRep + HITL | `no-llm-numbers.contract` (F3); `decision.feature` |
-| **FR-14** | Sustainability report (modeled/estimated, out-of-band) — *optional plugin* | EV12 | sustainability route → `GET /.well-known/sustainability` (ADR-020) | `sustainability.contract` (F18, schema-valid, non-blocking) |
+| **FR-14** | Sustainability declaration (the operator's own, out-of-band) — *optional plugin* | EV12 | sustainability route → `GET /.well-known/sustainability-data` (ADR-020) | `sustainability.contract` (F18, schema-valid, non-blocking) |
 | **FR-15** | AI compliance gateway in front of every LLM/Vision call (CORE) | U7, EV11 | `AICompliancePort` mandatory proxy (ADR-017/018/022) | `compliance-proxy.feature`; `compliance` contract (F16 stamp/fail-closed, F17 budget-HITL, F19 cost-attribution) |
 | **FR-16** | CAMARA/GSMA telecom signal as a flag-to-live adapter — *plugin* | OP6 | `camara-gsma` adapter via registry/manifest (ADR-021); aggregate-only | `manifest.contract` (aggregate-only); `adapter-registry` unit |
 | **(cross)** | Total redundancy / works-in-all-cases | UW1–UW4, OP1–OP4 | every port fallback ladder | F5/F6/F7 redundancy acceptance (§9.4) |
@@ -171,9 +171,9 @@ THREAT_MODEL §7); `–` = public/anonymous.
 | `GET /threshold-rules` | List declarative early-warning rules (configuring rules is EM-only, CLARIF Q6). **🚫 NOT SERVED (v1) — 404**: not in `matchGetSingle` (`routing.ts:86-104`) nor the feature router's (`feature-router.ts:541-547`) | EM | Alerts |
 | `GET /audit-events` | Read the append-only audit log (RBAC §B.Q6). **🚫 NOT SERVED (v1) — 404**: same two tables, same absence (`routing.ts:86-104`, `feature-router.ts:541-547`) | VERIFIER | Alerts |
 | `GET /sources` | SOURCE_RECORD provenance catalog (effective mode + freshness, Art. XI) | – (PUBLIC) | Regions |
-| `GET /health/adapters` | Per-adapter operational health (circuit-breaker state, effective mode, last-success freshness) — backs the stale/unavailable UI badge (FR-2/UW2) and the registry health aggregation (adapter-contract §3, ADR-009). Designed as an operational endpoint returning `AdaptersHealthReport`, **not** the data envelope (like `/stream`, `/.well-known/sustainability`). **🚫 NOT SERVED (v1) — 404.** Only the single-segment `/health` is wired (`routing.ts:88-89`); a 2-segment GET matches nothing (`routing.ts:117-121`). The former claim "always 200 while the service is up" was **FALSE** and is withdrawn (F-401). **Per-source mode + freshness ARE served today by `GET /sources`** (`routing.ts:94-95`) — use that endpoint, and see §13.11 | – (PUBLIC) | System |
+| `GET /health/adapters` | Per-adapter operational health (circuit-breaker state, effective mode, last-success freshness) — backs the stale/unavailable UI badge (FR-2/UW2) and the registry health aggregation (adapter-contract §3, ADR-009). Designed as an operational endpoint returning `AdaptersHealthReport`, **not** the data envelope (like `/stream`, `/.well-known/sustainability-data`). **🚫 NOT SERVED (v1) — 404.** Only the single-segment `/health` is wired (`routing.ts:88-89`); a 2-segment GET matches nothing (`routing.ts:117-121`). The former claim "always 200 while the service is up" was **FALSE** and is withdrawn (F-401). **Per-source mode + freshness ARE served today by `GET /sources`** (`routing.ts:94-95`) — use that endpoint, and see §13.11 | – (PUBLIC) | System |
 | `GET /me` | Authenticated user (role + org) drives RBAC | RESPONDER | Regions |
-| `GET /.well-known/sustainability` | Out-of-band energy/carbon disclosure — RFC-v05 modeled/estimated report (ADR-020, §7.4); heavily cached, no per-request overhead; validated vs `schemas/sustainability-v05.schema.json` (optional out-of-core plugin; basic alignment example; non-blocking) | – (PUBLIC) | Sustainability |
+| `GET /.well-known/sustainability-data` | Out-of-band energy/carbon disclosure — the operator's own declaration, Internet-Draft revision -12 (ADR-020, §7.4); cached, no per-request overhead; checked against `schemas/sustainability-data.jtd.json`; 404 when none is supplied (optional out-of-core plugin; basic alignment example; non-blocking) | – (PUBLIC) | Sustainability |
 
 Region registry + per-source mode/adapter config remain config-seeded (`REGIONS_CONFIG`,
 `SOURCE_*_MODE`), surfaced via `GET /regions` + `GET /sources`; there is no separate `/admin/*`
@@ -876,26 +876,28 @@ SitRep + exposure to EDXL-SitRep 1.0. No precise PII in the payload (THREAT §11
 > deliverable, not an OASIS Standard. BEACON treats both as boundary serializations regardless of track;
 > the distinction is documented here for accuracy.
 
-### 7.4 Sustainability reporting (ADR-020) — `GET /.well-known/sustainability` (optional out-of-core plugin; basic alignment example; non-blocking)
+### 7.4 Sustainability reporting (ADR-020) — `GET /.well-known/sustainability-data` (optional out-of-core plugin; basic alignment example; non-blocking)
 
-A discoverable, machine-readable disclosure of BEACON's own aggregate energy/carbon impact, served
-**out-of-band** per the public RFC draft `draft-besleaga-green-sustainability-wellknown-05` (RFC 8615
-well-known URI, I-JSON). It adds **zero per-request overhead** to the crisis hot path (per-request
-sustainability headers are explicitly rejected — rebound effect + real-time-telemetry privacy risk). The
-document is heavily cached (`Cache-Control`/ETag), rate-limited on parameterized (`?period=&granularity=`)
-requests, capped at ≤366 array objects, and **validated against `schemas/sustainability-v05.schema.json`**
-before serve (**F18**). Values are **modeled/estimated** (`measurement-method: "third-party-modeled"`,
-`methodology-uri` → `docs/SUSTAINABILITY.md`) with GHG-scope + GSF SCI optional fields and honest
-"estimated/modeled (demo)" labeling (Art. XII — numbers are deterministic/modeled, the LLM never touches
-them; honest-limitations). A thin App-Router route delegates to a use-case that emits the schema-valid
-document. Methodology + the SFC engineering-profile C1–C4 checklist live in **`docs/SUSTAINABILITY.md`**.
+A discoverable, machine-readable disclosure of the deployment's aggregate energy/carbon impact, served
+**out-of-band** per the public Internet-Draft `draft-besleaga-sustainability-wellknown-12` (RFC 8615
+well-known URI, I-JSON, media type `application/sustainability-data+json`). It adds **zero per-request
+overhead** to the crisis hot path (per-request sustainability headers are explicitly rejected — rebound
+effect + real-time-telemetry privacy risk). The document is the **operator's own declaration**, supplied
+whole in `SUSTAINABILITY_DECLARATION` (one object or an array of them, signed or not) and served
+unchanged, so a `signed` member still verifies. It is cached (`Cache-Control`, strong ETag, `304` for a
+consumer that holds it) and **checked against `schemas/sustainability-data.jtd.json`**, the draft's own
+schema, before it is served (**F18**); a text that is not a declaration is never served. BEACON computes
+no figure and holds no default one: with no declaration supplied the address answers 404 (Art. XII — the
+LLM never touches these numbers; honest-limitations). Query parameters are ignored, as the draft allows
+for a static declaration. A thin App-Router route delegates to the tested handler. How to make and check
+a declaration, and the SFC engineering-profile C1–C4 checklist, are in **`docs/SUSTAINABILITY.md`**.
 
-> **Provenance note (verified 2026-06-29):** `draft-besleaga-green-sustainability-wellknown-05` is an
+> **Provenance note (verified 2026-06-29; revision updated 2026-12-11):** `draft-besleaga-sustainability-wellknown-12` is an
 > **individual IETF Internet-Draft authored by the project author** (NOT an RFC, NOT an adopted IETF/WG
 > standard) and **SFC profile 1.1 is the author's own profile** (not an adopted industry standard) — both
 > are *author-originated alignment examples*. The recognized standards this surface maps to are **GSF SCI
 > (ISO/IEC 21031:2024)**, **GHG Protocol**, **CSRD/ESRS-E1**, and **RFC 8615**. See ADR-020 for the full
-> provenance. ("RFC draft / RFC v05" shorthand above = "Internet-Draft v05.")
+> provenance.
 
 ---
 
@@ -1577,7 +1579,7 @@ rather than a documented absent one.
 `/sources`, `/regions` (`routing.ts:86-104`); `/regions/:id/incidents`, `/incidents/:id/sitrep`
 (`routing.ts:107-115`); `/resources`, `/reports`, `/alerts`, `/pre-positioning`
 (`feature-router.ts:541-547`); `/regions/:id/map`, `/edxl/rm/:id`, `/incidents/:id/summary`
-(`feature-router.ts:550-555`); plus `/.well-known/sustainability` (`routing.ts:401`) and `/stream`
+(`feature-router.ts:550-555`); plus `/.well-known/sustainability-data` (`routing.ts:401`) and `/stream`
 (delegated outside these tables by `app/api/v1/stream/route.ts`, see `feature-router.ts:12-13`).
 
 ### 13.12 ✅ RESOLVED — the SSE delta channel had no server-side publisher (F-416, fixed 2026-08-01)
@@ -1696,7 +1698,7 @@ a pre-seeded verifier-queue row, so the beat can be filmed directly without firs
 prove which endpoints are and are not served. Re-checked mechanically on 2026-08-02, **every
 `feature-router.ts` range was stale** — `497-503` (claimed `matchGetSingle`) landed on `edxlRmPostRoute`,
 `515-519` (claimed `matchGet`) landed on closing braces, and `routing.ts:311` (claimed the
-`/.well-known/sustainability` match) landed inside `parseLiveViewUrl`. They have been corrected to
+`/.well-known/sustainability-data` match) landed inside `parseLiveViewUrl`. They have been corrected to
 `541-547` / `550-555` / `559-563` / `586` / `595-601` and `routing.ts:394-408` / `:401`, each re-read to
 confirm it contains the named code.
 

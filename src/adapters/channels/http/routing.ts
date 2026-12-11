@@ -30,7 +30,7 @@ export type RouteResult =
       readonly message: string;
     };
 
-const SUSTAINABILITY_PATH = '/.well-known/sustainability';
+const SUSTAINABILITY_PATH = '/.well-known/sustainability-data';
 const DECISIONS = ['TRIAGED', 'VERIFIED', 'REJECTED'] as const;
 const VISION_TASKS = ['burn-area', 'flood-extent', 'damage-severity', 'scene'] as const;
 

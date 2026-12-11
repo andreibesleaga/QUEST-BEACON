@@ -66,7 +66,7 @@ RUN addgroup -S beacon && adduser -S beacon -G beacon
 # Runtime assets only. `next start` needs .next, public/, prod node_modules, package.json. The app
 # ALSO reads a few data dirs at runtime by cwd-relative path (validated fail-fast):
 #   config/  — regions.json, policies.yml, adapters.json (12-factor config)
-#   schemas/ — JSON-Schemas validated at request time (sustainability, CAP v1.2, EDXL-RM/SitRep)
+#   schemas/ — schemas validated at request time (sustainability declaration, CAP v1.2, EDXL-RM/SitRep)
 #   fixtures/— MOCK_FIXTURES_DIR default (offline/air-gapped source data)
 #   src/adapters/sources/*/__fixtures__/ — each source adapter's recorded-mock snapshot, resolved at
 #     RUNTIME via `fileURLToPath(new URL('./__fixtures__', import.meta.url))` (recorded-mock.ts). Traced

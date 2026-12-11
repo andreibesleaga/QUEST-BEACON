@@ -274,7 +274,7 @@ fixtures, fresh server per Playwright run, serial browser workers.
 | How portable to a new region? | `config/regions.json` + adapters with `coverage`; Romania, Spain, Greece, the Philippines shipped that way; `tests/zones` |
 | How is misinformation handled? | Social sources are corroboration-only and flagged, never merged (`Art. XIV`, `bluesky`/`mastodon` adapters, `sitrep-synthesis` grounding order) |
 | What is not done? | `docs/SPEC.md` §13, `docs/audit/UNIMPLEMENTED_REGISTER.md` — read before claiming anything |
-| What does it cost to run? | ≈ $0: free data, open-source stack, one container + Postgres; `GET /.well-known/sustainability` |
+| What does it cost to run? | ≈ $0: free data, open-source stack, one container + Postgres; `GET /.well-known/sustainability-data` |
 
 ## 13. For a coding agent: the shortest paths
 

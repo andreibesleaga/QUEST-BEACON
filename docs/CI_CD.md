@@ -46,7 +46,7 @@ code/bundle/envelope — AGENTS.md secrets policy); concurrency-cancel stale run
 | Gate 1 — Syntax/Lint | zero ESLint/Prettier errors + axe a11y (F13) | `lint` | `npx eslint .`, `npx prettier --check .`, Playwright+axe |
 | Gate 2 — Type Safety | zero `tsc` errors | `typecheck` | `npx tsc --noEmit` |
 | Gate 3 — Coverage | **≥99%** line (domain/app), all tests pass, no skips | `test` | `npm test -- --coverage` (Vitest) |
-| Gate 4 — Integration | ephemeral Postgres up + migrations + API contract (F1/F10/F15) + **compliance proxy/cost (F16/F19)** + **AJV `config/policies.yml` ↔ `schemas/policies.schema.json`** + **F18 `/.well-known/sustainability` ↔ `schemas/sustainability-v05.schema.json`** (non-blocking) | `integration` / `compliance` | `pg`-service / Testcontainers + `drizzle-kit migrate` + AJV + `@redocly/cli lint` |
+| Gate 4 — Integration | ephemeral Postgres up + migrations + API contract (F1/F10/F15) + **compliance proxy/cost (F16/F19)** + **AJV `config/policies.yml` ↔ `schemas/policies.schema.json`** + **F18 `/.well-known/sustainability-data` ↔ `schemas/sustainability-data.jtd.json`** (non-blocking) | `integration` / `compliance` | `pg`-service / Testcontainers + `drizzle-kit migrate` + AJV + `@redocly/cli lint` |
 | Gate 5 — Security scan | no critical/high CVE | `sca` | `npm audit --audit-level=high` + OSV-Scanner |
 | Gate 6 — Complexity | cyclomatic < 10 on modified files; no boundary violation (F9) | `complexity` | ESLint complexity rule + dependency-cruiser |
 | Gate 7 — EARS compliance (**triad-extended**) | every FR has an implemented **golden + error + edge** scenario triad (TEST_PLAN §1.1/§1.2) — **a golden-only or stubbed (`@skip`/pending) `.feature` fails the gate**; F3/F8 contract green + **F16 fail-closed (PII/injection → 403) + F17 budget hard-block + HITL** | `bdd` / `compliance` | Gherkin-per-FR (Vitest-cucumber) + contract suite + **triad-coverage check** |
@@ -118,8 +118,8 @@ jobs:
       - run: npm run test:interop              # F15 CAP/EDXL JSON-Schema validate + EDXL-RM round-trip
       - run: npx ajv validate -s schemas/policies.schema.json -d config/policies.yml --spec=draft2020
         # policy-as-code fail-fast (U5/F10/F33) — the boot-time gate F16/F17 rely on; same check runs at app boot
-      - run: npx ajv validate -s schemas/sustainability-v05.schema.json -d fixtures/sustainability/*.json --spec=draft2020
-        # F18 (plugin, NON-BLOCKING) — GET /.well-known/sustainability must validate (single object or trend array)
+      - run: npx vitest run src/adapters/channels/http/sustainability.test.ts
+        # F18 (plugin, NON-BLOCKING) — GET /.well-known/sustainability-data serves only a schema-valid declaration (one object or an array)
         continue-on-error: true
       - run: npx @redocly/cli lint docs/api/openapi.yaml
 

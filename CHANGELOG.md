@@ -177,6 +177,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Sustainability declaration at `/.well-known/sustainability-data`, revision -12 of the draft (2026-12-11).**
+  The endpoint follows `draft-besleaga-sustainability-wellknown-12`: new address, media type
+  `application/sustainability-data+json`, and the body is the **operator's own declaration**, supplied whole
+  in the new setting `SUSTAINABILITY_DECLARATION` and served unchanged, so a signed declaration still
+  verifies. BEACON checks the text against the draft's JSON Type Definition schema
+  (`schemas/sustainability-data.jtd.json`) and never serves a text that is not a declaration. It answers
+  `304` to a consumer that holds the current text and sends `Access-Control-Allow-Origin: *`.
+  **BEACON no longer publishes figures of its own**: the earlier report carried fixed values written in the
+  code. With no declaration supplied the address answers 404. A new `.gitleaks.toml` keeps the default
+  secret-scan rules and exempts one file, the public signed example in `fixtures/sustainability/`
+  (its `signed` member is a JWS signature over the example, not a credential).
 - **The "no live incident" notice sits above the situation report (2026-12-08).** It was a full-width block
   in the toolbar, between the menu line and the map, and pushed the search control onto a second line. It
   is now a compact note at the top of the SitRep tab; wording and conditions are unchanged
@@ -204,6 +215,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `config/regions.json` ids aligned to the manifest with a drift-guard test; reference CLI
   invocable via `npm run cli`; test hardening (fake timers, injectable clock, fixture provenance
   annotations, NASA Worldview bbox clamp).
+
+### Removed
+
+- **The draft-05 report (2026-12-11).** The address `/.well-known/sustainability`, the schema
+  `schemas/sustainability-v05.schema.json` and the settings `SUSTAINABILITY_ENABLED`,
+  `SUSTAINABILITY_PROVIDER`, `SUSTAINABILITY_MEASUREMENT_METHOD` and `SUSTAINABILITY_METHODOLOGY_URI`. A
+  deployment that sets them can delete them; they are read by nothing. Guide: `docs/SUSTAINABILITY.md`;
+  decision: ADR-020, amendment of 2026-12-11.
 
 ### Fixed
 

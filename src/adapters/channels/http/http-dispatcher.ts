@@ -358,7 +358,7 @@ function dispatchRoute(
         ...operatorLinks(principal, deps.env),
       });
     case 'sustainability':
-      return handleSustainability(deps.clock, deps.env);
+      return handleSustainability(deps.env, reqHeaders['if-none-match']);
     case 'dev-login':
       return handleDevLogin(route, deps);
     case 'login':
