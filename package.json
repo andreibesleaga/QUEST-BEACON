@@ -75,7 +75,7 @@
     "js-yaml": "^4.3.3",
     "lucide-react": "^1.88.0",
     "maplibre-gl": "~6.9.0",
-    "motion": "^12.42.2",
+    "motion": "^15.0.2",
     "next": "^15.1.0",
     "next-intl": "^4.16.4",
     "pino": "^9.5.0",
