@@ -65,6 +65,9 @@ verification is VERIFIER+.
   toolbar shows a role dropdown that sets a spoofable `x-beacon-role` header. The server honours
   it only when `AUTH_DEV_TRUST_HEADER=on`; on cloud it is hard-off and the switcher is replaced
   by a LIVE chip. It is a demo convenience, not authentication.
+- **Project links for the emergency manager**: signed in as EM, the title line above the toolbar shows
+  links to the repository, the README, the judge matrix, this guide and the reference documentation
+  (`app/_components/project-links.tsx`). No other role sees them.
 - Auth configuration reference: `docs/architecture/CONFIGURATION.md` §10.
 
 ---

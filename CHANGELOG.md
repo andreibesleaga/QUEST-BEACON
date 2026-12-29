@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Project links in the title line for the emergency manager (2026-12-29).** Signed in as EM, the line
+  "BEACON — Common Operating Picture" also shows Repository, README, Judge matrix, Operator guide and
+  Reference documentation; the role is the one the server answers with, and every other role sees the page
+  as before. The always-on front page (`homepage-offline/`) has the new Reference documentation link too.
 - **Docs: the audit of 2026-12-07, and one register of open and done (2026-12-07).**
   `docs/audit/FINAL-AUDIT-2026-12-07.md` is the latest audit and states the product as it is on `main`: what
   is built and working, the 45 adapters and the source states of the reference deployment, the five judging
