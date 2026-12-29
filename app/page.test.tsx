@@ -383,6 +383,24 @@ describe('COP page — approval is offered for an OUTSTANDING draft only (2026-1
   });
 });
 
+describe('COP page — project links in the title line (2026-12-29)', () => {
+  it('puts them beside the title, not in the toolbar, for an EM', async () => {
+    useUiStore.setState({ actorRole: 'EM' });
+    vi.spyOn(globalThis, 'fetch').mockImplementation((input: RequestInfo | URL) => {
+      const url = String(input);
+      calls.push(url);
+      return Promise.resolve(
+        url.includes('/me') ? new Response(JSON.stringify({ role: 'EM' })) : routeFetch(url),
+      );
+    });
+    renderCop();
+
+    const links = await screen.findByTestId('project-links');
+    const titleLine = screen.getByRole('heading', { level: 1 }).closest('header');
+    expect(titleLine).toContainElement(links);
+  });
+});
+
 describe('COP page — the "no live incident" notice sits with the Situation report (2026-12-08)', () => {
   // Owner request: in the toolbar the notice took a full-width block between the menu line and the map
   // and pushed the search control onto a second line. It qualifies the report, so it sits above it.

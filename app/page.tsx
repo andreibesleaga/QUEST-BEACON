@@ -50,6 +50,7 @@ import { RegionStream } from './_components/region-stream.js';
 import { LoginControl } from './_components/login-control.js';
 import { StatusStrip } from './_components/status-strip.js';
 import { DbAdminLink } from './_components/db-admin-link.js';
+import { ProjectLinks } from './_components/project-links.js';
 import { PostureControl } from './_components/posture-control.js';
 import {
   Legend,
@@ -563,7 +564,12 @@ export default function CopPage(): ReactNode {
           An unconfigured region resolves to UTC, which is honest rather than plausible. */}
       <RegionTimeZone timeZone={regionTimeZone(activeRegionId)}>
         {/* Carry the definite height through the card so CopLayout's own `h-full` finally resolves. */}
-        <Panel title={tApp('title')} headingLevel="h1" className="lg:h-full">
+        <Panel
+          title={tApp('title')}
+          headingLevel="h1"
+          className="lg:h-full"
+          actions={<ProjectLinks />}
+        >
           <CopLayout
             map={
               <MapView
