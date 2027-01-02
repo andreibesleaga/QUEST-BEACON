@@ -40,7 +40,7 @@ footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var
 <p>A very small service that owns the public address of the BEACON deployment, <strong><a href="https://quest-beacon.up.railway.app" rel="noopener">https://quest-beacon.up.railway.app</a></strong>, so that the address always answers:</p>
 <ul>
 <li><strong>When the full deployment is running</strong>, every request is passed through to it unchanged. Visitors see BEACON itself; this service is invisible.</li>
-<li><strong>When the full deployment is switched off</strong>, the same address shows one page: what BEACON is, where the contest stands, and how to have the deployment brought online. API paths answer a small JSON <code>503</code> instead of HTML.</li>
+<li><strong>When the full deployment is switched off</strong>, the same address shows one page: what BEACON is, its final state, and how to have the deployment brought online. API paths answer a small JSON <code>503</code> instead of HTML.</li>
 </ul>
 <p>Nothing has to be switched by hand. Start or stop the deployment's services; this front notices within a few seconds.</p>
 <h2 id="how-it-decides">How it decides</h2>
@@ -63,14 +63,18 @@ footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var
 <td>Tests against a stub deployment (<code>node --test <a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/homepage-offline/server.test.mjs" title="open on GitHub" rel="noopener">homepage-offline/server.test.mjs</a></code>).</td>
 </tr>
 <tr class="odd">
+<td><code>privacy.html</code></td>
+<td>The privacy notice of this public address, served at <code>/privacy</code> whether the deployment is on or off.</td>
+</tr>
+<tr class="even">
 <td><code>index.html</code> + <code>offline-assets/</code></td>
 <td>The one-screen page, its stylesheet, logo and screenshot. No script.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>Dockerfile</code></td>
 <td><code>node:24-alpine</code>, copy and run. No build step, no <code>npm install</code>.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>railway.json</code></td>
 <td>Build/deploy settings Railway reads from this directory.</td>
 </tr>
@@ -151,7 +155,7 @@ npm run test:front                                                 # tests (also
 </tbody>
 </table></div>
 <p>If this front is itself stopped, the address answers Railway's "Application not found" page, exactly as before this service existed.</p>
-<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+<footer>Built 02 Jan 2027, 13:00 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
 (function(){
 var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
 function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';

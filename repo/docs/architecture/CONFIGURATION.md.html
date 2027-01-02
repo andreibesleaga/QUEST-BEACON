@@ -715,7 +715,7 @@ footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var
 </blockquote>
 <h2 id="5a-sustainability-reporting-adr-020">5a. Sustainability reporting (ADR-020)</h2>
 <blockquote>
-<p>BEACON exposes <code>GET /.well-known/sustainability</code> (RFC 8615 out-of-band; RFC <code>draft-besleaga-green-sustainability-wellknown-05</code>) returning a modeled, schema-validated energy/carbon disclosure (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/schemas/sustainability-v05.schema.json" title="open on GitHub" rel="noopener">schemas/sustainability-v05.schema.json</a></code>). It adds <strong>zero</strong> per-request overhead (no hot-path burden, Article XVI). Numbers are deterministic/modeled — never LLM-produced (Article XII) — and labeled estimated; methodology is <code><a href="../../../repo/docs/SUSTAINABILITY.md.html">docs/SUSTAINABILITY.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/SUSTAINABILITY.md" title="open on GitHub" rel="noopener">↗</a></code>.</p>
+<p>BEACON exposes <code>GET /.well-known/sustainability-data</code> (RFC 8615 out-of-band; Internet-Draft <code>draft-besleaga-sustainability-wellknown-12</code>) and serves the <strong>operator's own declaration</strong> there, unchanged, with the media type <code>application/sustainability-data+json</code>. The text is checked against the draft's schema (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/schemas/sustainability-data.jtd.json" title="open on GitHub" rel="noopener">schemas/sustainability-data.jtd.json</a></code>). BEACON computes no figure and holds no default one: with the setting empty the address answers 404. It adds <strong>zero</strong> per-request overhead (no hot-path burden, Article XVI) and no figure is LLM-produced (Article XII). How to make a declaration: <code><a href="../../../repo/docs/SUSTAINABILITY.md.html">docs/SUSTAINABILITY.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/SUSTAINABILITY.md" title="open on GitHub" rel="noopener">↗</a></code>.</p>
 </blockquote>
 <div class="tw"><table>
 <thead>
@@ -727,24 +727,9 @@ footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>SUSTAINABILITY_ENABLED</code></td>
-<td><code>on</code> | <code>off</code></td>
-<td>Serve <code>GET /.well-known/sustainability</code> (<a href="../../../repo/docs/architecture/decisions/ADR-020-sustainability-reporting.md.html" title="ADR-020: Sustainability Reporting — GET /.well-known/sustainability (Out-of-Band, Modeled/Estimated)">ADR-020</a>). On by default; the document is heavily cached</td>
-</tr>
-<tr class="even">
-<td><code>SUSTAINABILITY_MEASUREMENT_METHOD</code></td>
-<td><code>third-party-modeled</code> | <code>hardware-metered</code> | <code>hardware-estimated</code> | <code>cloud-billing</code></td>
-<td>Reported <code>measurement-method</code>. The demo publishes <code>third-party-modeled</code> (no real metering); flip to <code>hardware-metered</code> only where a deployment has authoritative datacenter metering</td>
-</tr>
-<tr class="odd">
-<td><code>SUSTAINABILITY_METHODOLOGY_URI</code></td>
-<td><code><a href="../../../repo/docs/SUSTAINABILITY.md.html">docs/SUSTAINABILITY.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/SUSTAINABILITY.md" title="open on GitHub" rel="noopener">↗</a></code> (set an absolute address on a deployment, e.g. the file's URL in your repository — the relative default does not resolve on the origin)</td>
-<td>Reported <code>methodology-uri</code> — the transparent methodology + SFC C1–C4 checklist (anti-greenwashing)</td>
-</tr>
-<tr class="even">
-<td><code>SUSTAINABILITY_PROVIDER</code></td>
-<td><code>BEACON (sustain@beacon.local)</code></td>
-<td>Reported <code>provider</code> (entity operating the origin)</td>
+<td><code>SUSTAINABILITY_DECLARATION</code></td>
+<td><em>(empty)</em> | the declaration's JSON text on one line</td>
+<td>The declaration to serve: one object, or an array of them, signed or not. Empty: <code>GET /.well-known/sustainability-data</code> answers 404. A text that is not a declaration is never served: the address answers 500 and names the fault</td>
 </tr>
 </tbody>
 </table></div>
@@ -1561,7 +1546,7 @@ footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var
 </tr>
 </tbody>
 </table></div>
-<p><strong>Acceptance tests (S06) assert these:</strong> an <code>.env</code> setting <code>AI_MODE=off</code> + every <code>SOURCE_*_MODE=mock</code> + <code>DEPLOY_MODE=local</code> must still serve the COP, deterministic insights, and cached/mock layers with no network. Config validation fails fast at boot if a chosen mode lacks its required key/URL. The compliance gateway stays on whenever any AI call can be made (<code>COMPLIANCE_PROXY_ENABLED=on</code>) — safety controls fail-closed in every rung — and <code>GET /.well-known/sustainability</code> (<code>SUSTAINABILITY_ENABLED=on</code>) serves a modeled, cached document with no hot-path or network dependency (works air-gapped).</p>
+<p><strong>Acceptance tests (S06) assert these:</strong> an <code>.env</code> setting <code>AI_MODE=off</code> + every <code>SOURCE_*_MODE=mock</code> + <code>DEPLOY_MODE=local</code> must still serve the COP, deterministic insights, and cached/mock layers with no network. Config validation fails fast at boot if a chosen mode lacks its required key/URL. The compliance gateway stays on whenever any AI call can be made (<code>COMPLIANCE_PROXY_ENABLED=on</code>) — safety controls fail-closed in every rung — and <code>GET /.well-known/sustainability-data</code> (<code>SUSTAINABILITY_DECLARATION</code> set) serves the operator's declaration with no hot-path or network dependency (works air-gapped).</p>
 <hr />
 <h2 id="12-decision-engine-tunables-e5-config-injected-never-hardcoded--safe-defaults-shown">12. Decision-engine tunables (E5; config-injected, never hardcoded — safe defaults shown)</h2>
 <p>Deterministic-engine weights/boundaries are env-injected so behavior is adjustable without code change (numbers stay deterministic — Art. XII). Pinned here so S05 has authoritative defaults.</p>
@@ -1752,7 +1737,7 @@ footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var
 <p>Each zone's <code>enabled_adapters</code> <strong>array order is its source precedence order</strong> (B1.8/<a href="../../../repo/docs/architecture/decisions/ADR-012-config-for-everything.md.html" title="ADR-012: Config-for-Everything — 12-Factor, Env-Driven Models/Providers/Keys/Flags, Fail-Fast Validation">ADR-012</a>), and none of them enables a US-only row: those would return <code>NOT_COVERED</code> anyway, so listing them would inflate the zone's source list rather than widen its coverage.</p>
 <h2 id="14-required-keys-for-the-default-demo-fail-fast-at-boot-all-free-tier">14. Required keys for the default demo (fail-fast at boot; all free-tier)</h2>
 <p>The <strong>out-of-the-box demo needs no keys</strong> — ⚠ sources default to <code>SOURCE_*_MODE=mock</code>/<code>cached</code>. Keys are required only when a source is flipped to <code>live</code> (after the S05 re-verify gate / Phase-D W1 for the new catalog): <code>FIRMS_MAP_KEY</code>, <code>NWS_USER_AGENT</code> (contact string), <code>RELIEFWEB_APPNAME</code> (registered), <code>ORS_API_KEY</code>, <code>CENSUS_API_KEY</code> (free), <code>OPENCELLID_API_KEY</code> (free), <code>WINDY_WEBCAMS_API_KEY</code> (free, CW1 Live Views), <code>DOT511_API_KEY</code> (free per-state, CW1 Live Views). <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.env.example" title="open on GitHub" rel="noopener">.env.example</a></code> lists each with an example value + comment; boot validation fails fast if a <code>live</code> source lacks its key.</p>
-<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+<footer>Built 02 Jan 2027, 13:00 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
 (function(){
 var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
 function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';

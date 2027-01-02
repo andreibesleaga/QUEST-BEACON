@@ -112,7 +112,7 @@ beacon alert:draft ro-flood-demo --headline &quot;Siret river rising&quot; --rol
 </ul>
 <h2 id="security-no-emit-surface-t-454-art-xiii">Security: no emit surface (T-454, Art. XIII)</h2>
 <p>The command surface exposes <strong>only <code>alert:draft</code></strong>. There is <strong>no <code>alert:send</code> / <code>alert:emit</code></strong> verb — sending an alert is a separate, authenticated approval step, and a DRAFT alert cannot reach <code>AlertSinkPort.emit</code> at the type level. This adapter therefore <strong>never wires an <code>AlertSinkPort</code></strong>. Any <code>alert:send</code>-style input is an unknown command → a typed <code>PARSE_ERROR</code>, never an action.</p>
-<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+<footer>Built 02 Jan 2027, 13:00 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
 (function(){
 var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
 function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';

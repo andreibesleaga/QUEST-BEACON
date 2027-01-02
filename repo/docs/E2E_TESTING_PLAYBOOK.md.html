@@ -446,7 +446,7 @@ F3 (no invented number): PASS   — every number (0.86, 25) is present in the ci
 PATCH /reports {actorId:&quot;…&quot;} VERIFIER → 400  {&quot;code&quot;:&quot;VALIDATION_ERROR&quot;,
    &quot;message&quot;:&quot;actorId is derived server-side from the authenticated principal; do not send it&quot;}
 POST /alerts/:id/approve PUBLIC → 403  {&quot;code&quot;:&quot;FORBIDDEN&quot;,&quot;message&quot;:&quot;requires VERIFIER, actor is PUBLIC&quot;}</code></pre>
-<p><strong>Sustainability</strong> — <code>GET /.well-known/sustainability</code> → schema-valid modeled report (<code>measurement-method: third-party-modeled</code>, energy/carbon, methodology URI).</p>
+<p><strong>Sustainability</strong> — <code>GET /.well-known/sustainability-data</code> → the operator's declaration (<code>SUSTAINABILITY_DECLARATION</code>; media type <code>application/sustainability-data+json</code>), or 404 when none is supplied.</p>
 <hr />
 <h2 id="5-rubric-map-what-to-film--show">5. Rubric map (what to film / show)</h2>
 <div class="tw"><table>
@@ -512,7 +512,7 @@ POST /alerts/:id/approve PUBLIC → 403  {&quot;code&quot;:&quot;FORBIDDEN&quot;
 </ul></li>
 </ol>
 <p>Companion docs: <a href="../../repo/docs/audit/LIVE_VERIFICATION.md.html"><code>docs/audit/LIVE_VERIFICATION.md</code></a> (captured live evidence), <a href="../../repo/docs/archive/audit/FINAL_LIVE_AUDIT-2026-08.md.html"><code>docs/archive/audit/FINAL_LIVE_AUDIT-2026-08.md</code></a> (S00→S09 audit).</p>
-<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+<footer>Built 02 Jan 2027, 13:00 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
 (function(){
 var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
 function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';

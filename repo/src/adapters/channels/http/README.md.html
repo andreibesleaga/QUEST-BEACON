@@ -69,7 +69,7 @@ footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var
 </tr>
 <tr class="even">
 <td><code>sustainability.ts</code></td>
-<td>Standalone <code>/.well-known/sustainability</code> (schema-valid, cached, non-blocking)</td>
+<td>Standalone <code>/.well-known/sustainability-data</code>: the operator's declaration, schema-checked, served unchanged, cached, non-blocking</td>
 </tr>
 <tr class="odd">
 <td><code>http-dispatcher.ts</code></td>
@@ -89,7 +89,7 @@ footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var
 </tr>
 </tbody>
 </table></div>
-<p>The Next.js App-Router delegators (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/api/v1/%5B...path%5D/route.ts" title="open on GitHub" rel="noopener">app/api/v1/[...path]/route.ts</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/.well-known/sustainability/route.ts" title="open on GitHub" rel="noopener">app/.well-known/sustainability/route.ts</a></code>) are trivial: <code>Request → HttpRequest → handleHttp → Response</code>.</p>
+<p>The Next.js App-Router delegators (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/api/v1/%5B...path%5D/route.ts" title="open on GitHub" rel="noopener">app/api/v1/[...path]/route.ts</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/.well-known/sustainability-data/route.ts" title="open on GitHub" rel="noopener">app/.well-known/sustainability-data/route.ts</a></code>) are trivial: <code>Request → HttpRequest → handleHttp → Response</code>.</p>
 <h2 id="implemented-routes-mapped-onto-the-existing-command-set">Implemented routes (mapped onto the existing Command set)</h2>
 <div class="tw"><table>
 <thead>
@@ -162,10 +162,10 @@ footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var
 <td>200 <code>{role}</code></td>
 </tr>
 <tr class="odd">
-<td><code>GET /.well-known/sustainability</code></td>
+<td><code>GET /.well-known/sustainability-data</code></td>
 <td>— (plugin, origin-root)</td>
 <td>PUBLIC</td>
-<td>200 (schema-valid)</td>
+<td>200 (the declaration) · 304 · 404 (none supplied)</td>
 </tr>
 </tbody>
 </table></div>
@@ -181,7 +181,7 @@ footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var
 <li><strong>Rate limit is a channel-local floor</strong> (in-memory token bucket). The production guard (per-IP + per-route sliding window, body-size caps) lands with E7·T-320c.</li>
 <li>Errors never leak a stack/internal message: the body is always <code>{code, message}</code> (a non-domain throw becomes an opaque <code>500</code>).</li>
 </ul>
-<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+<footer>Built 02 Jan 2027, 13:00 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
 (function(){
 var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
 function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';

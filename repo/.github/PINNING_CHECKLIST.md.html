@@ -39,7 +39,7 @@ footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var
 </style></head><body data-root="../../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../../index.html">Start</a><a href="../../repo/index.html">Documents</a><a href="../../pictures.html">Pictures</a><a href="../../phase2/index.html">Phase 2</a><a href="../../ref/reference.html">How it runs today</a><a href="../../ref/reference-2.html">Questions and answers</a><a href="../../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta"><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.github/PINNING_CHECKLIST.md" rel="noopener">open on GitHub</a><code>.github/PINNING_CHECKLIST.md</code></p><details class="toc" open><summary>On this page (6)</summary><ul><li class="l2"><a href="#how-to-pin">How to pin</a></li><li class="l2"><a href="#actions-used-across-all-workflows">Actions used across all workflows</a></li><li class="l3"><a href="#githubworkflowsciyml">.github/workflows/ci.yml</a></li><li class="l3"><a href="#githubworkflowsnightlyyml">.github/workflows/nightly.yml</a></li><li class="l3"><a href="#githubworkflowsreleaseyml">.github/workflows/release.yml</a></li><li class="l2"><a href="#follow-ups-deferred-require-editing-protected-packagejson--see-contributingmd">Follow-ups deferred (require editing protected package.json — see CONTRIBUTING.md)</a></li></ul></details><h1 id="action-sha-pinning-checklist">Action SHA-Pinning Checklist</h1>
 <blockquote>
 <p><strong>Why:</strong> OpenSSF Scorecard "Pinned-Dependencies" / SLSA supply-chain integrity — a floating tag (<code>@v4</code>) is mutable and can be repointed at malicious code. Every third-party GitHub Action must be pinned to a <strong>full commit SHA</strong> before CI runs on a protected branch.</p>
-<p><strong>Why not done here:</strong> this environment is <strong>offline</strong> — commit SHAs are not resolvable. As promised in <code><a href="../../repo/docs/CI_CD.md.html">docs/CI_CD.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/CI_CD.md" title="open on GitHub" rel="noopener">↗</a></code> <a href="../../repo/docs/CI_CD.md.html#3-pr-blocking-workflow-skeleton">§3</a>, every action is pinned to its <strong>major version tag</strong> as an interim measure and carries a <code># TODO(pin)</code> comment. <strong>No SHA in these workflows is fabricated.</strong> Resolve each SHA (<code>gh api /repos/&lt;owner&gt;/&lt;repo&gt;/commits/&lt;tag&gt; --jq .sha</code>, or the Action's release page) and replace <code>@vN</code> → <code>@&lt;40-char-sha&gt;  # vN</code>, then tick the box.</p>
+<p><strong>Done 2 January 2027.</strong> Every action below is pinned to the commit its version tag named that day, read from the GitHub API, with the version in a comment beside it. Dependabot updates both together.</p>
 </blockquote>
 <h2 id="how-to-pin">How to pin</h2>
 <pre class="sh"><code># Example: resolve actions/checkout@v4 to its current commit SHA
@@ -48,27 +48,27 @@ gh api repos/actions/checkout/commits/v4 --jq &#39;.sha&#39;
 <h2 id="actions-used-across-all-workflows">Actions used across all workflows</h2>
 <h3 id="githubworkflowsciyml"><code>.github/workflows/ci.yml</code></h3>
 <ul class="task-list">
-<li><label><input type="checkbox" /><code>actions/checkout@v4</code></label></li>
-<li><label><input type="checkbox" /><code>actions/setup-node@v4</code></label></li>
-<li><label><input type="checkbox" /><code>actions/upload-artifact@v4</code></label></li>
-<li><label><input type="checkbox" /><code>gitleaks/gitleaks-action@v2</code></label></li>
+<li><label><input type="checkbox" checked="" /><code>actions/checkout@v4</code></label></li>
+<li><label><input type="checkbox" checked="" /><code>actions/setup-node@v7</code></label></li>
+<li><label><input type="checkbox" checked="" /><code>actions/upload-artifact@v4</code></label></li>
+<li><label><input type="checkbox" checked="" /><code>gitleaks/gitleaks-action@v2</code></label></li>
 <li><label><input type="checkbox" /><code>google/osv-scanner-action@v2</code></label></li>
 <li><label><input type="checkbox" /><code>postgres:16</code> (service container image — pin to a digest: <code>postgres:16@sha256:&lt;digest&gt;</code>)</label></li>
 </ul>
 <h3 id="githubworkflowsnightlyyml"><code>.github/workflows/nightly.yml</code></h3>
 <ul class="task-list">
-<li><label><input type="checkbox" /><code>actions/checkout@v4</code></label></li>
-<li><label><input type="checkbox" /><code>actions/setup-node@v4</code></label></li>
+<li><label><input type="checkbox" checked="" /><code>actions/checkout@v4</code></label></li>
+<li><label><input type="checkbox" checked="" /><code>actions/setup-node@v7</code></label></li>
 </ul>
 <h3 id="githubworkflowsreleaseyml"><code>.github/workflows/release.yml</code></h3>
 <ul class="task-list">
-<li><label><input type="checkbox" /><code>actions/checkout@v4</code></label></li>
-<li><label><input type="checkbox" /><code>actions/setup-node@v4</code></label></li>
-<li><label><input type="checkbox" /><code>actions/upload-artifact@v4</code></label></li>
-<li><label><input type="checkbox" /><code>actions/download-artifact@v4</code></label></li>
-<li><label><input type="checkbox" /><code>sigstore/cosign-installer@v3</code></label></li>
-<li><label><input type="checkbox" /><code>softprops/action-gh-release@v2</code></label></li>
-<li><label><input type="checkbox" /><strong>EXCEPTION — do NOT SHA-pin:</strong> <code>slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@v2.0.0</code> — this reusable workflow verifies its own ref and <strong>must</strong> be referenced by an immutable semantic version tag, not a SHA (SHA-pinning it is unsupported and will fail). Keep it on a pinned <code>vX.Y.Z</code> tag and bump deliberately. (Confirm the exact latest tag when online.)</label></li>
+<li><label><input type="checkbox" checked="" /><code>actions/checkout@v4</code></label></li>
+<li><label><input type="checkbox" checked="" /><code>actions/setup-node@v7</code></label></li>
+<li><label><input type="checkbox" checked="" /><code>actions/upload-artifact@v4</code></label></li>
+<li><label><input type="checkbox" checked="" /><code>actions/download-artifact@v4</code></label></li>
+<li><label><input type="checkbox" checked="" /><code>sigstore/cosign-installer@v3</code></label></li>
+<li><label><input type="checkbox" checked="" /><code>softprops/action-gh-release@v2</code></label></li>
+<li><label><input type="checkbox" /><strong>EXCEPTION — do NOT SHA-pin:</strong> <code>slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@v2.1.0</code> — this reusable workflow verifies its own ref and <strong>must</strong> be referenced by an immutable semantic version tag, not a SHA (SHA-pinning it is unsupported and will fail). Keep it on a pinned <code>vX.Y.Z</code> tag and bump deliberately. (Confirm the exact latest tag when online.)</label></li>
 </ul>
 <h2 id="follow-ups-deferred-require-editing-protected-packagejson--see-contributingmd">Follow-ups deferred (require editing protected <code>package.json</code> — see CONTRIBUTING.md)</h2>
 <p>These are the Phase-2 prerequisites from <code><a href="../../repo/docs/CI_CD.md.html">docs/CI_CD.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/CI_CD.md" title="open on GitHub" rel="noopener">↗</a></code> <a href="../../repo/docs/CI_CD.md.html#2-the-7-quality-gates-agentsmd-6--ci-jobs">§2</a>/§3, tracked so the commented CI/nightly TODO blocks can graduate to live jobs:</p>
@@ -78,7 +78,7 @@ gh api repos/actions/checkout/commits/v4 --jq &#39;.sha&#39;
 <li><label><input type="checkbox" />Wire the Phase-2 CI jobs (SAST: CodeQL + Semgrep; container: Trivy; api-surface; benchmark; compliance; eval-tier1) once the above exist, then drop <code>continue-on-error</code> from <code>security</code> after calibration.</label></li>
 <li><label><input type="checkbox" />Set <code>repo_url</code> in <code>agents/AGENTS.md</code> §1 (currently <code>[PLACEHOLDER: set on first push]</code>) — done by the maintainer at first push; not an agent edit (<a href="../../repo/AGENTS.md.html">AGENTS.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/AGENTS.md" title="open on GitHub" rel="noopener">↗</a> is frozen).</label></li>
 </ul>
-<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+<footer>Built 02 Jan 2027, 13:00 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
 (function(){
 var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
 function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';

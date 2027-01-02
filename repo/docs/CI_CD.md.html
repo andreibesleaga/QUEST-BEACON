@@ -119,7 +119,7 @@ footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var
 </tr>
 <tr class="even">
 <td>Gate 4 — Integration</td>
-<td>ephemeral Postgres up + migrations + API contract (F1/F10/F15) + <strong>compliance proxy/cost (F16/F19)</strong> + <strong>AJV <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/policies.yml" title="open on GitHub" rel="noopener">config/policies.yml</a></code> ↔︎ <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/schemas/policies.schema.json" title="open on GitHub" rel="noopener">schemas/policies.schema.json</a></code></strong> + <strong>F18 <code>/.well-known/sustainability</code> ↔︎ <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/schemas/sustainability-v05.schema.json" title="open on GitHub" rel="noopener">schemas/sustainability-v05.schema.json</a></code></strong> (non-blocking)</td>
+<td>ephemeral Postgres up + migrations + API contract (F1/F10/F15) + <strong>compliance proxy/cost (F16/F19)</strong> + <strong>AJV <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/policies.yml" title="open on GitHub" rel="noopener">config/policies.yml</a></code> ↔︎ <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/schemas/policies.schema.json" title="open on GitHub" rel="noopener">schemas/policies.schema.json</a></code></strong> + <strong>F18 <code>/.well-known/sustainability-data</code> ↔︎ <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/schemas/sustainability-data.jtd.json" title="open on GitHub" rel="noopener">schemas/sustainability-data.jtd.json</a></code></strong> (non-blocking)</td>
 <td><code>integration</code> / <code>compliance</code></td>
 <td><code>pg</code>-service / Testcontainers + <code>drizzle-kit migrate</code> + AJV + <code>@redocly/cli lint</code></td>
 </tr>
@@ -203,8 +203,8 @@ jobs:
       - run: npm run test:interop              # F15 CAP/EDXL JSON-Schema validate + EDXL-RM round-trip
       - run: npx ajv validate -s schemas/policies.schema.json -d config/policies.yml --spec=draft2020
         # policy-as-code fail-fast (U5/F10/F33) — the boot-time gate F16/F17 rely on; same check runs at app boot
-      - run: npx ajv validate -s schemas/sustainability-v05.schema.json -d fixtures/sustainability/*.json --spec=draft2020
-        # F18 (plugin, NON-BLOCKING) — GET /.well-known/sustainability must validate (single object or trend array)
+      - run: npx vitest run src/adapters/channels/http/sustainability.test.ts
+        # F18 (plugin, NON-BLOCKING) — GET /.well-known/sustainability-data serves only a schema-valid declaration (one object or an array)
         continue-on-error: true
       - run: npx @redocly/cli lint docs/api/openapi.yaml
 
@@ -531,7 +531,7 @@ npx --no -- commitlint --edit &quot;$1&quot;</code></pre>
 </ul>
 <hr />
 <p><em>BEACON — IEEE Response Quest 2026, Phase 3 · GABBE SDLC S03 CI/CD standard · prod-tech-lead · 2026-06-29.</em> <em>As-built reality note added by the docs↔︎code parity + honesty audit, 2026-08-02; every row read from <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/.github/workflows" title="open on GitHub" rel="noopener">.github/workflows/</a>*.yml</code> and <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/package.json" title="open on GitHub" rel="noopener">package.json</a></code>.</em> <em>Binding references: <a href="../../repo/AGENTS.md.html">AGENTS.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/AGENTS.md" title="open on GitHub" rel="noopener">↗</a> <a href="../../repo/docs/CI_CD.md.html#2-the-7-quality-gates-agentsmd-6--ci-jobs">§2</a>/<a href="../../repo/docs/CI_CD.md.html#6-required-governance-files-day-one">§6</a> · <a href="../../repo/docs/SPEC.md.html">docs/SPEC.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/SPEC.md" title="open on GitHub" rel="noopener">↗</a> <a href="../../repo/docs/SPEC.md.html#9-testing--cicd-strategy-summary--canonical-plans-govern">§9</a>/§10.2 · C4 F1–F19 · CONSTITUTION Art. I/V · <a href="../../repo/docs/TEST_PLAN.md.html">docs/TEST_PLAN.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/TEST_PLAN.md" title="open on GitHub" rel="noopener">↗</a> · <a href="../../repo/docs/EVAL_PLAN.md.html">docs/EVAL_PLAN.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/EVAL_PLAN.md" title="open on GitHub" rel="noopener">↗</a> · <a href="../../repo/docs/architecture/decisions/ADR-019-testing-cicd-standard.md.html" title="ADR-019: Testing &amp; CI/CD Standard — full day-one matrix, mandatory from S05">ADR-019</a>.</em></p>
-<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+<footer>Built 02 Jan 2027, 13:00 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
 (function(){
 var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
 function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';

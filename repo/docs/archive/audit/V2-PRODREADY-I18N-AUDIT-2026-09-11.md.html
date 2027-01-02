@@ -64,7 +64,7 @@ footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var
 }</code></pre>
 Three throwable operations sit outside any <code>try</code>: <code>toHttpRequest</code> (<code>await req.text()</code> rejects on an aborted or malformed body), <code>getHttpDepsAsync()</code> (see A-2 below), and <code>JSON.stringify(res.body)</code>.</li>
 <li><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/api/v1/stream/route.ts#L45-L46" title="open on GitHub" rel="noopener">app/api/v1/stream/route.ts:45-46</a></code> — <code>await getHttpDepsAsync()</code> with no guard; an SSE client gets a framework error page instead of a stream or a labelled 503.</li>
-<li><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/.well-known/sustainability/route.ts#L6-L11" title="open on GitHub" rel="noopener">app/.well-known/sustainability/route.ts:6-11</a></code> — identical shape, no guard.</li>
+<li><code>app/.well-known/sustainability/route.ts:6-11</code> — identical shape, no guard.</li>
 </ul>
 <p>Anything thrown here surfaces as Next's default 500: no <code>{code, message}</code>, no provenance, and — the reason F-350 was raised in the first place — potentially a stack or an internal message. <code>makeDb</code> throws <code>'DATABASE_URL is required to open the persistence adapter (<a href="../../../../repo/docs/architecture/decisions/ADR-012-config-for-everything.md.html" title="ADR-012: Config-for-Everything — 12-Factor, Env-Driven Models/Providers/Keys/Flags, Fail-Fast Validation">ADR-012</a>)'</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/persistence/client.ts#L16-L18" title="open on GitHub" rel="noopener">src/adapters/persistence/client.ts:16-18</a></code>); <code>loadConfig</code> throws a message containing every failed field (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/config/index.ts#L551" title="open on GitHub" rel="noopener">src/config/index.ts:551</a></code>). Neither should ever be rendered to a caller.</p>
 <p><strong>Remedy.</strong> Give <code>delegate</code> (and the two sibling routes) the same contract the dispatcher already has — a shared helper is better than three copies:</p>
@@ -742,7 +742,7 @@ it(&#39;declares every CLDR plural category this locale requires&#39;, () =&gt; 
 <tr class="even">
 <td>2</td>
 <td><strong>Next delegators have no error boundary</strong> — unshaped 500s outside <code>handleHttp</code>'s contract, possibly leaking a config/DB message</td>
-<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/api/v1/%5B...path%5D/route.ts#L20-L23" title="open on GitHub" rel="noopener">app/api/v1/[...path]/route.ts:20-23</a></code>; <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/api/v1/stream/route.ts#L45-L46" title="open on GitHub" rel="noopener">app/api/v1/stream/route.ts:45-46</a></code>; <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/.well-known/sustainability/route.ts#L6-L11" title="open on GitHub" rel="noopener">app/.well-known/sustainability/route.ts:6-11</a></code></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/api/v1/%5B...path%5D/route.ts#L20-L23" title="open on GitHub" rel="noopener">app/api/v1/[...path]/route.ts:20-23</a></code>; <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/api/v1/stream/route.ts#L45-L46" title="open on GitHub" rel="noopener">app/api/v1/stream/route.ts:45-46</a></code>; <code>app/.well-known/sustainability/route.ts:6-11</code></td>
 <td>Wrap all three in <code>try/catch</code> → <code>channelErrorEnvelope('INTERNAL_ERROR', …)</code> + log</td>
 </tr>
 <tr class="odd">
@@ -895,7 +895,7 @@ it(&#39;declares every CLDR plural category this locale requires&#39;, () =&gt; 
 <li><strong>Deployment-side timeout and health configuration</strong> (Railway <code>healthcheckPath</code>/<code>healthcheckTimeout</code>, proxy limits, replica count) — out of scope by agreement; the sibling deployment audit owns it. A-3's 60 s conclusion assumes Railway's documented default edge limit.</li>
 <li><strong>Whether <code>GET /reports</code> degrades acceptably <em>in the UI</em> under a Postgres outage.</strong> The store returns a typed <code>Result</code> and the panel has an <code>isError</code> branch with <code>role="alert"</code> (<code>verifier-queue.tsx:488-493</code>) — but that copy is hardcoded English (B-5), and I did not run the scenario end-to-end to see the rendered text.</li>
 </ol>
-<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+<footer>Built 02 Jan 2027, 13:00 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
 (function(){
 var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
 function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';

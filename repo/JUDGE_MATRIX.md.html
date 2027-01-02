@@ -48,7 +48,7 @@ footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var
 <tbody>
 <tr class="odd">
 <td><strong>Live deployment</strong></td>
-<td><a href="https://quest-beacon.up.railway.app" rel="noopener">https://quest-beacon.up.railway.app</a> — production posture; online for the judging window and on request (sign-in accounts provided with the entry)</td>
+<td><a href="https://quest-beacon.up.railway.app" rel="noopener">https://quest-beacon.up.railway.app</a> — production posture; switched off, online on request (sign-in accounts provided on request)</td>
 </tr>
 <tr class="even">
 <td><strong>Repository</strong></td>
@@ -73,7 +73,7 @@ footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var
 </tbody>
 </table></div>
 <blockquote>
-<p><strong>Access.</strong> Repository: <a href="https://github.com/andreibesleaga/QUEST-BEACON" rel="noopener">https://github.com/andreibesleaga/QUEST-BEACON</a> (public) · Live deployment: <a href="https://quest-beacon.up.railway.app" rel="noopener">https://quest-beacon.up.railway.app</a> (brought online for the judging window and on request; the public picture needs no account, the operator sign-in accounts are supplied with the entry). No access is needed to evaluate: <strong>the uploaded archive is the complete, self-contained product</strong> — <code>docker compose -f <a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/infra/docker-compose.yml" title="open on GitHub" rel="noopener">infra/docker-compose.yml</a> up -d --build</code> reproduces the full COP with zero keys and zero network.</p>
+<p><strong>Access.</strong> Repository: <a href="https://github.com/andreibesleaga/QUEST-BEACON" rel="noopener">https://github.com/andreibesleaga/QUEST-BEACON</a> (public) · Live deployment: <a href="https://quest-beacon.up.railway.app" rel="noopener">https://quest-beacon.up.railway.app</a> (switched off, brought online on request; the public picture needs no account, operator sign-in accounts are supplied on request). No access is needed to evaluate: <strong>the uploaded archive is the complete, self-contained product</strong> — <code>docker compose -f <a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/infra/docker-compose.yml" title="open on GitHub" rel="noopener">infra/docker-compose.yml</a> up -d --build</code> reproduces the full COP with zero keys and zero network.</p>
 </blockquote>
 <blockquote>
 <p><strong>Submission cut-off &amp; living repository.</strong> The product submitted to the contest is the repository state at the submission tag — everything the judges evaluate is frozen there and reproducible from it. This repository then continues as the project's open-source home: post-submission fixes, versions and the roadmap (<a href="../repo/docs/features/ROADMAP-POST-V1.md.html">docs/features/ROADMAP-POST-V1.md</a>) land here, openly. Judges are welcome to look at both: the tag is the entry; the repo is the project's life after it.</p>
@@ -127,11 +127,11 @@ footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var
 </tr>
 <tr class="even">
 <td>Modular adapter core</td>
-<td>Hexagonal boundaries <strong>machine-enforced</strong>, 0 violations across 929 modules</td>
+<td>Hexagonal boundaries <strong>machine-enforced</strong>, 0 violations across 936 modules</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>And several things the brief never asked for</strong>, each working in the live demo unless marked: early-warning, COP, cited synthesis and responder logistics on <strong>one canonical model</strong> (normally three or four separate systems) · <strong>anticipatory-action protocols</strong> in the IFRC Early-Action-Protocol shape, as replaceable config · <strong>live camera layers and external context deep-links</strong> (novel data with no scraping, no embedding, no key) · <strong>cross-domain corroboration</strong> (air quality corroborating fire) · a <strong>governance drill mode that structurally cannot reach a real alert channel</strong> (built and tested in code and enforced in CI; it has no screen or API route yet, so it is not part of the live demo) · <strong>role-scoped geometry</strong> enforced server-side · and a <strong><code>.well-known/sustainability</code> disclosure</strong> an agency can audit programmatically.</p>
+<p><strong>And several things the brief never asked for</strong>, each working in the live demo unless marked: early-warning, COP, cited synthesis and responder logistics on <strong>one canonical model</strong> (normally three or four separate systems) · <strong>anticipatory-action protocols</strong> in the IFRC Early-Action-Protocol shape, as replaceable config · <strong>live camera layers and external context deep-links</strong> (novel data with no scraping, no embedding, no key) · <strong>cross-domain corroboration</strong> (air quality corroborating fire) · a <strong>governance drill mode that structurally cannot reach a real alert channel</strong> (built and tested in code and enforced in CI; it has no screen or API route yet, so it is not part of the live demo) · <strong>role-scoped geometry</strong> enforced server-side · and a <strong><code>.well-known/sustainability-data</code> disclosure</strong> an agency can audit programmatically.</p>
 <p>Full detail: <strong><a href="../repo/JUDGE_MATRIX.md.html#7-what-is-genuinely-new-here-innovation-summary--each-item-verifiable-in-this-repo">§7</a> What is genuinely new</strong> · evidence per criterion: <strong><a href="../repo/JUDGE_MATRIX.md.html#2-the-five-official-judging-criteria--phase-2-promise--phase-3-delivery--evidence">§2</a></strong>.</p>
 <hr />
 <h2 id="1-at-a-glance-every-figure-machine-produced-and-reproducible-from-this-repo">1. At a glance (every figure machine-produced and reproducible from this repo)</h2>
@@ -157,7 +157,7 @@ footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var
 </tr>
 <tr class="even">
 <td>Tests</td>
-<td><strong>5,517 unit/integration tests passed / 6 skipped</strong> (exit 0, 2026-12-08) · Playwright e2e across <strong>5 zones × 4 device projects</strong> incl. axe WCAG 2.2 AA, visual baselines and a real offline reload</td>
+<td><strong>5,538 unit/integration tests passed / 6 skipped</strong> (exit 0, 2027-01-02) · Playwright e2e across <strong>5 zones × 4 device projects</strong> incl. axe WCAG 2.2 AA, visual baselines and a real offline reload</td>
 </tr>
 <tr class="odd">
 <td>Coverage floors (CI-enforced)</td>
@@ -165,7 +165,7 @@ footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var
 </tr>
 <tr class="even">
 <td>Architecture</td>
-<td>Hexagonal ports &amp; adapters, <strong>0 boundary violations</strong> (dependency-cruiser gate, 929 modules) · <strong>50 ADR files</strong> (001–048 + 008a; two files share the 036 number — a recorded finding)</td>
+<td>Hexagonal ports &amp; adapters, <strong>0 boundary violations</strong> (dependency-cruiser gate, 936 modules) · <strong>50 ADR files</strong> (001–048 + 008a; two files share the 036 number — a recorded finding)</td>
 </tr>
 <tr class="odd">
 <td>API</td>
@@ -377,7 +377,7 @@ footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var
 </tr>
 <tr class="odd">
 <td><strong>Beyond the promise</strong></td>
-<td><strong>Pre-positioning from predictions</strong> (advisory, human decides); real <strong>Telegram</strong> broadcast channel post-approval; governance drill mode; <code>.well-known/sustainability</code> disclosure; live-camera + external-context views</td>
+<td><strong>Pre-positioning from predictions</strong> (advisory, human decides); real <strong>Telegram</strong> broadcast channel post-approval; governance drill mode; <code>.well-known/sustainability-data</code> disclosure; live-camera + external-context views</td>
 <td>logistics board · <a href="../repo/docs/architecture/decisions/ADR-020-sustainability-reporting.md.html" title="ADR-020: Sustainability Reporting — GET /.well-known/sustainability (Out-of-Band, Modeled/Estimated)">ADR-020</a> · scenario runbooks</td>
 </tr>
 </tbody>
@@ -490,7 +490,7 @@ footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var
 </tr>
 <tr class="even">
 <td>Sustainability</td>
-<td><code>GET /.well-known/sustainability</code> (<a href="../repo/docs/architecture/decisions/ADR-020-sustainability-reporting.md.html" title="ADR-020: Sustainability Reporting — GET /.well-known/sustainability (Out-of-Band, Modeled/Estimated)">ADR-020</a>) · <a href="../repo/docs/SUSTAINABILITY.md.html">docs/SUSTAINABILITY.md</a></td>
+<td><code>GET /.well-known/sustainability-data</code> (<a href="../repo/docs/architecture/decisions/ADR-020-sustainability-reporting.md.html" title="ADR-020: Sustainability Reporting — GET /.well-known/sustainability (Out-of-Band, Modeled/Estimated)">ADR-020</a>) · <a href="../repo/docs/SUSTAINABILITY.md.html">docs/SUSTAINABILITY.md</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -585,7 +585,7 @@ footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var
 <tr class="odd">
 <td>13</td>
 <td><strong>Sustainability disclosure</strong> in emergency software</td>
-<td><code>.well-known/sustainability</code> — a footprint an agency can audit</td>
+<td><code>.well-known/sustainability-data</code> — a footprint an agency can audit</td>
 <td><a href="../repo/JUDGE_MATRIX.md.html#712-sustainability-disclosure-in-emergency-software">§7.12</a></td>
 </tr>
 <tr class="even">
@@ -654,7 +654,7 @@ footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var
 <h3 id="710-honesty-engineering--enforced-by-machines-not-good-intentions">7.10 Honesty engineering — enforced by machines, not good intentions</h3>
 <p>The rarest thing in this repository may be that <strong>it is hard to lie in it</strong>:</p>
 <ul>
-<li><strong>Hexagonal boundaries</strong> are machine-enforced (dependency-cruiser, 0 violations across 929 modules).</li>
+<li><strong>Hexagonal boundaries</strong> are machine-enforced (dependency-cruiser, 0 violations across 936 modules).</li>
 <li><strong>Drill mode structurally cannot reach a live channel</strong> — a dependency-cruiser rule fails the build if exercise/anticipatory code so much as imports a messaging transport. Practice without risk, by construction rather than by discipline.</li>
 <li><strong>The unimplemented register</strong> tracks everything declared-but-not-real and is re-verified against code like a test — the register itself once caught documentation that had gone <em>stale in the optimistic direction</em>, and that correction is recorded.</li>
 <li><strong>Coverage floors</strong> (99/99/99/99 on domain and application) are never lowered; CI caught a real drift to 98.97% and it was fixed with tests, not by moving the floor.</li>
@@ -664,7 +664,7 @@ footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var
 <h3 id="711-live-views-and-external-context--novel-data-without-scraping">7.11 Live Views and external context — novel data without scraping</h3>
 <p>Live fire, traffic and webcam feeds (ALERTCalifornia, Caltrans, state 511, Windy) appear as provenance-disciplined <strong>map pins that open the provider's own page</strong>, plus 11 coordinate deep-links per incident (Google Earth 3D, NASA FIRMS worldwide fires, Google Flood Hub). No embedding, no scraping, no key, no egress, no re-hosting of anyone's imagery — and no engine or AI ever reads a pixel from them (advisory-not-fact). Novel data discovery that is also licence-clean is a harder problem than it looks, and the deep-link coordinate order for each provider was verified against the provider's own client code rather than its documentation.</p>
 <h3 id="712-sustainability-disclosure-in-emergency-software">7.12 Sustainability disclosure in emergency software</h3>
-<p><code>GET /.well-known/sustainability</code> (<a href="../repo/docs/architecture/decisions/ADR-020-sustainability-reporting.md.html" title="ADR-020: Sustainability Reporting — GET /.well-known/sustainability (Out-of-Band, Modeled/Estimated)">ADR-020</a>) publishes the deployment's own environmental disclosure at a machine-readable well-known URI. Emergency systems essentially never report their own footprint; making it auditable — in a product whose ≈$0, single-machine profile is already a resource-efficiency argument — turns a claim into something a procuring agency can verify programmatically.</p>
+<p><code>GET /.well-known/sustainability-data</code> (<a href="../repo/docs/architecture/decisions/ADR-020-sustainability-reporting.md.html" title="ADR-020: Sustainability Reporting — GET /.well-known/sustainability (Out-of-Band, Modeled/Estimated)">ADR-020</a>) publishes the deployment's own environmental disclosure, the operator's declaration, signed if the operator signs it, at a machine-readable well-known URI. Emergency systems essentially never report their own footprint; making it auditable — in a product whose ≈$0, single-machine profile is already a resource-efficiency argument — turns a claim into something a procuring agency can verify programmatically.</p>
 <h3 id="713-local-first--0-infrastructure-cloud-identical">7.13 Local-first ≈ $0 infrastructure, cloud-identical</h3>
 <p>The complete product — COP, prediction, SitRep, routing, logistics, interop — runs <strong>air-gapped on one machine</strong> with <code>AI_MODE=off</code> and every source on fixtures, and the <em>same artifact</em> runs in the cloud with everything live (see <code><a href="../repo/docs/LIVE_PRODUCTION_GUIDE.md.html">docs/LIVE_PRODUCTION_GUIDE.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/LIVE_PRODUCTION_GUIDE.md" title="open on GitHub" rel="noopener">↗</a></code>, which documents both postures and states the honest live ceiling: <strong>38 of 45</strong> adapters can serve live, with the other seven named individually). For an under-resourced agency, a disconnected field deployment and a funded EOC are the same software.</p>
 <h3 id="714-an-agentic-sdlc-with-a-human-gate-on-every-action">7.14 An agentic SDLC with a human gate on every action</h3>
@@ -693,7 +693,7 @@ footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var
 </ul>
 <p>Each limitation is labelled <strong>in the running product</strong> wherever it surfaces — the app never claims LIVE for CACHED/MOCK, and no figure appears without its method and unit.</p>
 <hr />
-<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+<footer>Built 02 Jan 2027, 13:00 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
 (function(){
 var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
 function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';

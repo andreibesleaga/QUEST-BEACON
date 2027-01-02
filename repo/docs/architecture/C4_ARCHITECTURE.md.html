@@ -174,7 +174,7 @@ footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var
 <li><strong>Workers</strong> run the ingestion loop and threshold evaluation on a <code>cron</code>/interval (zero-dependency, air-gapped-safe). <code>FEATURE_QUEUE=bullmq</code> is a CONFIGURED-BUT-UNBUILT rung: <code>QueuePort</code> is declared in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/ports/infra.ts" title="open on GitHub" rel="noopener">src/ports/infra.ts</a></code> and the flag validates <code>REDIS_URL</code>, and <strong>no adapter implements the port</strong> — there is no <code>src/adapters/queue/</code> at all (corrected 2026-09-11; this paragraph previously said "either implements the same <code>QueuePort</code>", which read as two working rungs when there are none). The port is the seam that makes the rung addable without touching core code, which is the architectural claim actually supported; a working Redis worker is not.</li>
 <li><strong>One process can host UI + API + workers</strong> for the lean local demo; cloud may split them — both run the <strong>same artifacts</strong> (Art. XVI), differing only by config.</li>
 <li><strong>AI Compliance Proxy is the single chokepoint</strong> (<a href="../../../repo/docs/architecture/decisions/ADR-017-ai-compliance-proxy.md.html" title="ADR-017: AICompliancePort — mandatory reverse-proxy compliance gateway in front of every LLM + Vision call">ADR-017</a>): no path reaches the LLM/Vision router without traversing the full JWT→breaker→firewall→policy→PII→cost→audit pipeline; the provider adapters reject any call not stamped by the gateway, so it cannot be bypassed. Safety controls (PII egress, prompt-injection, blocked-command patterns) are <strong>fail-closed</strong>; availability degrades down the <a href="../../../repo/docs/architecture/decisions/ADR-007-ai-litellm-provider-ladder.md.html" title="ADR-007: AI — LiteLLM Provider-Agnostic Ladder (Groq → OpenRouter/Claude Haiku → Ollama → Deterministic)">ADR-007</a>/008 ladder (breaker-open → local/deterministic-only), never a dead-end (Art. XVI). Full control cross-walk in <code>./COMPLIANCE_MATRIX.md</code>.</li>
-<li><strong>Public sustainability surface:</strong> the API exposes <code>GET /.well-known/sustainability</code> (<a href="../../../repo/docs/architecture/decisions/ADR-020-sustainability-reporting.md.html" title="ADR-020: Sustainability Reporting — GET /.well-known/sustainability (Out-of-Band, Modeled/Estimated)">ADR-020</a>, RFC-v05, out-of-band, modeled/estimated, heavily cached) — a discoverable energy/carbon disclosure with <strong>zero per-request overhead</strong> on the crisis hot path.</li>
+<li><strong>Public sustainability surface:</strong> the API exposes <code>GET /.well-known/sustainability-data</code> (<a href="../../../repo/docs/architecture/decisions/ADR-020-sustainability-reporting.md.html" title="ADR-020: Sustainability Reporting — GET /.well-known/sustainability (Out-of-Band, Modeled/Estimated)">ADR-020</a>, Internet-Draft revision -12, out-of-band, the operator's own declaration, cached) — a discoverable energy/carbon disclosure with <strong>zero per-request overhead</strong> on the crisis hot path.</li>
 </ul>
 <hr />
 <h2 id="level-3--component-diagram-hexagonal-core">Level 3 — Component Diagram (hexagonal core)</h2>
@@ -724,7 +724,7 @@ app/ (Next.js)     Delivery only: route/SSE handlers + UI; delegate straight to 
 </tr>
 <tr class="odd">
 <td><a href="../../../repo/docs/architecture/decisions/ADR-020-sustainability-reporting.md.html" title="ADR-020: Sustainability Reporting — GET /.well-known/sustainability (Out-of-Band, Modeled/Estimated)">ADR-020</a> sustainability-reporting</td>
-<td><code>GET /.well-known/sustainability</code> (RFC v05, out-of-band, modeled/estimated; schema-validated) — zero per-request overhead</td>
+<td><code>GET /.well-known/sustainability-data</code> (Internet-Draft revision -12, out-of-band, the operator's own declaration; schema-checked) — zero per-request overhead</td>
 <td>Accepted</td>
 <td>Art. XII/XVI; green-software rubric</td>
 </tr>
@@ -947,7 +947,7 @@ app/ (Next.js)     Delivery only: route/SSE handlers + UI; delegate straight to 
 </tr>
 <tr class="even">
 <td>F18</td>
-<td><strong>Sustainability-report-schema-valid</strong> — <code>GET /.well-known/sustainability</code> validates against <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/schemas/sustainability-v05.schema.json" title="open on GitHub" rel="noopener">schemas/sustainability-v05.schema.json</a></code> (single object or trend array) and is labeled modeled/estimated (<a href="../../../repo/docs/architecture/decisions/ADR-020-sustainability-reporting.md.html" title="ADR-020: Sustainability Reporting — GET /.well-known/sustainability (Out-of-Band, Modeled/Estimated)">ADR-020</a>)</td>
+<td><strong>Sustainability-report-schema-valid</strong> — <code>GET /.well-known/sustainability-data</code> serves only a declaration that validates against <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/schemas/sustainability-data.jtd.json" title="open on GitHub" rel="noopener">schemas/sustainability-data.jtd.json</a></code> (single object or array) (<a href="../../../repo/docs/architecture/decisions/ADR-020-sustainability-reporting.md.html" title="ADR-020: Sustainability Reporting — GET /.well-known/sustainability (Out-of-Band, Modeled/Estimated)">ADR-020</a>)</td>
 <td>Art. XII; green-software rubric</td>
 <td>Gate 4</td>
 </tr>
@@ -976,7 +976,7 @@ Threshold:     each cycle → ThresholdEval over canonical model → transition 
                → DRAFT ALERT + provenance + AUDIT_EVENT → human review → CAP on approve</code></pre>
 <hr />
 <p><em>Last updated: 2026-06-27 (S02) · Author: prod-architect</em> <em>Review when: a new container/port is added, a feature-flag ladder changes, the LOCKED stack (CLARIFICATIONS §D) is amended, or an ADR is accepted/superseded.</em> <em>Binding references: <code>../../agents/CONSTITUTION.md</code> Articles XI–XVI · <code><a href="../../../repo/docs/archive/audit/v1/CLARIFICATIONS.md.html">docs/archive/audit/v1/CLARIFICATIONS.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/archive/audit/v1/CLARIFICATIONS.md" title="open on GitHub" rel="noopener">↗</a> §D</code> · <code>../requirements/PRD.md</code> · <code>./CONFIGURATION.md</code>.</em></p>
-<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+<footer>Built 02 Jan 2027, 13:00 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
 (function(){
 var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
 function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';

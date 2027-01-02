@@ -732,7 +732,7 @@ footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var
 <td>Attacker/insider edits or deletes audit entries to hide a false-alert approval</td>
 <td>High</td>
 <td>Med</td>
-<td><strong>Append-only</strong> store; tamper-evidence via <strong>hash-chained</strong> entries (each row hashes prev) / WORM; periodic integrity check. <strong>NIST AU-9 (Protection of Audit Info)</strong>, <strong>OWASP A09 (Logging/Monitoring Failures)</strong>.</td>
+<td><strong>Append-only</strong> store; tamper-evidence via <strong>hash-chained</strong> entries (each row holds the SHA-256 of itself and the one before; this shows an edited or missing entry, not a complete rewrite by someone with write access to the store) / WORM; periodic integrity check. <strong>NIST AU-9 (Protection of Audit Info)</strong>, <strong>OWASP A09 (Logging/Monitoring Failures)</strong>.</td>
 </tr>
 <tr class="even">
 <td>T9.2</td>
@@ -1189,7 +1189,7 @@ footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var
 </ul>
 <hr />
 <p><em>Threat model owner: <code>ops-security</code> persona. Phase S02. Living document — revisit at S07 gate and on any new trust boundary (new adapter, new role, new external integration) per Art. V.</em> <em>BEACON — IEEE Response Quest 2026, Phase 3 · GABBE Kit 1.1.0 · 2026-06-27</em></p>
-<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+<footer>Built 02 Jan 2027, 13:00 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
 (function(){
 var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
 function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';

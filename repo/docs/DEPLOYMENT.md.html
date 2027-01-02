@@ -154,9 +154,9 @@ kubectl -n beacon get pods,job,ingress</code></pre>
 curl -s $B/api/v1/health                                          # {&quot;status&quot;:&quot;ok&quot;}
 curl -s &quot;$B/api/v1/sources?regionId=us-ca&quot; | jq &#39;.data.sources[] | {sourceId, mode}&#39;   # effective modes
 curl -s -H &#39;x-beacon-role: EM&#39; -o /dev/null -w &#39;%{http_code}\n&#39; $B/api/v1/reports      # 403 — spoof dead
-curl -s $B/.well-known/sustainability | head -c 200                # the disclosure endpoint</code></pre>
+curl -s $B/.well-known/sustainability-data | head -c 200                # the operator&#39;s declaration (404 until SUSTAINABILITY_DECLARATION is set)</code></pre>
 <p>First request per region after a cold start performs real upstream fetches (~30–60 s); everything after is sub-second. Warm both regions once before a demo.</p>
-<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+<footer>Built 02 Jan 2027, 13:00 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
 (function(){
 var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
 function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';

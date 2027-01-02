@@ -224,7 +224,7 @@ FEATURE_VISION=on                   # vision advisory (MockVision unless a visio
 <p><strong>VERIFY:</strong> full COP renders on seeds — fire+flood+infra+exposure+reports+prediction+route+shelters AND the Phase-D layers (toggle ON: Power outages ["ASSUMED offline" caveat], Cell coverage, Weather wind glyph [US-CA], Flood zones NFHL [RO]); every layer shows a MOCK freshness badge; SitRep is deterministic-only (<code>ai_mode: deterministic</code>); logistics board shows resources/tasks/shelters + <strong>Pre-positioning suggestions (Advisory — human decides)</strong>; nothing errors with zero egress.</p>
 <h3 id="b-docker-full-stack-judge-reproducible-0">B. Docker full stack (judge-reproducible, ~$0)</h3>
 <pre class="bash"><code>npm run docker:up</code></pre>
-<p>Use the npm script, not bare <code>docker compose up</code>: it renders your <code>.env</code> into the compose env-file first — bare compose skips that step and the stack falls back to the offline defaults. <strong>VERIFY:</strong> db healthy → migrate exit 0 → app on :3000; 19 tables; <code>GET /api/v1/status</code> 200 envelope; <code>.well-known/sustainability</code> 200. <code>FEATURE_STORE=postgres</code> is preset — submit an SOS report, restart the app container, report survives (durable) and audit hash-chain intact.</p>
+<p>Use the npm script, not bare <code>docker compose up</code>: it renders your <code>.env</code> into the compose env-file first — bare compose skips that step and the stack falls back to the offline defaults. <strong>VERIFY:</strong> db healthy → migrate exit 0 → app on :3000; 19 tables; <code>GET /api/v1/status</code> 200 envelope; <code>.well-known/sustainability-data</code> 200 when <code>SUSTAINABILITY_DECLARATION</code> is set, else 404. <code>FEATURE_STORE=postgres</code> is preset — submit an SOS report, restart the app container, report survives (durable) and audit hash-chain intact.</p>
 <h3 id="c-us-ca-live-keyless-real-egress">C. US-CA LIVE (keyless real egress)</h3>
 <pre class="bash"><code>DATA_SOURCE_COMPOSITION=adapters SOURCE_NWS_MODE=live SOURCE_NWPS_MODE=live \
 SOURCE_OPEN_METEO_MODE=live SOURCE_GDACS_MODE=live SOURCE_GDELT_MODE=live \
@@ -353,7 +353,7 @@ npm run live:probe</code></pre>
 </tr>
 <tr class="odd">
 <td>12</td>
-<td>Close: <code>.well-known/sustainability</code>, audit hash-chain, "reproduce it: docker compose up + this file"</td>
+<td>Close: <code>.well-known/sustainability-data</code>, audit hash-chain, "reproduce it: docker compose up + this file"</td>
 <td>Trust/all</td>
 </tr>
 </tbody>
@@ -494,7 +494,7 @@ npm run live:probe</code></pre>
 <li><strong>ROOT-CAUSED AND FIXED (2026-08-10, same day):</strong> the "one-shot alert already ACTUAL" failure and the <code>ECONNREFUSED</code> tail were ONE cause, not two — <code>reuseExistingServer: !CI</code> let a leftover <code>next start</code> from a <em>previous</em> run be reused, carrying that run's mutations (the seeded DRAFT already promoted) and then dying mid-run. Within one run the suite is serial (<code>workers: 1</code>) and order-deterministic. Fix: <code>reuseExistingServer</code> now defaults <strong>off</strong> (fresh server every run; opt back in with <code>PW_REUSE=1</code>), and the golden-path API-gate test's VERIFIER half now targets a nonexistent alert id (404 proves RBAC passed while mutating nothing) so the one-shot UI click is the suite's ONLY promoter. No assertion was weakened.</li>
 <li><strong>Visual-baseline scope:</strong> <code>--update-snapshots</code> filtered by <code>visual</code> re-mints only <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/e2e/visual.spec.ts" title="open on GitHub" rel="noopener">e2e/visual.spec.ts</a></code> — the RTL baseline (<code>cop-rtl.png</code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/e2e/i18n-rtl.spec.ts" title="open on GitHub" rel="noopener">e2e/i18n-rtl.spec.ts</a></code>) needs its own pass when the COP visibly changes.</li>
 </ol>
-<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+<footer>Built 02 Jan 2027, 13:00 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
 (function(){
 var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
 function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';

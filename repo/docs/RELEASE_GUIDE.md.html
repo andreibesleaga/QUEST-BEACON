@@ -297,8 +297,8 @@ curl -sI https://&lt;host&gt;/ | grep -iE &#39;content-security|strict-transport
 </tr>
 <tr class="even">
 <td>Sustainability (§5a)</td>
-<td>the <code>SUSTAINABILITY_*</code> disclosure fields</td>
-<td><code>GET /.well-known/sustainability</code></td>
+<td><code>SUSTAINABILITY_DECLARATION</code>, the operator's declaration</td>
+<td><code>GET /.well-known/sustainability-data</code></td>
 </tr>
 <tr class="odd">
 <td>Script-only</td>
@@ -315,7 +315,7 @@ curl -sI https://&lt;host&gt;/ | grep -iE &#39;content-security|strict-transport
 </ul>
 <h2 id="9-rollback">9. Rollback</h2>
 <p>Railway keeps previous deployments: redeploy the last good one from the dashboard, or <code>git revert</code> on main and redeploy. Migrations are forward-only and additive; a rollback of the app never needs a schema rollback. The seed is idempotent, so re-running it after a rollback is harmless.</p>
-<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+<footer>Built 02 Jan 2027, 13:00 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
 (function(){
 var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
 function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';

@@ -173,9 +173,9 @@ footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var
 </tr>
 <tr class="odd">
 <td><strong>FR-14</strong> sustainability plugin <em>(non-blocking)</em></td>
-<td><code>GET /.well-known/sustainability</code> validates against schema, labeled modeled/estimated</td>
-<td>plugin disabled → endpoint absent, <strong>core unaffected</strong> (no error to COP); schema-invalid payload → <strong>contract fails</strong> (non-blocking lane, F18)</td>
-<td>single-object vs trend-array form; missing optional fields tolerated; large trend array</td>
+<td><code>GET /.well-known/sustainability-data</code> serves the operator's declaration unchanged after the schema check</td>
+<td>no declaration supplied → 404, <strong>core unaffected</strong> (no error to COP); a text that is not a declaration → never served, 500 names the fault (non-blocking lane, F18)</td>
+<td>single object vs array; empty array; a signed declaration stays byte for byte; <code>304</code> for a consumer that holds it</td>
 </tr>
 <tr class="even">
 <td><strong>FR-16</strong> CAMARA telecom plugin <em>(mock-now)</em></td>
@@ -583,7 +583,7 @@ footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var
 <tr class="even">
 <td>F18</td>
 <td><strong>Sustainability-report-schema-valid</strong> (plugin, non-blocking)</td>
-<td><code>GET /.well-known/sustainability</code> validates against <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/schemas/sustainability-v05.schema.json" title="open on GitHub" rel="noopener">schemas/sustainability-v05.schema.json</a></code> (single object or trend array) and is labeled modeled/estimated — <a href="../../repo/docs/architecture/decisions/ADR-020-sustainability-reporting.md.html" title="ADR-020: Sustainability Reporting — GET /.well-known/sustainability (Out-of-Band, Modeled/Estimated)">ADR-020</a></td>
+<td><code>GET /.well-known/sustainability-data</code> serves only a declaration that validates against <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/schemas/sustainability-data.jtd.json" title="open on GitHub" rel="noopener">schemas/sustainability-data.jtd.json</a></code> (single object or array), unchanged — <a href="../../repo/docs/architecture/decisions/ADR-020-sustainability-reporting.md.html" title="ADR-020: Sustainability Reporting — GET /.well-known/sustainability (Out-of-Band, Modeled/Estimated)">ADR-020</a></td>
 <td><code>contract</code> (Gate 4) — <strong>non-blocking</strong> (optional plugin)</td>
 </tr>
 <tr class="odd">
@@ -684,7 +684,7 @@ footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var
 <tr class="even">
 <td><code>sustainability.feature</code></td>
 <td>FR-14 (plugin, <strong>non-blocking</strong>)</td>
-<td><code>GET /.well-known/sustainability</code> validates against <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/schemas/sustainability-v05.schema.json" title="open on GitHub" rel="noopener">schemas/sustainability-v05.schema.json</a></code>, labeled modeled/estimated; <strong>error:</strong> schema-invalid payload fails the contract; <strong>edge:</strong> single-object vs trend-array form; <strong>disabled</strong> → endpoint absent, core unaffected (F18)</td>
+<td><code>GET /.well-known/sustainability-data</code> serves the supplied declaration after the check against <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/schemas/sustainability-data.jtd.json" title="open on GitHub" rel="noopener">schemas/sustainability-data.jtd.json</a></code>; <strong>error:</strong> a text that is not a declaration is not served; <strong>edge:</strong> single object vs array; <strong>none supplied</strong> → 404, core unaffected (F18)</td>
 </tr>
 <tr class="odd">
 <td><code>telecom.feature</code></td>
@@ -1002,7 +1002,7 @@ footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var
 <p><em>None of the absent lanes can be added without new dependencies, which the current scope freeze forbids. The honest options are (a) leave them as a documented backlog, which this note makes explicit, or (b) delete the aspirational sections. (a) is chosen: deleting them would hide that the project once intended them.</em></p>
 <hr />
 <p><em>BEACON — IEEE Response Quest 2026, Phase 3 · GABBE SDLC S03 testing standard · prod-tech-lead · 2026-06-29.</em> <em><a href="../../repo/docs/TEST_PLAN.md.html#7-as-built-reality-note--added-2026-08-02-by-the-lens-7lens-1-docscode-audit">§7</a> as-built reality note added by the docs↔︎code parity + honesty audit, 2026-08-02; every row machine-checked.</em> <em>Binding references: <a href="../../repo/docs/SPEC.md.html">docs/SPEC.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/SPEC.md" title="open on GitHub" rel="noopener">↗</a> <a href="../../repo/docs/SPEC.md.html#9-testing--cicd-strategy-summary--canonical-plans-govern">§9</a> · C4 F1–F19 · PRD FR-1..13 / <a href="../../repo/docs/TEST_PLAN.md.html#6-honesty-notes-carried-into-every-report">§6</a> · CONSTITUTION Art. I · <a href="../../repo/docs/EVAL_PLAN.md.html">docs/EVAL_PLAN.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/EVAL_PLAN.md" title="open on GitHub" rel="noopener">↗</a> · <a href="../../repo/docs/CI_CD.md.html">docs/CI_CD.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/CI_CD.md" title="open on GitHub" rel="noopener">↗</a> · <a href="../../repo/docs/architecture/decisions/ADR-019-testing-cicd-standard.md.html" title="ADR-019: Testing &amp; CI/CD Standard — full day-one matrix, mandatory from S05">ADR-019</a>.</em></p>
-<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+<footer>Built 02 Jan 2027, 13:00 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
 (function(){
 var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
 function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
