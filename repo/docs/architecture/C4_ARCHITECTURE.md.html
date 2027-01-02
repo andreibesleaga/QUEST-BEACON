@@ -1,0 +1,1009 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>C4 Architecture — BEACON · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../../../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../../../index.html">Start</a><a href="../../../repo/index.html">Documents</a><a href="../../../pictures.html">Pictures</a><a href="../../../phase2/index.html">Phase 2</a><a href="../../../ref/reference.html">How it runs today</a><a href="../../../ref/reference-2.html">Questions and answers</a><a href="../../../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta"><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/C4_ARCHITECTURE.md" rel="noopener">open on GitHub</a><code>docs/architecture/C4_ARCHITECTURE.md</code></p><details class="toc" open><summary>On this page (15)</summary><ul><li class="l2"><a href="#0-architecture-at-a-glance-drivers--decisions">0. Architecture at a glance (drivers → decisions)</a></li><li class="l2"><a href="#level-1--system-context-diagram">Level 1 — System Context Diagram</a></li><li class="l2"><a href="#level-2--container-diagram">Level 2 — Container Diagram</a></li><li class="l2"><a href="#level-3--component-diagram-hexagonal-core">Level 3 — Component Diagram (hexagonal core)</a></li><li class="l2"><a href="#key-runtime-flows">Key Runtime Flows</a></li><li class="l3"><a href="#flow-a--ingestion--store--sse-ev1ev2-u1u4">Flow A — Ingestion → store → SSE (EV1/EV2; U1/U4)</a></li><li class="l3"><a href="#flow-b--sos--ai-triage--human-verify--cap-ev4ev5-st1-art-xiiixiv">Flow B — SOS → AI-triage → human verify → CAP (EV4/EV5; ST1; Art. XIII/XIV)</a></li><li class="l3"><a href="#flow-c--threshold-rule--draft-alert-ev6-fr-11-q5-art-xiii">Flow C — Threshold rule → DRAFT alert (EV6; FR-11; Q5; Art. XIII)</a></li><li class="l3"><a href="#flow-d--decision-intelligence-deterministic--ai--human-handshake-ev3-art-xii-rubric-cat-35">Flow D — Decision intelligence: deterministic → AI → human handshake (EV3; Art. XII; rubric Cat-3/5)</a></li><li class="l2"><a href="#total-redundancy-at-the-architecture-level-article-xvi">Total Redundancy at the Architecture Level (Article XVI)</a></li><li class="l2"><a href="#multi-region--global-equivalent-adapters-op4-q9-art-xi-prd-6">Multi-Region &amp; Global-Equivalent Adapters (OP4; Q9; Art. XI; PRD §6)</a></li><li class="l2"><a href="#deployment-view--identical-artifacts-local--cloud-nfr-portability-art-xvi">Deployment View — Identical Artifacts, Local &amp; Cloud (NFR portability; Art. XVI)</a></li><li class="l2"><a href="#architecture-decisions-index-adrs">Architecture Decisions Index (ADRs)</a></li><li class="l2"><a href="#quality--fitness-functions-nfr--automated-check">Quality / Fitness Functions (NFR → automated check)</a></li><li class="l2"><a href="#data-flow-reference-concise">Data Flow Reference (concise)</a></li></ul></details><h1 id="c4-architecture--beacon">C4 Architecture — BEACON</h1>
+<!-- C4 Model: 4 levels of abstraction for software architecture · https://c4model.com -->
+
+<!-- Author: prod-architect (GABBE SDLC S02) · Project: BEACON — IEEE Response Quest 2026, Phase 3 -->
+
+<!-- All diagrams are Mermaid so they render in GitHub and in the submission. -->
+
+<blockquote>
+<p><strong>BEACON</strong> — Browser-based Emergency Awareness &amp; Coordination Open Network: an open-source, local-first, near-real-time <strong>common operating picture (COP)</strong> for wildfires and floods. Ingests free/authoritative data via pluggable adapters, fuses it into a <strong>source-cited</strong> AI situational report, and ties it to responder logistics — with <strong>total redundancy</strong> (Article XVI) at ≈ $0.</p>
+<p><strong>Authority chain.</strong> This doc refines the Phase-2 <code>../../../Phase2/submission/ARCHITECTURE.md</code> against the <strong>LOCKED stack</strong> in <code><a href="../../../repo/docs/archive/audit/v1/CLARIFICATIONS.md.html">docs/archive/audit/v1/CLARIFICATIONS.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/archive/audit/v1/CLARIFICATIONS.md" title="open on GitHub" rel="noopener">↗</a> §D</code>, the S01 <code>../requirements/PRD.md</code> EARS, the feature-flag contract in <code>./CONFIGURATION.md</code>, and the binding <code>../../agents/CONSTITUTION.md</code> Articles <strong>XI–XVI</strong>. Where Phase-2 said "flexible/illustrative" (or strayed into NestJS/PostGIS/BullMQ as defaults), §D wins: <strong>Next.js/TS, CRON-default↔︎BullMQ-flag, Postgres+Turf-default↔︎PostGIS-flag, in-memory↔︎Redis-flag, SSE</strong>. Scale is a flag, never a fork.</p>
+</blockquote>
+<hr />
+<h2 id="0-architecture-at-a-glance-drivers--decisions">0. Architecture at a glance (drivers → decisions)</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Driver (PRD / CLARIFICATIONS / Constitution)</th>
+<th>Architectural response</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Provenance + citations always (U1/U2, Art. XI)</td>
+<td>Anti-corruption layer stamps <code>SOURCE_RECORD</code>; envelope <code>{data, provenance[], freshness}</code>; SitRep <code>citations[]</code> — <strong>enforced by contract test</strong></td>
+</tr>
+<tr class="even">
+<td>LLM never invents numbers (U3, Art. XII)</td>
+<td>Deterministic engine (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/application" title="open on GitHub" rel="noopener">src/application</a></code> over <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/domain" title="open on GitHub" rel="noopener">src/domain</a></code>, Turf/SQL) owns all figures; <code>LLMPort</code> narrates JSON-schema-validated cited facts only</td>
+</tr>
+<tr class="odd">
+<td>Human-in-the-loop before public action (EV5/ST1/UW5, Art. XIII)</td>
+<td><code>PUBLIC_REPORT</code> state machine + <code>CAP_EMIT_MODE=draft</code>; threshold rules → DRAFT alert only; every state change → <code>AUDIT_EVENT</code></td>
+</tr>
+<tr class="even">
+<td>Total redundancy / offline (UW1–UW4, Art. XVI)</td>
+<td>Every port has a <strong>feature-flagged fallback ladder</strong>; identical artifacts local (air-gapped) ↔︎ cloud</td>
+</tr>
+<tr class="odd">
+<td>Config for everything (U5, Art. XV)</td>
+<td>12-factor env (<code>./CONFIGURATION.md</code>); fail-fast boot validation; no hardcoded endpoint/key/model/region</td>
+</tr>
+<tr class="even">
+<td>Multi-region, global-equivalents (OP4, Art. XI, Q9)</td>
+<td>Region registry + adapter <code>coverage</code> declaration + global-equivalent adapters (GloFAS/EFFIS/MeteoAlarm)</td>
+</tr>
+<tr class="odd">
+<td>Identical local &amp; cloud (NFR portability, Art. XVI)</td>
+<td>One Docker image set; <code>DEPLOY_MODE</code> flag; cloud = managed Postgres/Redis substituted behind the same ports</td>
+</tr>
+</tbody>
+</table></div>
+<p>The spine is <strong>hexagonal ports-and-adapters + DDD</strong> (Art. II): <code>domain → application → ports → adapters</code>, with an <strong>anti-corruption layer (ACL)</strong> at every inbound boundary. Breadth and redundancy live in the adapters; the core never changes when a source, region, or provider does (Art. XV).</p>
+<hr />
+<h2 id="level-1--system-context-diagram">Level 1 — System Context Diagram</h2>
+<blockquote>
+<p>Who uses BEACON and which external systems it talks to. Four personas (PRD §3, C8): EM, Responder/IC, Public reporter, Integrator.</p>
+</blockquote>
+<figure class="diagram"><a href="../../../assets/diagrams/fd54d7157cad69a8.png"><img loading="lazy" src="../../../assets/diagrams/fd54d7157cad69a8.png" alt="Diagram" style="max-width:100%;height:auto;background:#fff"></a><details class="src"><summary>Diagram source (Mermaid)</summary><pre class="mermaid-src"><code>C4Context
+    title System Context — BEACON
+
+    Person(em, &quot;Emergency Manager (EOC)&quot;, &quot;Synthesized cited picture, ranked priorities, resource posture&quot;)
+    Person(fr, &quot;First Responder / IC&quot;, &quot;Hazard geometry, exposed assets, hazard-avoiding routes — on/offline&quot;)
+    Person(pub, &quot;Public reporter&quot;, &quot;Consented web distress report (SMS intake: roadmap)&quot;)
+    Person(intg, &quot;Integrator (agency)&quot;, &quot;Adds a regional adapter; consumes CAP / EDXL&quot;)
+
+    System(beacon, &quot;BEACON&quot;, &quot;Local-first near-real-time COP for wildfires &amp; floods (cited AI SitRep + logistics)&quot;)
+
+    System_Ext(hazard, &quot;Hazard data&quot;, &quot;NASA FIRMS, NIFC/EFFIS, NOAA NWPS, USGS Water, GloFAS&quot;)
+    System_Ext(weather, &quot;Weather / alerts&quot;, &quot;NWS api.weather.gov, MeteoAlarm, Open-Meteo&quot;)
+    System_Ext(infra, &quot;Infrastructure &amp; lifelines&quot;, &quot;OSM Overpass, EAGLE-I, OpenCelliD, HIFLD, WorldPop&quot;)
+    System_Ext(intel, &quot;Authoritative news / intel&quot;, &quot;UN ReliefWeb, GDACS, InciWeb, agency RSS, GDELT&quot;)
+    System_Ext(imagery, &quot;Imagery (vision, stretch)&quot;, &quot;Sentinel-2 / Copernicus, MS Planetary Computer&quot;)
+    System_Ext(ai, &quot;AI providers&quot;, &quot;Groq, OpenRouter/Claude Haiku, local Ollama/LLaVA&quot;)
+    System_Ext(routing, &quot;Routing&quot;, &quot;OpenRouteService / self-host Valhalla/OSRM&quot;)
+    System_Ext(partners, &quot;Alert / mutual-aid partners&quot;, &quot;CAP consumers, EDXL-RM agencies (IPAWS-ready, no live origination)&quot;)
+
+    Rel(em, beacon, &quot;Monitors, decides, approves&quot;, &quot;HTTPS&quot;)
+    Rel(fr, beacon, &quot;Routes &amp; tasks&quot;, &quot;HTTPS / offline&quot;)
+    Rel(pub, beacon, &quot;Submits consented report&quot;, &quot;HTTPS&quot;)
+    Rel(intg, beacon, &quot;Adds adapter, consumes CAP/EDXL&quot;, &quot;HTTPS&quot;)
+
+    Rel(beacon, hazard, &quot;Pulls (adapters)&quot;, &quot;HTTPS&quot;)
+    Rel(beacon, weather, &quot;Pulls (adapters)&quot;, &quot;HTTPS&quot;)
+    Rel(beacon, infra, &quot;Pulls (adapters)&quot;, &quot;HTTPS&quot;)
+    Rel(beacon, intel, &quot;Pulls (adapters)&quot;, &quot;HTTPS&quot;)
+    Rel(beacon, imagery, &quot;Pulls (VisionPort)&quot;, &quot;HTTPS&quot;)
+    Rel(beacon, ai, &quot;Grounded synthesis (LLMPort/VisionPort)&quot;, &quot;OpenAI-compatible&quot;)
+    Rel(beacon, routing, &quot;Hazard-avoid routes (RoutingPort)&quot;, &quot;HTTPS&quot;)
+    Rel(beacon, partners, &quot;Emits CAP v1.2 / EDXL-RM&quot;, &quot;HTTPS&quot;)
+
+    UpdateLayoutConfig($c4ShapeInRow=&quot;3&quot;, $c4BoundaryInRow=&quot;1&quot;)</code></pre></details></figure>
+<p><strong>Boundary notes (Art. XI/XIII):</strong> BEACON <strong>produces + validates</strong> CAP v1.2 ready for IPAWS but performs <strong>no live IPAWS origination</strong> (FEMA authority — out of scope, <code>IPAWS_ENABLED=off</code>). All external data is <strong>free/open first-class free-world</strong> (UN/Copernicus/NASA/NOAA/USGS/OSM/WorldPop); no paid feeds, no scraping ToS-protected platforms.</p>
+<hr />
+<h2 id="level-2--container-diagram">Level 2 — Container Diagram</h2>
+<blockquote>
+<p>Deployable units inside the BEACON boundary, reflecting the LOCKED stack. Dashed external systems are the <strong>flagged scale rung</strong> (Redis) or <strong>optional providers</strong> — none is required for core function.</p>
+</blockquote>
+<figure class="diagram"><a href="../../../assets/diagrams/e20dec4a7a1a6934.png"><img loading="lazy" src="../../../assets/diagrams/e20dec4a7a1a6934.png" alt="Diagram" style="max-width:100%;height:auto;background:#fff"></a><details class="src"><summary>Diagram source (Mermaid)</summary><pre class="mermaid-src"><code>C4Container
+    title Container Diagram — BEACON (LOCKED stack, scale rungs flagged)
+
+    Person(user, &quot;Responders / EOC / Public&quot;, &quot;Browser (desktop/tablet/phone) · CLI · Telegram bot&quot;)
+
+    System_Boundary(beacon, &quot;BEACON&quot;) {
+        Container(web, &quot;Web UI&quot;, &quot;Next.js (App Router) + MapLibre GL JS + deck.gl + Tailwind + Zustand + TanStack Query&quot;, &quot;Responsive COP, AI intel panel, logistics board; SSE delta subscriber&quot;)
+        Container(api, &quot;API routes (BFF)&quot;, &quot;Next.js API routes (TypeScript)&quot;, &quot;Thin handlers → application use-cases; envelope {data,provenance[],freshness}; SSE /stream&quot;)
+        Container(core, &quot;Domain + Application core&quot;, &quot;TypeScript (framework-agnostic, hexagonal)&quot;, &quot;Deterministic engine: risk-intersection, priority ranking, threshold eval, routing-constraints, capacity match, SitRep orchestration&quot;)
+        Container(workers, &quot;Ingestion / synthesis workers&quot;, &quot;CRON/interval (default) ↔ BullMQ (flag)&quot;, &quot;Poll adapters → ACL → domain → store → publish delta; threshold eval each cycle&quot;)
+        ContainerDb(pg, &quot;Canonical store&quot;, &quot;PostgreSQL + Turf.js geo-compute (default) ↔ PostGIS (flag)&quot;, &quot;REGION, INCIDENT, HAZARD_GEOMETRY, EXPOSURE, PUBLIC_REPORT, ALERT, RESOURCE, AUDIT_EVENT, SOURCE_RECORD …&quot;)
+        Container(bus, &quot;Cache / event bus&quot;, &quot;In-memory (default) ↔ Redis Streams (flag)&quot;, &quot;Last-known-good cache, region-keyed delta bus&quot;)
+        Container(proxy, &quot;AI Compliance Proxy&quot;, &quot;AICompliancePort gateway (in-process, ADR-017)&quot;, &quot;MANDATORY chokepoint for every LLM+Vision call: JWT/role → breaker → semantic firewall → policy-as-code → PII redact → cost guardrails (ADR-018) → hash-chained audit + OTel GenAI spans (ADR-022). Safety fail-closed; availability degrades the ladder&quot;)
+        Container(llm, &quot;LLM / Vision router&quot;, &quot;OpenAI-compatible client (LLMPort + VisionPort)&quot;, &quot;Groq → OpenRouter/Claude Haiku → Ollama → deterministic-only; vision: cloud → LLaVA → skip — reachable ONLY via the proxy (adapters reject un-stamped calls)&quot;)
+    }
+
+    System_Ext(sources, &quot;Data sources (adapters)&quot;, &quot;FIRMS, NWS, Overpass, NWPS, USGS, GloFAS, EFFIS, ReliefWeb, GDELT …&quot;)
+    System_Ext(routing, &quot;Routing&quot;, &quot;ORS → Valhalla/OSRM → heuristic&quot;)
+    System_Ext(partners, &quot;CAP / EDXL-RM partners&quot;)
+    SystemDb_Ext(redis, &quot;Redis (optional)&quot;, &quot;Only if FEATURE_CACHE/QUEUE/EVENTBUS = redis/bullmq&quot;)
+
+    Rel(user, web, &quot;Uses&quot;, &quot;HTTPS&quot;)
+    Rel(web, api, &quot;REST + SSE&quot;, &quot;HTTPS/JSON, text/event-stream&quot;)
+    Rel(api, core, &quot;Invokes use-cases&quot;, &quot;in-process&quot;)
+    Rel(core, pg, &quot;Read/write canonical model&quot;, &quot;TCP/5432&quot;)
+    Rel(core, bus, &quot;Publish/subscribe deltas, cache&quot;, &quot;in-proc / TCP&quot;)
+    Rel(workers, sources, &quot;Poll (per SOURCE_*_MODE)&quot;, &quot;HTTPS&quot;)
+    Rel(workers, core, &quot;Normalize → domain (via ACL)&quot;, &quot;in-process&quot;)
+    Rel(workers, pg, &quot;Persist&quot;, &quot;TCP/5432&quot;)
+    Rel(workers, bus, &quot;Publish delta&quot;, &quot;in-proc / TCP&quot;)
+    Rel(core, proxy, &quot;Every LLM/Vision call (grounded, cited)&quot;, &quot;in-process&quot;)
+    Rel(proxy, llm, &quot;Screened + audited upstream call&quot;, &quot;OpenAI-compatible&quot;)
+    Rel(core, routing, &quot;Hazard-avoid route&quot;, &quot;HTTPS&quot;)
+    Rel(api, partners, &quot;Emit CAP/EDXL (after human verify)&quot;, &quot;HTTPS&quot;)
+    Rel(bus, redis, &quot;Backed by (when flagged)&quot;, &quot;TCP/6379&quot;)</code></pre></details></figure>
+<p><strong>Container notes:</strong></p>
+<ul>
+<li><strong>API routes are thin</strong> (Art. II): they validate input (Zod), call an application use-case, and serialize the envelope. No risk/ranking/threshold logic in a route handler or React component — that is forbidden.</li>
+<li><strong>Workers</strong> run the ingestion loop and threshold evaluation on a <code>cron</code>/interval (zero-dependency, air-gapped-safe). <code>FEATURE_QUEUE=bullmq</code> is a CONFIGURED-BUT-UNBUILT rung: <code>QueuePort</code> is declared in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/ports/infra.ts" title="open on GitHub" rel="noopener">src/ports/infra.ts</a></code> and the flag validates <code>REDIS_URL</code>, and <strong>no adapter implements the port</strong> — there is no <code>src/adapters/queue/</code> at all (corrected 2026-09-11; this paragraph previously said "either implements the same <code>QueuePort</code>", which read as two working rungs when there are none). The port is the seam that makes the rung addable without touching core code, which is the architectural claim actually supported; a working Redis worker is not.</li>
+<li><strong>One process can host UI + API + workers</strong> for the lean local demo; cloud may split them — both run the <strong>same artifacts</strong> (Art. XVI), differing only by config.</li>
+<li><strong>AI Compliance Proxy is the single chokepoint</strong> (<a href="../../../repo/docs/architecture/decisions/ADR-017-ai-compliance-proxy.md.html" title="ADR-017: AICompliancePort — mandatory reverse-proxy compliance gateway in front of every LLM + Vision call">ADR-017</a>): no path reaches the LLM/Vision router without traversing the full JWT→breaker→firewall→policy→PII→cost→audit pipeline; the provider adapters reject any call not stamped by the gateway, so it cannot be bypassed. Safety controls (PII egress, prompt-injection, blocked-command patterns) are <strong>fail-closed</strong>; availability degrades down the <a href="../../../repo/docs/architecture/decisions/ADR-007-ai-litellm-provider-ladder.md.html" title="ADR-007: AI — LiteLLM Provider-Agnostic Ladder (Groq → OpenRouter/Claude Haiku → Ollama → Deterministic)">ADR-007</a>/008 ladder (breaker-open → local/deterministic-only), never a dead-end (Art. XVI). Full control cross-walk in <code>./COMPLIANCE_MATRIX.md</code>.</li>
+<li><strong>Public sustainability surface:</strong> the API exposes <code>GET /.well-known/sustainability</code> (<a href="../../../repo/docs/architecture/decisions/ADR-020-sustainability-reporting.md.html" title="ADR-020: Sustainability Reporting — GET /.well-known/sustainability (Out-of-Band, Modeled/Estimated)">ADR-020</a>, RFC-v05, out-of-band, modeled/estimated, heavily cached) — a discoverable energy/carbon disclosure with <strong>zero per-request overhead</strong> on the crisis hot path.</li>
+</ul>
+<hr />
+<h2 id="level-3--component-diagram-hexagonal-core">Level 3 — Component Diagram (hexagonal core)</h2>
+<blockquote>
+<p>Zoom into the Domain + Application core: <code>domain → application → ports → adapters</code>, with the ACL at the inbound boundary. Ports <strong>P1–P15</strong> plus the infra ports <strong>Queue / Spatial / Cache</strong> are the fixed architecture (Rule-of-Three exemption, Art. III) — adapters are swappable behind them.</p>
+</blockquote>
+<figure class="diagram"><a href="../../../assets/diagrams/2dd0c80527a1c989.png"><img loading="lazy" src="../../../assets/diagrams/2dd0c80527a1c989.png" alt="Diagram" style="max-width:100%;height:auto;background:#fff"></a><details class="src"><summary>Diagram source (Mermaid)</summary><pre class="mermaid-src"><code>flowchart TB
+    subgraph UI[&quot;app/ — Next.js delivery (thin)&quot;]
+      MAP[&quot;MapLibre / deck.gl COP&quot;]
+      INTEL[&quot;AI Intel / SitRep panel&quot;]
+      LOGB[&quot;Logistics board&quot;]
+      SSEH[&quot;SSE /stream handler&quot;]
+      APIR[&quot;API route handlers (Zod-validated)&quot;]
+    end
+
+    subgraph APP[&quot;src/application — use cases (deterministic, pure)&quot;]
+      UC1[&quot;RiskIntersection / Exposure&quot;]
+      UC2[&quot;PriorityRanking (proximity x vulnerability x population)&quot;]
+      UC3[&quot;ThresholdEval (FR-11, edge-triggered + hysteresis)&quot;]
+      UC4[&quot;EvacRouting (hazard-avoid constraint)&quot;]
+      UC5[&quot;CapacityMatch (shelter vs demand)&quot;]
+      UC6[&quot;ResourceAssignment (need↔availability)&quot;]
+      UC7[&quot;SitRepSynthesis orchestration&quot;]
+      UC8[&quot;Report intake (UNVERIFIED; confidence blend planned, Q4)&quot;]
+      UC9[&quot;PredictionProjection (cone, NWPS∩NFHL)&quot;]
+    end
+
+    subgraph DOM[&quot;src/domain — canonical entities &amp; value objects (pure TS, no imports)&quot;]
+      D[&quot;INCIDENT · HAZARD_GEOMETRY · GAUGE · INFRASTRUCTURE_NODE · EXPOSURE · PREDICTION · PUBLIC_REPORT · SITREP · CITATION · SOURCE_RECORD · ALERT · THRESHOLD_RULE · RESOURCE · RESOURCE_TASK · SHELTER · EVAC_ROUTE · REGION · APP_USER · AUDIT_EVENT&quot;]
+    end
+
+    subgraph PORTS[&quot;src/ports — interfaces&quot;]
+      direction LR
+      subgraph INP[&quot;Driven source ports (inbound data)&quot;]
+        P1[&quot;P1 HazardSourcePort&quot;]
+        P2[&quot;P2 WeatherSourcePort&quot;]
+        P3[&quot;P3 FloodGaugePort&quot;]
+        P4[&quot;P4 InfrastructurePort&quot;]
+        P5[&quot;P5 OutagePort&quot;]
+        P6[&quot;P6 NewsIntelPort&quot;]
+        P7[&quot;P7 PublicReportPort&quot;]
+        P12[&quot;P12 PopulationPort&quot;]
+        P13[&quot;P13 TelecomPort&quot;]
+      end
+      subgraph OUTP[&quot;Driving / capability ports&quot;]
+        P8[&quot;P8 RoutingPort&quot;]
+        P9[&quot;P9 ResourceLogisticsPort&quot;]
+        P10[&quot;P10 AlertSinkPort (CAP/EDXL)&quot;]
+        P11[&quot;P11 LLMPort&quot;]
+        PV[&quot;VisionPort&quot;]
+        PAC[&quot;AICompliancePort (gateway — ADR-017)&quot;]
+      end
+      subgraph INFRAP[&quot;Secondary infra ports (feature-flagged)&quot;]
+        P14[&quot;P14 RepositoryPort&quot;]
+        P15[&quot;P15 EventBusPort&quot;]
+        PQ[&quot;QueuePort (cron only; bullmq unbuilt)&quot;]
+        PS[&quot;SpatialPort (turf↔postgis)&quot;]
+        PC[&quot;CachePort (memory↔redis)&quot;]
+      end
+    end
+
+    subgraph ACL[&quot;Anti-corruption layer — normalize raw → canonical; stamp SOURCE_RECORD (Art. XI)&quot;]
+      ACLN[&quot;per-adapter mappers + provenance/freshness stamping + schema guard&quot;]
+    end
+
+    subgraph ADP[&quot;src/adapters — swappable plugins (registry + manifest, coverage-aware)&quot;]
+      A1[&quot;FIRMS&quot;]; A2[&quot;NIFC / EFFIS&quot;]; A3[&quot;NWS / MeteoAlarm / Open-Meteo&quot;]; A4[&quot;NWPS / USGS / GloFAS&quot;]
+      A5[&quot;Overpass / HIFLD / WorldPop&quot;]; A6[&quot;EAGLE-I (derived outage)&quot;]; A7[&quot;ReliefWeb / GDACS / GDELT / RSS&quot;]
+      A8[&quot;Crowdsource intake (web / API / CLI / Telegram)&quot;]; A9[&quot;ORS / Valhalla / OSRM / heuristic&quot;]; A10[&quot;CAP / EDXL-RM sink&quot;]
+      A11[&quot;LLM client (text)&quot;]; A12[&quot;Vision client / LLaVA&quot;]; A13[&quot;Postgres repo&quot;]; A14[&quot;CRON / BullMQ worker&quot;]; A15[&quot;mem / Redis bus&quot;]
+    end
+
+    MAP --- INTEL --- LOGB
+    APIR --&gt; APP
+    SSEH --&gt; P15
+    APP --&gt; DOM
+    APP --&gt; PORTS
+    INP --&gt; ACL
+    ACL --&gt; ADP
+    OUTP --&gt; ADP
+    INFRAP --&gt; ADP
+    ADP -. raw upstream formats .-&gt; ACL
+    P11 --&gt; PAC
+    PV --&gt; PAC
+    PAC --&gt; ADP
+    PAC -. fail-closed 403 / breaker-degrade .-&gt; APP</code></pre></details></figure>
+<p><strong>Layer import rules (Art. II/VIII — enforced by agentic-linter / dependency-cruiser):</strong></p>
+<pre><code>src/domain/        No imports from application, ports, adapters, frameworks, ORM, HTTP, or the LLM client.
+src/application/   Imports domain + port interfaces only. Never imports adapters/infra. Pure &amp; testable.
+src/ports/         Interfaces only (depend on domain types).
+src/adapters/      Implement a port; own the ACL mapping + last-known-good cache + recorded-mock + circuit breaker.
+                   MUST NOT leak raw source formats above the ACL; MUST NOT import the domain&#39;s persistence.
+src/main/          Composition root: DI wiring + adapter registry/manifest + fail-fast config validation.
+app/ (Next.js)     Delivery only: route/SSE handlers + UI; delegate straight to a use-case.</code></pre>
+<p><strong>AI Compliance Proxy interposition (<a href="../../../repo/docs/architecture/decisions/ADR-017-ai-compliance-proxy.md.html" title="ADR-017: AICompliancePort — mandatory reverse-proxy compliance gateway in front of every LLM + Vision call">ADR-017</a>):</strong> the <code>LLMPort</code> (P11) and <code>VisionPort</code> calls do <strong>not</strong> reach the model adapters directly — they route through the <code>AICompliancePort</code> gateway, which runs the fixed <code>JWT/role → circuit-breaker → semantic-firewall → policy-as-code → PII-redact → cost-guardrails (<a href="../../../repo/docs/architecture/decisions/ADR-018-cost-guardrails-budget.md.html" title="ADR-018: Cost guardrails + budget posture (5 minimum-viable guardrails, pre-step reservation, soft-within-budget / hard-block-on-cap)">ADR-018</a>) → hash-chained-audit + OTel GenAI spans (<a href="../../../repo/docs/architecture/decisions/ADR-022-observability-cost-attribution.md.html" title="ADR-022: Observability + cost attribution — OTel GenAI span hierarchy, per-step token/cost, verifier-agent, privacy sampling">ADR-022</a>) → upstream</code> pipeline. Safety controls are <strong>fail-closed</strong> (a control error short-circuits <code>403</code>); availability <strong>degrades</strong> down the <a href="../../../repo/docs/architecture/decisions/ADR-007-ai-litellm-provider-ladder.md.html" title="ADR-007: AI — LiteLLM Provider-Agnostic Ladder (Groq → OpenRouter/Claude Haiku → Ollama → Deterministic)">ADR-007</a>/008 ladder (breaker-open <code>503</code>/ladder-descent), never a dead-end (Art. XVI). The provider adapters refuse any request not stamped by the gateway, so the chokepoint is structural and unbypassable. The full control→standard cross-walk (OWASP LLM Top-10 / ASI, NIST AI RMF, EU AI Act) lives in <code>./COMPLIANCE_MATRIX.md</code>.</p>
+<p><strong>Port ↔︎ canonical-model ownership</strong> (refined from Phase-2 §7.2):</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Port(s)</th>
+<th>Produces / consumes</th>
+<th>Key entities</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P1 Hazard / P3 FloodGauge / P2 Weather</td>
+<td>hazard geometry, gauge stage, alerts</td>
+<td><code>HAZARD_GEOMETRY</code>, <code>GAUGE</code>, <code>ALERT</code></td>
+</tr>
+<tr class="even">
+<td>P4 Infrastructure / P5 Outage / P13 Telecom / P12 Population</td>
+<td>lifelines, outages, connectivity, exposure base</td>
+<td><code>INFRASTRUCTURE_NODE</code>, <code>EXPOSURE</code></td>
+</tr>
+<tr class="odd">
+<td>P6 NewsIntel + P11 LLM (+ VisionPort)</td>
+<td>fused, cited synthesis</td>
+<td><code>SITREP</code>, <code>CITATION</code>, <code>SOURCE_RECORD</code></td>
+</tr>
+<tr class="even">
+<td>P7 PublicReport</td>
+<td>consented SOS</td>
+<td><code>PUBLIC_REPORT</code></td>
+</tr>
+<tr class="odd">
+<td>P8 Routing / P9 ResourceLogistics</td>
+<td>evac + logistics</td>
+<td><code>EVAC_ROUTE</code>, <code>RESOURCE</code>, <code>RESOURCE_TASK</code>, <code>SHELTER</code></td>
+</tr>
+<tr class="even">
+<td>P10 AlertSink</td>
+<td>outbound interop</td>
+<td><code>ALERT</code> (CAP v1.2 / EDXL-RM/SitRep 1.0)</td>
+</tr>
+<tr class="odd">
+<td>P14 Repository / P15 EventBus / QueuePort / SpatialPort / CachePort</td>
+<td>persistence, push, scheduling, geo, cache</td>
+<td>all entities (Postgres) · region-keyed deltas</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>(Canonical ER model lives in <code>DOMAIN_MODEL.md</code>; DDL at S03. The structural invariant: every datum → <code>SOURCE_RECORD</code>; every SitRep field → <code>CITATION</code> — the basis of the anti-hallucination guarantee, Art. XI/XII.)</em></p>
+<hr />
+<h2 id="key-runtime-flows">Key Runtime Flows</h2>
+<h3 id="flow-a--ingestion--store--sse-ev1ev2-u1u4">Flow A — Ingestion → store → SSE (EV1/EV2; U1/U4)</h3>
+<figure class="diagram"><a href="../../../assets/diagrams/234f4776a9e35fd4.png"><img loading="lazy" src="../../../assets/diagrams/234f4776a9e35fd4.png" alt="Diagram" style="max-width:100%;height:auto;background:#fff"></a><details class="src"><summary>Diagram source (Mermaid)</summary><pre class="mermaid-src"><code>flowchart LR
+    SRC[&quot;External source&lt;br/&gt;(per SOURCE_*_MODE)&quot;] --&gt; ADP[&quot;Adapter (P1–P7,P12,P13)&lt;br/&gt;circuit breaker + retry&quot;]
+    ADP --&gt; ACL[&quot;Anti-corruption layer&lt;br/&gt;normalize → canonical · stamp SOURCE_RECORD + freshness&quot;]
+    ACL --&gt; DOM[&quot;Domain + use-cases&lt;br/&gt;risk-intersection · exposure · threshold eval&quot;]
+    DOM --&gt; REPO[&quot;RepositoryPort → Postgres&lt;br/&gt;(Turf or PostGIS via SpatialPort)&quot;]
+    DOM --&gt; DELTA{{&quot;region-keyed delta&quot;}}
+    DELTA --&gt; BUS[&quot;EventBusPort&lt;br/&gt;(memory or Redis Streams)&quot;]
+    BUS --&gt; SSE[&quot;SSE /stream&lt;br/&gt;debounced + heartbeat, Last-Event-ID backfill&quot;]
+    SSE --&gt; UI[&quot;Browser COP (deltas, never blocks on upstream)&quot;]
+    ADP -. live fails .-&gt; CACHE[&quot;last-known-good cache&quot;] -. miss .-&gt; MOCK[&quot;recorded mock&quot;] -. none .-&gt; UNAVAIL[&quot;&#39;unavailable (as of …)&#39;&quot;]</code></pre></details></figure>
+<p>Workers never block the UI; the browser subscribes to deltas (Q7). Each adapter degrades down the data ladder (live → cache → mock → unavailable) labeling freshness — never a dead-end (UW2, Art. XVI).</p>
+<h3 id="flow-b--sos--ai-triage--human-verify--cap-ev4ev5-st1-art-xiiixiv">Flow B — SOS → AI-triage → human verify → CAP (EV4/EV5; ST1; Art. XIII/XIV)</h3>
+<figure class="diagram"><a href="../../../assets/diagrams/db248726c9a5de76.png"><img loading="lazy" src="../../../assets/diagrams/db248726c9a5de76.png" alt="Diagram" style="max-width:100%;height:auto;background:#fff"></a><details class="src"><summary>Diagram source (Mermaid)</summary><pre class="mermaid-src"><code>sequenceDiagram
+    actor P as Public reporter
+    participant UI as Web UI
+    participant API as API route
+    participant UC as Application (use-cases)
+    participant W as Worker (cron/bullmq)
+    participant V as VisionPort (optional)
+    participant L as LLMPort
+    participant H as Verifier / EM
+    participant K as AlertSinkPort
+
+    P-&gt;&gt;UI: Submit report (+ explicit consent)
+    UI--&gt;&gt;P: (consent + PII-screen gate, Art. XIV)
+    UI-&gt;&gt;API: POST /reports
+    API-&gt;&gt;UC: createReport (status=UNVERIFIED)
+    UC-&gt;&gt;W: enqueue triage
+    opt FEATURE_VISION=on and photo present
+        W-&gt;&gt;V: classify scene/damage (advisory, cited, confidence)
+        V--&gt;&gt;W: signal (never auto-alerts, never overrides geometry)
+    end
+    W-&gt;&gt;L: geocode + classify &quot;in-danger&quot; intent (grounded)
+    L--&gt;&gt;W: {geocode, classifier_score, citations}
+    W-&gt;&gt;UC: compute confidence = 0.40·geocode + 0.30·authority + 0.20·classifier + 0.10·corroboration (deterministic, Q4)
+    UC-&gt;&gt;UC: store TRIAGED + provenance, emit AUDIT_EVENT
+    UC--&gt;&gt;UI: push pin (badged &quot;Unverified&quot; + confidence components)
+    Note over UC,K: ST1/UW5 — NO outbound CAP/EDXL while UNVERIFIED/TRIAGED
+    H-&gt;&gt;UI: review → Verify (or Reject/misinformation)
+    UI-&gt;&gt;API: PATCH /reports/:id {VERIFIED}
+    API-&gt;&gt;UC: transition → VERIFIED, emit AUDIT_EVENT
+    UC-&gt;&gt;K: build + JSON-Schema-validate CAP v1.2 (CAP_EMIT_MODE=draft→actual on human approve)
+    K--&gt;&gt;H: CAP emitted to partners (no live IPAWS origination)</code></pre></details></figure>
+<p>The confidence <strong>number is deterministic</strong> (LLM supplies only <code>geocode</code> + <code>classifier_score</code>, both cited); the blend is computed in code (Art. XII). No automated outbound action occurs from an unverified report.</p>
+<h3 id="flow-c--threshold-rule--draft-alert-ev6-fr-11-q5-art-xiii">Flow C — Threshold rule → DRAFT alert (EV6; FR-11; Q5; Art. XIII)</h3>
+<figure class="diagram"><a href="../../../assets/diagrams/aaa6bdb8a47e8243.png"><img loading="lazy" src="../../../assets/diagrams/aaa6bdb8a47e8243.png" alt="Diagram" style="max-width:100%;height:auto;background:#fff"></a><details class="src"><summary>Diagram source (Mermaid)</summary><pre class="mermaid-src"><code>sequenceDiagram
+    participant W as Worker (each ingestion cycle)
+    participant UC as ThresholdEval use-case
+    participant R as THRESHOLD_RULE set (declarative JSON, config)
+    participant DB as RepositoryPort
+    participant H as Verifier / EM
+
+    W-&gt;&gt;UC: evaluate rules over canonical model
+    UC-&gt;&gt;R: load rules {target, operator, value, scope, hysteresis, cooldown}
+    Note over UC: edge-triggered: fires on transition across `value`&lt;br/&gt;hysteresis avoids flap · cooldown de-dups
+    alt GAUGE crosses category OR HAZARD polygon enters infra buffer
+        UC-&gt;&gt;DB: create ALERT(cap_status=DRAFT) + provenance → triggering SOURCE_RECORD
+        UC-&gt;&gt;DB: emit AUDIT_EVENT
+        UC--&gt;&gt;H: surface DRAFT alert for review
+        Note over UC,H: NO CAP emitted until a VERIFIER approves (Art. XIII)
+    else no transition
+        UC--&gt;&gt;W: no-op
+    end</code></pre></details></figure>
+<h3 id="flow-d--decision-intelligence-deterministic--ai--human-handshake-ev3-art-xii-rubric-cat-35">Flow D — Decision intelligence: deterministic → AI → human handshake (EV3; Art. XII; rubric Cat-3/5)</h3>
+<figure class="diagram"><a href="../../../assets/diagrams/473103eb5619b7a1.png"><img loading="lazy" src="../../../assets/diagrams/473103eb5619b7a1.png" alt="Diagram" style="max-width:100%;height:auto;background:#fff"></a><details class="src"><summary>Diagram source (Mermaid)</summary><pre class="mermaid-src"><code>flowchart LR
+    subgraph IN[&quot;Canonical model (cited facts)&quot;]
+      H[&quot;Hazard geometry&quot;]; G[&quot;Gauges&quot;]; N[&quot;Infra nodes&quot;]; WX[&quot;Weather&quot;]; POP[&quot;Population&quot;]; RPT[&quot;Reports/News&quot;]
+    end
+    subgraph CLASSIC[&quot;Deterministic engine (source of truth · reproducible · Turf/SQL)&quot;]
+      X[&quot;Risk intersection&quot;] --&gt; SC[&quot;Weighted priority score&quot;]
+      TH[&quot;Threshold rules (FR-11)&quot;] --&gt; RANK[&quot;Ranked attention areas&quot;]
+      SC --&gt; RANK
+      RT[&quot;Hazard-avoid routing&quot;] --&gt; PLAN[&quot;Evac + shelter match + resource assignment&quot;]
+    end
+    subgraph AISYN[&quot;AI layer (grounded · cited · JSON-schema-validated)&quot;]
+      FUSE[&quot;Intel fusion (official+vetted social)&quot;] --&gt; TRI[&quot;NL triage / classify&quot;]
+      TRI --&gt; SYN[&quot;SitRep synthesis (quotes the numbers)&quot;]
+      SYN --&gt; FLAG[&quot;Misinformation / conflict flagging&quot;]
+    end
+    IN --&gt; CLASSIC
+    IN --&gt; FUSE
+    RANK --&gt; SYN
+    PLAN --&gt; SYN
+    SYN --&gt; DEC{{&quot;Cited SitRep + ranked actions&quot;}}
+    FLAG --&gt; DEC
+    DEC --&gt; HUMAN[&quot;/Human approve — EOC/&quot;]
+    HUMAN --&gt; ACT[&quot;CAP alert · task resources · issue route&quot;]
+    SYN -. schema/citation fail (UW3) .-&gt; DETONLY[&quot;Deterministic-only output (no narrative; numbers retained)&quot;]
+    DETONLY --&gt; DEC</code></pre></details></figure>
+<p><strong>The handshake:</strong> deterministic owns the figures, AI explains them with citations, the human decides. If the LLM is down or returns invalid JSON/citation, the system falls to <strong>deterministic-only</strong> and still returns ranked priorities (UW1/UW3) — the AI is an amplifier, never a single point of failure.</p>
+<hr />
+<h2 id="total-redundancy-at-the-architecture-level-article-xvi">Total Redundancy at the Architecture Level (Article XVI)</h2>
+<blockquote>
+<p>Each capability is a <strong>port with a feature-flagged fallback ladder</strong>, degrading one rung at a time and always labeling degradation — never a dead-end. The flags are the same ones validated in <code>./CONFIGURATION.md §11</code>; the architecture <strong>enforces</strong> them by routing through the port, so switching a rung is a config change with no code change (Art. XV).</p>
+</blockquote>
+<figure class="diagram"><a href="../../../assets/diagrams/e6dad605e07779a8.png"><img loading="lazy" src="../../../assets/diagrams/e6dad605e07779a8.png" alt="Diagram" style="max-width:100%;height:auto;background:#fff"></a><details class="src"><summary>Diagram source (Mermaid)</summary><pre class="mermaid-src"><code>flowchart LR
+    subgraph PORTS[&quot;Capability ports (core depends only on these)&quot;]
+      LP[&quot;LLMPort&quot;]; VP[&quot;VisionPort&quot;]; DP[&quot;Data source ports P1–P7,P12,P13&quot;]
+      SPP[&quot;SpatialPort&quot;]; QP[&quot;QueuePort&quot;]; CPP[&quot;CachePort/EventBusPort&quot;]; RTP[&quot;RoutingPort&quot;]; RTM[&quot;Realtime&quot;]
+    end
+
+    LP --&gt; L1[&quot;Groq (cloud)&quot;] --&gt; L2[&quot;OpenRouter / Claude Haiku&quot;] --&gt; L3[&quot;local Ollama&quot;] --&gt; L4[&quot;deterministic-only&quot;]
+    VP --&gt; V1[&quot;cloud vision&quot;] --&gt; V2[&quot;local LLaVA&quot;] --&gt; V3[&quot;skip (advisory absent)&quot;]
+    DP --&gt; D1[&quot;primary authoritative API&quot;] --&gt; D2[&quot;secondary / global-equivalent&quot;] --&gt; D3[&quot;last-known-good cache&quot;] --&gt; D4[&quot;recorded mock&quot;] --&gt; D5[&quot;&#39;unavailable (as of …)&#39;&quot;]
+    SPP --&gt; S1[&quot;Turf.js (default)&quot;] -.-&gt; S2[&quot;PostGIS (flag)&quot;]
+    QP --&gt; Q1[&quot;CRON/interval (default)&quot;] -.-&gt; Q2[&quot;BullMQ+Redis (flag)&quot;]
+    CPP --&gt; C1[&quot;in-memory (default)&quot;] -.-&gt; C2[&quot;Redis Streams (flag)&quot;]
+    RTP --&gt; R1[&quot;ORS&quot;] --&gt; R2[&quot;Valhalla/OSRM&quot;] --&gt; R3[&quot;straight-line + hazard-avoid heuristic&quot;]
+    RTM --&gt; M1[&quot;SSE push&quot;] --&gt; M2[&quot;polling (auto-fallback if stream drops)&quot;]</code></pre></details></figure>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Layer</th>
+<th>Port</th>
+<th>Flag(s)</th>
+<th>Ladder (degrade left → right)</th>
+<th>EARS</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AI text</td>
+<td><code>LLMPort</code></td>
+<td><code>AI_MODE</code>, <code>LLM_TIER_*</code></td>
+<td>Groq → OpenRouter/Haiku → Ollama → deterministic-only</td>
+<td>UW1, UW3</td>
+</tr>
+<tr class="even">
+<td>AI vision</td>
+<td><code>VisionPort</code></td>
+<td><code>FEATURE_VISION</code>, <code>VISION_MODE</code></td>
+<td>cloud → LLaVA → skip (advisory)</td>
+<td>OP1</td>
+</tr>
+<tr class="odd">
+<td>Data</td>
+<td>P1–P7,P12,P13</td>
+<td><code>SOURCE_*_MODE</code>, <code>CACHE_TTL_SEC</code></td>
+<td>live → secondary/global-equiv → cache → mock → unavailable+freshness</td>
+<td>UW2, OP3, OP4</td>
+</tr>
+<tr class="even">
+<td>Geo</td>
+<td><code>SpatialPort</code></td>
+<td><code>FEATURE_SPATIAL</code></td>
+<td>Turf ↔︎ PostGIS (either alone suffices)</td>
+<td>OP2</td>
+</tr>
+<tr class="odd">
+<td>Queue</td>
+<td><code>QueuePort</code></td>
+<td><code>FEATURE_QUEUE</code></td>
+<td>CRON only — <strong>the BullMQ rung is specified, not built</strong> (no <code>src/adapters/queue/</code>); the port exists so it can be added without touching core code</td>
+<td>OP2</td>
+</tr>
+<tr class="even">
+<td>Cache/bus</td>
+<td><code>CachePort</code>/<code>EventBusPort</code></td>
+<td><code>FEATURE_CACHE</code>, <code>FEATURE_EVENTBUS</code></td>
+<td>memory ↔︎ Redis Streams</td>
+<td>OP2</td>
+</tr>
+<tr class="odd">
+<td>Realtime</td>
+<td>(SSE handler)</td>
+<td><code>FEATURE_REALTIME</code></td>
+<td>SSE only — <strong>the polling rung is specified, not built</strong>; the browser falls back to refetching on a 15 s timer in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_lib/sse.ts" title="open on GitHub" rel="noopener">app/_lib/sse.ts</a></code>, which is not the same thing as a polling adapter behind the port</td>
+<td>OP2</td>
+</tr>
+<tr class="even">
+<td>Routing</td>
+<td><code>RoutingPort</code></td>
+<td><code>FEATURE_ROUTING</code></td>
+<td>ORS → Valhalla/OSRM → heuristic</td>
+<td>OP2</td>
+</tr>
+<tr class="odd">
+<td>Deploy</td>
+<td>composition root</td>
+<td><code>DEPLOY_MODE</code></td>
+<td>identical artifacts: local air-gapped ↔︎ cloud</td>
+<td>NFR portability</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Three mandatory redundancy acceptance tests (PRD §6; CLARIFICATIONS Q12; verified at S06):</strong> (a) <strong>offline/air-gapped</strong> — <code>AI_MODE=off</code> + all <code>SOURCE_*_MODE=mock</code> + <code>DEPLOY_MODE=local</code>, no network → COP + deterministic insights + cached/mock layers still served; (b) <strong>primary-source-down</strong> — each primary API blocked → fall-through to secondary/cache/mock with correct freshness labels; (c) <strong>AI-disabled</strong> → deterministic engine alone produces ranked, usable decisions. These are fitness functions (see below).</p>
+<hr />
+<h2 id="multi-region--global-equivalent-adapters-op4-q9-art-xi-prd-6">Multi-Region &amp; Global-Equivalent Adapters (OP4; Q9; Art. XI; PRD §6)</h2>
+<blockquote>
+<p>A <strong>region registry</strong> (config/seed, <code>REGIONS_CONFIG</code>) describes each region; adapters declare a <strong><code>coverage</code></strong> (US / global / specific-country). When a region selects a source whose coverage does not apply, the layer is marked <strong>"not available in this region"</strong> (graceful) and a <strong>global-equivalent</strong> adapter is used where one exists.</p>
+</blockquote>
+<figure class="diagram"><a href="../../../assets/diagrams/e7f7f6500f610539.png"><img loading="lazy" src="../../../assets/diagrams/e7f7f6500f610539.png" alt="Diagram" style="max-width:100%;height:auto;background:#fff"></a><details class="src"><summary>Diagram source (Mermaid)</summary><pre class="mermaid-src"><code>flowchart TB
+    REG[&quot;Region registry (config/regions.json)&lt;br/&gt;{ id, name, scope, bbox, enabled_adapters[], source_mode_overrides }&quot;]
+    REG --&gt; SEL[&quot;Region selected (DEFAULT_REGION_ID on first open)&quot;]
+    SEL --&gt; RESOLVE[&quot;Adapter resolver: for each layer, match region.coverage&quot;]
+
+    subgraph CA[&quot;California — flagship, LIVE (U4)&quot;]
+      CAF[&quot;FIRMS · NWS · NWPS · USGS · Overpass · ORS&quot;]
+    end
+    subgraph EU[&quot;EU flood region — non-US, CACHED (U4)&quot;]
+      EUF[&quot;GloFAS (flood) · Copernicus EFFIS (fire) · MeteoAlarm/Open-Meteo (weather)&quot;]
+    end
+
+    RESOLVE --&gt;|coverage=US applies| CA
+    RESOLVE --&gt;|US source N/A → global-equivalent| EU
+    RESOLVE --&gt;|no equivalent| NA[&quot;layer: &#39;not available in this region&#39; + freshness&quot;]</code></pre></details></figure>
+<p><strong>Global-equivalent mapping</strong> (same port, different adapter): flood <code>NWPS/USGS</code> ⇄ <strong>GloFAS</strong>; fire <code>FIRMS/NIFC</code> ⇄ <strong>Copernicus EFFIS/GWIS</strong>; weather/alerts <code>NWS</code> ⇄ <strong>MeteoAlarm / Open-Meteo</strong>. The demo ships <strong>California LIVE + one EU flood region on CACHED</strong> data to prove free-world/global portability — identical core, only adapters + region config differ (Art. XV).</p>
+<hr />
+<h2 id="deployment-view--identical-artifacts-local--cloud-nfr-portability-art-xvi">Deployment View — Identical Artifacts, Local &amp; Cloud (NFR portability; Art. XVI)</h2>
+<blockquote>
+<p>Same Docker images run <strong>fully local / air-gapped</strong> (<code>docker compose up</code>, ~$0, <strong>no egress</strong>, local Ollama, cached layers) AND on cloud free tiers — config-driven, no code change. Cloud substitutes managed Postgres/Redis <strong>behind the same ports</strong>.</p>
+</blockquote>
+<figure class="diagram"><a href="../../../assets/diagrams/fead97bf2fb01362.png"><img loading="lazy" src="../../../assets/diagrams/fead97bf2fb01362.png" alt="Diagram" style="max-width:100%;height:auto;background:#fff"></a><details class="src"><summary>Diagram source (Mermaid)</summary><pre class="mermaid-src"><code>flowchart TB
+    subgraph LOCAL[&quot;DEPLOY_MODE=local — docker compose up (air-gapped capable, ≈ $0, no egress)&quot;]
+      LW[&quot;web + api (Next.js)&quot;]; LK[&quot;workers (cron)&quot;]; LDB[(&quot;Postgres + Turf&quot;)]; LMEM[&quot;in-memory cache/bus&quot;]; LO[&quot;Ollama (text + LLaVA)&quot;]
+      LW --- LK --- LDB --- LMEM --- LO
+    end
+    subgraph CLOUD[&quot;DEPLOY_MODE=cloud — same images to free tiers (near-$0)&quot;]
+      CW[&quot;web + api&quot;]; CK[&quot;workers (cron or BullMQ)&quot;]; CDB[(&quot;Neon Postgres / +PostGIS&quot;)]; CR[(&quot;Upstash Redis (if flagged)&quot;)]; CAI[&quot;Groq / OpenRouter&quot;]
+      CW --- CK --- CDB --- CR --- CAI
+    end
+    LOCAL -. identical artifacts · config-driven (env + feature flags) .-&gt; CLOUD</code></pre></details></figure>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Concern</th>
+<th>Local (default)</th>
+<th>Cloud (flagged substitution)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Geo</td>
+<td>Turf.js</td>
+<td>Turf.js or PostGIS (<code>FEATURE_SPATIAL</code>)</td>
+</tr>
+<tr class="even">
+<td>Queue</td>
+<td>CRON</td>
+<td>CRON or BullMQ (<code>FEATURE_QUEUE</code> + <code>REDIS_URL</code>)</td>
+</tr>
+<tr class="odd">
+<td>Cache/bus</td>
+<td>in-memory</td>
+<td>in-memory or Redis Streams (<code>FEATURE_CACHE/EVENTBUS</code>)</td>
+</tr>
+<tr class="even">
+<td>AI</td>
+<td>local Ollama (or <code>AI_MODE=off</code>)</td>
+<td>Groq → OpenRouter/Haiku ladder</td>
+</tr>
+<tr class="odd">
+<td>TLS / auth</td>
+<td><code>TLS=off</code>, <code>AUTH_MODE=dev</code> (seeded users)</td>
+<td><code>TLS=on</code> (1.3), <code>AUTH_MODE=oauth/oidc</code>, <code>AUTH_SECRET</code> required</td>
+</tr>
+<tr class="even">
+<td>Egress</td>
+<td>none (air-gapped)</td>
+<td>outbound to enabled providers</td>
+</tr>
+</tbody>
+</table></div>
+<p>Config validation <strong>fails fast at boot</strong> if a chosen rung lacks its required key/URL (U5) — e.g. <code>FEATURE_QUEUE=bullmq</code> without <code>REDIS_URL</code>.</p>
+<p><strong>The browser is a deployment target too (<a href="../../../repo/docs/architecture/decisions/ADR-047-installable-offline-cop.md.html" title="ADR-047 — An installable, offline-capable COP behind a default-off flag">ADR-047</a>).</strong> With <code>NEXT_PUBLIC_PWA=on</code> the same build installs as a web app: <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/public/sw.js" title="open on GitHub" rel="noopener">public/sw.js</a></code> keeps the shell, the hashed assets and the last PUBLIC picture on the device, serves them when the network drops, and labels the served copy with the time it was saved. Off (the default) the page carries no worker and retires any it finds — the artifact is identical either way; only the build-time flag differs.</p>
+<hr />
+<h2 id="architecture-decisions-index-adrs">Architecture Decisions Index (ADRs)</h2>
+<blockquote>
+<p>The rationale for each decision lives as an ADR in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/docs/architecture/decisions" title="open on GitHub" rel="noopener">docs/architecture/decisions/</a></code>. This index <strong>references</strong> the actual ADR files. The set has grown since S02: <strong>38 ADR files / 37 distinct ADR ids</strong> — machine-recounted 2026-08-02 (<code>ls <a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/docs/architecture/decisions" title="open on GitHub" rel="noopener">docs/architecture/decisions/</a> | wc -l</code> = <strong>38</strong>; ids <code><a href="../../../repo/docs/architecture/decisions/ADR-001-hexagonal-ports-and-adapters.md.html" title="ADR-001: Hexagonal Ports-and-Adapters + Anti-Corruption Layer as the Core">ADR-001</a>…<a href="../../../repo/docs/architecture/decisions/ADR-036-response-coordination-tier.md.html" title="docs/architecture/decisions/ADR-036-response-coordination-tier.md">ADR-036</a></code> = 36, plus the companion <code>ADR-008a</code> = <strong>37 distinct</strong>, plus <strong>one orphaned duplicate <code><a href="../../../repo/docs/architecture/decisions/ADR-036-response-coordination-tier.md.html" title="docs/architecture/decisions/ADR-036-response-coordination-tier.md">ADR-036</a></code> file</strong> — <code><a href="../../../repo/docs/architecture/decisions/ADR-036-response-coordination-tier.md.html" title="docs/architecture/decisions/ADR-036-response-coordination-tier.md">ADR-036</a>-response-coordination-tier.md</code> alongside <code><a href="../../../repo/docs/architecture/decisions/ADR-036-response-coordination-tier.md.html" title="docs/architecture/decisions/ADR-036-response-coordination-tier.md">ADR-036</a>-warning-excellence-and-response-modules.md</code>, finding <strong>F-281</strong> — which is why the file count exceeds the id count by one). <strong>The prose below stops at <a href="../../../repo/docs/architecture/decisions/ADR-029-citizen-live-view.md.html" title="ADR-029 — Citizen live-view links: consent-gated, HITL, one-way, permanently &quot;Unofficial&quot;">ADR-029</a> and said <code>30 ADRs total</code>; that figure predated <a href="../../../repo/docs/architecture/decisions/ADR-030-i18n-architecture.md.html" title="ADR-030 — Localization: next-intl v4 without i18n routing, English-source catalogs, deterministic core untouched">ADR-030</a>…036 and is corrected here (finding F-411, the count-drift class). The table that follows this paragraph already carries all 37 ids</strong> — the historical enumeration below is preserved verbatim as the S02→E11 record it was written as:</p>
+<p>the original <a href="../../../repo/docs/architecture/decisions/ADR-001-hexagonal-ports-and-adapters.md.html" title="ADR-001: Hexagonal Ports-and-Adapters + Anti-Corruption Layer as the Core">ADR-001</a>…016 plus the companion <strong>ADR-008a</strong> (vision/LLM provider profiles), the S03 hardening ADRs <strong>017–022</strong> (AI compliance proxy, cost guardrails, testing/CI-CD standard, sustainability reporting, CAMARA telecom adapter, observability/cost-attribution), the S05 addition <strong><a href="../../../repo/docs/architecture/decisions/ADR-023-multi-channel-interaction.md.html" title="ADR-023 — Multi-channel interaction: CLI + messaging comm adapters (channel-agnostic core)">ADR-023</a></strong> (multi-channel interaction — CLI + messaging comm adapters), the Phase-B go-live additions <strong><a href="../../../repo/docs/architecture/decisions/ADR-024-phase-b-live-composition-durable-store.md.html" title="ADR-024 — Phase-B live composition + durable Postgres store">ADR-024</a></strong> (live composition + durable Postgres store) and <strong><a href="../../../repo/docs/architecture/decisions/ADR-025-jwt-identity-dev-login.md.html" title="ADR-025 — Real per-user JWT identity + opt-in dev-login IdP">ADR-025</a></strong> (real JWT identity + opt-in dev-login), the Phase-D addition <strong><a href="../../../repo/docs/architecture/decisions/ADR-026-telegram-alert-broadcast-subscriber-registry.md.html" title="ADR-026 — Telegram alert broadcast &amp; subscriber registry">ADR-026</a></strong> (Telegram alert broadcast &amp; subscriber registry), and the E11 "Live Views" additions <strong><a href="../../../repo/docs/architecture/decisions/ADR-027-live-camera-sources.md.html" title="ADR-027 — Live camera sources as SourceAdapterPort&lt;CameraFeed&gt;">ADR-027</a></strong> (live camera sources), <strong><a href="../../../repo/docs/architecture/decisions/ADR-028-external-view-links.md.html" title="ADR-028 — External view links as a pure deterministic link builder (no adapter)">ADR-028</a></strong> (external view links) and <strong><a href="../../../repo/docs/architecture/decisions/ADR-029-citizen-live-view.md.html" title="ADR-029 — Citizen live-view links: consent-gated, HITL, one-way, permanently &quot;Unofficial&quot;">ADR-029</a></strong> (citizen live-view). Status = Accepted; the 001–016 set reflects the LOCKED stack (CLARIFICATIONS §C/§D), verified against the files by the S02 consistency audit; 008a + 017–022 are the S03 additions, cross-walked in <code>./COMPLIANCE_MATRIX.md</code>; 024–026 are Phase-B/D additions and 027–029 the E11 additions (see each ADR's "Implementation status"/ "Implementation complete" section for the realized state).</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>ADR file</th>
+<th>Decision</th>
+<th>Status</th>
+<th>Drivers</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="../../../repo/docs/architecture/decisions/ADR-001-hexagonal-ports-and-adapters.md.html" title="ADR-001: Hexagonal Ports-and-Adapters + Anti-Corruption Layer as the Core">ADR-001</a> hexagonal-ports-and-adapters</td>
+<td>Hexagonal ports-and-adapters + DDD core; ACL at every inbound boundary</td>
+<td>Accepted</td>
+<td>Art. II/VIII/XV; PRD §3</td>
+</tr>
+<tr class="even">
+<td><a href="../../../repo/docs/architecture/decisions/ADR-002-frontend-stack.md.html" title="ADR-002: Frontend — Next.js + MapLibre GL + deck.gl + Zustand + TanStack Query">ADR-002</a> frontend-stack</td>
+<td>Next.js + MapLibre GL + deck.gl + Tailwind + Zustand + TanStack Query</td>
+<td>Accepted</td>
+<td>§D</td>
+</tr>
+<tr class="odd">
+<td><a href="../../../repo/docs/architecture/decisions/ADR-003-backend-nextjs-api-routes.md.html" title="ADR-003: Backend — Next.js API Routes + TypeScript (supersedes the stray &quot;NestJS&quot; mention)">ADR-003</a> backend-nextjs-api-routes</td>
+<td>Next.js (App Router) API routes + TypeScript (<strong>NestJS voided, C1</strong>)</td>
+<td>Accepted</td>
+<td>§D; C1</td>
+</tr>
+<tr class="even">
+<td><a href="../../../repo/docs/architecture/decisions/ADR-004-queue-cron-bullmq-flag.md.html" title="ADR-004: Queue/Workers — CRON Default, Redis+BullMQ Behind a QueuePort Flag">ADR-004</a> queue-cron-bullmq-flag</td>
+<td><strong>CRON default ↔︎ Redis/BullMQ flag</strong> ingestion workers (<code>QueuePort</code>)</td>
+<td>Accepted</td>
+<td>§D; C7; Art. XVI</td>
+</tr>
+<tr class="odd">
+<td><a href="../../../repo/docs/architecture/decisions/ADR-005-persistence-postgres-turf-postgis-flag.md.html" title="ADR-005: Persistence + Geo-compute — Postgres + Turf.js Default, PostGIS Behind a SpatialPort Flag">ADR-005</a> persistence-postgres-turf-postgis-flag</td>
+<td>Postgres canonical store; <strong>Turf.js default ↔︎ PostGIS flag</strong> (<code>SpatialPort</code>); incl. in-memory↔︎Redis cache</td>
+<td>Accepted</td>
+<td>§D; C2/C3; Art. XVI</td>
+</tr>
+<tr class="even">
+<td><a href="../../../repo/docs/architecture/decisions/ADR-006-realtime-sse.md.html" title="ADR-006: Realtime — SSE (Delta + Heartbeat + Last-Event-ID Backfill) with Polling Fallback">ADR-006</a> realtime-sse</td>
+<td><strong>SSE</strong> realtime (delta + heartbeat, <code>Last-Event-ID</code> backfill) → polling fallback</td>
+<td>Accepted</td>
+<td>§D; Q7</td>
+</tr>
+<tr class="odd">
+<td><a href="../../../repo/docs/architecture/decisions/ADR-007-ai-litellm-provider-ladder.md.html" title="ADR-007: AI — LiteLLM Provider-Agnostic Ladder (Groq → OpenRouter/Claude Haiku → Ollama → Deterministic)">ADR-007</a> ai-litellm-provider-ladder</td>
+<td><code>LLMPort</code> ladder on the project's own OpenAI-compatible client (the ADR chose LiteLLM; see its as-built note): Groq → OpenRouter/Claude Haiku → Ollama → <strong>deterministic-only</strong>; LLM never computes numbers</td>
+<td>Accepted</td>
+<td>§D; Q10; Art. XII/XVI</td>
+</tr>
+<tr class="even">
+<td><a href="../../../repo/docs/architecture/decisions/ADR-008-vision-port.md.html" title="ADR-008: Multi-modal/Vision — VisionPort (Cloud → Local LLaVA → Skip), Advisory &amp; Cited Only">ADR-008</a> vision-port</td>
+<td><code>VisionPort</code> ladder cloud → local LLaVA → skip (advisory, off by default)</td>
+<td>Accepted</td>
+<td>Q11; Art. XII/XIV</td>
+</tr>
+<tr class="odd">
+<td>ADR-008a vision-provider-profiles</td>
+<td>Env-switchable vision/LLM provider profiles behind the project's own OpenAI-compatible client (the ADR chose LiteLLM; a Google/Gemma backend is roadmap — see its as-built note; local models via an OpenAI-compatible endpoint such as Ollama) — companion to <a href="../../../repo/docs/architecture/decisions/ADR-008-vision-port.md.html" title="ADR-008: Multi-modal/Vision — VisionPort (Cloud → Local LLaVA → Skip), Advisory &amp; Cited Only">ADR-008</a>, additive</td>
+<td>Accepted</td>
+<td>Art. XV/XVI; CONFIGURATION §4/§5</td>
+</tr>
+<tr class="even">
+<td><a href="../../../repo/docs/architecture/decisions/ADR-009-total-redundancy-offline-first.md.html" title="ADR-009: Total Redundancy &amp; Offline-First — Feature-Flagged Fallback Ladders on Every Layer">ADR-009</a> total-redundancy-offline-first</td>
+<td>Article XVI fallback ladders on every layer; air-gapped ↔︎ cloud parity (<code>DEPLOY_MODE</code>); 3 acceptance tests</td>
+<td>Accepted</td>
+<td>NFR; Art. XVI</td>
+</tr>
+<tr class="odd">
+<td><a href="../../../repo/docs/architecture/decisions/ADR-010-interop-cap-edxl-geojson.md.html" title="ADR-010: Interop Standards — CAP v1.2 + Full EDXL-RM Round-Trip + EDXL-SitRep + GeoJSON/OGC">ADR-010</a> interop-cap-edxl-geojson</td>
+<td>CAP v1.2 + <strong>full EDXL-RM mutual-aid round-trip</strong> + EDXL-SitRep + GeoJSON/OGC/GLIDE via <code>AlertSinkPort</code></td>
+<td>Accepted</td>
+<td>U1; PRD FR-9/EV10</td>
+</tr>
+<tr class="even">
+<td><a href="../../../repo/docs/architecture/decisions/ADR-011-multi-region-registry.md.html" title="ADR-011: Multi-Region — Region-Registry Model (CA Live + 1 Non-US Cached; Global-Equivalent Adapters)">ADR-011</a> multi-region-registry</td>
+<td>Region registry + adapter <code>coverage</code> + global-equivalent adapters (CA live + 1 non-US cached)</td>
+<td>Accepted</td>
+<td>Q9; OP4</td>
+</tr>
+<tr class="odd">
+<td><a href="../../../repo/docs/architecture/decisions/ADR-012-config-for-everything.md.html" title="ADR-012: Config-for-Everything — 12-Factor, Env-Driven Models/Providers/Keys/Flags, Fail-Fast Validation">ADR-012</a> config-for-everything</td>
+<td>12-factor env-driven config; fail-fast boot validation; nothing hardcoded</td>
+<td>Accepted</td>
+<td>U5; Art. XV</td>
+</tr>
+<tr class="even">
+<td><a href="../../../repo/docs/architecture/decisions/ADR-013-orm-prisma-vs-drizzle.md.html" title="ADR-013: ORM — Drizzle over Prisma (Postgres, TypeScript)">ADR-013</a> orm-prisma-vs-drizzle</td>
+<td><strong>ORM = Drizzle</strong> (drizzle-kit), SQL-first, behind <code>RepositoryPort</code></td>
+<td><strong>Accepted</strong></td>
+<td>PRD §13 (resolved)</td>
+</tr>
+<tr class="odd">
+<td><a href="../../../repo/docs/architecture/decisions/ADR-014-threshold-rule-engine.md.html" title="ADR-014: Declarative JSON threshold-rule engine (early-warning)">ADR-014</a> threshold-rule-engine</td>
+<td>Declarative JSON threshold-rule engine (edge-triggered, hysteresis, cooldown) → DRAFT alerts</td>
+<td>Accepted</td>
+<td>FR-11; Q5; Art. XIII</td>
+</tr>
+<tr class="even">
+<td><a href="../../../repo/docs/architecture/decisions/ADR-015-confidence-scoring.md.html" title="ADR-015: Deterministic confidence-scoring for public reports">ADR-015</a> confidence-scoring</td>
+<td>Confidence = deterministic weighted blend (0.40/0.30/0.20/0.10); LLM supplies only cited components</td>
+<td>Accepted</td>
+<td>Q4; Art. XII</td>
+</tr>
+<tr class="odd">
+<td><a href="../../../repo/docs/architecture/decisions/ADR-016-routing-ladder.md.html" title="ADR-016: Hazard-avoidance routing ladder (RoutingPort)">ADR-016</a> routing-ladder</td>
+<td><code>RoutingPort</code> ladder ORS → Valhalla/OSRM → straight-line+avoid heuristic</td>
+<td>Accepted</td>
+<td>FR-7; Art. XVI</td>
+</tr>
+<tr class="even">
+<td><a href="../../../repo/docs/architecture/decisions/ADR-017-ai-compliance-proxy.md.html" title="ADR-017: AICompliancePort — mandatory reverse-proxy compliance gateway in front of every LLM + Vision call">ADR-017</a> ai-compliance-proxy</td>
+<td>Mandatory <code>AICompliancePort</code> reverse-proxy gateway in front of every LLM+Vision call (JWT→breaker→semantic-firewall→policy-as-code→PII-redact→hash-chained-audit→upstream); safety fail-closed, availability degrades the ladder</td>
+<td>Accepted</td>
+<td>THREAT §6/§10/§11; Art. IV/V/XII/XIII/XVI</td>
+</tr>
+<tr class="odd">
+<td><a href="../../../repo/docs/architecture/decisions/ADR-018-cost-guardrails-budget.md.html" title="ADR-018: Cost guardrails + budget posture (5 minimum-viable guardrails, pre-step reservation, soft-within-budget / hard-block-on-cap)">ADR-018</a> cost-guardrails-budget</td>
+<td>5 deterministic-floor guardrails + pre-step reservation + degrade→escalate→terminate breaker; soft within budget, hard-block + HITL above <code>escalation_threshold_usd</code>/cap; safety always fail-closed</td>
+<td>Accepted</td>
+<td>T1.6/T6.4; Art. X/XIII/XVI</td>
+</tr>
+<tr class="even">
+<td><a href="../../../repo/docs/architecture/decisions/ADR-019-testing-cicd-standard.md.html" title="ADR-019: Testing &amp; CI/CD Standard — full day-one matrix, mandatory from S05">ADR-019</a> testing-cicd-standard</td>
+<td>Full day-one testing + OpenSSF-aligned CI/CD matrix MANDATORY from S05 (unit/integration/contract/BDD/e2e/visual/property/metamorphic/mutation/chaos + evals; SBOM/SLSA/cosign)</td>
+<td>Accepted</td>
+<td>Art. I/V; PRD §6; SPEC §9</td>
+</tr>
+<tr class="odd">
+<td><a href="../../../repo/docs/architecture/decisions/ADR-020-sustainability-reporting.md.html" title="ADR-020: Sustainability Reporting — GET /.well-known/sustainability (Out-of-Band, Modeled/Estimated)">ADR-020</a> sustainability-reporting</td>
+<td><code>GET /.well-known/sustainability</code> (RFC v05, out-of-band, modeled/estimated; schema-validated) — zero per-request overhead</td>
+<td>Accepted</td>
+<td>Art. XII/XVI; green-software rubric</td>
+</tr>
+<tr class="even">
+<td><a href="../../../repo/docs/architecture/decisions/ADR-021-camara-telecom-adapter.md.html" title="ADR-021: CAMARA / GSMA Open Gateway as a Future TelecomPort (P13) Plugin — Mock in Demo">ADR-021</a> camara-telecom-adapter</td>
+<td>CAMARA / GSMA Open Gateway as a <code>TelecomPort</code> (P13) plugin, aggregate-only <code>TelecomSignal</code>, MOCK by default, flag-to-live</td>
+<td>Accepted</td>
+<td>Art. XIV/XVI; FR-10/OP2</td>
+</tr>
+<tr class="odd">
+<td><a href="../../../repo/docs/architecture/decisions/ADR-022-observability-cost-attribution.md.html" title="ADR-022: Observability + cost attribution — OTel GenAI span hierarchy, per-step token/cost, verifier-agent, privacy sampling">ADR-022</a> observability-cost-attribution</td>
+<td>OTel GenAI 5-level span hierarchy + cost-extended <code>AUDIT_EVENT</code> + opt-in verifier-agent + privacy sampling (content off in prod)</td>
+<td>Accepted</td>
+<td>Art. VI/XII/XIII; EU AI Act Art.12</td>
+</tr>
+<tr class="even">
+<td><a href="../../../repo/docs/architecture/decisions/ADR-023-multi-channel-interaction.md.html" title="ADR-023 — Multi-channel interaction: CLI + messaging comm adapters (channel-agnostic core)">ADR-023</a> multi-channel-interaction</td>
+<td>Channel-agnostic core: CLI + messaging (Telegram/WhatsApp) as driving/driven adapters over the SAME use-cases via one <code>InteractionPort</code> + envelope; MOCK-default messaging; same provenance/HITL/firewall/responsible-data on every channel; zero core change</td>
+<td>Accepted</td>
+<td>Art. II/XII/XIII/XVI; FR-4/FR-13/FR-15 (backlog E10)</td>
+</tr>
+<tr class="odd">
+<td><a href="../../../repo/docs/architecture/decisions/ADR-024-phase-b-live-composition-durable-store.md.html" title="ADR-024 — Phase-B live composition + durable Postgres store">ADR-024</a> phase-b-live-composition-durable-store</td>
+<td>Wires the built-but-orphaned source adapters + AI ladder + Drizzle repositories into a real running core (<code>buildCoreLive</code>/<code>assembleLiveSeeds</code>/<code>resolveStore</code>) without weakening the offline-first default</td>
+<td>Accepted</td>
+<td>Art. XV/XVI; <a href="../../../repo/docs/architecture/decisions/ADR-001-hexagonal-ports-and-adapters.md.html" title="ADR-001: Hexagonal Ports-and-Adapters + Anti-Corruption Layer as the Core">ADR-001</a>/005/012/013/023</td>
+</tr>
+<tr class="even">
+<td><a href="../../../repo/docs/architecture/decisions/ADR-025-jwt-identity-dev-login.md.html" title="ADR-025 — Real per-user JWT identity + opt-in dev-login IdP">ADR-025</a> jwt-identity-dev-login</td>
+<td>Real per-user JWT identity (<code>resolvePrincipal</code>, jose HS256, fail-closed) replaces the role-header stub for the audit actor; opt-in + cloud-hard-off <code>POST /auth/dev-login</code> demo IdP</td>
+<td>Accepted</td>
+<td>Art. V/XIII/XIV; <a href="../../../repo/docs/architecture/decisions/ADR-017-ai-compliance-proxy.md.html" title="ADR-017: AICompliancePort — mandatory reverse-proxy compliance gateway in front of every LLM + Vision call">ADR-017</a>/023</td>
+</tr>
+<tr class="odd">
+<td><a href="../../../repo/docs/architecture/decisions/ADR-026-telegram-alert-broadcast-subscriber-registry.md.html" title="ADR-026 — Telegram alert broadcast &amp; subscriber registry">ADR-026</a> telegram-alert-broadcast-subscriber-registry</td>
+<td>Approved-alert Telegram broadcast as a strictly post-emit, audited-not-fatal HITL side-effect (never an alternate emit path) via <code>NotificationPort</code>; in-memory subscriber registry seeded from <code>TELEGRAM_ALERT_CHAT_IDS</code>, durable-later</td>
+<td>Accepted</td>
+<td>Art. XIII/XIV/XVI; <a href="../../../repo/docs/architecture/decisions/ADR-010-interop-cap-edxl-geojson.md.html" title="ADR-010: Interop Standards — CAP v1.2 + Full EDXL-RM Round-Trip + EDXL-SitRep + GeoJSON/OGC">ADR-010</a>/017/021/023/025</td>
+</tr>
+<tr class="even">
+<td><a href="../../../repo/docs/architecture/decisions/ADR-027-live-camera-sources.md.html" title="ADR-027 — Live camera sources as SourceAdapterPort&lt;CameraFeed&gt;">ADR-027</a> live-camera-sources</td>
+<td>Live cameras as <code>SourceAdapterPort&lt;CameraFeed&gt;</code> via the registry/manifest (5 adapters: caltrans/alertwildfire/windy/dot511/cnadnr-ro, zero core change); link-only https-only <code>viewUrl</code> (href-injection guard), CC BY-NC-ND link-only ALERT posture, mandatory attribution; catalog OPEN by design, Insecam-class ban permanent</td>
+<td>Accepted</td>
+<td>Art. XII/XIV/XVI; <a href="../../../repo/docs/architecture/decisions/ADR-001-hexagonal-ports-and-adapters.md.html" title="ADR-001: Hexagonal Ports-and-Adapters + Anti-Corruption Layer as the Core">ADR-001</a>/009/011/012/024</td>
+</tr>
+<tr class="odd">
+<td><a href="../../../repo/docs/architecture/decisions/ADR-028-external-view-links.md.html" title="ADR-028 — External view links as a pure deterministic link builder (no adapter)">ADR-028</a> external-view-links</td>
+<td>External context deep-links as a PURE deterministic builder (no adapter/key/network) — 11 verified templates (9 generic + NASA FIRMS active fires and Google Flood Hub, 2026-08-11); link-only doctrine (Google Maps AUP sanctions Maps-URLs deep links); default-on; SitRep panel (map context-menu deferred); EO Browser sunset→dropped</td>
+<td>Accepted</td>
+<td>Art. XII/XVI; <a href="../../../repo/docs/architecture/decisions/ADR-001-hexagonal-ports-and-adapters.md.html" title="ADR-001: Hexagonal Ports-and-Adapters + Anti-Corruption Layer as the Core">ADR-001</a>/012/027</td>
+</tr>
+<tr class="even">
+<td><a href="../../../repo/docs/architecture/decisions/ADR-029-citizen-live-view.md.html" title="ADR-029 — Citizen live-view links: consent-gated, HITL, one-way, permanently &quot;Unofficial&quot;">ADR-029</a> citizen-live-view</td>
+<td>Optional <code>PublicReport.liveViewUrl</code> (<code>CITIZEN_STREAM</code>) — consent + HITL + permanent "Unofficial" + 2 h TTL; STRICT host allow-list (youtube live/watch, youtu.be, twitch, facebook; generic-https deferred); never fetched server-side; flag-off⇒400; nullable pg columns</td>
+<td>Accepted</td>
+<td>Art. XIII/XIV/XVI; <a href="../../../repo/docs/architecture/decisions/ADR-012-config-for-everything.md.html" title="ADR-012: Config-for-Everything — 12-Factor, Env-Driven Models/Providers/Keys/Flags, Fail-Fast Validation">ADR-012</a>/013/025/027</td>
+</tr>
+<tr class="odd">
+<td><a href="../../../repo/docs/architecture/decisions/ADR-030-i18n-architecture.md.html" title="ADR-030 — Localization: next-intl v4 without i18n routing, English-source catalogs, deterministic core untouched">ADR-030</a> i18n-architecture</td>
+<td>next-intl v4 <strong>without routing</strong> (locale = <code>beacon-locale</code> cookie, server-resolved in the async root layout ⇒ correct <code>lang</code>/<code>dir</code> on the first byte); <code>createTranslator</code> behind a context defaulting to the English catalog so provider-less renders stay English and keys are compile-checked; two-part registry (<code>LOCALE_IDS</code> union + <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/locales.json" title="open on GitHub" rel="noopener">config/locales.json</a></code>, drift-guarded); English is source AND fallback (server deep-merge + <code>getMessageFallback</code>); deterministic facts stay English (Art. XII boundary preserved); 14 shipped locales, add-by-config in 3 artefacts</td>
+<td>Accepted</td>
+<td>Art. XII/XV/XVI; FR-I18N-1…8; <a href="../../../repo/docs/architecture/decisions/ADR-002-frontend-stack.md.html" title="ADR-002: Frontend — Next.js + MapLibre GL + deck.gl + Zustand + TanStack Query">ADR-002</a>/010/012</td>
+</tr>
+<tr class="even">
+<td><a href="../../../repo/docs/architecture/decisions/ADR-031-region-generic-composition.md.html" title="ADR-031 — Region-generic composition: one config-driven path, coverage-matched enrichment, two aggregator adapters">ADR-031</a> region-generic-composition</td>
+<td>ONE coverage-driven composition path replaces the four bespoke <code>enrich*</code> functions; region registry gains <code>iso</code>/<code>tz</code>/<code>languages</code>; <code>GET /regions</code> served for real; two aggregator adapters (MeteoAlarm Atom ~38 countries, WMO-SWIC CAP relay) make "add a zone by config" TRUE; explicit "no source covers this region" state instead of a silent empty COP, and the silent California-bbox fallback is removed</td>
+<td>Accepted</td>
+<td>Art. XVI; FR-ZONE-1…7; <a href="../../../repo/docs/architecture/decisions/ADR-001-hexagonal-ports-and-adapters.md.html" title="ADR-001: Hexagonal Ports-and-Adapters + Anti-Corruption Layer as the Core">ADR-001</a>/009/011/012</td>
+</tr>
+<tr class="odd">
+<td><a href="../../../repo/docs/architecture/decisions/ADR-032-storm-hazard-family.md.html" title="ADR-032 — Storm hazard family: STORM incident type + TRACK/CONE/STORMSURGE geometry kinds">ADR-032</a> storm-hazard-family</td>
+<td><code>STORM</code> incident type + <code>TRACK</code>/<code>CONE</code>/<code>STORM_SURGE</code> hazard kinds (<code>SPREAD_CONE</code> is the wildfire cone and is NOT reused); surge participates in exposure exactly like flood reach (the intersection engine is already kind-agnostic), track/cone are advisory geometry excluded from exposure; one default-OFF layer + legend; consumes visual-baseline regeneration #1 of 2</td>
+<td>Accepted</td>
+<td>FR-STORM-1…3; <a href="../../../repo/docs/architecture/decisions/ADR-001-hexagonal-ports-and-adapters.md.html" title="ADR-001: Hexagonal Ports-and-Adapters + Anti-Corruption Layer as the Core">ADR-001</a>/010/011</td>
+</tr>
+<tr class="even">
+<td><a href="../../../repo/docs/architecture/decisions/ADR-033-forecast-likelihood-and-outlook.md.html" title="ADR-033 — Forecast likelihood classes, plural predictions, and the ranked Outlook">ADR-033</a> forecast-likelihood-and-outlook</td>
+<td>Fixes the verified GloFAS probability/tendency drop; likelihood is an ORDERED CLASS (<code>POSSIBLE</code>&lt;<code>LIKELY</code>&lt;<code>VERY_LIKELY</code>) derived only from source-provided signals via a documented threshold table — never an invented number; <code>Prediction.likelihoodClass</code>/<code>etaHours</code>; <code>predictions[]</code> plural end-to-end; Outlook comparator (class, then soonest ETA); forecast-crossing DRAFT alerts; extends the no-LLM-numbers contract to likelihood WORDS</td>
+<td>Accepted</td>
+<td>Art. XII/XIII; FR-PRED-1…6; <a href="../../../repo/docs/architecture/decisions/ADR-014-threshold-rule-engine.md.html" title="ADR-014: Declarative JSON threshold-rule engine (early-warning)">ADR-014</a>/015</td>
+</tr>
+<tr class="odd">
+<td><a href="../../../repo/docs/architecture/decisions/ADR-034-anticipatory-action-engine.md.html" title="ADR-034 — Anticipatory action engine: EAP-as-validated-data + deterministic ensemble trigger + governance ledger + drill mode">ADR-034</a> anticipatory-action-engine</td>
+<td>EAPs as validated data (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/config/eap" title="open on GitHub" rel="noopener">config/eap/</a>*.json</code>, all six IFRC elements incl. a REQUIRED stop mechanism); pure clock-free evaluator with two disjoint evidence kinds (ensemble member count · source-derived probability, never inter-converted); <code>IDLE→READINESS→ACTIVATED→STOPPED</code>; activation yields SUGGESTIONS into pre-positioning and can never dispatch/task/broadcast; hash-chained ledger reusing <code>AuditChain</code> with one additive field; drill mode structurally isolated</td>
+<td>Accepted</td>
+<td>Art. XII/XIII; FR-AA-1…5, FR-GOV-1…3; <a href="../../../repo/docs/architecture/decisions/ADR-014-threshold-rule-engine.md.html" title="ADR-014: Declarative JSON threshold-rule engine (early-warning)">ADR-014</a>/022/026</td>
+</tr>
+<tr class="even">
+<td><a href="../../../repo/docs/architecture/decisions/ADR-035-predicted-impact-methods.md.html" title="ADR-035 — Predicted-impact methods: four reproducible quantifications + the D6 basic-aggregate tier">ADR-035</a> predicted-impact-methods</td>
+<td>Four reproducible method specs (predicted-affected people · alert-reach/comms-blackout · polygon-clipped current population · shelter demand + clearance); four-rung population ladder ending in a labeled planning estimate; blackout is GEOMETRIC (OpenCelliD carries no liveness) and explicitly not an RF or network model; all figures aggregate-only and deterministic; the D6 basic-aggregate tier with the four-layer no-person-identifying-field guarantee</td>
+<td>Accepted</td>
+<td>Art. XII/XIV; FR-PAP-1…5, FR-D6-1…6; <a href="../../../repo/docs/architecture/decisions/ADR-021-camara-telecom-adapter.md.html" title="ADR-021: CAMARA / GSMA Open Gateway as a Future TelecomPort (P13) Plugin — Mock in Demo">ADR-021</a>/029</td>
+</tr>
+<tr class="odd">
+<td><a href="../../../repo/docs/architecture/decisions/ADR-036-response-coordination-tier.md.html" title="docs/architecture/decisions/ADR-036-response-coordination-tier.md">ADR-036</a> warning-excellence-and-response-modules</td>
+<td>Data-driven CAP profile validation as a blocking pre-emit gate (IPAWS rules transcribed at S03, never invented); alert lifecycle completed (<code>msgType</code>/<code>references</code>/<code>responseType</code> + <code>buildAllClear</code>); per-channel delivery counts (never per recipient); ISO 22324 shape+text+order as non-colour severity carriers; plain-language templates as catalog data; multilingual <code>&lt;info&gt;</code> with enum tokens never translated; opt-in TTS; 3GPP 93-char preview stated bluntly as a preview (BEACON is not a CBE); the five D4-tier modules over existing seams</td>
+<td>Accepted</td>
+<td>Art. XIII/XV; FR-WARN-1…6, FR-D4-1…5; <a href="../../../repo/docs/architecture/decisions/ADR-010-interop-cap-edxl-geojson.md.html" title="ADR-010: Interop Standards — CAP v1.2 + Full EDXL-RM Round-Trip + EDXL-SitRep + GeoJSON/OGC">ADR-010</a>/023/026/030</td>
+</tr>
+</tbody>
+</table></div>
+<p>| <a href="../../../repo/docs/architecture/decisions/ADR-037-live-demo-delivery-increment.md.html" title="ADR-037 — Live-Demo Delivery Increment: durable logistics, a scheduler seam, live social + vision, and a monitoring-only demo watcher">ADR-037</a> … <a href="../../../repo/docs/architecture/decisions/ADR-046-self-seeding.md.html" title="ADR-046 — The app seeds its own database when it finds it unseeded">ADR-046</a> | Live-demo delivery increment (037), async SitRep narration (038), live provenance persistence (039), role-gated operator links (040), DB-backed operator panels (041), records clipped to the region (042), the live-only picture (043), live threshold alerting from the rules table (044), focus areas (045), self-seeding (046) — each file in <code>decisions/</code> carries its full context | | <a href="../../../repo/docs/architecture/decisions/ADR-047-installable-offline-cop.md.html" title="ADR-047 — An installable, offline-capable COP behind a default-off flag">ADR-047</a> installable-offline-cop | An installable, offline-capable COP behind the default-off <code>NEXT_PUBLIC_PWA</code> flag: hand-written module service worker (zero deps), PUBLIC-only data cache contract-tested against the OpenAPI, saved-time banner, complete fallback when off | | <a href="../../../repo/docs/architecture/decisions/ADR-048-precipitation-raster-overlay.md.html" title="ADR-048 — Precipitation as a browser-fetched satellite raster overlay">ADR-048</a> precipitation-raster-overlay | Precipitation as a fifteenth, default-off map layer: NASA GPM IMERG half-hourly rate from NASA GIBS as keyless raster tiles fetched by the browser (host named in the CSP), fixed caveat in 14 locales (satellite estimate, hours behind, not radar, not a forecast), no descriptor on an offline build, no server adapter |</p>
+<p><strong>Constitutional decisions (law, not a separate ADR — see <code>agents/CONSTITUTION.md</code>):</strong> deterministic source of truth (Art. XII), provenance/citation envelope <code>{data, provenance[], freshness}</code> + SitRep <code>citations[]</code> (Art. XI, U1/U2), human-in-the-loop / DRAFT-only CAP (Art. XIII, EV5/ST1), responsible data &amp; no-PII-retention (Art. XIV). These are enforced as fitness functions below.</p>
+<hr />
+<h2 id="quality--fitness-functions-nfr--automated-check">Quality / Fitness Functions (NFR → automated check)</h2>
+<blockquote>
+<p>Architectural promises are made <strong>executable</strong> as CI fitness functions (Art. I spec-driven; Art. VIII integrity). These are contract/architecture tests, not aspirations — an ungrounded or redundancy-broken build <strong>fails the build</strong>.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Fitness function</th>
+<th>Ties to NFR / Article</th>
+<th>Gate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>F1</td>
+<td><strong>Provenance contract test</strong> — every data-response envelope has non-empty <code>provenance[]</code> + <code>freshness</code>; missing → fail</td>
+<td>U1, Art. XI</td>
+<td>Gate 4 / spec-validate</td>
+</tr>
+<tr class="even">
+<td>F2</td>
+<td><strong>Citation contract test</strong> — every generated <code>SITREP</code> field carries <code>citations[]</code> → a real <code>SOURCE_RECORD</code>; 100% coverage required</td>
+<td>U2, Art. XI</td>
+<td>Gate 4</td>
+</tr>
+<tr class="odd">
+<td>F3</td>
+<td><strong>No-LLM-numbers test</strong> — assert all numbers/rankings/distances/exposures originate from the deterministic engine; LLM output is JSON-schema-validated, non-numeric narrative</td>
+<td>U3, Art. XII</td>
+<td>Gate 7</td>
+</tr>
+<tr class="even">
+<td>F4</td>
+<td><strong>Schema-fallback test</strong> — invalid LLM JSON/citation → deterministic-only path returns ranked priorities (no free-form text)</td>
+<td>UW3, Art. XII</td>
+<td>Gate 3</td>
+</tr>
+<tr class="odd">
+<td>F5</td>
+<td><strong>Redundancy acceptance — offline</strong> — <code>AI_MODE=off</code> + all <code>SOURCE_*_MODE=mock</code> + <code>DEPLOY_MODE=local</code>, no network → usable COP + ranked decisions</td>
+<td>UW4, Art. XVI</td>
+<td>S06</td>
+</tr>
+<tr class="even">
+<td>F6</td>
+<td><strong>Redundancy acceptance — primary-source-down</strong> — each primary API blocked → fall-through to secondary/cache/mock with correct freshness labels (no dead-end)</td>
+<td>UW2, Art. XVI</td>
+<td>S06</td>
+</tr>
+<tr class="odd">
+<td>F7</td>
+<td><strong>Redundancy acceptance — AI-disabled</strong> — deterministic engine alone produces ranked, usable decisions</td>
+<td>UW1, Art. XII/XVI</td>
+<td>S06</td>
+</tr>
+<tr class="even">
+<td>F8</td>
+<td><strong>HITL invariant test</strong> — no CAP/EDXL emitted while a report is <code>UNVERIFIED</code>/<code>TRIAGED</code>; DRAFT-only until human approve; every state change → <code>AUDIT_EVENT</code></td>
+<td>ST1/EV5/UW5, Art. XIII</td>
+<td>Gate 7</td>
+</tr>
+<tr class="odd">
+<td>F9</td>
+<td><strong>Layer-import / boundary test</strong> — dependency-cruiser: domain imports nothing framework-specific; no raw source format above the ACL; no circular deps</td>
+<td>Art. II/VIII</td>
+<td>Gate 1/6</td>
+</tr>
+<tr class="even">
+<td>F10</td>
+<td><strong>Config fail-fast test</strong> — boot rejects a flag whose required key/URL is absent (e.g. <code>bullmq</code> w/o <code>REDIS_URL</code>)</td>
+<td>U5, Art. XV</td>
+<td>Gate 4</td>
+</tr>
+<tr class="odd">
+<td>F11</td>
+<td><strong>Port-parity test</strong> — the rungs that HAVE two implementations satisfy the same behaviour contract: Turf↔︎PostGIS (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/spatial" title="open on GitHub" rel="noopener">src/adapters/spatial/</a></code>) and memory↔︎redis cache (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/cache" title="open on GitHub" rel="noopener">src/adapters/cache/</a></code>). <code>cron↔︎bullmq</code> and <code>sse↔︎polling</code> are <strong>not covered, because their second rung does not exist</strong> — there is no queue adapter directory and no polling adapter, so a parity test over them would be asserting against nothing. Corrected 2026-09-11; the row previously named all four as though each were tested</td>
+<td>OP2, Art. XVI</td>
+<td>Gate 3</td>
+</tr>
+<tr class="even">
+<td>F12</td>
+<td><strong>PII / privacy test</strong> — no reporter PII in logs; precise location only via responder-authenticated view; PII purged at incident close; images PII-screened</td>
+<td>UW6, Art. IV/XIV</td>
+<td>Gate 5/7</td>
+</tr>
+<tr class="odd">
+<td>F13</td>
+<td><strong>WCAG 2.2 AA + responsive</strong> — automated a11y (axe) + responsive checks across desktop/tablet/phone</td>
+<td>U6</td>
+<td>Gate 1</td>
+</tr>
+<tr class="even">
+<td>F14</td>
+<td><strong>TTTP North-Star</strong> — region open → cited SitRep + ranked priorities &lt; 10s on live primary sources</td>
+<td>PRD §6 north-star</td>
+<td>S06 perf</td>
+</tr>
+<tr class="odd">
+<td>F15</td>
+<td><strong>CAP/EDXL conformance</strong> — emitted CAP v1.2 + EDXL-RM/SitRep 1.0 validate against JSON-Schema before send; EDXL-RM round-trip import/export</td>
+<td>PRD FR-9; U1</td>
+<td>Gate 4</td>
+</tr>
+<tr class="even">
+<td>F16</td>
+<td><strong>Compliance-proxy-enforced</strong> — no LLM/Vision call reaches a provider adapter without a gateway stamp; the firewall/PII/policy/audit pipeline runs on every call and is fail-closed on safety (<a href="../../../repo/docs/architecture/decisions/ADR-017-ai-compliance-proxy.md.html" title="ADR-017: AICompliancePort — mandatory reverse-proxy compliance gateway in front of every LLM + Vision call">ADR-017</a>)</td>
+<td>Art. IV/V/XII; THREAT TB11</td>
+<td>Gate 4/7</td>
+</tr>
+<tr class="odd">
+<td>F17</td>
+<td><strong>Budget-HITL-above-threshold</strong> — an AI call whose reserved cost ≥ <code>escalation_threshold_usd</code> (or that exceeds a per-incident/region/org cap) is hard-blocked for human approval; within budget proceeds (<a href="../../../repo/docs/architecture/decisions/ADR-018-cost-guardrails-budget.md.html" title="ADR-018: Cost guardrails + budget posture (5 minimum-viable guardrails, pre-step reservation, soft-within-budget / hard-block-on-cap)">ADR-018</a>)</td>
+<td>Art. X/XIII</td>
+<td>Gate 7</td>
+</tr>
+<tr class="even">
+<td>F18</td>
+<td><strong>Sustainability-report-schema-valid</strong> — <code>GET /.well-known/sustainability</code> validates against <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/schemas/sustainability-v05.schema.json" title="open on GitHub" rel="noopener">schemas/sustainability-v05.schema.json</a></code> (single object or trend array) and is labeled modeled/estimated (<a href="../../../repo/docs/architecture/decisions/ADR-020-sustainability-reporting.md.html" title="ADR-020: Sustainability Reporting — GET /.well-known/sustainability (Out-of-Band, Modeled/Estimated)">ADR-020</a>)</td>
+<td>Art. XII; green-software rubric</td>
+<td>Gate 4</td>
+</tr>
+<tr class="odd">
+<td>F19</td>
+<td><strong>Per-step-cost-attribution-present</strong> — every LLM/vision/adapter <code>AUDIT_EVENT</code> carries <code>cost_tokens_in/out</code>, <code>cost_usd</code>, <code>model_tier</code> (deterministic tokens × tier rate). <strong>No OTel spans are emitted:</strong> the observability adapter writes structured pino logs using OpenTelemetry GenAI FIELD NAMES, with no SDK, exporter or OTLP endpoint, so nothing reaches a tracing backend (corrected 2026-09-11 — the row previously promised spans "when an OTLP endpoint is set", and setting one does nothing). The hash-chained AUDIT_EVENT trail is authoritative without them (<a href="../../../repo/docs/architecture/decisions/ADR-022-observability-cost-attribution.md.html" title="ADR-022: Observability + cost attribution — OTel GenAI span hierarchy, per-step token/cost, verifier-agent, privacy sampling">ADR-022</a>)</td>
+<td>Art. VI/XII; EU AI Act Art.12</td>
+<td>Gate 4</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="data-flow-reference-concise">Data Flow Reference (concise)</h2>
+<pre><code>Ingestion:     CRON/BullMQ tick → Adapter.fetch() (live|cache|mock) → ACL.normalize() (stamp SOURCE_RECORD+freshness)
+               → use-case (risk-intersect / threshold-eval) → RepositoryPort.save() → EventBusPort.publish(regionDelta)
+               → SSE /stream (debounced + heartbeat) → browser COP
+
+SitRep:        GET /incidents/:id/sitrep → SitRepSynthesis use-case → deterministic facts (ranked, cited)
+               → LLMPort.synthesize() (grounded, JSON-schema) → validate citations → envelope {data, provenance[], freshness, citations[]}
+               (on failure → deterministic-only)
+
+SOS:           POST /reports (consent+PII-screen) → status=UNVERIFIED → triage worker (geocode+classify, +VisionPort opt)
+               → deterministic confidence blend → TRIAGED + AUDIT_EVENT → human Verify (PATCH) → AlertSinkPort CAP (draft→actual)
+
+Threshold:     each cycle → ThresholdEval over canonical model → transition crossed (hysteresis/cooldown)
+               → DRAFT ALERT + provenance + AUDIT_EVENT → human review → CAP on approve</code></pre>
+<hr />
+<p><em>Last updated: 2026-06-27 (S02) · Author: prod-architect</em> <em>Review when: a new container/port is added, a feature-flag ladder changes, the LOCKED stack (CLARIFICATIONS §D) is amended, or an ADR is accepted/superseded.</em> <em>Binding references: <code>../../agents/CONSTITUTION.md</code> Articles XI–XVI · <code><a href="../../../repo/docs/archive/audit/v1/CLARIFICATIONS.md.html">docs/archive/audit/v1/CLARIFICATIONS.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/archive/audit/v1/CLARIFICATIONS.md" title="open on GitHub" rel="noopener">↗</a> §D</code> · <code>../requirements/PRD.md</code> · <code>./CONFIGURATION.md</code>.</em></p>
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>

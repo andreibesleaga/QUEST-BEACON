@@ -1,0 +1,417 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BEACON — Phase 2 Audit &amp; Verification · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../../../../../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../../../../../index.html">Start</a><a href="../../../../../repo/index.html">Documents</a><a href="../../../../../pictures.html">Pictures</a><a href="../../../../../phase2/index.html">Phase 2</a><a href="../../../../../ref/reference.html">How it runs today</a><a href="../../../../../ref/reference-2.html">Questions and answers</a><a href="../../../../../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta"><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/archive/audit/v1/PHASE2_AUDIT.md" rel="noopener">open on GitHub</a><code>docs/archive/audit/v1/PHASE2_AUDIT.md</code></p><details class="toc" open><summary>On this page (9)</summary><ul><li class="l2"><a href="#1-what-beacon-is-verified-summary">1. What BEACON is (verified summary)</a></li><li class="l2"><a href="#2-internal-consistency-matrix">2. Internal consistency matrix</a></li><li class="l2"><a href="#3-redundancy-map">3. Redundancy map</a></li><li class="l2"><a href="#4-ambiguities-to-resolve-underspecified-for-a-build">4. Ambiguities to resolve (underspecified for a build)</a></li><li class="l2"><a href="#5-gaps-for-implementation-missing-artifacts">5. Gaps for implementation (missing artifacts)</a></li><li class="l2"><a href="#6-figure--schematic-check-13-diagrams--3-mockups">6. Figure &amp; schematic check (13 diagrams + 3 mockups)</a></li><li class="l2"><a href="#7-simplification-recommendations-tied-to-the-locked-lean-stack">7. Simplification recommendations (tied to the locked lean stack)</a></li><li class="l2"><a href="#8-strengths-to-preserve-do-not-simplify-away">8. Strengths to preserve (do not &quot;simplify&quot; away)</a></li><li class="l2"><a href="#9-audit-verdict">9. Audit verdict</a></li></ul></details><h1 id="beacon--phase-2-audit--verification">BEACON — Phase 2 Audit &amp; Verification</h1>
+<blockquote>
+<p><strong>Archived record.</strong> Correct on its own date; not maintained since. The current documents are listed in <a href="../../../../../repo/docs/README.md.html"><code>docs/README.md</code></a>; what to read instead of this one is in <a href="../../../../../repo/docs/archive/README.md.html"><code>docs/archive/README.md</code></a>.</p>
+</blockquote>
+<p><em>Prepared at the start of Phase 3, before any product development. Phase 2 was submitted and accepted; this is an <strong>additive</strong> audit — no Phase-2 file is modified. Goal: verify correctness, remove ambiguity, cut redundancy, simplify, and surface every gap so Phase 3 specs start from a clean, unambiguous base.</em></p>
+<ul>
+<li><strong>Scope audited:</strong> <code>Phase2/submission/{CONCEPT,PRD,ARCHITECTURE,DESIGN,DATA_SOURCES,RESPONSIBLE_DATA,AUDIT,FORM_ANSWERS,SUMMARY,ONE_PAGER}.md</code>, 13 <code>submission/diagrams/*.png</code>, 3 <code>submission/mockups/*.png</code>, and <code>Phase2/project/*.md</code> research files.</li>
+<li><strong>Companion docs:</strong> <a href="../../../../../repo/docs/audit/DATA_SOURCE_VERIFICATION.md.html"><code>../../../audit/DATA_SOURCE_VERIFICATION.md</code></a> (authoritative live source checks), <a href="../../../../../repo/docs/archive/audit/v1/CLARIFICATIONS.md.html"><code>CLARIFICATIONS.md</code></a> (every ambiguity resolved with a recommended decision).</li>
+</ul>
+<hr />
+<h2 id="1-what-beacon-is-verified-summary">1. What BEACON is (verified summary)</h2>
+<p><strong>BEACON</strong> (Browser-based Emergency Awareness &amp; Coordination Open Network) is a 100% open-source, local-first browser app that gives emergency managers and first responders a single <strong>common operating picture (COP)</strong> for <strong>wildfires and floods</strong>. It ingests free/authoritative data through pluggable adapters, fuses it with an LLM into a <strong>source-cited situational report</strong>, and ties it to <strong>responder logistics</strong>. Runs on one laptop via <code>docker-compose up</code> (~$0) and deploys to cloud unchanged.</p>
+<p><strong>Personas:</strong> Emergency Manager (EOC), First Responder/Incident Commander, Public reporter, and a Phase-3 Integrator (another agency).</p>
+<p><strong>Four flagship capabilities</strong> (consistent across CONCEPT <a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#4-ambiguities-to-resolve-underspecified-for-a-build">§4</a>, PRD §4.1, SUMMARY, ONE_PAGER):</p>
+<ol type="1">
+<li>Unified Live Geospatial COP (region select; timestamped hazard/infra/outage layers).</li>
+<li>AI Situational-Intelligence Fusion + Insight Engine ⭐ (cited SitRep, ranked priorities, escalation trend, threshold alerts).</li>
+<li>Responsible Crowdsourced SOS Intake + Evacuation Routing (consent → AI triage → human verify → CAP).</li>
+<li>Responder Comms, Logistics &amp; Resource Management ⭐ (registry, tasking lifecycle, shelter capacity, EDXL-RM/SitRep + CAP).</li>
+</ol>
+<p><strong>Core differentiator — the decision-intelligence "handshake" (CONCEPT §4.4, ARCHITECTURE §13):</strong> deterministic engine owns <em>all numbers/rankings</em> → LLM owns <em>grounded synthesis/explanation</em> → human owns <em>the decision</em>. If the LLM is down, the deterministic layer still produces usable ranked decisions. This is the strongest and most defensible idea in the submission and should be preserved verbatim into Phase 3.</p>
+<p><strong>Architecture (verified, ARCHITECTURE.md):</strong> hexagonal ports-and-adapters; 15 ports (P1–P15), 15 adapter families (A1–A15); anti-corruption layer normalizes every format (CSV/XML/GeoJSON/ArcGIS/RSS) to one canonical domain model; CAP v1.2 + EDXL as interchange; push-not-poll via WebSocket/SSE; C4 L1–L3 + ingestion flow + SOS sequence + EM journey + two ER views + two state machines + deployment + strategy + decision-intelligence (13 diagrams total).</p>
+<hr />
+<h2 id="2-internal-consistency-matrix">2. Internal consistency matrix</h2>
+<p>Cross-document contradictions, ranked by impact. "Resolution" is the recommended Phase-3 stance; the binding decisions are restated in <a href="../../../../../repo/docs/archive/audit/v1/CLARIFICATIONS.md.html"><code>CLARIFICATIONS.md</code></a>.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Issue</th>
+<th>Where</th>
+<th>Severity</th>
+<th>Resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C1</td>
+<td><strong>Stack name contradiction.</strong> <code>AUDIT.md</code> <a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#4-ambiguities-to-resolve-underspecified-for-a-build">§4</a> (line 75) asserts the stack is "firmly design-of-record <strong>(NestJS+PostGIS+BullMQ)</strong>", but <code>CONCEPT.md</code> <a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#5-gaps-for-implementation-missing-artifacts">§5</a>, <code>ARCHITECTURE.md</code> <a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#2-internal-consistency-matrix">§2</a>/§11, <code>PRD.md</code> all specify <strong>Next.js API routes</strong> (not NestJS) and explicitly call backend/messaging/storage <strong>"flexible / final choice at build time."</strong> NestJS appears nowhere except that one AUDIT line.</td>
+<td>AUDIT.md:75 vs CONCEPT <a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#5-gaps-for-implementation-missing-artifacts">§5</a>, ARCH <a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#2-internal-consistency-matrix">§2</a>/§11, PRD <a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#4-ambiguities-to-resolve-underspecified-for-a-build">§4</a></td>
+<td>🔴 HIGH</td>
+<td>Treat as an editing error in AUDIT.md. Phase 3 <strong>locks the stack now</strong> (decided): Next.js/TS front+API, <strong>CRON default / Redis+BullMQ as config-flagged adapter</strong>, <strong>Postgres + client-side Turf.js</strong> (PostGIS optional adapter), <strong>SSE</strong>. NestJS is <em>not</em> adopted.</td>
+</tr>
+<tr class="even">
+<td>C2</td>
+<td><strong>"Illustrative/flexible" stack vs. design-of-record.</strong> The submission keeps backend/messaging/storage deliberately optional ("or", "flexible", "final choice at build time" — CONCEPT <a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#5-gaps-for-implementation-missing-artifacts">§5</a>, ARCH §11). Good for a concept; <strong>blocks specs/contracts/DDL</strong> for a build.</td>
+<td>CONCEPT <a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#5-gaps-for-implementation-missing-artifacts">§5</a>, ARCH <a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#2-internal-consistency-matrix">§2</a>/§11, PRD <a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#8-strengths-to-preserve-do-not-simplify-away">§8</a></td>
+<td>🟠 MED</td>
+<td>Resolved by the locked Phase-3 stack (above). The flexibility is preserved <em>architecturally</em> via the adapter/feature-flag pattern, but S02 commits one concrete default.</td>
+</tr>
+<tr class="odd">
+<td>C3</td>
+<td><strong>PostGIS vs Turf.js indecision repeated everywhere.</strong> Storage/geocompute is offered as "PostGIS <em>or</em> client-side Turf.js" in CONCEPT <a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#5-gaps-for-implementation-missing-artifacts">§5</a>, ARCH <a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#2-internal-consistency-matrix">§2</a>/§11/§10, PRD <a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#8-strengths-to-preserve-do-not-simplify-away">§8</a>, DATA_SOURCES <a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#4-ambiguities-to-resolve-underspecified-for-a-build">§4</a>. Two materially different data models (server spatial joins vs client compute).</td>
+<td>multiple</td>
+<td>🟠 MED</td>
+<td>Phase-3 decision: <strong>Postgres canonical store + Turf.js for demo-scale exposure compute; PostGIS behind a <code>SpatialPort</code> flag</strong> for scale. DDL written for Postgres; PostGIS geometry types optional.</td>
+</tr>
+<tr class="even">
+<td>C4</td>
+<td><strong>EAGLE-I "live outages" vs gov-operational access.</strong> CONCEPT §3.2 and the COP feature list (CONCEPT <a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#4-ambiguities-to-resolve-underspecified-for-a-build">§4</a>(1), PRD §4.1) imply a live "power outages" layer, but DATA_SOURCES <a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#4-ambiguities-to-resolve-underspecified-for-a-build">§4</a> + AUDIT <a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#3-redundancy-map">§3</a> state the <strong>live feed is government-operational</strong>; only <strong>public historical (2014–2025) + dashboard</strong> are open, with live status <em>derived</em> by hazard∩infra intersection.</td>
+<td>CONCEPT <a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#4-ambiguities-to-resolve-underspecified-for-a-build">§4</a>(1) vs DATA_SOURCES:46, AUDIT:64</td>
+<td>🟠 MED</td>
+<td>Demo shows outages as a <strong>derived/"assumed-offline" layer</strong> (clearly labeled) + historical EAGLE-I context, <strong>not</strong> a claimed live national feed. Update PRD wording in S01.</td>
+</tr>
+<tr class="odd">
+<td>C5</td>
+<td><strong><code>project/mockups/</code> vs <code>submission/mockups/</code>.</strong> Two PRD.md, ARCHITECTURE.md, and a TDD.md also exist under <code>project/mockups/</code>. DESIGN.md:56 correctly declares the <em>submission</em> mockups the design-of-record and the project ones "brainstorming only" — but the duplicate filenames are a trap for Phase-3 readers/agents.</td>
+<td>project/mockups/* vs submission/*</td>
+<td>🟡 LOW</td>
+<td><strong><code>submission/</code> is authoritative.</strong> Phase 3 reads only <code>submission/</code> + this audit. <code>project/</code> is historical research, not an input to specs.</td>
+</tr>
+<tr class="even">
+<td>C6</td>
+<td><strong>CAP emission scope.</strong> Could read as BEACON issuing public IPAWS-authority alerts. PRD §4.4 correctly scopes it: BEACON <strong>emits standards-compliant CAP v1.2 <em>ready for</em> IPAWS</strong>, but real IPAWS origination "requires FEMA approval" (out of scope).</td>
+<td>CONCEPT <a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#4-ambiguities-to-resolve-underspecified-for-a-build">§4</a>(4), ARCH §7.2 vs PRD §4.4</td>
+<td>🟡 LOW</td>
+<td>Consistent once read together. S01/S03 state explicitly: CAP payloads are produced + validated; <strong>no live IPAWS injection</strong>; downstream authority is a documented integration point.</td>
+</tr>
+<tr class="odd">
+<td>C7</td>
+<td><strong>Diagram says BullMQ; stack says "or CRON".</strong> SOS sequence (ARCH <a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#5-gaps-for-implementation-missing-artifacts">§5</a>) hardcodes <code>Worker (BullMQ)</code>; §12 scalability narrative assumes "<strong>BullMQ workers</strong>… partitioned by region," while <a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#2-internal-consistency-matrix">§2</a>/§11 say "Async queues <strong>or</strong> CRON."</td>
+<td>ARCH <a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#5-gaps-for-implementation-missing-artifacts">§5</a>/§12 vs <a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#2-internal-consistency-matrix">§2</a>/§11</td>
+<td>🟡 LOW</td>
+<td>Per locked decision, <strong>CRON is the default; BullMQ is the flagged adapter</strong>. Diagrams need a one-word caption fix in Phase-3-regenerated versions (see <a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#6-figure--schematic-check-13-diagrams--3-mockups">§6</a>).</td>
+</tr>
+<tr class="even">
+<td>C8</td>
+<td><strong>Two-persona vs four-persona count.</strong> CONCEPT <a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#1-what-beacon-is-verified-summary">§1</a> lists <strong>2</strong> users (EM, First Responder); PRD <a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#2-internal-consistency-matrix">§2</a> lists <strong>4</strong> (adds Public reporter, Phase-3 Integrator).</td>
+<td>CONCEPT <a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#1-what-beacon-is-verified-summary">§1</a> vs PRD <a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#2-internal-consistency-matrix">§2</a></td>
+<td>🟡 LOW</td>
+<td>PRD's 4-persona set is the superset and correct; CONCEPT just foregrounds the two operational roles. Use PRD's set in S00/S01.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>No contradiction rises to "the concept is wrong."</strong> C1 is the only factual error (a stray "NestJS"), and it lives in an internal audit note, not in any submitted-PDF narrative. Everything else is concept-stage optionality that Phase 3 is <em>meant</em> to resolve.</p>
+<hr />
+<h2 id="3-redundancy-map">3. Redundancy map</h2>
+<p>The submission intentionally repeats its pitch across audience-specific docs (form answers, exec brief, one-pager). That redundancy is <strong>appropriate for submission</strong> but should <strong>not</strong> be carried into Phase-3 working specs, which need a single source of truth per fact.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Repeated content</th>
+<th>Appears in</th>
+<th>Phase-3 canonical home</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>One-paragraph product summary</td>
+<td>CONCEPT §0, SUMMARY, ONE_PAGER, FORM_ANSWERS</td>
+<td>S00 <code>PROBLEM_STATEMENT.md</code> → one definition, others link</td>
+</tr>
+<tr class="even">
+<td>Four flagship features (verbatim)</td>
+<td>CONCEPT <a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#4-ambiguities-to-resolve-underspecified-for-a-build">§4</a>, PRD §4.1, SUMMARY, ONE_PAGER, FORM_ANSWERS</td>
+<td>S01 <code>PRD.md</code> §scope (single list)</td>
+</tr>
+<tr class="odd">
+<td>Rubric mapping (Cat 1–5)</td>
+<td>CONCEPT <a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#3-redundancy-map">§3</a>, AUDIT <a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#2-internal-consistency-matrix">§2</a>, FORM_ANSWERS</td>
+<td>S00 discovery (one rubric-traceability table)</td>
+</tr>
+<tr class="even">
+<td>Decision-intelligence explanation</td>
+<td>CONCEPT §4.4 <strong>and</strong> ARCH §13 (near-duplicate prose)</td>
+<td>S02 <code>C4_ARCHITECTURE.md</code> (one authoritative section); PRD references it</td>
+</tr>
+<tr class="odd">
+<td>Logistics "inclusions" paragraph</td>
+<td>CONCEPT <a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#4-ambiguities-to-resolve-underspecified-for-a-build">§4</a> (two near-identical blockquotes) + PRD §4.1</td>
+<td>S01 PRD (one definition)</td>
+</tr>
+<tr class="even">
+<td>Data-source limitations</td>
+<td>DATA_SOURCES (inline) + CONCEPT §3.2 + AUDIT <a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#3-redundancy-map">§3</a></td>
+<td><code>../../../audit/DATA_SOURCE_VERIFICATION.md</code> (one verified table)</td>
+</tr>
+<tr class="odd">
+<td>"Golden path / mock secondaries" philosophy</td>
+<td>CONCEPT §5.1/<a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#6-figure--schematic-check-13-diagrams--3-mockups">§6</a>, ARCH §10/§12, PRD <a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#8-strengths-to-preserve-do-not-simplify-away">§8</a>, DATA_SOURCES §intro</td>
+<td>S02 ADR + S01 PRD scope (state once)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Notable intra-file redundancy:</strong> CONCEPT <a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#4-ambiguities-to-resolve-underspecified-for-a-build">§4</a> contains the logistics description <strong>twice</strong> (the numbered item 4 and a following blockquote), and the decision-intelligence narrative is ~80% duplicated between CONCEPT §4.4 and ARCHITECTURE §13. Consolidate in Phase 3; do not edit Phase 2.</p>
+<hr />
+<h2 id="4-ambiguities-to-resolve-underspecified-for-a-build">4. Ambiguities to resolve (underspecified for a build)</h2>
+<p>Each is carried into <a href="../../../../../repo/docs/archive/audit/v1/CLARIFICATIONS.md.html"><code>CLARIFICATIONS.md</code></a> with a recommended decision. These are the items that would otherwise stall implementation or cause rework.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Ambiguity</th>
+<th>Why it blocks the build</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Q1</td>
+<td><strong>Exact live-vs-mock source set &amp; per-region.</strong> "Core subset (FIRMS, NWS, Overpass)" is named, but the full live set, and which sources are live in <em>which</em> region, is not pinned. Critical given the <strong>broad multi-region</strong> scope.</td>
+<td>Adapters, demo script, and reliability budget all depend on it. Resolved against <code>../../../audit/DATA_SOURCE_VERIFICATION.md</code>.</td>
+</tr>
+<tr class="even">
+<td>Q2</td>
+<td><strong>EDXL-RM / EDXL-SitRep schema versions + resource data model.</strong> Cited repeatedly but no version (EDXL-RM 1.0?) or field mapping.</td>
+<td>Can't write import/export contracts or <code>RESOURCE</code>/<code>RESOURCE_TASK</code> serialization.</td>
+</tr>
+<tr class="odd">
+<td>Q3</td>
+<td><strong>Shelter-capacity data source.</strong> Shelter capacity-vs-demand is a feature, but no external source is named; <code>SHELTER.capacity/occupancy</code> appear in the model with no provenance.</td>
+<td>Determines whether shelters are agency-entered, imported (EDXL-RM/NSS), or mocked.</td>
+</tr>
+<tr class="even">
+<td>Q4</td>
+<td><strong>SOS &amp; AI confidence-scoring algorithm.</strong> <code>PUBLIC_REPORT.confidence</code> and "AI confidence" are referenced; no method given.</td>
+<td>Needs a defined, testable formula (e.g. geocode precision × source-authority × text-classifier score).</td>
+</tr>
+<tr class="odd">
+<td>Q5</td>
+<td><strong>Threshold-rule engine (FR-11) representation.</strong> <code>THRESHOLD_RULE{target,operator,value}</code> exists, but no rule DSL/semantics, evaluation cadence, or de-dup/hysteresis policy.</td>
+<td>Required to implement + test FR-11 alerts deterministically.</td>
+</tr>
+<tr class="even">
+<td>Q6</td>
+<td><strong>RBAC matrix.</strong> <code>APP_USER.role ∈ {PUBLIC,RESPONDER,VERIFIER,EM}</code> defined, but no permission matrix (who can verify, task, emit CAP, see precise PII location).</td>
+<td>Needed for authz + the RESPONSIBLE_DATA "precise location only in responder view" rule.</td>
+</tr>
+<tr class="odd">
+<td>Q7</td>
+<td><strong>Real-time push policy.</strong> "Pushed within seconds"/"on delta" stated, but no concrete trigger (on source change? debounce? heartbeat?) or transport decision (WebSocket vs SSE — both appear).</td>
+<td>Locked to <strong>SSE</strong>; still needs the push-trigger + reconnect/backfill policy.</td>
+</tr>
+<tr class="even">
+<td>Q8</td>
+<td><strong>Prediction method specifics.</strong> Fire "spread cone" = directional buffer from wind; flood = NWPS-crest ∩ NFHL; "impact over time." Inputs/units/uncertainty representation not fully specified.</td>
+<td>Needed to implement FR-12 honestly with labeled uncertainty.</td>
+</tr>
+<tr class="odd">
+<td>Q9</td>
+<td><strong>"Multi-region" definition.</strong> Region = community/state/country selector, adapters "declare region coverage." But how regions are registered/configured, and how a non-US region degrades when US-only sources don't apply, is unspecified.</td>
+<td>Central to the chosen broad multi-region scope. Needs a region-registry config model.</td>
+</tr>
+<tr class="even">
+<td>Q10</td>
+<td><strong>LLM model/version + token/cost budget.</strong> "Llama 3 via Groq → … → Ollama" with no model size, context window, or per-SitRep token budget.</td>
+<td>Needed for cost NFR and Ollama-offline feasibility.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="5-gaps-for-implementation-missing-artifacts">5. Gaps for implementation (missing artifacts)</h2>
+<p>The concept is build-<em>ready in design intent</em> but is missing the concrete engineering artifacts a build needs. Each maps to a Phase-3 SDLC output:</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Gap</th>
+<th>Produced in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Database schema / DDL</strong> (the ER diagrams <a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#7-simplification-recommendations-tied-to-the-locked-lean-stack">§7</a>/§7.1 are not executable SQL; no indexes, FKs, geometry types, migrations)</td>
+<td>S03 SPEC — <code>schema.sql</code> + migrations</td>
+</tr>
+<tr class="even">
+<td><strong>API contract (OpenAPI 3.1)</strong> — §7.2 lists routes informally; no request/response schemas, status codes, pagination, errors</td>
+<td>S03 — <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/api/openapi.yaml" title="open on GitHub" rel="noopener">docs/api/openapi.yaml</a></code></td>
+</tr>
+<tr class="odd">
+<td><strong>JSON-Schema for CAP v1.2 + EDXL-RM/SitRep</strong> payloads (the §7.2 CAP JSON is illustrative, not a validating schema)</td>
+<td>S03 — <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/schemas" title="open on GitHub" rel="noopener">schemas/</a>*.json</code></td>
+</tr>
+<tr class="even">
+<td><strong>Adapter contract + reference implementation</strong> — the port interfaces are named (P1–P15) but no TypeScript <code>Port</code>/<code>Adapter</code> interface, no manifest/registry format, no worked example</td>
+<td>S03 — adapter interface + OSM Overpass reference adapter</td>
+</tr>
+<tr class="odd">
+<td><strong>Test plan / BDD</strong> — §10 BDD gate assumes "one Gherkin per FR" but only <strong>one</strong> sample scenario (FR-11) is written</td>
+<td>S03/S04 — Gherkin per FR-1…FR-13 + unit/integration/e2e plan</td>
+</tr>
+<tr class="even">
+<td><strong>Error / retry / circuit-breaker / cache policy</strong> — named ("retries, circuit breakers, last-known-good") but no thresholds, backoff, TTLs</td>
+<td>S02 ADR + S03</td>
+</tr>
+<tr class="odd">
+<td><strong>Data-refresh cadence policy</strong> — per-adapter poll intervals + cache TTLs not tabulated</td>
+<td>S03 — refresh table</td>
+</tr>
+<tr class="even">
+<td><strong>Deployment config</strong> — "docker-compose up" claimed; no compose file, env schema, or service list</td>
+<td>S03/S04 — <code>docker-compose.yml</code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.env.example" title="open on GitHub" rel="noopener">.env.example</a></code></td>
+</tr>
+<tr class="odd">
+<td><strong>Performance/load targets</strong> — "within seconds" only; no feature-count limits, concurrent users, region-scale numbers (needed to defend Turf-vs-PostGIS)</td>
+<td>S02/S03 — perf budget</td>
+</tr>
+<tr class="even">
+<td><strong>Security posture</strong> — Apache-2.0 + "no PII" stated; no authN method, secrets management, TLS, threat model</td>
+<td>S02 — <code>THREAT_MODEL.md</code> + RBAC</td>
+</tr>
+<tr class="odd">
+<td><strong>Operational runbook</strong> — referenced in CONCEPT §3.4 ("ships with a runbook") but does not exist</td>
+<td>S03/S07 — runbook</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="6-figure--schematic-check-13-diagrams--3-mockups">6. Figure &amp; schematic check (13 diagrams + 3 mockups)</h2>
+<p>All 13 architecture PNGs are rendered from the in-repo mermaid (faithful to ARCHITECTURE.md). Findings:</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Asset</th>
+<th>State</th>
+<th>Phase-3 action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>01-system-context</code> … <code>04-ingestion</code></td>
+<td>✅ match text</td>
+<td>Keep; regenerate only if stack labels change</td>
+</tr>
+<tr class="even">
+<td><code>05-sequence</code> (SOS)</td>
+<td>⚠️ labels worker "BullMQ"</td>
+<td>Re-caption to "Worker (CRON; BullMQ optional)" per locked stack (C7)</td>
+</tr>
+<tr class="odd">
+<td><code>06-journey</code>, <code>07-domain-core</code>, <code>08-domain-ops</code></td>
+<td>✅ match <a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#6-figure--schematic-check-13-diagrams--3-mockups">§6</a>/<a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#7-simplification-recommendations-tied-to-the-locked-lean-stack">§7</a>/§7.1</td>
+<td>Domain ER becomes the basis for the S03 DDL — keep as design intent</td>
+</tr>
+<tr class="even">
+<td><code>09-state-infra</code>, <code>10-state-report</code></td>
+<td>✅ match <a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#8-strengths-to-preserve-do-not-simplify-away">§8</a></td>
+<td>Keep</td>
+</tr>
+<tr class="odd">
+<td><code>11-deployment</code></td>
+<td>⚠️ shows PostGIS + Redis as default</td>
+<td>Re-caption: default = Postgres+CRON; PostGIS/Redis = scale profile</td>
+</tr>
+<tr class="even">
+<td><code>12-strategy</code>, <code>13-decision</code></td>
+<td>✅ match §10/§13</td>
+<td><code>13-decision</code> is the keystone diagram — preserve exactly</td>
+</tr>
+<tr class="odd">
+<td><code>mockups/cop.png</code>, <code>sitrep.png</code>, <code>sos.png</code></td>
+<td>✅ design-of-record (DESIGN <a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#4-ambiguities-to-resolve-underspecified-for-a-build">§4</a>)</td>
+<td>Drive the Phase-3 UI; the <code>[src▸]</code> citation affordance in <code>sitrep.png</code> is a hard requirement</td>
+</tr>
+</tbody>
+</table></div>
+<p>No diagram is <em>wrong</em>; three need minor captions to reflect the now-locked lean-default stack. <code>project/mockups/*</code> PNGs are explicitly <strong>not</strong> design-of-record (DESIGN §56) — ignore in Phase 3.</p>
+<hr />
+<h2 id="7-simplification-recommendations-tied-to-the-locked-lean-stack">7. Simplification recommendations (tied to the locked lean stack)</h2>
+<p>The concept is broad by design (good for scoring "comprehensiveness"). For a <em>reliable working demo</em>, simplify the <strong>infrastructure</strong> while keeping the <strong>breadth</strong> in the adapter layer:</p>
+<ol type="1">
+<li><strong>Geocompute:</strong> default to <strong>Turf.js</strong> client/server-side for demo feature counts (hundreds–low thousands); keep PostGIS behind a <code>SpatialPort</code> flag. Removes a heavy deploy dependency. (Honors ARCH §10's own fallback.)</li>
+<li><strong>Workers:</strong> <strong>CRON/interval</strong> polling as default; Redis+<strong>BullMQ</strong> as a config-flagged adapter for scale. Removes a broker from the demo path.</li>
+<li><strong>Push:</strong> <strong>SSE</strong> (one-way, simpler, proxy-friendly) over WebSocket; upgrade later if bi-directional need appears.</li>
+<li><strong>Cache/eventbus:</strong> in-memory by default; Redis Streams behind a flag. (ARCH <a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#4-ambiguities-to-resolve-underspecified-for-a-build">§4</a> shows Redis Streams — make it optional.)</li>
+<li><strong>AI:</strong> keep the <strong>deterministic engine as the reliable core</strong>; AI SitRep is the grounded amplifier. Demo must remain fully functional with the LLM disabled (Ollama-offline path proves it). This is already the design — make it an explicit acceptance test.</li>
+<li><strong>Secondary sources:</strong> <strong>cache/mock</strong> anything gated, slow, or flaky (CAMARA, Sentinel-2 NBR, FEMA NFHL, EAGLE-I live) behind the <em>same</em> port, so the COP never dead-ends. Live = FIRMS, NWS, Overpass, NWPS, USGS, GDELT, ReliefWeb, ORS (subject to <code>../../../audit/DATA_SOURCE_VERIFICATION.md</code>).</li>
+<li><strong>Predictions:</strong> ship the <strong>honest first-order</strong> projections (wind buffer, crest∩NFHL) with visible uncertainty; defer physics-grade models (FARSITE/Rothermel) as documented adapter extensions.</li>
+<li><strong>Multi-region:</strong> ship <strong>one fully-live flagship region</strong> + additional regions on cached/mock data via a region registry, so "multi-region" is real but not fragile. (Reconciles the broad-scope choice with reliability.)</li>
+</ol>
+<p>Net: every simplification is a <strong>default + flag</strong>, not a capability removal — the Phase-2 scalability story stays intact, the demo stays lean.</p>
+<hr />
+<h2 id="8-strengths-to-preserve-do-not-simplify-away">8. Strengths to preserve (do not "simplify" away)</h2>
+<ul>
+<li>The <strong>classic→AI→human</strong> decision handshake and the <strong>provenance-on-every-datum / citation-on-every- claim</strong> structural anti-hallucination guarantee (CITATION→SOURCE_RECORD). These are the submission's identity and its rubric-Cat-3 win.</li>
+<li><strong>Honest limitations</strong> language (FIRMS≠perimeters, EAGLE-I granularity, satellite revisit gaps). Keep stating gaps — it scores.</li>
+<li><strong>Consent + "Unverified" badge + human verify before action</strong> responsible-data pipeline.</li>
+<li><strong>Local-first, Apache-2.0, free-data, region-portable</strong> deployability claim — genuine differentiator.</li>
+</ul>
+<hr />
+<h2 id="9-audit-verdict">9. Audit verdict</h2>
+<p><strong>Phase 2 is internally sound and build-directable.</strong> Exactly <strong>one factual error</strong> (C1, the stray "NestJS" in AUDIT.md <a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#4-ambiguities-to-resolve-underspecified-for-a-build">§4</a> — superseded by the locked Next.js stack), a set of <strong>concept-stage optionalities</strong> that Phase 3 is meant to close (C2–C3, Q1–Q10), and the <strong>expected absence of engineering artifacts</strong> (<a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#5-gaps-for-implementation-missing-artifacts">§5</a>) that the S00→S04 SDLC will now produce. No rework of the concept is required; the audit's outputs feed directly into Phase-3 specs:</p>
+<ul>
+<li>Contradictions → resolved in <a href="../../../../../repo/docs/archive/audit/v1/CLARIFICATIONS.md.html"><code>CLARIFICATIONS.md</code></a>.</li>
+<li>Data claims → verified in <a href="../../../../../repo/docs/audit/DATA_SOURCE_VERIFICATION.md.html"><code>../../../audit/DATA_SOURCE_VERIFICATION.md</code></a>.</li>
+<li>Gaps → assigned to S01–S04 deliverables (<a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#5-gaps-for-implementation-missing-artifacts">§5</a> table).</li>
+<li>Simplifications → become S02 ADRs (<a href="../../../../../repo/docs/archive/audit/v1/PHASE2_AUDIT.md.html#7-simplification-recommendations-tied-to-the-locked-lean-stack">§7</a>).</li>
+</ul>
+<p><strong>Recommended pre-spec decisions for the user</strong> (also at top of <code>CLARIFICATIONS.md</code>): confirm Q2 (EDXL versions), Q3 (shelter source), Q6 (RBAC matrix), and Q9 (region-registry model) — the four items that most shape the SPEC.</p>
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>

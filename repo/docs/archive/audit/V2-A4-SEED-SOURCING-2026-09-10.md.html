@@ -1,0 +1,937 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>V2 · WS-A · A4·3 — Shelter &amp; resource seed sourcing (evidence pack) · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../../../../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../../../../index.html">Start</a><a href="../../../../repo/index.html">Documents</a><a href="../../../../pictures.html">Pictures</a><a href="../../../../phase2/index.html">Phase 2</a><a href="../../../../ref/reference.html">How it runs today</a><a href="../../../../ref/reference-2.html">Questions and answers</a><a href="../../../../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta"><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/archive/audit/V2-A4-SEED-SOURCING-2026-09-10.md" rel="noopener">open on GitHub</a><code>docs/archive/audit/V2-A4-SEED-SOURCING-2026-09-10.md</code></p><details class="toc" open><summary>On this page (29)</summary><ul><li class="l2"><a href="#0--verification-method-and-what-verified-means-here">§0 — Verification method and what &quot;verified&quot; means here</a></li><li class="l3"><a href="#01-coordinate-provenance-is-a-first-class-field">0.1 Coordinate provenance is a first-class field</a></li><li class="l2"><a href="#1--part-1--shelters-real-and-cited">§1 — Part 1 · Shelters (REAL and CITED)</a></li><li class="l3"><a href="#10-summary-table--how-much-real-data-exists-per-region">1.0 Summary table — how much real data exists per region</a></li><li class="l3"><a href="#11-us-ca--sourced-">1.1 us-ca — SOURCED ✅</a></li><li class="l3"><a href="#12-ro--sourced-">1.2 ro — SOURCED ✅</a></li><li class="l3"><a href="#13-es--no-published-wildfire-shelter-list-fallback-proposed-">1.3 es — NO PUBLISHED WILDFIRE SHELTER LIST; FALLBACK PROPOSED ⛔→</a></li><li class="l3"><a href="#14-gr--no-reusable-list-fallback-proposed-2-rows-only-">1.4 gr — NO REUSABLE LIST; FALLBACK PROPOSED (2 rows only) ⛔→</a></li><li class="l3"><a href="#15-ph--no-national-list-one-lgu-directory-fallback-proposed-">1.5 ph — NO NATIONAL LIST; ONE LGU DIRECTORY; FALLBACK PROPOSED ⛔→</a></li><li class="l3"><a href="#16-sources-checked-and-rejected-so-nobody-re-walks-them">1.6 Sources checked and rejected (so nobody re-walks them)</a></li><li class="l2"><a href="#2--part-2--resources-illustrative-and-labelled-as-such">§2 — Part 2 · Resources (ILLUSTRATIVE, and labelled as such)</a></li><li class="l3"><a href="#21-sourced--a-published-organisational-fact-backs-the-row">2.1 SOURCED — a published organisational fact backs the row</a></li><li class="l3"><a href="#22-illustrative--no-published-figure-was-verified">2.2 ILLUSTRATIVE — no published figure was verified</a></li><li class="l2"><a href="#3--part-3--the-honesty-wording-deliverable">§3 — Part 3 · The honesty wording (deliverable)</a></li><li class="l3"><a href="#31-exact-header-comment-for-configsheltersjson">3.1 Exact header comment for config/shelters.json</a></li><li class="l3"><a href="#32-exact-per-row-note-prefixes">3.2 Exact per-row note prefixes</a></li><li class="l3"><a href="#33-exact-operator-facing-label-text-this-is-what-reaches-the-screen">3.3 Exact operator-facing label text (this is what reaches the screen)</a></li><li class="l2"><a href="#4--part-4--fit-check-against-the-domain-factory-and-schemas">§4 — Part 4 · Fit check against the domain factory and schemas</a></li><li class="l3"><a href="#41-invariants-every-proposed-shelter-row-satisfies">4.1 Invariants every proposed shelter row satisfies</a></li><li class="l3"><a href="#42--finding-f-a4-1--capacity-not-published-cannot-be-expressed-in-config">4.2 🔴 FINDING F-A4-1 — &quot;capacity not published&quot; cannot be expressed in config</a></li><li class="l3"><a href="#43--finding-f-a4-2--the-shelter-name-never-reaches-the-operator">4.3 🟠 FINDING F-A4-2 — the shelter NAME never reaches the operator</a></li><li class="l3"><a href="#44--finding-f-a4-3--romanias-parțial-funcțional-has-no-honest-status">4.4 🟠 FINDING F-A4-3 — Romania&#x27;s Parțial-funcțional has no honest status</a></li><li class="l3"><a href="#45--finding-f-a4-4--there-is-no-config-surface-for-resources-at-all">4.5 🔴 FINDING F-A4-4 — there is no config surface for resources at all</a></li><li class="l3"><a href="#46--finding-f-a4-5--fema-publishes-two-capacities-beacon-has-one-column">4.6 🟡 FINDING F-A4-5 — FEMA publishes two capacities; BEACON has one column</a></li><li class="l3"><a href="#47--finding-f-a4-6--per-region-provenance-has-nowhere-to-live-in-the-schema">4.7 🟡 FINDING F-A4-6 — per-region provenance has nowhere to live in the schema</a></li><li class="l3"><a href="#48-resource-rows--fit-check">4.8 Resource rows — fit check</a></li><li class="l3"><a href="#49-rows-that-will-not-fit-the-current-schema--the-short-list">4.9 Rows that will NOT fit the current schema — the short list</a></li><li class="l2"><a href="#5--plan-deltas">§5 — PLAN-DELTAs</a></li><li class="l2"><a href="#6--appendix--reproduction-commands">§6 — Appendix · Reproduction commands</a></li></ul></details><h1 id="v2--ws-a--a43--shelter--resource-seed-sourcing-evidence-pack">V2 · WS-A · A4·3 — Shelter &amp; resource seed sourcing (evidence pack)</h1>
+<blockquote>
+<p><strong>Archived record.</strong> Correct on its own date; not maintained since. The current documents are listed in <a href="../../../../repo/docs/README.md.html"><code>docs/README.md</code></a>; what to read instead of this one is in <a href="../../../../repo/docs/archive/README.md.html"><code>docs/archive/README.md</code></a>.</p>
+</blockquote>
+<blockquote>
+<p><strong>Status:</strong> RESEARCH ONLY — nothing implemented. This document is the evidence base for <code>docs/features/V2-LIVE-OPS-COMMAND-PLAN.md</code> §2·A4 item 3 ("extend <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/shelters.json" title="open on GitHub" rel="noopener">config/shelters.json</a></code> + region seeds with <strong>real published shelter/asset lists</strong> … resources seeded per region as ILLUSTRATIVE-labelled rows"). <strong>Author:</strong> researcher WP, 2026-09-10. <strong>Retrieval date for every URL below: 2026-09-10.</strong> <strong>Binding rules applied:</strong> <code>.claude/CLAUDE.md</code> §"Source policy" / §"Honest limitations" / §"Responsible data"; <code><a href="../../../../repo/docs/RESPONSIBLE_DATA.md.html">docs/RESPONSIBLE_DATA.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/RESPONSIBLE_DATA.md" title="open on GitHub" rel="noopener">↗</a></code> rules 4, 6, 9, 11; Constitution Art. XI/XVI.</p>
+<p><strong>Nothing in this document is a shelter that does not exist, and no capacity or occupancy figure appears here that its cited source did not publish.</strong> Where a region has no publishable list, this document says so and proposes a labelled fallback rather than filling the table.</p>
+</blockquote>
+<hr />
+<h2 id="0--verification-method-and-what-verified-means-here">§0 — Verification method and what "verified" means here</h2>
+<p>Every URL cited below was fetched from this machine on 2026-09-10 and its content inspected. Three outcomes are recorded, and they are not interchangeable:</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Mark</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>VERIFIED ✅</strong></td>
+<td>URL returned 200 and the content contains the claimed fields/rows; sample rows were extracted and are reproduced verbatim below.</td>
+</tr>
+<tr class="even">
+<td><strong>VERIFIED-NEGATIVE ⛔</strong></td>
+<td>URL resolved but does <strong>not</strong> contain a usable list, or the licence forbids reuse. Recorded because an admitted gap beats a hopeful citation.</td>
+</tr>
+<tr class="odd">
+<td><strong>UNREACHABLE ⚠️</strong></td>
+<td>The host refused this environment (403/TLS). No claim is made about the content.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sources that failed verification are listed in <a href="../../../../repo/docs/archive/audit/V2-A4-SEED-SOURCING-2026-09-10.md.html#16-sources-checked-and-rejected-so-nobody-re-walks-them">§1.6</a> so no later agent re-walks the same dead ends.</p>
+<h3 id="01-coordinate-provenance-is-a-first-class-field">0.1 Coordinate provenance is a first-class field</h3>
+<p>For every row below the lat/lon carries its own provenance, because "the source published this point" and "we geocoded the address" are different epistemic claims:</p>
+<ul>
+<li><strong><code>src=publisher</code></strong> — the authoritative publisher printed the coordinate pair. (us-ca, ro, es)</li>
+<li><strong><code>src=geocode:osm</code></strong> — we resolved a <em>published site name + published address</em> through Nominatim (OSM, ODbL). The <strong>name and address</strong> are the agency's; the <strong>point</strong> is OSM's.</li>
+<li><strong><code>src=geocode:wikidata</code></strong> — resolved through Wikidata (CC0).</li>
+</ul>
+<p>A <code>geocode:*</code> row must never be presented as "the agency published this location".</p>
+<hr />
+<h2 id="1--part-1--shelters-real-and-cited">§1 — Part 1 · Shelters (REAL and CITED)</h2>
+<h3 id="10-summary-table--how-much-real-data-exists-per-region">1.0 Summary table — how much real data exists per region</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Region</th>
+<th>Tier-1 published list?</th>
+<th>Machine-readable?</th>
+<th>Capacity published?</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>us-ca</strong></td>
+<td><strong>YES</strong> — FEMA ESF#6 Shelter System (federal)</td>
+<td><strong>YES</strong> — live ArcGIS REST</td>
+<td><strong>YES</strong> (<code>evacuation_capacity</code>, <code>post_impact_capacity</code>)</td>
+<td><strong>SOURCED</strong>, high confidence</td>
+</tr>
+<tr class="even">
+<td><strong>ro</strong></td>
+<td><strong>YES</strong> — IGSU national civil-protection shelter register</td>
+<td>Semi (137-page PDF, tabular, parses cleanly)</td>
+<td><strong>YES</strong> (<code>Capacitatea … Număr Persoane</code>)</td>
+<td><strong>SOURCED</strong>, high confidence, with a hazard-type caveat</td>
+</tr>
+<tr class="odd">
+<td><strong>es</strong></td>
+<td><strong>NO</strong> national/wildfire list</td>
+<td>Partial — one <strong>municipal</strong> open dataset (Barcelona)</td>
+<td><strong>NO</strong></td>
+<td><strong>FALLBACK</strong> — designated-site reference</td>
+</tr>
+<tr class="even">
+<td><strong>gr</strong></td>
+<td><strong>NO</strong> reusable list (national platform has no licence)</td>
+<td><strong>NO</strong></td>
+<td><strong>NO</strong></td>
+<td><strong>FALLBACK</strong> — designated-site reference, 2 rows only</td>
+</tr>
+<tr class="odd">
+<td><strong>ph</strong></td>
+<td><strong>NO</strong> national list (FOI-gated); <strong>YES</strong> at one LGU</td>
+<td><strong>NO</strong> (HTML table, no coords, no capacity)</td>
+<td><strong>NO</strong></td>
+<td><strong>FALLBACK</strong> — designated-site reference</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two of five regions can be seeded with genuinely sourced, capacity-carrying shelters. Three cannot, and the plan text ("real published shelter/asset lists for us-ca, ro, es, gr, ph") is <strong>not achievable as written for es/gr/ph</strong> — see PLAN-DELTA-1 in §5.</p>
+<hr />
+<h3 id="11-us-ca--sourced-">1.1 <code>us-ca</code> — SOURCED ✅</h3>
+<p><strong>Source:</strong> FEMA ESF#6 Shelter System (formerly the FEMA National Shelter System), served live by FEMA's public ArcGIS instance.</p>
+<ul>
+<li><strong>Service:</strong> <code>https://gis.fema.gov/arcgis/rest/services/NSS/FEMA_NSS/MapServer</code> — <strong>VERIFIED ✅</strong> HTTP 200; <code>serviceDescription</code>: <em>"FEMA ESF#6 Shelter System (Formerly known as the FEMA National Shelter System)"</em>; <code>copyrightText</code>: <em>"FEMA, Mass Care, American Red Cross"</em>.</li>
+<li><strong>Layers:</strong> <code>0 Open Shelters</code>, <code>1 Closed Shelters</code>, <code>2 Full Shelters</code>, <code>3 Alert Shelters</code>, <code>4 Total Population</code>.</li>
+<li><strong>Counts on 2026-09-10:</strong> layer 1 = <strong>71,852</strong> records nationally, <strong>6,888 with <code>state='CA'</code></strong>; layer 0 (open) = 12 nationally, <strong>0 in CA</strong>.</li>
+<li><strong>Fields actually published (relevant subset):</strong> <code>shelter_id, shelter_name, address_1, city, county_parish, state, zip, evacuation_capacity, post_impact_capacity, latitude, longitude, org_organization_name, shelter_status_code, facility_type, total_population, ada_compliant, wheelchair_accessible, generator_onsite, pet_accommodations_desc</code>.</li>
+<li><strong>Licence / terms:</strong> US federal government work; FEMA GIS services are published for public use and US Government works are not subject to domestic copyright (17 U.S.C. §105). The <code>copyrightText</code> field credits <em>"FEMA, Mass Care, American Red Cross"</em> — <strong>attribute all three</strong>. This is the same data family HIFLD Open published as <em>National Shelter System Facilities</em>; the HIFLD Open dataset page (<code>hifld-geoplatform.opendata.arcgis.com/…/national-shelter-system-facilities/about</code>) is <strong>404 as of 2026-09-10</strong> (VERIFIED-NEGATIVE ⛔) and an archive exists at DataLumos (<code>https://portal.datarescueproject.org/datasets/hifld-open-national-shelter-system-facilities/</code>, archived 2025-08-26). <strong>Cite the live FEMA service, not the dead HIFLD page.</strong></li>
+<li><strong>Responsible-data note (rule 4 — binding):</strong> this layer also carries <code>org_poc_name</code>, <code>org_poc_phone</code>, <code>org_poc_after_hours_phone</code>, <code>org_poc_email</code>. <strong>These are named-individual contact details and MUST NOT be copied into the seed, the DB, logs, or any export.</strong> Copy only the nine fields listed in the proposed rows.</li>
+</ul>
+<h4 id="proposed-us-ca-rows-verbatim-from-the-source-2026-09-10">Proposed <code>us-ca</code> rows (verbatim from the source, 2026-09-10)</h4>
+<p>All five are <code>shelter_status_code = CLOSED</code> because <strong>every one of the 6,888 CA records is CLOSED</strong> (distinct-value query returned exactly one value: <code>CLOSED</code>). That is the truth of the feed today and the seed must say it. See PLAN-DELTA-3 for what that costs the demo.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th><code>note</code> (name + address, file-only)</th>
+<th><code>org</code></th>
+<th>lat / lon (<code>src=publisher</code>)</th>
+<th><code>capacity</code></th>
+<th><code>occupancy</code></th>
+<th><code>status</code></th>
+<th>Source ref</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Sacramento Convention Center — 1400 J Street, Sacramento, CA 95814</td>
+<td>American Red Cross — Sacramento Sierra</td>
+<td>38.57882217 / −121.48787257</td>
+<td><strong>9730</strong></td>
+<td>0</td>
+<td>CLOSED</td>
+<td>FEMA NSS layer 1, <code>shelter_id=173423</code></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>American River College — 4700 College Oak Drive, Sacramento, CA 95841</td>
+<td>American Red Cross — Sacramento Sierra</td>
+<td>38.65039022 / −121.35033026</td>
+<td><strong>2720</strong></td>
+<td>0</td>
+<td>CLOSED</td>
+<td><code>shelter_id=169390</code></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Forest Ranch Community Center — 15807 Forest Ranch Road, Forest Ranch, Butte County, CA 95942</td>
+<td>American Red Cross — Three Rivers Chapter</td>
+<td>39.88279393 / −121.67295039</td>
+<td><strong>4999</strong></td>
+<td>0</td>
+<td>CLOSED</td>
+<td><code>shelter_id=171019</code></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Folsom Sports Complex — 66 Clarksville, Folsom, CA 95630</td>
+<td>American Red Cross — Sacramento Sierra</td>
+<td>38.65466678 / −121.12888694</td>
+<td><strong>2600</strong></td>
+<td>0</td>
+<td>CLOSED</td>
+<td><code>shelter_id=170989</code></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Sacramento City College — 3835 Freeport Blvd, Sacramento, CA 95822</td>
+<td>American Red Cross — Sacramento Sierra</td>
+<td>38.54129346 / −121.49186556</td>
+<td><strong>2348</strong></td>
+<td>0</td>
+<td>CLOSED</td>
+<td><code>shelter_id=173422</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>capacity</code> uses the source's <strong><code>evacuation_capacity</code></strong> (the pre-impact figure). The source also publishes <code>post_impact_capacity</code> (roughly half); BEACON's schema has one capacity column, so the choice must be recorded — see <a href="../../../../repo/docs/archive/audit/V2-A4-SEED-SOURCING-2026-09-10.md.html#46--finding-f-a4-5--fema-publishes-two-capacities-beacon-has-one-column">§4.6</a>.</p>
+<p><strong>Row 3 (Forest Ranch, Butte County) is the demo-relevant one</strong>: the CA scenario's resources sit at <code>[-121.55, 39.72]</code> / <code>[-121.4, 39.75]</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/feature-seed.ts" title="open on GitHub" rel="noopener">src/main/feature-seed.ts</a></code>), i.e. Butte County wildfire country. Rows 1–2 replace the two hand-made rows currently in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/shelters.json" title="open on GitHub" rel="noopener">config/shelters.json</a></code> (<code>…0b01</code> "Sacramento" and <code>…0b02</code> "Fresno"). Row 1 sits ~250 m from the existing hand-made <code>…0b01</code> point (−121.49 / 38.58), so it is a like-for-like upgrade to a cited row.</p>
+<p><strong>Honest gap:</strong> the "Fresno" replacement was not found. The query <code>county_parish IN ('SACRAMENTO','FRESNO','BUTTE') AND evacuation_capacity&gt;300</code> returned no FRESNO rows in the top 15 by capacity. Fresno shelters may exist below that threshold. <strong>The implementer must re-query before retiring <code>…0b02</code>, and must not invent a Fresno row.</strong></p>
+<hr />
+<h3 id="12-ro--sourced-">1.2 <code>ro</code> — SOURCED ✅</h3>
+<p><strong>Source:</strong> Inspectoratul General pentru Situații de Urgență (IGSU), <em>"Situația adăposturilor de protecție civilă"</em> — the national register of civil-protection shelters.</p>
+<ul>
+<li><strong>Landing page:</strong> <code>https://igsu.ro/adaposturi-de-protectie-civila</code> — <strong>VERIFIED ✅</strong>; page text reads <em>"Situația adăposturilor de protecție civilă · 10 iulie 2026 · Documente · Situația adăposturilor de protecție civilă iunie 2026"</em>.</li>
+<li><strong>Document:</strong> <code>https://igsu.ro/resources/cb307076-fbd5-4c1d-a24b-1331e601af47.pdf</code> — <strong>VERIFIED ✅</strong>, <code>application/pdf</code>, 5,423,206 bytes, <strong>137 pages</strong>. Downloaded and text-extracted on 2026-09-10.</li>
+<li><strong>Publication date:</strong> 10 July 2026, for <strong>June 2026</strong> data.</li>
+<li>⚠️ <strong>The URL commonly cited in the press</strong> (<code>igsu.ro/Resources/Documente_Generale/Situatia_adaposturilor_de_protectie_civila.pdf</code>) <strong>is dead</strong> — it returns the IGSU error page <em>"Cererea nu a putut fi procesată!"</em> (VERIFIED-NEGATIVE ⛔). Use the resource GUID URL above, and re-derive it from the landing page if it rotates.</li>
+<li><strong>Columns published (verbatim header):</strong> <code>Nr. Crt. | Județ | Localitate | Adresa adăpostului | Tipul adăpostului (privat/public) | Coordonate GPS: Latitudine, Logitudine | Capacitatea adăpostului (Număr Persoane) | Starea de funcționalitate</code>.</li>
+<li><strong>Extraction result:</strong> 5,500 rows parsed cleanly across 42 counties (decimal comma → point). Distribution: <code>Privat</code> 3,257 / <code>Public</code> 2,243; <code>Parțial-funcțional</code> 2,724 / <code>Nefuncțional</code> 1,899 / <code>Funcțional</code> 877.</li>
+<li><strong>Licence / terms:</strong> Romanian public-authority document published for public information under Law 544/2001 (liberal access to public-interest information). <strong>No explicit open licence is attached.</strong> Treat as <em>public-sector information, attribution required, no licence declared</em> — cite IGSU by name, link the source, and state the extraction date. This is weaker than CC-BY; record it as such rather than claiming an open licence the publisher did not grant.</li>
+</ul>
+<h4 id="two-caveats-that-must-reach-the-operator">Two caveats that MUST reach the operator</h4>
+<ol type="1">
+<li><strong>Hazard-type mismatch.</strong> These are <em>civil-protection shelters</em> (protected/hardened spaces for armed-conflict and CBRN sheltering, administered by local councils or by private owners). They are <strong>not flood evacuation centres</strong>, and Romania's demo scenario is a Danube/Siret flood (Copernicus EMSR758, Galați/Vaslui). Presenting them as flood shelters would be exactly the fabricated-context failure this WP exists to prevent.</li>
+<li><strong>Bucharest has zero public shelters in the register.</strong> All <strong>1,539</strong> București (<code>Județ = B</code>) rows are <code>Privat</code> — 1,142 <code>Parțial-funcțional</code>, 315 <code>Funcțional</code>, 82 <code>Nefuncțional</code>; <strong><code>Public</code> count = 0</strong>. The current seed row <code>…0b03</code> ("Bucharest", <code>org: "IGSU (Romania)"</code>, capacity 200) is therefore <strong>not supported by the national register as a public shelter</strong> and should be retired, not re-cited.</li>
+</ol>
+<h4 id="proposed-ro-rows-verbatim-from-the-register">Proposed <code>ro</code> rows (verbatim from the register)</h4>
+<p>Only <code>Public</code> + a definite functionality state are proposed — private premises are not population-accessible and <code>Parțial-funcțional</code> has no honest home in BEACON's status enum (<a href="../../../../repo/docs/archive/audit/V2-A4-SEED-SOURCING-2026-09-10.md.html#44--finding-f-a4-3--romanias-parțial-funcțional-has-no-honest-status">§4.4</a>).</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th><code>note</code> (address + locality, file-only)</th>
+<th><code>org</code></th>
+<th>lat / lon (<code>src=publisher</code>)</th>
+<th><code>capacity</code></th>
+<th><code>occupancy</code></th>
+<th><code>status</code></th>
+<th>Register row</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>PRIMĂRIA MUNICIPIULUI GALAŢI, Str. Domnească nr. 54, Galați (Public, Funcțional)</td>
+<td>IGSU — ISU Galați</td>
+<td>45.440264 / 28.056828</td>
+<td><strong>195</strong></td>
+<td>0</td>
+<td>OPEN</td>
+<td>Nr. crt. 2403</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>PRIMĂRIA NICOREȘTI, Str. Anton Cincu nr. 97, Nicorești, jud. Galați (Public, Funcțional)</td>
+<td>IGSU — ISU Galați</td>
+<td>45.932785 / 27.305042</td>
+<td><strong>70</strong></td>
+<td>0</td>
+<td>OPEN</td>
+<td>Nr. crt. 2449</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Sediu Primărie, sat Hoceni, jud. Vaslui (Public, Funcțional)</td>
+<td>IGSU — ISU Vaslui</td>
+<td>46.53953 / 28.00656</td>
+<td><strong>50</strong></td>
+<td>0</td>
+<td>OPEN</td>
+<td>Nr. crt. 4171</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>UNIVERSITATEA DUNĂREA DE JOS, Str. Gării nr. 61-63, Campus Gară, Galați (Public, Nefuncțional)</td>
+<td>IGSU — ISU Galați</td>
+<td>45.443361 / 28.051164</td>
+<td><strong>430</strong></td>
+<td>0</td>
+<td>CLOSED</td>
+<td>Nr. crt. 2413</td>
+</tr>
+</tbody>
+</table></div>
+<p>Rows 1–3 land squarely in the EMSR758 demo geography (Galați / Vaslui). Row 4 is included deliberately: it is a <strong>large but non-functional</strong> shelter, and seeding it as <code>CLOSED</code> proves the status enum is carrying a published fact rather than decoration.</p>
+<p><code>org</code> is set to the county inspectorate (<code>ISU Galați</code> / <code>ISU Vaslui</code>) because the register attributes administration to local councils under IGSU oversight; it does <strong>not</strong> claim IGSU staffs the site.</p>
+<hr />
+<h3 id="13-es--no-published-wildfire-shelter-list-fallback-proposed-">1.3 <code>es</code> — NO PUBLISHED WILDFIRE SHELTER LIST; FALLBACK PROPOSED ⛔→</h3>
+<p><strong>What was looked for and not found:</strong></p>
+<ul>
+<li>No national Spanish shelter/evacuation-centre register. <code>datos.gob.es</code> civil-protection holdings are fragmentary and municipality-scoped (e.g. a Badajoz-province civil-protection centres set); nothing resembling a national evacuation-centre roster with coordinates and capacity. (<code>https://datos.gob.es/en/sectors/security</code> — VERIFIED ✅ as a portal, VERIFIED-NEGATIVE ⛔ for the dataset we need.)</li>
+<li><strong>UME does not operate shelters.</strong> UME is an intervention force; sheltering is the responsibility of the autonomous communities and municipalities. Seeding a "UME shelter" would be a category error.</li>
+<li>No Castilla y León / Zamora wildfire assembly-point dataset was found — Zamora is the ES demo geography (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/scenario-inputs.ts" title="open on GitHub" rel="noopener">src/main/scenario-inputs.ts</a></code>: <em>"Sierra de la Culebra, Zamora: real fire country, illustrative event"</em>).</li>
+</ul>
+<p><strong>Honest fallback — designated-site reference (municipal, open-licensed):</strong></p>
+<p><strong>Source:</strong> <em>Xarxa de refugis climàtics a la ciutat de Barcelona</em> (Climate shelters network in the city of Barcelona), Ajuntament de Barcelona.</p>
+<ul>
+<li><strong>Dataset:</strong> <code>https://opendata-ajuntament.barcelona.cat/data/en/dataset/xarxa-refugis-climatics</code> — <strong>VERIFIED ✅</strong> via the portal's CKAN API (<code>package_search?q=refugis+climatics</code>).</li>
+<li><strong>Licence: Creative Commons Attribution 4.0 (<code>CC-BY-4.0</code>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">https://creativecommons.org/licenses/by/4.0/</a>)</strong> — declared in the CKAN metadata. This is the cleanest licence of any source in this document.</li>
+<li><strong>Last modified:</strong> 2025-09-23. <strong>Resources:</strong> CSV + JSON.</li>
+<li><strong>CSV downloaded and parsed:</strong> 536 distinct refuges, <strong>all 536 carry <code>geo_epgs_4326_lat</code> / <code>geo_epgs_4326_lon</code></strong>.</li>
+<li><strong>Capacity: NOT PUBLISHED.</strong> The dataset's <code>values_attribute_name</code> column contains only <code>E-mail</code> (326), <code>Web</code> (134), a web blurb (30), <code>Tel.</code> (25), <code>Instagram</code> (4), <code>Informació</code> (2), <code>Any inauguració</code> (1) and a few one-offs. <strong>There is no aforament / capacity attribute.</strong></li>
+<li><strong>Responsible-data note (rule 4):</strong> the <code>E-mail</code> / <code>Tel.</code> attributes are institutional contact details, not personal, but they are not needed by the shelter schema — <strong>do not copy them.</strong></li>
+</ul>
+<p><strong>Two caveats that MUST reach the operator:</strong></p>
+<ol type="1">
+<li><strong>Wrong hazard.</strong> This is a <strong>heat-refuge</strong> network (air-conditioned public buildings open during heatwaves), designated by the city for climate adaptation. It is <strong>not</strong> a wildfire evacuation roster, and it is not activated by a fire.</li>
+<li><strong>Wrong place for the demo.</strong> Barcelona (41.4 N, 2.2 E) is ~600 km from the ES scenario in Zamora. It is inside the <code>es</code> bbox (<code>[-9.31, 35.99, 4.33, 43.8]</code>), so it is legitimate for the region, but it will not appear near the demo incident.</li>
+</ol>
+<h4 id="proposed-es-rows-name--address--coordinates-all-from-the-publisher">Proposed <code>es</code> rows (name + address + coordinates all from the publisher)</h4>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th><code>note</code> (file-only)</th>
+<th><code>org</code></th>
+<th>lat / lon (<code>src=publisher</code>)</th>
+<th><code>capacity</code></th>
+<th><code>occupancy</code></th>
+<th><code>status</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Parc de la Ciutadella — Passeig de Picasso 21, Ciutat Vella (designated climate refuge)</td>
+<td>Ajuntament de Barcelona</td>
+<td>41.38633657544665 / 2.185381778970792</td>
+<td><strong>not published</strong></td>
+<td>0</td>
+<td>OPEN</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Biblioteca Jaume Fuster — Plaça de Lesseps 20, Gràcia (designated climate refuge)</td>
+<td>Ajuntament de Barcelona</td>
+<td>41.407490969397124 / 2.149775202551298</td>
+<td><strong>not published</strong></td>
+<td>0</td>
+<td>OPEN</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Centre Cívic Casa Golferichs — Gran Via de les Corts Catalanes 491, Eixample (designated climate refuge)</td>
+<td>Ajuntament de Barcelona</td>
+<td>41.3808491471351 / 2.1564074948215346</td>
+<td><strong>not published</strong></td>
+<td>0</td>
+<td>OPEN</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Biblioteca Francesca Bonnemaison — C/ de Sant Pere Més Baix 7, Ciutat Vella (designated climate refuge)</td>
+<td>Ajuntament de Barcelona</td>
+<td>41.38696803670603 / 2.17580760715867</td>
+<td><strong>not published</strong></td>
+<td>0</td>
+<td>OPEN</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Centre Esportiu Municipal Parc de la Ciutadella — Pg. de Circumval·lació 1, Ciutat Vella (designated climate refuge)</td>
+<td>Ajuntament de Barcelona</td>
+<td>41.38552732576981 / 2.1864100992429276</td>
+<td><strong>not published</strong></td>
+<td>0</td>
+<td>OPEN</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>"not published" is not expressible in the current config schema.</strong> See <a href="../../../../repo/docs/archive/audit/V2-A4-SEED-SOURCING-2026-09-10.md.html#42--finding-f-a4-1--capacity-not-published-cannot-be-expressed-in-config">§4.2</a> — this is the single most consequential fit finding in this document.</p>
+<hr />
+<h3 id="14-gr--no-reusable-list-fallback-proposed-2-rows-only-">1.4 <code>gr</code> — NO REUSABLE LIST; FALLBACK PROPOSED (2 rows only) ⛔→</h3>
+<p><strong>What was looked for and not found:</strong></p>
+<ul>
+<li><strong><code>mysafetyplan.gov.gr</code></strong> (Ministry of Digital Governance + National Observatory of Athens) is the official national map of approved temporary citizen-accommodation sites — reportedly <strong>2,892 assembly points</strong>. It is <strong>unusable for this seed</strong> and that is a licence finding, not a technical one: the OSM community thread <code>https://community.openstreetmap.org/t/x-mysafetyplan/131425</code> — <strong>VERIFIED ✅</strong> — records that the licence is <em>"Δεν δηλώνεται πουθενά ξεκάθαρα"</em> ("not clearly declared anywhere"), that an OSM import was <strong>refused</strong> on exactly that basis (<em>"We cannot import mySafetyPlan data without a compatible ODbL licence or written permission from the central government"</em>), and that participants doubted whether the points are true assembly points or approximate proposed sites. <strong><code>.claude/CLAUDE.md</code> §Source policy ("free/open data with compatible terms") forbids using it.</strong></li>
+<li><code>geodata.gov.gr</code> — <strong>UNREACHABLE ⚠️</strong> from this environment (TLS handshake failure). Not assessed.</li>
+<li><code>data.gov.gr</code> API — 404 on the probed path. Not assessed further.</li>
+<li>OSM Overpass for <code>emergency=assembly_point</code> in the GR bbox — <strong>UNREACHABLE ⚠️</strong>: the primary endpoint failed TLS and the <code>kumi</code> mirror returned empty replies for GR and PH (it did answer for ES: <strong>625</strong> assembly points in the ES bbox, if an ODbL route is ever wanted).</li>
+<li>No published assembly-point list was found for <strong>North Evia</strong>, which is the GR demo geography (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/scenario-inputs.ts" title="open on GitHub" rel="noopener">src/main/scenario-inputs.ts</a></code>: <em>"Northern Evia (Euboea): real fire country, illustrative event"</em>).</li>
+</ul>
+<p><strong>Honest fallback — designated-site reference from an official municipal wildfire plan:</strong></p>
+<p><strong>Source:</strong> Δήμος Βόλου (Municipality of Volos), Γραφείο Πολιτικής Προστασίας — <em>"ΜΝΗΜΟΝΙΟ ΕΝΕΡΓΕΙΩΝ ΓΙΑ ΤΗΝ ΑΝΤΙΜΕΤΩΠΙΣΗ ΚΙΝΔΥΝΩΝ ΛΟΓΩ ΔΑΣΙΚΩΝ ΠΥΡΚΑΓΙΩΝ 2020"</em> (Memorandum of actions for wildfire risk), <strong>Παράρτημα Α — Οργανωμένη Απομάκρυνση Πολιτών · Χώροι Συγκέντρωσης Πολιτών</strong>.</p>
+<ul>
+<li><strong>URL:</strong> <code>https://www.dimosvolos.gr/sites/default/files/ΜΝΗΜΟΝΙΟ ΕΝΕΡΓΕΙΩΝ ΓΙΑ ΤΗΝ ΑΝΤΙΜΕΤΩΠΙΣΗ ΚΙΝΔΥΝΩΝ ΛΟΓΩ ΔΑΣΙΚΩΝ ΠΥΡΚΑΓΙΩΝ 2020_1.pdf</code> (URL-encoded in the original) — <strong>VERIFIED ✅</strong>, PDF retrieved and text-extracted; Annex A found and read in full.</li>
+<li><strong>What it publishes:</strong> a per-municipal-unit list of named wildfire assembly points. Verbatim policy line: <em>"Ως χώροι συγκέντρωσης του πληθυσμού, σε περίπτωση πυρκαγιάς, θα είναι προαύλια σχολείων, προαύλια ιερών ναών, πλατείες και πάρκα των Δ.Ε., γήπεδα ποδοσφαίρου … τουλάχιστον 500 μέτρα [από το μέτωπο]"</em>. Named sites include <strong>Πανθεσσαλικό Στάδιο</strong>, <strong>Διαδημοτικό Αθλητικό Κέντρο Πορταριάς–Μακρυνίτσας (ΔΑΚ)</strong>, <strong>Δημαρχείο Αγριάς</strong>, <strong>2ο Δημοτικό Σχολείο Αγριάς «Γεωργιάδειο»</strong>, <strong>Κεντρική Πλατεία Μακρυνίτσας</strong>, <strong>Πλατεία Διμηνίου</strong>, and others.</li>
+<li><strong>No coordinates. No capacities.</strong> The document names sites; it does not locate or size them.</li>
+<li><strong>Licence:</strong> Greek municipal public document, published on the municipality's own site. No open licence declared — same treatment as the IGSU register: attribution + link + date, no open-licence claim.</li>
+<li><strong>Geography:</strong> Volos (39.4 N, 22.9 E) is inside the <code>gr</code> bbox <code>[19.36, 34.79, 29.65, 41.76]</code>, but it is <strong>not</strong> North Evia. Like Barcelona for ES, it is region-valid and demo-distant.</li>
+</ul>
+<h4 id="proposed-gr-rows--only-what-could-actually-be-located">Proposed <code>gr</code> rows — only what could actually be located</h4>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th><code>note</code> (file-only)</th>
+<th><code>org</code></th>
+<th>lat / lon</th>
+<th>coordinate provenance</th>
+<th><code>capacity</code></th>
+<th><code>status</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Πανθεσσαλικό Στάδιο (Panthessaliko Stadium), Νέα Ιωνία, Βόλος — designated wildfire assembly point, Δ.Ε. Βόλου &amp; Δ.Ε. Νέας Ιωνίας</td>
+<td>Δήμος Βόλου — Πολιτική Προστασία</td>
+<td>39.387511 / 22.931067</td>
+<td><strong><code>src=geocode:wikidata</code></strong> (Q930369, CC0)</td>
+<td><strong>not published</strong></td>
+<td>OPEN</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Κεντρική Πλατεία Μακρυνίτσας (Makrinitsa central square) — designated wildfire assembly point, Δ.Ε. Πορταριάς–Ιωλκού–Μακρινίτσας, item 15</td>
+<td>Δήμος Βόλου — Πολιτική Προστασία</td>
+<td>39.4018624 / 22.9862653</td>
+<td><strong><code>src=geocode:osm</code></strong> (Nominatim, way 586470654, ODbL)</td>
+<td><strong>not published</strong></td>
+<td>OPEN</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Only two rows, and this is deliberate.</strong> Geocoding was attempted for <em>Δημαρχείο Αγριάς</em>, <em>Αθλητικό Κέντρο Πορταριάς Μακρινίτσας</em>, <em>Δημοτικό Στάδιο Αγριάς</em> and <em>Γυμνάσιο Κάτω Λεχωνίων</em> — <strong>all returned NO RESULT</strong> from Nominatim. Rather than place those named sites at guessed points, they are <strong>excluded</strong>. A later agent with a better geocoder (or a Greek cadastral source) can add them; inventing their coordinates now would violate exactly the rule this WP is enforcing.</p>
+<p><strong>Greece is the weakest region in this pack, and the seed should say so out loud.</strong></p>
+<hr />
+<h3 id="15-ph--no-national-list-one-lgu-directory-fallback-proposed-">1.5 <code>ph</code> — NO NATIONAL LIST; ONE LGU DIRECTORY; FALLBACK PROPOSED ⛔→</h3>
+<p><strong>What was looked for and not found:</strong></p>
+<ul>
+<li><strong>The national master list is not public.</strong> The DSWD FOI response record <em>"Master List of Evacuation Centers in the Philippines as of 2024"</em> (<code>https://www.foi.gov.ph/agencies/dswd/master-list-of-evacuation-centers-in-the-philippines-as-of-2024/</code>) is <strong>UNREACHABLE ⚠️ from this environment (Cloudflare 403)</strong>, so its text is <strong>not</strong> quoted here. Search-result summaries indicate DSWD treats the list as internal and refers requesters to DILG, and a parallel DILG FOI record exists (<code>https://www.foi.gov.ph/agencies/dilg/updated-master-list-of-evacuation-center-in-the-philippines-dilg-902947380736/</code>). <strong>Recorded as an unverified lead, not as a citable fact.</strong> What <em>is</em> verified is the absence: no downloadable national evacuation-centre dataset with coordinates or capacity was located.</li>
+<li><strong>HDX is a dead end.</strong> <em>"Philippines - Existing Evacuation Centers and Relocation sites (TS Washi Emergency)"</em> (<code>https://data.humdata.org/dataset/philippines-other-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0-0</code>) — <strong>VERIFIED-NEGATIVE ⛔</strong> via the HDX CKAN API: <code>"archived": true</code>, <code>"isopen": false</code>, <code>"license_id": "hdx-other"</code> (legacy HRinfo terms), <code>"has_geodata": false</code>, <code>"dataset_date": "2012-03-26"</code>. Archived, non-open, 14 years stale, no geodata. <strong>Do not use.</strong></li>
+<li><code>https://dreamb.dswd.gov.ph/complete-permanent-evacuation-center/</code> — <strong>VERIFIED-NEGATIVE ⛔</strong>, HTTP 500 (<em>"There has been a critical error on this website"</em>).</li>
+<li>OSM Overpass for the PH bbox — <strong>UNREACHABLE ⚠️</strong> (mirror returned empty replies).</li>
+</ul>
+<p><strong>Honest fallback — an official LGU directory:</strong></p>
+<p><strong>Source:</strong> Quezon City Government / QCDRRMO — <em>"QC Evacuation Centers for Flood and Fire"</em>.</p>
+<ul>
+<li><strong>URL:</strong> <code>https://quezoncity.gov.ph/qcitizen-guides/quezon-city-evacuation-centers/</code> — <strong>VERIFIED ✅</strong> HTTP 200; HTML table parsed: <strong>503 rows</strong> (1 header + 502 entries).</li>
+<li><strong>Page last updated:</strong> 2026-09-10 (today) — the freshest source in this pack.</li>
+<li><strong>Columns published (verbatim header):</strong> <code>BARANGAY | LOCATION NAME | ADDRESS | EVACUATION CENTER TYPE</code>.</li>
+<li><strong><code>EVACUATION CENTER TYPE</code></strong> takes <code>Temporary</code> / <code>Semi-permanent</code> / <code>Permanent</code>. Only <strong>2</strong> of 502 entries are <code>Permanent</code>.</li>
+<li><strong>No coordinates. No capacity.</strong> Neither is published.</li>
+<li><strong>Licence:</strong> Philippine LGU public information page; no open licence declared. Attribution + link + retrieval date.</li>
+<li><strong>Responsible-data note:</strong> the page also publishes a QCDRRMO helpline, an office e-mail and office phone numbers. These are institutional, but they are not shelter-schema fields — <strong>do not copy.</strong></li>
+<li><strong>Geography:</strong> Quezon City (14.65 N, 121.05 E) is inside the <code>ph</code> bbox <code>[116.87, 4.4, 126.62, 21.14]</code>, but the PH scenario is a <strong>Maguindanao / Mindanao</strong> river flood (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/seed.ts" title="open on GitHub" rel="noopener">src/main/seed.ts</a></code>). Region-valid, demo-distant — the same caveat as ES and GR.</li>
+</ul>
+<h4 id="proposed-ph-rows">Proposed <code>ph</code> rows</h4>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th><code>note</code> (file-only)</th>
+<th><code>org</code></th>
+<th>lat / lon</th>
+<th>coordinate provenance</th>
+<th><code>capacity</code></th>
+<th><code>status</code></th>
+<th>Directory entry (verbatim)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Bagong Silangan Evacuation Center — Gen. Geronimo St, Brgy. Bagong Silangan, Quezon City (type: Permanent)</td>
+<td>Quezon City DRRMO</td>
+<td>14.6974783 / 121.1103232</td>
+<td><strong><code>src=geocode:osm</code></strong> (Nominatim, way 279718237, ODbL)</td>
+<td><strong>not published</strong></td>
+<td>OPEN</td>
+<td><code>Bagong Silangan | Bagong Silangan Evacuation Center | Gen. Geronimo | Permanent</code></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Alicia Barangay Hall — #02 Batangas Street, Brgy. Alicia, Quezon City (type: Temporary)</td>
+<td>Quezon City DRRMO</td>
+<td>14.6601167 / 121.0257820</td>
+<td><strong><code>src=geocode:osm</code></strong> (Nominatim, way 1303235492, ODbL)</td>
+<td><strong>not published</strong></td>
+<td>OPEN</td>
+<td><code>Alicia | Alicia Barangay Hall | # 02 Batangas Street | Temporary</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Row 1 is independently cross-confirmed:</strong> OSM carries the same facility tagged <code>amenity=shelter</code> at that point, so the agency's <em>name</em> and OSM's <em>point</em> agree on the same object. Row 2's OSM match ("Bahay Pamahalaan ng Barangay Alicia, <strong>Batangas Street</strong>, Alicia") matches the directory's published street exactly.</p>
+<p><strong>Rejected:</strong> <em>Sta. Lucia Multipurpose Hall</em> (the other <code>Permanent</code> entry) — Nominatim returned <strong>0 results</strong>; not proposed. <em>Bahay Toro Basketball Court</em> — the nearest OSM match was the <strong>Barangay Hall on Road 12</strong>, while the directory lists the <strong>Basketball Court on Road 11 Street</strong>. Different object; <strong>not proposed</strong>. Both exclusions are deliberate: a wrong point is worse than a missing row.</p>
+<hr />
+<h3 id="16-sources-checked-and-rejected-so-nobody-re-walks-them">1.6 Sources checked and rejected (so nobody re-walks them)</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>URL</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HIFLD Open — National Shelter System Facilities</td>
+<td><code>hifld-geoplatform.opendata.arcgis.com/datasets/geoplatform::national-shelter-system-facilities/about</code></td>
+<td>⛔ <strong>404</strong> — portal page gone; superseded by the live FEMA service</td>
+</tr>
+<tr class="even">
+<td>IGSU shelter PDF (press-cited path)</td>
+<td><code>igsu.ro/Resources/Documente_Generale/Situatia_adaposturilor_de_protectie_civila.pdf</code></td>
+<td>⛔ IGSU error page — use the GUID URL in <a href="../../../../repo/docs/archive/audit/V2-A4-SEED-SOURCING-2026-09-10.md.html#12-ro--sourced-">§1.2</a></td>
+</tr>
+<tr class="odd">
+<td>ISU București-Ilfov shelter list</td>
+<td><code>isubif.ro/local/lista-adaposturi/</code></td>
+<td>⚠️ DNS timeout (<code>ETIMEOUT</code>); the <code>isubif.igsu.ro</code> path resolved but the national register in <a href="../../../../repo/docs/archive/audit/V2-A4-SEED-SOURCING-2026-09-10.md.html#12-ro--sourced-">§1.2</a> supersedes it</td>
+</tr>
+<tr class="even">
+<td>Greece — mysafetyplan.gov.gr</td>
+<td><code>mysafetyplan.gov.gr</code></td>
+<td>⛔ <strong>licence not declared</strong>; OSM import refused; forbidden by §Source policy</td>
+</tr>
+<tr class="odd">
+<td>Greece — geodata.gov.gr</td>
+<td><code>geodata.gov.gr/api/3/action/package_search</code></td>
+<td>⚠️ TLS failure from this environment</td>
+</tr>
+<tr class="even">
+<td>PH — HDX TS Washi evacuation centres</td>
+<td><code>data.humdata.org/dataset/philippines-other-0-0-…</code></td>
+<td>⛔ archived, <code>isopen:false</code>, 2012, no geodata</td>
+</tr>
+<tr class="odd">
+<td>PH — DSWD permanent evacuation centres</td>
+<td><code>dreamb.dswd.gov.ph/complete-permanent-evacuation-center/</code></td>
+<td>⛔ HTTP 500</td>
+</tr>
+<tr class="even">
+<td>PH — DSWD/DILG FOI master list</td>
+<td><code>foi.gov.ph/agencies/dswd/…</code> · <code>foi.gov.ph/agencies/dilg/…</code></td>
+<td>⚠️ Cloudflare 403 — lead only, not cited as fact</td>
+</tr>
+<tr class="odd">
+<td>CAL FIRE fleet/organisation figures</td>
+<td><code>fire.ca.gov/about-us</code>, <code>/about-us/organization</code>, <code>osfm.fire.ca.gov</code></td>
+<td>⚠️ <strong>403 (Akamai edge)</strong> from this environment — see <a href="../../../../repo/docs/archive/audit/V2-A4-SEED-SOURCING-2026-09-10.md.html#22-illustrative--no-published-figure-was-verified">§2.2</a></td>
+</tr>
+<tr class="even">
+<td>OSM Overpass (GR, PH)</td>
+<td><code>overpass-api.de</code>, <code>overpass.kumi.systems</code>, <code>lz4.overpass-api.de</code></td>
+<td>⚠️ TLS failure / empty replies / 406. ES answered: 625 <code>emergency=assembly_point</code> in bbox</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="2--part-2--resources-illustrative-and-labelled-as-such">§2 — Part 2 · Resources (ILLUSTRATIVE, and labelled as such)</h2>
+<blockquote>
+<p><strong>The governing statement, which must appear in the seed and reach the operator:</strong> <strong>These rows do NOT assert that the named organisation has committed that asset.</strong> They are a plausible capability mix, placed so the logistics, tasking and pre-positioning features have something realistic to reason over. They are named after real organisations because a demo that tasks "Agency A, Engine 1" teaches a judge nothing about interoperability — <strong>not</strong> because those organisations have supplied, endorsed, or committed anything to BEACON.</p>
+</blockquote>
+<p>The two categories below are kept <strong>visibly separate</strong> and must stay separate in the seed.</p>
+<h3 id="21-sourced--a-published-organisational-fact-backs-the-row">2.1 SOURCED — a published organisational fact backs the row</h3>
+<p>Exactly <strong>one</strong> organisation's structure was verified from its own primary source within this WP.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Region</th>
+<th><code>org</code></th>
+<th><code>kind</code></th>
+<th>Published fact backing it</th>
+<th>Source (VERIFIED ✅)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>es</code></td>
+<td><strong>UME — BIEM V</strong> (Quinto Batallón de Intervención en Emergencias)</td>
+<td><code>CREW</code> ×2, <code>ENGINE</code> ×1</td>
+<td>UME's own organisation page states BIEM V is based at <strong>San Andrés de Rabanedo (León)</strong> — the battalion whose area covers Castilla y León, i.e. the Zamora demo geography — and that <strong>each BIEM comprises</strong> <em>"Mando y Plana Mayor, Compañía de Plana Mayor y Servicios, <strong>dos Compañías de Intervención en Emergencias Naturales (CIEN)</strong> y <strong>una Compañía de Ingenieros (CING)</strong>"</em>. The ×2 <code>CREW</code> / ×1 <code>ENGINE</code> mix mirrors that published 2-CIEN + 1-CING structure.</td>
+<td><code>https://ume.defensa.gob.es/LA_UME_POR_DENTRO/organizacion/</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Even this row is sourced only as to <em>structure and basing</em>.</strong> UME has not committed these units to anything. The row is therefore <code>SOURCED-STRUCTURE</code>, never "UME is standing by".</p>
+<h3 id="22-illustrative--no-published-figure-was-verified">2.2 ILLUSTRATIVE — no published figure was verified</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Region</th>
+<th><code>org</code> (real organisation, correct jurisdiction)</th>
+<th>Proposed <code>kind</code> mix</th>
+<th>Why illustrative</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>us-ca</code></td>
+<td><strong>CAL FIRE</strong> (California Department of Forestry and Fire Protection)</td>
+<td><code>ENGINE</code> ×2, <code>CREW</code> ×1, <code>AIRCRAFT</code> ×1</td>
+<td>CAL FIRE genuinely operates engines, hand crews and an air programme, but <strong><code>fire.ca.gov</code> is edge-blocked (403) from this environment</strong>, so no fleet figure could be verified. Numbers are a plausible incident-scale allotment, not a published fleet.</td>
+</tr>
+<tr class="even">
+<td><code>us-ca</code></td>
+<td><strong>Cal OES</strong> (California Governor's Office of Emergency Services)</td>
+<td><code>SUPPLY</code> ×1</td>
+<td>Cal OES coordinates mass care with CDSS and the Red Cross (Cal OES publishes shelter announcements at <code>news.caloes.ca.gov</code>), but no published asset inventory was located.</td>
+</tr>
+<tr class="odd">
+<td><code>ro</code></td>
+<td><strong>IGSU / ISU Galați</strong></td>
+<td><code>MEDICAL</code> ×1, <code>CREW</code> ×1, <code>SUPPLY</code> ×1</td>
+<td>IGSU is the correct national authority and ISU Galați the correct county inspectorate for the EMSR758 demo, but no per-inspectorate fleet figure was verified.</td>
+</tr>
+<tr class="even">
+<td><code>gr</code></td>
+<td><strong>Πυροσβεστικό Σώμα Ελλάδος (Hellenic Fire Corps)</strong></td>
+<td><code>ENGINE</code> ×2, <code>CREW</code> ×1</td>
+<td>The Fire Corps site (<code>fireservice.gr</code>) resolved but no headline vehicle/personnel figure was extracted within this WP's budget.</td>
+</tr>
+<tr class="odd">
+<td><code>ph</code></td>
+<td><strong>NDRRMC</strong> (National Disaster Risk Reduction and Management Council) — with <strong>Quezon City DRRMO</strong> as the local operator on the shelter rows</td>
+<td><code>SUPPLY</code> ×2, <code>MEDICAL</code> ×1</td>
+<td>NDRRMC is a <em>coordinating council</em>, not an asset-holding operator; assigning it engines would misdescribe it. Supply/medical is the honest shape, and it is still illustrative.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>A note the implementer must not skip:</strong> <code>RESOURCE_KINDS</code> is <code>CREW | ENGINE | AIRCRAFT | MEDICAL | SUPPLY | TEAM</code> and a <code>Resource</code> carries only <code>id, kind, status, orgId?, geom?</code>. There is <strong>no capability, count, callsign, or provenance field</strong>, so "2× CIEN" can only be expressed as two rows — and <strong>there is nowhere on a resource row to write the word ILLUSTRATIVE except <code>org</code>.</strong> See <a href="../../../../repo/docs/archive/audit/V2-A4-SEED-SOURCING-2026-09-10.md.html#45--finding-f-a4-4--there-is-no-config-surface-for-resources-at-all">§4.5</a> and PLAN-DELTA-4.</p>
+<p><strong>Upgrade path (for a later agent, not this WP):</strong> CAL FIRE and Hellenic Fire Corps figures are almost certainly published; they were simply not reachable here. Any row in <a href="../../../../repo/docs/archive/audit/V2-A4-SEED-SOURCING-2026-09-10.md.html#22-illustrative--no-published-figure-was-verified">§2.2</a> may be promoted to <a href="../../../../repo/docs/archive/audit/V2-A4-SEED-SOURCING-2026-09-10.md.html#21-sourced--a-published-organisational-fact-backs-the-row">§2.1</a> <em>only</em> by citing the operator's own primary publication — never a news article, never an encyclopaedia.</p>
+<hr />
+<h2 id="3--part-3--the-honesty-wording-deliverable">§3 — Part 3 · The honesty wording (deliverable)</h2>
+<h3 id="31-exact-header-comment-for-configsheltersjson">3.1 Exact header comment for <code>config/shelters.json</code></h3>
+<p>Replaces the existing <code>$comment</code>. Written as a single JSON string (the schema allows <code>$comment</code> at the root and per-region-group <code>$comment</code> is <strong>not</strong> allowed — <code>additionalProperties: false</code> on <code>regionGroup</code> — so all of this lives at the root; see <a href="../../../../repo/docs/archive/audit/V2-A4-SEED-SOURCING-2026-09-10.md.html#47--finding-f-a4-6--per-region-provenance-has-nowhere-to-live-in-the-schema">§4.7</a>).</p>
+<pre><code>&quot;$comment&quot;: &quot;Agency-seeded shelters, edited by hand (docs/OPERATOR_GUIDE.md). Apply with `npm run db:seed` (idempotent, keyed by id). Mid-incident corrections go straight to the DB: UPDATE shelter SET occupancy = &lt;n&gt; WHERE id = &#39;&lt;id&gt;&#39;. ── PROVENANCE (binding, docs/RESPONSIBLE_DATA.md rules 6 &amp; 11; evidence pack: docs/audit/V2-A4-SEED-SOURCING-2026-09-10.md). Every row below is a REAL, PUBLICLY-LISTED site. No shelter here was invented, and NO capacity or occupancy figure appears that its source did not publish. Rows fall into exactly two classes, and the class is stated in each row&#39;s `note`: (A) SOURCED — the named authority publishes this site AND its capacity, and the row reproduces both verbatim; (B) DESIGNATED-SITE REFERENCE — the named authority publishes this site as a designated assembly/reception/refuge point but publishes NO capacity, so capacity is recorded as 0, which means UNKNOWN and NOT &#39;this building holds nobody&#39;. A capacity of 0 makes the shelter ineligible as an evacuation destination (src/adapters/logistics/shelter-ranking.ts: OPEN and capacity-occupancy&gt;0), which is the intended, honest behaviour: BEACON will not route people to a building nobody has counted. NONE of these rows is a live shelter roster. `status` reproduces what the source published at the retrieval date and is NOT a real-time availability signal. ── SOURCES, retrieved 2026-09-10: us-ca = FEMA ESF#6 Shelter System (formerly the National Shelter System), https://gis.fema.gov/arcgis/rest/services/NSS/FEMA_NSS/MapServer layer 1 `Closed Shelters` — credit &#39;FEMA, Mass Care, American Red Cross&#39;; US Government work, 17 U.S.C. 105; POC name/phone/e-mail fields deliberately NOT copied (RESPONSIBLE_DATA rule 4). ro = IGSU, &#39;Situatia adaposturilor de protectie civila&#39; (June 2026 data, published 10 July 2026), https://igsu.ro/adaposturi-de-protectie-civila — Romanian public-authority document, attribution required, no open licence declared; these are CIVIL-PROTECTION shelters, NOT flood evacuation centres. es = Ajuntament de Barcelona, &#39;Xarxa de refugis climatics&#39;, https://opendata-ajuntament.barcelona.cat/data/en/dataset/xarxa-refugis-climatics — CC BY 4.0, updated 2025-09-23; this is a HEAT-refuge network, NOT a wildfire evacuation roster, and it publishes no capacity. gr = Dimos Volou, Grafeio Politikis Prostasias, wildfire memorandum 2020, Annex A &#39;Choroi Sygkentrosis Politon&#39; — municipal public document, no open licence declared, no capacity published; coordinates are NOT from the municipality (Panthessaliko Stadium: Wikidata Q930369, CC0; Makrinitsa central square: OpenStreetMap way 586470654, ODbL). ph = Quezon City Government / QCDRRMO, &#39;QC Evacuation Centers for Flood and Fire&#39;, https://quezoncity.gov.ph/qcitizen-guides/quezon-city-evacuation-centers/ — LGU public directory, page updated 2026-09-10, no capacity and no coordinates published; coordinates are from OpenStreetMap via Nominatim (ODbL), matched on the directory&#39;s own published street address. ── KNOWN GAPS, stated rather than filled: Greece&#39;s national assembly-point platform (mysafetyplan.gov.gr) declares NO licence and is therefore NOT used; the Philippine national master list is not publicly released; Bucharest has ZERO public shelters in the IGSU register (all 1,539 Bucharest entries are private), so no Bucharest row is seeded; the es/gr/ph sites are region-valid but geographically distant from those regions&#39; demo incidents.&quot;</code></pre>
+<h3 id="32-exact-per-row-note-prefixes">3.2 Exact per-row <code>note</code> prefixes</h3>
+<p><code>note</code> is file-only (never persisted — the <code>Shelter</code> entity has no name field, finding F-406), so it is where the per-row class and citation live. <strong>Every row's <code>note</code> starts with one of exactly two tokens:</strong></p>
+<pre><code>&quot;note&quot;: &quot;[SOURCED · FEMA NSS 173423] Sacramento Convention Center — 1400 J Street, Sacramento CA 95814. capacity=evacuation_capacity as published; status as published 2026-09-10.&quot;
+&quot;note&quot;: &quot;[SOURCED · IGSU 2403] Primaria Municipiului Galati, Str. Domneasca nr. 54 — Public, Functional; capacity 195 persons as published (June 2026).&quot;
+&quot;note&quot;: &quot;[DESIGNATED-SITE · Ajuntament de Barcelona] Parc de la Ciutadella, Pg. de Picasso 21 — designated CLIMATE refuge (heat), not a wildfire evacuation centre. NO capacity published: capacity 0 means UNKNOWN.&quot;
+&quot;note&quot;: &quot;[DESIGNATED-SITE · Dimos Volou wildfire memorandum 2020, Annex A] Panthessaliko Stadium, Nea Ionia, Volos — named assembly point. NO capacity published: capacity 0 means UNKNOWN. Coordinate: Wikidata Q930369 (CC0), NOT published by the municipality.&quot;
+&quot;note&quot;: &quot;[DESIGNATED-SITE · QCDRRMO directory, page updated 2026-09-10] Bagong Silangan Evacuation Center, Gen. Geronimo St — type &#39;Permanent&#39;. NO capacity published: capacity 0 means UNKNOWN. Coordinate: OSM way 279718237 (ODbL), NOT published by the LGU.&quot;</code></pre>
+<h3 id="33-exact-operator-facing-label-text-this-is-what-reaches-the-screen">3.3 Exact operator-facing label text (this is what reaches the screen)</h3>
+<p>The requirement is that the distinction reaches the <strong>operator</strong>, not only a code comment. There are two existing surfaces that already emit shelter provenance prose, and the wording below is drafted to drop into them.</p>
+<p><strong>(a) Shelter board provenance line</strong> — replaces the string built in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/coordination/shelter-status.ts" title="open on GitHub" rel="noopener">src/application/coordination/shelter-status.ts</a></code> (currently: <code>"MOCK/seeded shelter data from ${sourceLabel} — illustrative, NOT an operational feed (${asOf})."</code>):</p>
+<blockquote>
+<p><strong>Seeded shelter reference — not a live roster.</strong> These sites are real and publicly listed by the authority named on each row, as published on {asOf}. <strong>{n} of {total} carry a capacity that the authority actually published</strong>; the remainder are <strong>designated assembly/refuge points with no published capacity</strong>, shown with capacity unknown and therefore never offered as an evacuation destination. Occupancy is not live. BEACON has no shelter-status feed for any of these regions.</p>
+</blockquote>
+<p><strong>(b) Illustrative-resource banner</strong> — the label for the resource list / tasking board:</p>
+<blockquote>
+<p><strong>Illustrative response resources.</strong> These units are named after organisations that genuinely operate in this region — {orgs} — so the coordination workflow can be exercised against realistic agencies. <strong>They are not a real order of battle: no organisation named here has committed any asset to BEACON, and none of these units is being tracked.</strong> Where a row's capability mix reflects a figure the organisation itself has published, the row is marked <strong>Sourced</strong>; every other row is marked <strong>Illustrative</strong>.</p>
+</blockquote>
+<p><strong>(c) Per-row badge text</strong> (the shortest form, for a table cell or chip):</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Class</th>
+<th>Badge</th>
+<th>Tooltip</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Shelter, capacity published</td>
+<td><code>Sourced</code></td>
+<td>"Site and capacity published by {org} on {date}. Not a live availability feed."</td>
+</tr>
+<tr class="even">
+<td>Shelter, no capacity published</td>
+<td><code>Designated site</code></td>
+<td>"Published by {org} as a designated assembly/refuge point. Capacity unknown — not offered as a destination."</td>
+</tr>
+<tr class="odd">
+<td>Resource, structure published</td>
+<td><code>Sourced structure</code></td>
+<td>"Unit structure published by {org}. Not an asset commitment."</td>
+</tr>
+<tr class="even">
+<td>Resource, no figure</td>
+<td><code>Illustrative</code></td>
+<td>"Plausible unit named after a real agency. Not a commitment, not tracked."</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>(d) The one-line version for the demo narration / judge-facing README:</strong></p>
+<blockquote>
+<p>Shelters are real, published sites with their publishers' own capacities where those exist; response resources are illustrative units named after the real agencies that cover each region. BEACON does not claim a live shelter or resource feed anywhere.</p>
+</blockquote>
+<hr />
+<h2 id="4--part-4--fit-check-against-the-domain-factory-and-schemas">§4 — Part 4 · Fit check against the domain factory and schemas</h2>
+<p>Read: <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/shelter.ts" title="open on GitHub" rel="noopener">src/domain/shelter.ts</a></code> (<code>makeShelter</code>), <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/resource.ts" title="open on GitHub" rel="noopener">src/domain/resource.ts</a></code> (<code>makeResource</code>), <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/schemas/shelters.schema.json" title="open on GitHub" rel="noopener">schemas/shelters.schema.json</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/persistence/shelter-registry.ts" title="open on GitHub" rel="noopener">src/adapters/persistence/shelter-registry.ts</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/persistence/mappers.ts" title="open on GitHub" rel="noopener">src/adapters/persistence/mappers.ts</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/persistence/schema/logistics-tables.ts" title="open on GitHub" rel="noopener">src/adapters/persistence/schema/logistics-tables.ts</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/logistics/shelter-ranking.ts" title="open on GitHub" rel="noopener">src/adapters/logistics/shelter-ranking.ts</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/impact/shelter-demand.ts" title="open on GitHub" rel="noopener">src/application/impact/shelter-demand.ts</a></code>.</p>
+<h3 id="41-invariants-every-proposed-shelter-row-satisfies">4.1 Invariants every proposed shelter row satisfies</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Invariant (<code>makeShelter</code>)</th>
+<th>Status for all 16 proposed rows</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>geom</code> is a GeoJSON <code>Point</code> with a valid <code>[lon,lat]</code> position</td>
+<td>✅ all rows have finite lon/lat inside their region bbox (spot-checked against <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/regions.json" title="open on GitHub" rel="noopener">config/regions.json</a></code>)</td>
+</tr>
+<tr class="even">
+<td><code>capacity</code> is a non-negative integer</td>
+<td>✅ — 9730/2720/4999/2600/2348 (us-ca); 195/70/50/430 (ro); <strong>0</strong> for all es/gr/ph rows (see <a href="../../../../repo/docs/archive/audit/V2-A4-SEED-SOURCING-2026-09-10.md.html#42--finding-f-a4-1--capacity-not-published-cannot-be-expressed-in-config">§4.2</a>)</td>
+</tr>
+<tr class="odd">
+<td><code>occupancy</code> is a non-negative integer, defaults 0</td>
+<td>✅ all rows propose <code>occupancy: 0</code>; <strong>no occupancy figure is invented</strong> — FEMA's <code>total_population</code> was null or 0 on every proposed CA row, and no other source publishes occupancy at all</td>
+</tr>
+<tr class="even">
+<td><code>occupancy &lt;= capacity</code></td>
+<td>✅ 0 ≤ every capacity, including 0 ≤ 0</td>
+</tr>
+<tr class="odd">
+<td><code>status ∈ {OPEN, FULL, CLOSED}</code></td>
+<td>✅ only OPEN and CLOSED are proposed; <strong>no row is FULL</strong></td>
+</tr>
+<tr class="even">
+<td><code>status === 'FULL' ⇒ occupancy === capacity</code></td>
+<td>✅ vacuously — no FULL rows</td>
+</tr>
+<tr class="odd">
+<td>JSON-Schema: <code>required: [id, lon, lat, capacity]</code>, <code>additionalProperties: false</code></td>
+<td>✅ every row supplies all four; <code>id</code> will be a fresh lowercase-hex UUID matching the pattern; only <code>id/note/org/lon/lat/capacity/occupancy/status</code> are used</td>
+</tr>
+<tr class="even">
+<td>Loader <code>assertUniqueIds</code> across region groups</td>
+<td>✅ new ids must not collide with <code>…0b01</code>/<code>…0b02</code>/<code>…0b03</code>; trivially satisfiable</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>No proposed row violates any invariant.</strong></p>
+<h3 id="42--finding-f-a4-1--capacity-not-published-cannot-be-expressed-in-config">4.2 🔴 FINDING F-A4-1 — "capacity not published" cannot be expressed in config</h3>
+<p>This is the most consequential fit finding, and it affects <strong>11 of 16</strong> proposed rows (all of es, gr, ph).</p>
+<p>The <strong>persistence layer already models unknown capacity</strong>:</p>
+<ul>
+<li><code>logistics-tables.ts</code>: <code>capacity: integer('capacity')</code> — <strong>nullable</strong>, and <code>chk_shelter_occupancy_le_capacity</code> is written <code>capacity IS NULL OR occupancy &lt;= capacity</code>.</li>
+<li><code>mappers.ts::shelterMapper.fromRow</code> carries the intent explicitly:
+<blockquote>
+<p><em>"<code>capacity</code> is NULLABLE in the DDL while the domain requires a number. NULL means 'nobody has counted this building', and it hydrates to 0 — which makes the shelter INELIGIBLE for matching rather than a destination with an invented headroom (Art. XVI: degrade honestly, never fabricate a figure)."</em></p>
+</blockquote></li>
+</ul>
+<p>The <strong>config layer does not</strong>:</p>
+<ul>
+<li><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/schemas/shelters.schema.json" title="open on GitHub" rel="noopener">schemas/shelters.schema.json</a></code> → <code>"required": ["id", "lon", "lat", "capacity"]</code>.</li>
+<li><code>shelter-registry.ts::parseShelter</code> → <code>capacity: requireNumber(raw.capacity, 'capacity')</code> — throws <code>PARSE_ERROR</code> if absent.</li>
+<li><code>MakeShelterInput.capacity: number</code> — not optional; <code>makeShelter</code> asserts <code>Number.isInteger</code>.</li>
+</ul>
+<p>So an operator can put "capacity unknown" in the <strong>database</strong> but cannot put it in the <strong>file that is supposed to be the reproducible starting state</strong>. That asymmetry is a real defect.</p>
+<p><strong>Two ways forward, both honest, and the choice is the owner's:</strong></p>
+<ul>
+<li><strong>(A) Zero-code, available today: seed <code>capacity: 0</code>.</strong> It validates, it passes <code>makeShelter</code>, and it produces <em>exactly the behaviour the codebase already documents for NULL</em>: <code>hasSpareCapacity</code> is <code>OPEN &amp;&amp; capacity - occupancy &gt; 0</code> → false → the site is never offered as a destination; <code>shelter-demand.ts</code> sums <code>max(0, capacity - occupancy)</code> → contributes 0, so headroom is understated rather than inflated. There is even a precedent fixture case (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/fixtures/coordination/shelters.json" title="open on GitHub" rel="noopener">fixtures/coordination/shelters.json</a></code>: <em>"one zero-capacity OPEN (the ratio-with-no-denominator case)"</em>). <strong>Cost:</strong> on the wire and in the DB, <code>0</code> reads as the assertion "this building holds zero people", which is not what the source said. The <a href="../../../../repo/docs/archive/audit/V2-A4-SEED-SOURCING-2026-09-10.md.html#31-exact-header-comment-for-configsheltersjson">§3.1</a>/<a href="../../../../repo/docs/archive/audit/V2-A4-SEED-SOURCING-2026-09-10.md.html#32-exact-per-row-note-prefixes">§3.2</a> wording is what repairs that, and it only repairs it for a reader who sees the label.</li>
+<li><strong>(B) Small, clean schema change (recommended): make <code>capacity</code> optional end-to-end.</strong> Drop <code>capacity</code> from <code>required</code> in <code>shelters.schema.json</code>; make <code>MakeShelterInput.capacity?: number</code> with the invariants applying only when present; have <code>parseShelter</code> omit it when absent; have <code>shelterMapper.toRow</code> write <code>NULL</code>. <code>fromRow</code> already handles NULL→0. This makes the file able to say what the database can already store, and removes the "0 = unknown" ambiguity from the data itself instead of only from the prose. <strong>Cost:</strong> it touches the domain factory, so it needs its own gate (unit tests for absent-capacity + a round-trip test), and <code>Shelter.capacity</code> consumers (<code>shelter-ranking</code>, <code>shelter-demand</code>, <code>incident-summary</code>) must be re-read.</li>
+</ul>
+<p><strong>Recommendation: (B), with (A) as the fallback if the owner will not open the domain factory.</strong> Whichever is chosen, the §3 wording must state the convention explicitly, because a bare <code>0</code> in a JSON file is indistinguishable from a real zero.</p>
+<h3 id="43--finding-f-a4-2--the-shelter-name-never-reaches-the-operator">4.3 🟠 FINDING F-A4-2 — the shelter NAME never reaches the operator</h3>
+<p><code>note</code> is documented as file-only and <code>parseShelter</code> deliberately does not read it:</p>
+<blockquote>
+<p><em>"<code>note</code> is not read here on purpose: it is an operator comment in the file, and the Shelter entity has no name field to carry it (finding F-406 — a label no column can keep true is worse than none)."</em></p>
+</blockquote>
+<p>Consequence for this WP: <strong>"Sacramento Convention Center", "Πανθεσσαλικό Στάδιο" and "Bagong Silangan Evacuation Center" — the very facts that make these rows real — never leave <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/shelters.json" title="open on GitHub" rel="noopener">config/shelters.json</a></code>.</strong> The operator sees a point, a capacity, a status and an <code>org</code> string. The credibility of the sourcing is therefore invisible at exactly the moment a judge would want to check it.</p>
+<p><code>org</code> is the <strong>only</strong> per-row string that reaches the DB and the UI (<code>shelter.org</code>, via <code>orgId</code>). That makes <code>org</code> load-bearing for honesty, and it is why the §1 tables set <code>org</code> to the real publishing/operating authority (e.g. <code>"American Red Cross — Sacramento Sierra"</code>, <code>"Ajuntament de Barcelona"</code>, <code>"Δήμος Βόλου — Πολιτική Προστασία"</code>) rather than a generic label.</p>
+<p><strong>This is not fixed by wording.</strong> Either the schema gains a name/provenance column, or the board label in <a href="../../../../repo/docs/archive/audit/V2-A4-SEED-SOURCING-2026-09-10.md.html#33-exact-operator-facing-label-text-this-is-what-reaches-the-screen">§3.3</a>(a) has to carry the whole claim at aggregate level. Flagged as PLAN-DELTA-2.</p>
+<h3 id="44--finding-f-a4-3--romanias-parțial-funcțional-has-no-honest-status">4.4 🟠 FINDING F-A4-3 — Romania's <code>Parțial-funcțional</code> has no honest status</h3>
+<p><code>SHELTER_STATUSES = ['OPEN','FULL','CLOSED']</code>. The IGSU register's third state, <strong><code>Parțial-funcțional</code> (2,724 of 5,500 rows — the largest bucket)</strong>, maps to neither: <code>OPEN</code> overstates it, <code>CLOSED</code> understates it.</p>
+<p><strong>Resolution taken in <a href="../../../../repo/docs/archive/audit/V2-A4-SEED-SOURCING-2026-09-10.md.html#12-ro--sourced-">§1.2</a>: do not seed partial rows at all.</strong> Only <code>Funcțional</code> → <code>OPEN</code> and <code>Nefuncțional</code> → <code>CLOSED</code> are proposed. This keeps every seeded status a faithful reproduction of a published fact with <strong>zero schema change</strong>, at the cost of ignoring half the register. That trade is the right one and should be stated in the seed comment (it is, in <a href="../../../../repo/docs/archive/audit/V2-A4-SEED-SOURCING-2026-09-10.md.html#31-exact-header-comment-for-configsheltersjson">§3.1</a>, by implication of "status reproduces what the source published").</p>
+<h3 id="45--finding-f-a4-4--there-is-no-config-surface-for-resources-at-all">4.5 🔴 FINDING F-A4-4 — there is no config surface for resources at all</h3>
+<p><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/config" title="open on GitHub" rel="noopener">config/</a></code> contains <code>shelters.json</code> (+ <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/schemas/shelters.schema.json" title="open on GitHub" rel="noopener">schemas/shelters.schema.json</a></code>) but <strong>no <code>resources.json</code> and no resource schema</strong>. Resources exist only as TypeScript literals in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/feature-seed.ts" title="open on GitHub" rel="noopener">src/main/feature-seed.ts</a></code>:</p>
+<pre><code>makeResource({ id: asId&lt;ResourceId&gt;(&#39;ca-engine-1&#39;), kind: &#39;ENGINE&#39;, status: &#39;AVAILABLE&#39;, orgId: CA_ORG, geom: point([-121.55, 39.72]) }),
+makeResource({ id: asId&lt;ResourceId&gt;(&#39;ca-crew-1&#39;),   kind: &#39;CREW&#39;,   status: &#39;AVAILABLE&#39;, orgId: CA_ORG }),
+makeResource({ id: asId&lt;ResourceId&gt;(&#39;ro-medical-1&#39;),kind: &#39;MEDICAL&#39;,status: &#39;AVAILABLE&#39;, orgId: RO_ORG, geom: point([28.05, 45.43]) }),</code></pre>
+<p>with <code>CA_ORG = 'cal-fire'</code>, <code>RO_ORG = 'isu-ro'</code>, and <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/persistence/seed.ts" title="open on GitHub" rel="noopener">src/adapters/persistence/seed.ts</a></code> inserting <strong>no resource rows whatsoever</strong> (it inserts regions, source records, app users, shelters — that is all).</p>
+<p>So A4·3's <em>"resources seeded per region as ILLUSTRATIVE-labelled rows"</em> currently means <strong>editing application code</strong>, which contradicts the <a href="../../../../repo/docs/architecture/decisions/ADR-012-config-for-everything.md.html" title="ADR-012: Config-for-Everything — 12-Factor, Env-Driven Models/Providers/Keys/Flags, Fail-Fast Validation">ADR-012</a> "config for everything" posture that shelters already follow. And under <code>FEATURE_STORE=postgres</code> the resource table is simply <strong>empty</strong>.</p>
+<p>Further, <code>Resource</code> has fields <code>id, kind, status, orgId?, geom?</code> only — <strong>no capability, count, callsign, or provenance field</strong> — so:</p>
+<ul>
+<li>"BIEM V = 2× CIEN + 1× CING" can only be expressed as three rows;</li>
+<li><strong>there is nowhere on a resource row to write "ILLUSTRATIVE" except <code>orgId</code>.</strong> Encoding the label into <code>org</code> (e.g. <code>"UME BIEM V (illustrative)"</code>) would poison a real organisation's name with a BEACON-internal qualifier and would show up wherever <code>org</code> is rendered. <strong>Do not do that.</strong> The label must be a UI-level banner (<a href="../../../../repo/docs/archive/audit/V2-A4-SEED-SOURCING-2026-09-10.md.html#33-exact-operator-facing-label-text-this-is-what-reaches-the-screen">§3.3</a>(b)) plus, if resources become config, a file-level <code>$comment</code> and a per-row <code>note</code> mirroring the shelter pattern.</li>
+</ul>
+<p>Flagged as PLAN-DELTA-4.</p>
+<h3 id="46--finding-f-a4-5--fema-publishes-two-capacities-beacon-has-one-column">4.6 🟡 FINDING F-A4-5 — FEMA publishes two capacities; BEACON has one column</h3>
+<p><code>evacuation_capacity</code> (pre-impact, people sheltered before the hazard arrives) and <code>post_impact_capacity</code> (roughly half — sustained sheltering after impact) are <strong>both</strong> published. BEACON's <code>shelter.capacity</code> is a single integer. <a href="../../../../repo/docs/archive/audit/V2-A4-SEED-SOURCING-2026-09-10.md.html#11-us-ca--sourced-">§1.1</a> proposes <code>evacuation_capacity</code>, which is the larger and matches BEACON's evacuation-destination use case, but the choice is a modelling decision and <strong>must be recorded in the seed comment</strong> (it is, in <a href="../../../../repo/docs/archive/audit/V2-A4-SEED-SOURCING-2026-09-10.md.html#32-exact-per-row-note-prefixes">§3.2</a>'s per-row <code>note</code>). Seeding the larger figure without saying which one it is would be a quiet overstatement of headroom.</p>
+<h3 id="47--finding-f-a4-6--per-region-provenance-has-nowhere-to-live-in-the-schema">4.7 🟡 FINDING F-A4-6 — per-region provenance has nowhere to live in the schema</h3>
+<p><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/schemas/shelters.schema.json" title="open on GitHub" rel="noopener">schemas/shelters.schema.json</a></code> sets <code>additionalProperties: false</code> on <code>regionGroup</code>, whose only allowed keys are <code>region_id</code> and <code>shelters</code>. There is <strong>no <code>$comment</code> on a region group</strong>, so the five different licences and five different caveats (<a href="../../../../repo/docs/archive/audit/V2-A4-SEED-SOURCING-2026-09-10.md.html#31-exact-header-comment-for-configsheltersjson">§3.1</a>) all have to be crammed into the single root <code>$comment</code> — producing the very long string in <a href="../../../../repo/docs/archive/audit/V2-A4-SEED-SOURCING-2026-09-10.md.html#31-exact-header-comment-for-configsheltersjson">§3.1</a>. It is correct but hard to read, and an operator editing the <code>gr</code> group sees no local reminder that those coordinates are OSM-derived.</p>
+<p><strong>Low-cost fix:</strong> add <code>"$comment": { "type": "string" }</code> to <code>regionGroup.properties</code> (the loader already ignores unknown keys it does not read, but <code>additionalProperties: false</code> makes the <em>schema</em> reject it, so the schema must be edited). Then each region group carries its own provenance paragraph. Flagged as PLAN-DELTA-5.</p>
+<h3 id="48-resource-rows--fit-check">4.8 Resource rows — fit check</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Invariant (<code>makeResource</code>)</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>kind ∈ {CREW, ENGINE, AIRCRAFT, MEDICAL, SUPPLY, TEAM}</code></td>
+<td>✅ only CREW/ENGINE/AIRCRAFT/MEDICAL/SUPPLY proposed</td>
+</tr>
+<tr class="even">
+<td><code>status ∈ {AVAILABLE, ASSIGNED, OOS}</code></td>
+<td>✅ all proposed rows are <code>AVAILABLE</code></td>
+</tr>
+<tr class="odd">
+<td><code>geom</code> optional; if present a valid <code>Point</code></td>
+<td>✅ — where a resource is given a point it sits inside its region bbox; <strong>rows without a defensible location are proposed with no <code>geom</code> at all</strong> rather than a guessed one (the factory permits absent <code>geom</code>)</td>
+</tr>
+<tr class="even">
+<td><code>orgId</code> optional free text → <code>resource.org</code></td>
+<td>✅ carries the real organisation name</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="49-rows-that-will-not-fit-the-current-schema--the-short-list">4.9 Rows that will NOT fit the current schema — the short list</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Row / need</th>
+<th>Blocked by</th>
+<th>Severity</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>11 rows (all es/gr/ph) whose source publishes <strong>no capacity</strong></td>
+<td><code>capacity</code> required in schema + loader + <code>MakeShelterInput</code></td>
+<td>🔴 must be decided before implementation (<a href="../../../../repo/docs/archive/audit/V2-A4-SEED-SOURCING-2026-09-10.md.html#42--finding-f-a4-1--capacity-not-published-cannot-be-expressed-in-config">§4.2</a>)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>The published shelter <strong>name</strong> for every row</td>
+<td><code>Shelter</code> has no name field (F-406); <code>note</code> is file-only</td>
+<td>🟠 honesty is invisible to the operator (<a href="../../../../repo/docs/archive/audit/V2-A4-SEED-SOURCING-2026-09-10.md.html#43--finding-f-a4-2--the-shelter-name-never-reaches-the-operator">§4.3</a>)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Romania's <strong><code>Parțial-funcțional</code></strong> (2,724 register rows)</td>
+<td><code>SHELTER_STATUSES</code> has three values, none of which fits</td>
+<td>🟠 sidestepped by not seeding them (<a href="../../../../repo/docs/archive/audit/V2-A4-SEED-SOURCING-2026-09-10.md.html#44--finding-f-a4-3--romanias-parțial-funcțional-has-no-honest-status">§4.4</a>)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><strong>Any</strong> resource row, for any region</td>
+<td>No <code>config/resources.json</code>, no resource schema, no resource rows in <code>seed.ts</code></td>
+<td>🔴 A4·3 cannot be delivered as config without new surface (<a href="../../../../repo/docs/archive/audit/V2-A4-SEED-SOURCING-2026-09-10.md.html#45--finding-f-a4-4--there-is-no-config-surface-for-resources-at-all">§4.5</a>)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>The <strong>ILLUSTRATIVE</strong> label on a resource row</td>
+<td><code>Resource</code> has no note/provenance field; <code>org</code> must not be abused</td>
+<td>🔴 needs a UI banner, not a data field (<a href="../../../../repo/docs/archive/audit/V2-A4-SEED-SOURCING-2026-09-10.md.html#45--finding-f-a4-4--there-is-no-config-surface-for-resources-at-all">§4.5</a>)</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>FEMA's <strong>second</strong> capacity (<code>post_impact_capacity</code>)</td>
+<td>one <code>capacity</code> column</td>
+<td>🟡 record the choice (<a href="../../../../repo/docs/archive/audit/V2-A4-SEED-SOURCING-2026-09-10.md.html#46--finding-f-a4-5--fema-publishes-two-capacities-beacon-has-one-column">§4.6</a>)</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><strong>Per-region</strong> provenance/licence text</td>
+<td><code>regionGroup</code> is <code>additionalProperties: false</code> with no <code>$comment</code></td>
+<td>🟡 one-line schema addition (<a href="../../../../repo/docs/archive/audit/V2-A4-SEED-SOURCING-2026-09-10.md.html#47--finding-f-a4-6--per-region-provenance-has-nowhere-to-live-in-the-schema">§4.7</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="5--plan-deltas">§5 — PLAN-DELTAs</h2>
+<p><strong>PLAN-DELTA-1 — A4·3's premise does not hold for three of five regions.</strong> The plan says <em>"extend <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/shelters.json" title="open on GitHub" rel="noopener">config/shelters.json</a></code> + region seeds with <strong>real published shelter/asset lists</strong> for us-ca, ro, es, gr, ph"</em>. Real published lists exist for <strong>us-ca and ro only</strong>. For <strong>es/gr/ph</strong> there is no publishable shelter roster: Greece's national platform declares no licence (and OSM refused an import on that basis), the Philippine national master list is not publicly released, and Spain has no national or wildfire-scoped equivalent. The plan line should be amended to <em>"real published shelter lists where they exist (us-ca, ro), and clearly-labelled designated-site references where they do not (es, gr, ph)"</em> — otherwise a later agent will read the plan as licence to manufacture the missing rows.</p>
+<p><strong>PLAN-DELTA-2 — "cited in the seed file header" is necessary but not sufficient.</strong> The plan asks for citation <em>in the seed file header</em>. Because <code>note</code> is never persisted and the <code>Shelter</code> entity has no name field (<a href="../../../../repo/docs/archive/audit/V2-A4-SEED-SOURCING-2026-09-10.md.html#43--finding-f-a4-2--the-shelter-name-never-reaches-the-operator">§4.3</a>), a header citation is invisible to anyone who is not reading the repository — including a judge looking at the running demo. A4 should additionally require the operator-facing wording of <a href="../../../../repo/docs/archive/audit/V2-A4-SEED-SOURCING-2026-09-10.md.html#33-exact-operator-facing-label-text-this-is-what-reaches-the-screen">§3.3</a> to be <strong>rendered</strong>, not only committed. This is a small addition to A4's gate: <em>"the shelter board renders the sourced-vs-designated provenance line, and the resource board renders the illustrative banner."</em></p>
+<p><strong>PLAN-DELTA-3 — honest CA seeding leaves the demo with no OPEN shelter.</strong> Every one of the 6,888 California records in FEMA's feed is <code>CLOSED</code> (<a href="../../../../repo/docs/archive/audit/V2-A4-SEED-SOURCING-2026-09-10.md.html#11-us-ca--sourced-">§1.1</a>). Seeding them faithfully means CA has <strong>zero</strong> shelters with spare capacity, so <code>hasSpareCapacity</code> filters them all out and the evacuation-destination ranking has nothing to offer. Three options, in descending order of honesty: <strong>(a)</strong> accept it and let the demo show the honest state ("no shelter with spare capacity in this region — BEACON has no shelter-status feed"); <strong>(b)</strong> keep the CA rows <code>CLOSED</code> and add <strong>one</strong> explicitly-labelled exercise row (<code>org: "BEACON exercise — not a real shelter"</code>, <code>note</code> beginning <code>[EXERCISE]</code>) so the routing feature has a destination; <strong>(c)</strong> flip real rows to <code>OPEN</code> — <strong>this is forbidden</strong>, it would assert an availability FEMA did not publish. The owner must choose (a) or (b). Romania does <strong>not</strong> have this problem: three <code>Funcțional</code> public shelters seed as <code>OPEN</code> with real capacities, so the evacuation flow can be demonstrated on the <code>ro</code> region truthfully.</p>
+<p><strong>PLAN-DELTA-4 — resources need a config surface before they can be "seeded per region".</strong> There is no <code>config/resources.json</code>, no resource schema, no resource rows in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/persistence/seed.ts" title="open on GitHub" rel="noopener">src/adapters/persistence/seed.ts</a></code>, and no field on <code>Resource</code> that can hold the ILLUSTRATIVE label (<a href="../../../../repo/docs/archive/audit/V2-A4-SEED-SOURCING-2026-09-10.md.html#45--finding-f-a4-4--there-is-no-config-surface-for-resources-at-all">§4.5</a>). Delivering A4·3's resource half therefore requires a new WP mirroring the shelter registry: <code>config/resources.json</code> + <code>schemas/resources.schema.json</code> + a <code>resource-registry.ts</code> loader running <code>makeResource</code> at load + <code>seed.ts</code> inserting the rows. That is real work and is <strong>not</strong> currently scoped in A4. Either scope it, or restate A4·3 as "resources remain code-seeded in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/feature-seed.ts" title="open on GitHub" rel="noopener">src/main/feature-seed.ts</a></code>, extended to five regions and labelled in the UI".</p>
+<p><strong>PLAN-DELTA-5 — two small schema edits unblock honest seeding.</strong> (i) <code>capacity</code> optional in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/schemas/shelters.schema.json" title="open on GitHub" rel="noopener">schemas/shelters.schema.json</a></code> + <code>MakeShelterInput</code> + <code>parseShelter</code> + <code>shelterMapper.toRow</code> (the DB column and <code>fromRow</code> already support it) — <a href="../../../../repo/docs/archive/audit/V2-A4-SEED-SOURCING-2026-09-10.md.html#42--finding-f-a4-1--capacity-not-published-cannot-be-expressed-in-config">§4.2</a> option (B); (ii) allow <code>$comment</code> on <code>regionGroup</code> so per-region licence text lives next to the rows it governs — <a href="../../../../repo/docs/archive/audit/V2-A4-SEED-SOURCING-2026-09-10.md.html#47--finding-f-a4-6--per-region-provenance-has-nowhere-to-live-in-the-schema">§4.7</a>. Both are additive and neither changes behaviour at existing values.</p>
+<p><strong>PLAN-DELTA-6 — the es/gr/ph shelters are region-valid but demo-distant.</strong> Barcelona (ES), Volos (GR) and Quezon City (PH) are all inside their regions' bboxes but hundreds of kilometres from those regions' seeded incidents (Zamora, North Evia, Maguindanao). The shelters will render on the map but will not cluster near the incident. This is a <em>presentation</em> consequence of refusing to invent local rows, and it is the correct trade — but it should be stated in <code>DEMO_SCRIPT.md</code> so it is not discovered live on camera.</p>
+<hr />
+<h2 id="6--appendix--reproduction-commands">§6 — Appendix · Reproduction commands</h2>
+<p>Every claim above is reproducible. These are read-only.</p>
+<pre class="bash"><code># us-ca — FEMA ESF#6 Shelter System: service metadata, CA count, and the five proposed rows
+curl -s &quot;https://gis.fema.gov/arcgis/rest/services/NSS/FEMA_NSS/MapServer?f=pjson&quot;
+curl -s -G &quot;https://gis.fema.gov/arcgis/rest/services/NSS/FEMA_NSS/MapServer/1/query&quot; \
+  --data-urlencode &quot;where=state=&#39;CA&#39;&quot; --data-urlencode &quot;returnCountOnly=true&quot; --data-urlencode &quot;f=pjson&quot;
+curl -s -G &quot;https://gis.fema.gov/arcgis/rest/services/NSS/FEMA_NSS/MapServer/1/query&quot; \
+  --data-urlencode &quot;where=shelter_id IN (173423,169390,171019,170989,173422)&quot; \
+  --data-urlencode &quot;outFields=shelter_id,shelter_name,address_1,city,county_parish,zip,evacuation_capacity,post_impact_capacity,latitude,longitude,org_organization_name,shelter_status_code&quot; \
+  --data-urlencode &quot;returnGeometry=false&quot; --data-urlencode &quot;f=pjson&quot;
+
+# ro — IGSU register (find the current GUID on the landing page, then fetch + extract)
+curl -sL &quot;https://igsu.ro/adaposturi-de-protectie-civila&quot; | grep -oE &#39;href=&quot;[^&quot;]*\.pdf&quot;&#39;
+curl -sL -o ro.pdf &quot;https://igsu.ro/resources/cb307076-fbd5-4c1d-a24b-1331e601af47.pdf&quot; &amp;&amp; pdftotext -layout ro.pdf ro.txt
+grep -E &#39;^\s*(2403|2449|4171|2413)\s&#39; ro.txt
+
+# es — Barcelona climate shelters (CC BY 4.0); note the CSV is UTF-16
+curl -s &quot;https://opendata-ajuntament.barcelona.cat/data/api/3/action/package_search?q=refugis+climatics&quot;
+
+# gr — Volos wildfire memorandum, Annex A (assembly points); and the two coordinates
+#   (URL must be percent-encoded; see §1.4)
+curl -s &quot;https://www.wikidata.org/wiki/Special:EntityData/Q930369.json&quot;   # Panthessaliko Stadium, CC0
+
+# ph — Quezon City DRRMO directory (503 table rows, 2 of type &#39;Permanent&#39;)
+curl -s &quot;https://quezoncity.gov.ph/qcitizen-guides/quezon-city-evacuation-centers/&quot; | grep -c &#39;&lt;tr&#39;
+
+# es resources — UME organisation (BIEM V, San Andrés de Rabanedo; 2 CIEN + 1 CING per BIEM)
+curl -s &quot;https://ume.defensa.gob.es/LA_UME_POR_DENTRO/organizacion/&quot;</code></pre>
+<hr />
+<p><em>End of evidence pack. No file other than this one was created or modified by this work package.</em></p>
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>

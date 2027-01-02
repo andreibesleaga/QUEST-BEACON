@@ -1,0 +1,194 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BEACON — Demo script &amp; TTTP budget (golden path) · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../../index.html">Start</a><a href="../../repo/index.html">Documents</a><a href="../../pictures.html">Pictures</a><a href="../../phase2/index.html">Phase 2</a><a href="../../ref/reference.html">How it runs today</a><a href="../../ref/reference-2.html">Questions and answers</a><a href="../../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta"><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/DEMO_SCRIPT.md" rel="noopener">open on GitHub</a><code>docs/DEMO_SCRIPT.md</code></p><details class="toc" open><summary>On this page (6)</summary><ul><li class="l2"><a href="#zero-setup-start-out-of-the-box">Zero-setup start (out-of-the-box)</a></li><li class="l2"><a href="#golden-path-record-this--target-tttp--10-s">Golden path (record this) — target TTTP &lt; 10 s</a></li><li class="l2"><a href="#resilience-beats-to-show-the-differentiators">Resilience beats to show (the differentiators)</a></li><li class="l2"><a href="#phase-d-on-camera-moments-now-built--the-delivered-over-claims">Phase-D on-camera moments (now built — the delivered-over-claims)</a></li><li class="l2"><a href="#live-views-beat-e11--shot-9a-added-post-phase-d">Live Views beat (E11 — shot 9a, added post-Phase-D)</a></li><li class="l2"><a href="#talking-points-map-to-rubric">Talking points (map to rubric)</a></li></ul></details><blockquote>
+<p>⚠️ <strong>SUPERSEDED AS SHOT-LIST-OF-RECORD.</strong> This document is the <strong>narrative companion</strong> (story beats, talking points, background) — it predates the E11 "Live Views" feature and has been kept only partially in sync. The <strong>shot list to actually film</strong> is <code><a href="../../repo/docs/FINAL_LIVE_TEST_AND_DEMO.md.html">docs/FINAL_LIVE_TEST_AND_DEMO.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/FINAL_LIVE_TEST_AND_DEMO.md" title="open on GitHub" rel="noopener">↗</a></code> <a href="../../repo/docs/FINAL_LIVE_TEST_AND_DEMO.md.html#3-final-demo-script-25-min-video--rubric-mapped-shot-list">§3</a> (the rubric-mapped 12-shot + 9a cut, current as of Phase-D). <strong>Film from that list</strong>, use this document for narrative framing and talking points only.</p>
+</blockquote>
+<h1 id="beacon--demo-script--tttp-budget-golden-path">BEACON — Demo script &amp; TTTP budget (golden path)</h1>
+<blockquote>
+<p>The out-of-the-box demo walkthrough — doubles as the <strong>2–5 min video script</strong> (IEEE Phase-3 deliverable) and the E8·T-394 / E9·T-421 e2e golden-path test. Proves rubric 1 (<strong>Time-to-Trustworthy-Picture &lt; 10 s</strong>, F14) with a real person driving the UI. Runs with <strong>zero external setup</strong>.</p>
+</blockquote>
+<h2 id="zero-setup-start-out-of-the-box">Zero-setup start (out-of-the-box)</h2>
+<pre class="bash"><code>nvm use &amp;&amp; npm install
+docker compose up            # Postgres + app; migrates + seeds automatically
+# defaults: DEPLOY_MODE=local, SOURCE_*_MODE for ⚠ sources = mock, AI_MODE=off (deterministic-only —
+# this is the actual default; local Ollama and cloud LLMs are opt-in, see AI_MODE=local/cloud below)
+open http://localhost:3000   # California is the default region</code></pre>
+<p>No keys required for the demo (cached/mock fixtures; AI is <strong>off by default</strong>, so the golden path — COP, SitRep, alerts, routing, logistics — is fully proven with zero LLM involved; flip <code>AI_MODE=local</code> for Ollama or <code>AI_MODE=cloud</code> for a hosted model if you want narrated prose on camera). Flip individual sources to <code>live</code> in <code>.env</code> after the S05 re-verify gate. Fully <strong>air-gapped</strong> (<code>AI_MODE=off</code>, all <code>SOURCE_*_MODE=mock</code>) still yields a complete COP (deterministic-only).</p>
+<h2 id="golden-path-record-this--target-tttp--10-s">Golden path (record this) — target <strong>TTTP &lt; 10 s</strong></h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Step (what the presenter does)</th>
+<th>What appears</th>
+<th>Budget</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Open app → <strong>California</strong> region</td>
+<td>COP map + timestamped layers (fire, flood gauges, infrastructure); each layer shows a <strong>freshness badge</strong> (LIVE/CACHED + age)</td>
+<td>≤ 2.0 s</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Click an active <strong>wildfire incident</strong></td>
+<td>Hazard geometry + exposed infrastructure (deterministic nodes-in-hazard) + prediction cone (labeled <em>first-order</em>)</td>
+<td>≤ 1.5 s</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Open the <strong>AI SitRep</strong> panel</td>
+<td>Cited situational report — every field carries <code>citations[]</code> → source; ranked priorities (deterministic 0.45/0.35/0.20); escalation trend; <strong>a news-derived field</strong> ("N authoritative sources report …", from the deterministic news-grounding pass — cited, minted before the LLM)</td>
+<td>≤ 4.0 s (AI) / ≤ 1.5 s (deterministic-only)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><strong>Threshold</strong> crosses (gauge category)</td>
+<td>A <strong>DRAFT</strong> early-warning alert appears (never auto-ACTUAL) with provenance</td>
+<td>≤ 1.0 s</td>
+</tr>
+<tr class="odd">
+<td>—</td>
+<td><strong>Time-to-Trustworthy-Picture</strong> (steps 1–3)</td>
+<td>trustworthy, cited COP visible</td>
+<td><strong>&lt; 10 s ✅</strong></td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>Submit a consented <strong>public SOS</strong> report</td>
+<td>Report pinned "Unverified" + confidence components (LLM geocode is <em>input only</em>)</td>
+<td>≤ 1.5 s</td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td>As <strong>Verifier</strong>, approve it (+ emit CAP)</td>
+<td>State → VERIFIED; a <strong>DRAFT CAP</strong> alert referenced in <code>meta.emittedAlert</code> (HITL gate; Art. XIII)</td>
+<td>≤ 1.0 s</td>
+</tr>
+<tr class="even">
+<td>7</td>
+<td>Request an <strong>evac route</strong></td>
+<td>Route drawn <strong>avoiding the hazard polygon</strong> + nearest open <strong>shelters</strong> (capacity vs demand). With <code>FEATURE_ROUTING=ors</code> + <code>ORS_API_KEY</code> this is a <strong>real ORS road route</strong> (avoid-polygons from the hazard footprint); without them, the hazard-avoiding heuristic — same port, labeled honestly (the UI does not yet distinguish the two)</td>
+<td>≤ 2.0 s</td>
+</tr>
+<tr class="odd">
+<td>8</td>
+<td><strong>Logistics</strong> board → task a resource</td>
+<td>Resource tasked (only from a VERIFIED source, ST1); optional <strong>EDXL-RM</strong> round-trip</td>
+<td>≤ 1.5 s</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="resilience-beats-to-show-the-differentiators">Resilience beats to show (the differentiators)</h2>
+<ul>
+<li><strong>Offline:</strong> disconnect network → COP stays up on cached/mock, badges flip to "CACHED"; nothing dead-ends.</li>
+<li><strong>AI off:</strong> set <code>AI_MODE=off</code> → SitRep degrades to deterministic-only (<code>ai_mode</code> shown), priorities intact.</li>
+<li><strong>Source down:</strong> kill one adapter → it descends secondary→cache→mock, labeled "degraded", never a 5xx.</li>
+<li><strong>Portability:</strong> switch region to <strong>Romania</strong> → same COP on global-equivalent free data (GloFAS/EFFIS/ MeteoAlarm-RO/Open-Meteo), US-only layers show "not available in this region"; timestamps render in Europe/Bucharest, units metric, Romanian sources cited in original language (SPEC §3.5).</li>
+<li><strong>Timeliness on camera (category-1 lever):</strong> an on-screen <strong>TTTP stopwatch/HUD</strong> shows the &lt; 10 s picture forming; film it.</li>
+<li><del><strong>Operational readiness (category-4 lever):</strong> show the <strong>adapter-health board</strong> (<code>/health/adapters</code>) — one adapter degraded → labeled CACHED, COP stays green (5-second beat).</del> 🚫 <strong>BEAT STRUCK 2026-08-01 (findings F-324 / F-401 / F-323) — DO NOT FILM.</strong> There is no adapter-health board component anywhere in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/app/_components" title="open on GitHub" rel="noopener">app/_components/</a>**</code>, and <code>GET /health/adapters</code> returns <strong>404</strong> in the shipped app: only the single-segment <code>/health</code> is wired (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/channels/http/routing.ts#L88-L89" title="open on GitHub" rel="noopener">src/adapters/channels/http/routing.ts:88-89</a></code>) and a 2-segment GET matches nothing (<code>routing.ts:117-121</code>). Filming this beat — or letting a judge <code>curl</code> it from <code><a href="../../repo/docs/SPEC.md.html">docs/SPEC.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/SPEC.md" title="open on GitHub" rel="noopener">↗</a></code> during the reproducibility beat — puts a 404 on camera.</li>
+<li>✅ <strong>Operational readiness (category-4 lever) — REPLACEMENT BEAT, both halves real:</strong>
+<ol type="1">
+<li><code>curl -s localhost:3000/api/v1/sources | jq</code> — <code>GET /sources</code> <strong>is</strong> served (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/channels/http/routing.ts#L94-L95" title="open on GitHub" rel="noopener">src/adapters/channels/http/routing.ts:94-95</a></code>) and returns <code>{regionId, sources:[{sourceId, mode, fetchedAt}]}</code> — per source, its <strong>effective mode</strong> (LIVE/CACHED/MOCK) and <strong><code>fetchedAt</code> freshness</strong> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/interaction/command-router.ts#L324-L334" title="open on GitHub" rel="noopener">src/application/interaction/command-router.ts:324-334</a></code>; omitting <code>?regionId=</code> falls back to the configured default region, so the bare <code>curl</code> above works). Same degradation truth the struck beat promised, from an endpoint that actually answers.</li>
+<li>On the COP, point at the <strong>per-layer freshness badges</strong>: a degraded source's layer reads <strong>CACHED</strong> with its age while the COP stays green and never dead-ends (Art. XVI). No new claim is made here — both halves are surfaces the app already ships.</li>
+</ol></li>
+<li><strong>Demo-day hardening:</strong> before recording/judging, verify <strong>N≥20 concurrent sessions</strong> against one instance (SSE connection cap + per-IP rate-limit configured); demo runs on cached/mock defaults so upstream free-tier limits cannot be exhausted by judges replaying it.</li>
+</ul>
+<h2 id="phase-d-on-camera-moments-now-built--the-delivered-over-claims">Phase-D on-camera moments (now built — the delivered-over-claims)</h2>
+<p>These are new, filmable beats that did not exist at the S09 snapshot. Each is real and gated green.</p>
+<ul>
+<li><strong>News-cited SitRep field</strong> — open the SitRep: a field reads <em>"3 authoritative sources report …"</em> with a citation chip per distinct outlet. Deterministic (authority-ranked OFFICIAL&gt;MEDIA&gt;SOCIAL, corroboration counted), minted before the LLM → toggle <code>AI_MODE=off</code> and the same field/count stays (AI-on == AI-off).</li>
+<li><strong>Misinformation reject</strong> — in the <strong>verifier queue</strong>, a low-corroboration/social-only report shows its <strong>confidence components</strong> (geocode / authority / classifier / corroboration bars) and a <strong>reject as misinformation</strong> affordance → state goes to REJECTED with <strong>no outbound action</strong> (flag-not-merge, Art. XIV).</li>
+<li><strong>New COP layers + per-layer freshness</strong> — toggle <strong>power outages</strong> ("ASSUMED offline" label), <strong>cell coverage</strong>, <strong>weather</strong> (wind glyph at the observation point), and <strong>flood zones (NFHL)</strong>; each layer shows its <strong>own freshness badge</strong> from its source's <code>fetchedAt</code> (not one shared stamp). New toggles default OFF.</li>
+<li><strong>NFHL∩crest predicted impact</strong> — on a flood incident, the prediction cone is the real NFHL-zone ∩ crest extent, with a visible method/inputs/uncertainty label.</li>
+<li><strong>Pre-positioning panel</strong> — the logistics board surfaces <strong>pre-positioning-from-predictions</strong> advisory suggestions (resources/shelters ranked near the projected extent; engine suggests, human decides).</li>
+<li><strong>Telegram broadcast on approval</strong> — with <code>CHANNEL_TELEGRAM_MODE=live</code> + <code>TELEGRAM_BOT_TOKEN</code> + <code>TELEGRAM_ALERT_CHAT_IDS</code>, approving a DRAFT→ACTUAL alert triggers a <strong>real Telegram <code>sendMessage</code></strong> to the subscriber chat(s) — strictly <em>after</em> the approved emit (HITL), PII-redacted + audited, broadcast failure audited-not-fatal. Mock by default. Setup: see <code>E2E_TESTING_PLAYBOOK.md</code> §7.</li>
+<li><strong>Advisory vision assist</strong> — with <code>FEATURE_VISION=on</code>, the verify flow surfaces an advisory, confidence- scored <code>VisionFinding</code> chip (e.g. Sentinel-2 burn-area) — consent+PII gated, never auto-alerts.</li>
+</ul>
+<h2 id="live-views-beat-e11--shot-9a-added-post-phase-d">Live Views beat (E11 — shot 9a, added post-Phase-D)</h2>
+<p>This section was missing from the original script — added so the narrative doesn't omit a delivered flagship. Full setup/verify: <code><a href="../../repo/docs/FINAL_LIVE_TEST_AND_DEMO.md.html">docs/FINAL_LIVE_TEST_AND_DEMO.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/FINAL_LIVE_TEST_AND_DEMO.md" title="open on GitHub" rel="noopener">↗</a></code> <a href="../../repo/docs/FINAL_LIVE_TEST_AND_DEMO.md.html#2-scenario-matrix--run-them-in-this-order">§2</a> scenario N; shot list entry: §3 row 9a.</p>
+<ul>
+<li>Toggle the <strong>"Live cameras"</strong> layer ON → violet pins appear (CA + Romania), including seeded real fixture URLs that work <strong>offline</strong>, no key or egress needed.</li>
+<li>Click an <strong>ALERTCalifornia fire-camera pin</strong> → its live PTZ view opens in a <strong>new tab</strong> (<code>noopener,noreferrer</code>); tooltip shows provider + LIVE/SNAPSHOT + "click to open ↗".</li>
+<li>Open the <strong>SitRep → External views</strong> panel → <strong>Google Earth 3D</strong> of the incident opens in a new tab (works offline as a link, no key).</li>
+<li>Talking point: this is genuinely novel data discovery (Comprehensiveness/Innovation) delivered on top of the canonical COP, not a bolt-on — same freshness/provenance discipline as every other layer.</li>
+</ul>
+<h2 id="talking-points-map-to-rubric">Talking points (map to rubric)</h2>
+<ol type="1">
+<li><em>Timeliness</em> — <strong>real SSE push</strong> (delta arrives in ~1.7 s with no reload; 15 s polling is the labelled fallback), freshness on every layer, TTTP &lt; 10 s (<strong>measured ~1 s per zone, phone included</strong>).
+<blockquote>
+<p><strong>F-416 resolved 2026-08-01.</strong> This line briefly carried a DO-NOT-SAY-"push" warning, because the SSE channel had no server-side publisher — it was implemented and called from nowhere. The publisher now exists and is proven end-to-end in a real browser (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/e2e/sse-push.spec.ts" title="open on GitHub" rel="noopener">e2e/sse-push.spec.ts</a></code>). Saying "push" is accurate.</p>
+</blockquote></li>
+<li><em>Comprehensiveness</em> — free-world multi-domain data + novel derived layers. 3. <em>Integration/responsible-data</em> — one canonical model, cited AI that never invents numbers, HITL, no-PII. 4. <em>Usability</em> — one crisis-first COP, WCAG AA, works offline.</li>
+<li><em>Innovation</em> — cited-synthesis + offline/local-first + logistics + free-data at ≈$0, all open-source.</li>
+</ol>
+<p><em>Latencies are targets validated by the E8/E9 perf gate; the video shows a <strong>keyless-LIVE</strong> layer (NWPS river gauges + Open-Meteo weather — proven live over real egress, no API key, <code>npm run live:probe</code>) and a <strong>CACHED</strong> layer (Romania GloFAS/MeteoAlarm-RO) to demonstrate honest source labeling. (FIRMS is LIVE only with a free <code>FIRMS_MAP_KEY</code>; without it, it renders from its MOCK fixture — labeled as such.)</em></p>
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>

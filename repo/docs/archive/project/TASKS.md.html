@@ -1,0 +1,542 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BEACON — S04 Task Decomposition (build backlog) · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../../../../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../../../../index.html">Start</a><a href="../../../../repo/index.html">Documents</a><a href="../../../../pictures.html">Pictures</a><a href="../../../../phase2/index.html">Phase 2</a><a href="../../../../ref/reference.html">How it runs today</a><a href="../../../../ref/reference-2.html">Questions and answers</a><a href="../../../../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta"><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/archive/project/TASKS.md" rel="noopener">open on GitHub</a><code>docs/archive/project/TASKS.md</code></p><details class="toc" open><summary>On this page (10)</summary><ul><li class="l2"><a href="#0-status-ledger-2026-07-16--read-this-first">0. STATUS LEDGER (2026-07-16) — READ THIS FIRST</a></li><li class="l2"><a href="#1-change-management--flexibility-model-how-tasks-stay-adaptable">1. Change-management &amp; flexibility model (how tasks stay adaptable)</a></li><li class="l2"><a href="#2-persona--skill-map-gabbe-swarm-assignment">2. Persona &amp; skill map (GABBE swarm assignment)</a></li><li class="l2"><a href="#3-wave-model--dependency-dag-epic-granularity">3. Wave model + dependency DAG (epic granularity)</a></li><li class="l2"><a href="#4-epic-summary">4. Epic summary</a></li><li class="l2"><a href="#5-parallel-execution-plan-s05-loop--for-when-the-gate-is-approved">5. Parallel execution plan (S05 loop — for when the gate is approved)</a></li><li class="l2"><a href="#6-consolidated-open-items">6. Consolidated open items</a></li><li class="l2"><a href="#7-s04-gate-orch-judge-self-check">7. S04 gate (orch-judge self-check)</a></li><li class="l2"><a href="#8-e12--live-demo-delivery-increment-post-s08-2026-08-07">8. E12 — Live-Demo Delivery Increment (post-S08, 2026-08-07)</a></li><li class="l3"><a href="#e12-status-line--2026-09-13-appended-rows-above-kept-verbatim">E12 status line — 2026-09-13 (appended; rows above kept verbatim)</a></li></ul></details><h1 id="beacon--s04-task-decomposition-build-backlog">BEACON — S04 Task Decomposition (build backlog)</h1>
+<blockquote>
+<p><strong>Archived record.</strong> Correct on its own date; not maintained since. The current documents are listed in <a href="../../../../repo/docs/README.md.html"><code>docs/README.md</code></a>; what to read instead of this one is in <a href="../../../../repo/docs/archive/README.md.html"><code>docs/archive/README.md</code></a>.</p>
+</blockquote>
+<blockquote>
+<p><strong>Historical record (2026-09-16 note).</strong> This ledger is preserved as authored. It links to the SDLC's private memory files and to internal delivery plans that are not part of the repository; those links are intentionally left as written and do not resolve here. The current state of the product is <code><a href="../../../../repo/README.md.html">README.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/README.md" title="open on GitHub" rel="noopener">↗</a></code>, <code><a href="../../../../repo/JUDGE_MATRIX.md.html">JUDGE_MATRIX.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/JUDGE_MATRIX.md" title="open on GitHub" rel="noopener">↗</a></code> and <code>docs/audit/FINAL-AUDIT-2026-09-16.md</code>.</p>
+</blockquote>
+<p><em>IEEE Response Quest 2026 · Phase 3 · GABBE SDLC <strong>S04</strong> (persona <code>prod-tech-lead</code> + <code>orch-planner</code>). Decomposes the S00–S03 spec base into <strong>~496 atomic (≤15-min) tasks</strong> across <strong>9 epics</strong>, each mapped to a GABBE persona + skills, traced to a requirement/ADR/spec/schema/fitness-function, and organized into <strong>parallel waves</strong> for concurrent sub-agent execution.</em></p>
+<blockquote>
+<p><strong>Historical note:</strong> this backlog was PAUSED (no code) until the user approved the S04 gate on 2026-07-04. <strong>That gate was approved and S05 implementation is long since complete</strong> — see the <strong>STATUS LEDGER (<a href="../../../../repo/docs/archive/project/TASKS.md.html#0-status-ledger-2026-07-16--read-this-first">§0</a>, immediately below)</strong> for the current build-complete state. This paragraph is kept to preserve the file's original framing at authoring time.</p>
+</blockquote>
+<blockquote>
+<p><strong>This file is the master index + orchestration model.</strong> Task tables live in modular per-epic files under <a href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/docs/archive/project/tasks"><code>project/tasks/</code></a> (one file per epic → editing one epic never touches another). Legend: <code>TODO · IN_PROGRESS · DONE · BLOCKED</code> (all start TODO). Tags: <code>[PARALLEL]</code> (safe to run concurrently — no same-file collision), <code>[SEC]</code> (security-critical, blast-radius-segregated), <code>{skill}</code> (the GABBE skill to apply). <em>Numbering note: there is deliberately <strong>no epic E2</strong> — persistence/spatial work that would have been E2 was consolidated into E3 during decomposition; epic labels were kept stable rather than renumbered (change-resilience <a href="../../../../repo/docs/archive/project/TASKS.md.html#1-change-management--flexibility-model-how-tasks-stay-adaptable">§1</a>).</em></p>
+</blockquote>
+<hr />
+<h2 id="0-status-ledger-2026-07-16--read-this-first">0. STATUS LEDGER (2026-07-16) — READ THIS FIRST</h2>
+<p><strong>All epics E0–E10 are DELIVERED.</strong> The product was built, go-live'd, audited+fixed, and fully delivered across S05 implementation waves + three post-S09 delivery phases (Phase-B/C/D), all merged to <code>main</code>. <strong>The ~496 per-row statuses below (and in <code>project/tasks/E*.md</code>) were never individually hand-marked and are superseded by this wave-level delivery record</strong> — do NOT hand-mark 496 rows retroactively; this ledger + the <code>Trace</code> column on each row (which still points to the governing FR/ADR/schema/test) is the traceability mechanism going forward. The authoritative build-state record is <a href="../../../../repo/docs/archive/audit/FINAL_LIVE_AUDIT-2026-08.md.html"><code>docs/audit/FINAL_LIVE_AUDIT-2026-08.md</code></a> <a href="../../../../repo/docs/archive/audit/FINAL_LIVE_AUDIT-2026-08.md.html#6-phase-d-addendum--deliver-the-over-claims-2026-07-15">§6</a> (Phase-D addendum) and <a href="../agents/memory/RESUME_POINTER.md"><code>agents/memory/RESUME_POINTER.md</code></a> resume-15…18 (Phase-D) / resume-3…7 (S05→S09). Session dates below reference <code>agents/memory/AUDIT_LOG.md</code>.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Epic</th>
+<th>Planned wave (S04, <a href="../../../../repo/docs/archive/project/TASKS.md.html#3-wave-model--dependency-dag-epic-granularity">§3</a>–<a href="../../../../repo/docs/archive/project/TASKS.md.html#4-epic-summary">§4</a> below)</th>
+<th>Actual delivery wave(s)</th>
+<th>One-line completion</th>
+<th>Trace / pointer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>E0</strong> Scaffold/CI/Obs</td>
+<td>W0–W3</td>
+<td>S05 <strong>W0</strong> (2026-07-04) + S06 docker gate (2026-07-08) + Phase-C <code>FEATURE_STORE=postgres</code> fix (2026-07-13)</td>
+<td>package/tsconfig/eslint/vitest/Docker/config-fail-fast delivered; CI <strong>workflows</strong> deferred by explicit user decision (<code>docs/CI_CD_PLAN.md</code>), not a gap</td>
+<td>AUDIT_LOG 2026-07-04/08/13</td>
+</tr>
+<tr class="even">
+<td><strong>E1</strong> Domain/Ports</td>
+<td>W1</td>
+<td>S05 <strong>W1</strong> (2026-07-06)</td>
+<td>19 pure entities + ~20 port interfaces + F9 domain-purity fitness test, green</td>
+<td>AUDIT_LOG 2026-07-06 ("W1 COMPLETE")</td>
+</tr>
+<tr class="odd">
+<td><strong>E3</strong> Persistence/Spatial/Region</td>
+<td>W1–W2</td>
+<td>S05 <strong>W2</strong> (2026-07-06); DDL bind-param bug fixed at S06 (2026-07-08)</td>
+<td>19-table Drizzle schema + Repository/Spatial(Turf)/Cache adapters + CA-LIVE/RO-CACHED region registry, proven vs real Postgres</td>
+<td>AUDIT_LOG 2026-07-06/08</td>
+</tr>
+<tr class="even">
+<td><strong>E4</strong> Data adapters</td>
+<td>W1–W2 (core ~37) + <strong>Phase-D W1</strong> (+14)</td>
+<td>S05 <strong>W2–W3</strong> core Part-B (8 adapters, 2026-07-06); <strong>Phase-D W1</strong> (+14 adapters, 2026-07-15)</td>
+<td><strong>22 adapters registered; 20 consumed</strong> on the live COP (itu/camara-gsma stay operator-gated mock plugins by design, not a gap)</td>
+<td>FINAL_LIVE_AUDIT <a href="../../../../repo/docs/archive/project/TASKS.md.html#6-consolidated-open-items">§6</a>; resume-15/18</td>
+</tr>
+<tr class="odd">
+<td><strong>E5</strong> Application use-cases</td>
+<td>W2–W3</td>
+<td>S05 <strong>W2/W3-a</strong> <code>sitrep-synthesis</code> keystone (2026-07-06); missing-from-S05 remediation wired <strong>all 6 compute engines live</strong> (2026-07-08); <strong>Phase-D</strong> news-grounding fusion + logistics pre-positioning (2026-07-15)</td>
+<td>deterministic engine (exposure/priority/threshold/prediction/routing) + SitRep synthesis all compute-from-input, none seeded</td>
+<td>AUDIT_LOG 2026-07-06/08; resume-16/17/18</td>
+</tr>
+<tr class="even">
+<td><strong>E6</strong> AI/Vision/Compliance proxy</td>
+<td>W2</td>
+<td>S05 <strong>W2</strong> AI compliance proxy fail-closed (2026-07-06); <strong>Phase-D W4c</strong> vision composed into verify flow (2026-07-15)</td>
+<td>LLM ladder + mandatory ComplianceGateway (role-scope→breaker→firewall→policy→PII-redact→audit→seal) in-path; VisionPort advisory, off by default</td>
+<td>AUDIT_LOG 2026-07-06; resume-16</td>
+</tr>
+<tr class="odd">
+<td><strong>E7</strong> Interop/API/Plugins</td>
+<td>W2–W3</td>
+<td>S05 <strong>W3-a</strong> CAP/EDXL/GeoJSON interop (2026-07-06) + <strong>resume-3</strong> routing/logistics/alert-emit/JWT/SSE (2026-07-07); <strong>Phase-D W4a</strong> real ORS routing (2026-07-15)</td>
+<td>full CAP+EDXL-RM mutual-aid round-trip; real JWT auth; 28 served endpoints; ORS routing with heuristic fallback</td>
+<td>AUDIT_LOG 2026-07-06/07; resume-16</td>
+</tr>
+<tr class="even">
+<td><strong>E8</strong> Frontend COP</td>
+<td>W3–W4</td>
+<td><strong>resume-3</strong> full Next15/React19 build (2026-07-07); map enrichment (2026-07-08); <strong>Phase-D W3a/W3b</strong> outage/cell/weather/floodzone layers + per-layer freshness (2026-07-15)</td>
+<td>MapLibre+deck.gl COP, 22 Radix primitives, WCAG 2.2 AA (axe 0 serious/critical), all layers live-wired</td>
+<td>AUDIT_LOG 2026-07-07/08; resume-16</td>
+</tr>
+<tr class="odd">
+<td><strong>E9</strong> Test/Eval/CI</td>
+<td>W1–W5</td>
+<td>harness <strong>W3-a</strong> (2026-07-06); browser gates + 3 redundancy acceptance suites (2026-07-08); <strong>Phase-D W3c/W5-tests</strong> two-tier coverage floor + Playwright regen (2026-07-15)</td>
+<td>188 files/1568 tests, coverage floors enforced, depcruise 499/0, Playwright 53/0/3 designed-skip, axe 0, TTTP 0.81–1.03s</td>
+<td>AUDIT_LOG 2026-07-06/08; resume-17/18</td>
+</tr>
+<tr class="even">
+<td><strong>E10</strong> Channels (CLI/messaging) — added mid-S05, not in the original S04 table</td>
+<td>n/a (backlog, <a href="../../../../repo/docs/architecture/decisions/ADR-023-multi-channel-interaction.md.html" title="ADR-023 — Multi-channel interaction: CLI + messaging comm adapters (channel-agnostic core)">ADR-023</a>)</td>
+<td>headless multi-channel spine — CLI+HTTP+messaging over one core, zero core change (2026-07-07); <strong>Phase-D W4b</strong> real Telegram broadcast+webhook+poller, <strong><a href="../../../../repo/docs/architecture/decisions/ADR-026-telegram-alert-broadcast-subscriber-registry.md.html" title="ADR-026 — Telegram alert broadcast &amp; subscriber registry">ADR-026</a></strong> (2026-07-15)</td>
+<td>3 channels driving the same hexagonal core; Telegram live <code>sendMessage</code> + subscriber registry + HITL-gated broadcast</td>
+<td>AUDIT_LOG 2026-07-07; resume-16/17</td>
+</tr>
+<tr class="odd">
+<td><em>(cross-cutting)</em> Source catalog (DSV §10 deep fallback catalog)</td>
+<td>—</td>
+<td><strong>Phase-D W1</strong> (2026-07-15)</td>
+<td>the D-31/32/33 deep catalog's remaining un-built rows (gdelt/reliefweb/agency-rss/bluesky/nifc/effis/osm-overpass/worldpop/census/nfhl/eagle-i/opencellid/itu/camara-gsma) all landed as E4 adapters</td>
+<td>FINAL_LIVE_AUDIT <a href="../../../../repo/docs/archive/project/TASKS.md.html#6-consolidated-open-items">§6</a> "Source catalog complete"</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Final gate (2026-07-15, all epics combined):</strong> <code>tsc 0 · eslint 0 · vitest 188 files/1568 pass/2 env-gated skip · coverage two-tier floors pass · depcruise 499 modules/0 violations · next build ✅ · Playwright 53 pass/0 fail/3 designed-skip · axe 0 serious/critical (WCAG 2.2 AA) · TTTP 0.81–1.03s</code>. Merged to <code>main</code>: PR#1 <code>4f29d75</code> (S05) → PR#2 <code>2ea5769</code> (Phase-B) → PR#3 <code>a4828a5</code> (Phase-C) → PR#4 <code>6507d95</code> (Phase-D). <strong>Remaining work is non-technical:</strong> S08 human GO/NO-GO → 2–5 min demo video → IEEE portal product submission (deadline 9 Oct 2026) → repo-visibility decision.</p>
+<hr />
+<h2 id="1-change-management--flexibility-model-how-tasks-stay-adaptable">1. Change-management &amp; flexibility model (how tasks stay adaptable)</h2>
+<p>Per the mandate that any change mid-build reflects into <strong>project management + product + implementation +, if needed, arch/spec</strong> — the backlog is engineered so a change is <em>cheap and traceable in every direction</em>:</p>
+<ul>
+<li><strong>Golden-thread <code>Trace</code> on every task.</strong> Each row carries a Trace key (<code>FR-#/EV-#/ADR-###/§SPEC/schema/ F##</code>). Change flows <strong>both ways</strong>: (a) <em>spec/arch changes → tasks</em>: grep the Trace key to find every impacted task; (b) <em>a task surfaces a needed change → spec/arch</em>: the change is written back to the governing artifact (PRD/ADR/SPEC/schema) <strong>and</strong> an ADR is opened/updated, then propagated to all Trace-linked tasks. Nothing changes silently.</li>
+<li><strong>Epic-modular files + composite IDs.</strong> Tasks are addressed as <code>E&lt;epic&gt;·T-&lt;n&gt;</code> (e.g. <code>E5·T-199</code>). Adding, removing, re-ordering, or re-scoping a task inside an epic <strong>never renumbers another epic</strong>. (Raw T-numbers intentionally repeat across epics — e.g. <code>E5·T-240</code> ≠ <code>E6·T-240</code>; the epic prefix disambiguates.)</li>
+<li><strong>Cross-epic deps are label-based, not ID-based.</strong> A dependency on another epic is written as <code>E1:INCIDENT</code> / <code>E7:GET /regions</code> (a concept/endpoint), not a brittle raw ID — so it survives the other epic's renumbering. Only <em>intra-epic</em> deps use raw T-numbers.</li>
+<li><strong>Change-request protocol (classify → route → propagate):</strong>
+<ol type="1">
+<li><strong>Task-only</strong> (rename, split, re-order, add an edge case) → edit the epic file; log one line in <code>agents/memory/AUDIT_LOG.md</code>. No gate.</li>
+<li><strong>Spec change</strong> (new/changed FR, EARS, schema field, endpoint) → update PRD/SPEC/OpenAPI/schema first (spec-driven), then the Trace-linked tasks; <strong>HITL</strong> per AGENTS §9 (ambiguous/breaking).</li>
+<li><strong>Arch change</strong> (new port/adapter, layer boundary, library, flag) → <strong>open/append an ADR</strong>, update C4/DOMAIN_MODEL, then tasks; <strong>always HITL</strong> (AGENTS §9 "architectural change"). AGENTS/CONSTITUTION stay FROZEN unless the user amends.</li>
+</ol></li>
+<li><strong>Built-in flex affordances</strong> (many "changes" are <em>config or one row</em>, not a refactor):
+<ul>
+<li><strong>Feature flags</strong> (<code>FEATURE_QUEUE/SPATIAL/CACHE/REALTIME/VISION/ROUTING</code>, <code>SOURCE_*_MODE</code>, <code>AI_MODE</code>) → swapping CRON↔︎BullMQ, Turf↔︎PostGIS, live↔︎cached↔︎mock, provider/model is a <strong>config change</strong>, not a task rewrite (<a href="../../../../repo/docs/architecture/decisions/ADR-012-config-for-everything.md.html" title="ADR-012: Config-for-Everything — 12-Factor, Env-Driven Models/Providers/Keys/Flags, Fail-Fast Validation">ADR-012</a>).</li>
+<li><strong>Adapter registry (FR-10)</strong> → adding a data source = <strong>one manifest row + one <code>[PARALLEL]</code> task</strong>, zero core change (E4 Part B is already shaped this way).</li>
+<li><strong>Reserved ID headroom</strong> per epic (e.g. E4 <code>T-171…T-189</code>) for inserts without renumbering.</li>
+<li><strong>Ports isolate churn</strong> → a provider/vendor change touches one adapter behind a stable port; domain + use-cases are unaffected (hexagonal, F9).</li>
+</ul></li>
+<li><strong>PM ↔︎ build sync.</strong> This file + the epic tables ARE the PM board (status column). Optional <code>gabbe sync</code> mirrors <code>TASKS.md ↔︎ state.db</code>; optional <code>gabbe status</code> renders the dashboard. <code>BLOCKED</code> rows carry a reason + "unblocked when" so a pending decision is visible, not silent.</li>
+</ul>
+<hr />
+<h2 id="2-persona--skill-map-gabbe-swarm-assignment">2. Persona &amp; skill map (GABBE swarm assignment)</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Epic</th>
+<th>File</th>
+<th>Owner persona(s)</th>
+<th>Primary GABBE skills</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>E0</strong> Scaffold · CI · Observability</td>
+<td><a href="../../../../repo/docs/archive/project/tasks/E0-foundation-ci-observability.md.html">E0</a></td>
+<td>eng-infra · ops-devops · ops-release</td>
+<td>configuration-management, dependency-security, supply-chain, observability</td>
+</tr>
+<tr class="even">
+<td><strong>E1</strong> Domain · Ports</td>
+<td><a href="../../../../repo/docs/archive/project/tasks/E1-domain-ports.md.html">E1</a></td>
+<td>eng-backend (eng-qa)</td>
+<td>tdd-cycle, secure-coding, boundary-enforcement</td>
+</tr>
+<tr class="odd">
+<td><strong>E3</strong> Persistence · Spatial · Region</td>
+<td><a href="../../../../repo/docs/archive/project/tasks/E3-persistence-spatial-region.md.html">E3</a></td>
+<td>eng-database · eng-data (eng-qa)</td>
+<td>database-design, geospatial, integration-testing, caching</td>
+</tr>
+<tr class="even">
+<td><strong>E4</strong> Data adapters</td>
+<td><a href="../../../../repo/docs/archive/project/tasks/E4-data-adapters.md.html">E4</a></td>
+<td>eng-data · eng-backend</td>
+<td>integration-patterns, resilience, acl, provenance</td>
+</tr>
+<tr class="odd">
+<td><strong>E5</strong> Application use-cases</td>
+<td><a href="../../../../repo/docs/archive/project/tasks/E5-application-usecases.md.html">E5</a></td>
+<td>eng-backend · eng-ml (eng-qa)</td>
+<td>tdd-cycle, pbt-strategy, arch-lint, ai-orchestration</td>
+</tr>
+<tr class="even">
+<td><strong>E6</strong> AI · Vision · Compliance proxy</td>
+<td><a href="../../../../repo/docs/archive/project/tasks/E6-ai-vision-compliance-proxy.md.html">E6</a></td>
+<td>ops-security · prod-safety-engineer · eng-ml</td>
+<td>ai-safety-guardrails, prompt-injection-defense, policy-as-code, cost-guardrails, observability-stack-setup</td>
+</tr>
+<tr class="odd">
+<td><strong>E7</strong> Interop · API · Plugins</td>
+<td><a href="../../../../repo/docs/archive/project/tasks/E7-interop-api-plugins.md.html">E7</a></td>
+<td>eng-api · eng-backend (eng-qa)</td>
+<td>api-design, contract-testing, auth, realtime</td>
+</tr>
+<tr class="even">
+<td><strong>E8</strong> Frontend COP</td>
+<td><a href="../../../../repo/docs/archive/project/tasks/E8-frontend-cop.md.html">E8</a></td>
+<td>eng-frontend · ui-design (eng-qa)</td>
+<td>browser-tdd, accessibility, deckgl, design-tokens</td>
+</tr>
+<tr class="odd">
+<td><strong>E9</strong> Test · Eval · CI matrix</td>
+<td><a href="../../../../repo/docs/archive/project/tasks/E9-testing-eval-ci.md.html">E9</a></td>
+<td>eng-qa (ops-devops)</td>
+<td>testing-strategy, eval-driven-development, chaos-fault-injection, metamorphic-testing, pbt-strategy</td>
+</tr>
+<tr class="even">
+<td>—</td>
+<td><em>(orchestration)</em></td>
+<td>orch-planner (schedule) · orch-judge (7-gate) · orch-coordinator (escalation)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="3-wave-model--dependency-dag-epic-granularity">3. Wave model + dependency DAG (epic granularity)</h2>
+<p>Tasks are batched into <strong>execution waves</strong>. Within a wave, <code>[PARALLEL]</code> tasks run concurrently across sub-agents; a wave starts when its predecessors are DONE (task-level deps in the epic files refine this).</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Wave</th>
+<th>Contents</th>
+<th>Concurrency</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>W0</strong></td>
+<td>E0 scaffold + config + CI skeleton (critical spine T-001→T-003→T-006/T-009; config T-012→T-013)</td>
+<td>serial spine, then fan-out</td>
+</tr>
+<tr class="even">
+<td><strong>W1</strong></td>
+<td>E1 domain+ports · E3 schema/migrations/spatial/cache · E4 framework primitives · E9 harness</td>
+<td><strong>high</strong> (≈120 [PARALLEL])</td>
+</tr>
+<tr class="odd">
+<td><strong>W2</strong></td>
+<td>E4 adapters+registry · E5 deterministic engine · <strong>E6 full proxy chain</strong> · E7 interop-schemas+envelope · E9 contract/property/BDD-core</td>
+<td><strong>high</strong>, but E6 chain is <strong>strictly sequential</strong></td>
+</tr>
+<tr class="even">
+<td><strong>W3</strong></td>
+<td>E5 SitRep/decision orchestration (via E6 proxy) · E7 routes+auth+SSE · E8 shell/tokens · E9 BDD-per-FR/e2e/eval-tier1</td>
+<td>medium (auth precedes routes)</td>
+</tr>
+<tr class="odd">
+<td><strong>W4</strong></td>
+<td>E8 frontend components (≈44 [PARALLEL]) · E9 error/edge suites + chaos harness</td>
+<td><strong>high</strong></td>
+</tr>
+<tr class="even">
+<td><strong>W5</strong></td>
+<td>E9 mutation · chaos · <strong>3 redundancy acceptance tests</strong> · metamorphic · eval-full (nightly)</td>
+<td>medium</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="diagram"><a href="../../../../assets/diagrams/f07535b460f3ef6c.png"><img loading="lazy" src="../../../../assets/diagrams/f07535b460f3ef6c.png" alt="Diagram" style="max-width:100%;height:auto;background:#fff"></a><details class="src"><summary>Diagram source (Mermaid)</summary><pre class="mermaid-src"><code>graph LR
+  E0[E0 Scaffold/CI/Obs] --&gt; E1[E1 Domain+Ports]
+  E0 --&gt; E3[E3 Persistence/Spatial/Region]
+  E0 --&gt; E9[E9 Test/Eval harness]
+  E1 --&gt; E3
+  E1 --&gt; E4[E4 Data Adapters]
+  E1 --&gt; E5[E5 Use-cases]
+  E1 --&gt; E6[E6 AI/Vision/Proxy]
+  E1 --&gt; E7[E7 Interop/API]
+  E3 --&gt; E4
+  E3 --&gt; E5
+  E4 --&gt; E5
+  E6 --&gt;|proxy chokepoint| E5
+  E6 --&gt;|proxy chokepoint| E7
+  E5 --&gt; E7
+  E7 --&gt; E8[E8 Frontend COP]
+  E4 --&gt; E9
+  E6 --&gt; E9
+  E7 --&gt; E9
+  E8 --&gt; E9</code></pre></details></figure>
+<p><strong>Hard sequencing rules (blast-radius segregation):</strong></p>
+<ul>
+<li><strong>E6 AI Compliance Proxy</strong> (<code>E6·T-256…T-278</code>) is a <strong>strictly sequential</strong> safety chain and must be DONE before any E5/E7 LLM/Vision consumer — never parallelized with its dependents (FR-15, F16 fail-closed).</li>
+<li><strong>E7 auth</strong> (<code>E7·T-320…T-325</code> JWT→RBAC→org-guard) must precede every protected route.</li>
+<li>Only the SitRep/decision paths touch the proxy; the other 20 endpoints are deterministic (tests assert zero model calls).</li>
+</ul>
+<hr />
+<h2 id="4-epic-summary">4. Epic summary</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Epic</th>
+<th style="text-align: right;">Tasks</th>
+<th>ID range</th>
+<th>Wave(s)</th>
+<th>Key deliverables</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>E0 Scaffold/CI/Obs</td>
+<td style="text-align: right;">41</td>
+<td>T-001…T-039</td>
+<td>W0–W3</td>
+<td>package/tsconfig/vitest, config fail-fast, Docker, CI (PR+nightly+release), OTel bootstrap</td>
+</tr>
+<tr class="even">
+<td>E1 Domain/Ports</td>
+<td style="text-align: right;">54</td>
+<td>T-040…T-093</td>
+<td>W1</td>
+<td>19 pure entities + VOs, ~20 port interfaces, F9 purity</td>
+</tr>
+<tr class="odd">
+<td>E3 Persistence/Spatial/Region</td>
+<td style="text-align: right;">42</td>
+<td>T-090…T-129(+T-129a/b)</td>
+<td>W1–W2</td>
+<td>Drizzle 19 tables + migrations, Repo/Spatial/Cache adapters, region registry (CA+Romania)</td>
+</tr>
+<tr class="even">
+<td>E4 Data adapters</td>
+<td style="text-align: right;">60</td>
+<td>T-130…T-189 (fully allocated)</td>
+<td>W1–W2</td>
+<td>adapter framework + FIRMS exemplar + <strong>37 source adapters</strong> = 18 core (T-153–170) + 7 portal-named (D-31, T-171–177) + 12 deep-catalog (D-32, T-178–189: worldwide CAP hub, EONET/GWIS/LANCE, ANM-Romania, EMS-activations, Bluesky, HDX, OpenAQ/Sensor.Community/AirNow, met.no). <em>(Raw T-numbers repeat across epics by design — composite <code>E#·T-n</code> IDs disambiguate, <a href="../../../../repo/docs/archive/project/TASKS.md.html#1-change-management--flexibility-model-how-tasks-stay-adaptable">§1</a>.)</em></td>
+</tr>
+<tr class="odd">
+<td>E5 Application use-cases</td>
+<td style="text-align: right;">60</td>
+<td>T-190…T-249</td>
+<td>W2–W3</td>
+<td>deterministic engine (exposure/priority/threshold/prediction/routing/capacity/confidence) + SitRep/decision orchestration</td>
+</tr>
+<tr class="even">
+<td>E6 AI/Vision/Proxy</td>
+<td style="text-align: right;">55</td>
+<td>T-240…T-292(+T-278a/292a)</td>
+<td>W2</td>
+<td>LLM ladder, VisionPort, mandatory compliance proxy, cost guardrails, OTel GenAI</td>
+</tr>
+<tr class="odd">
+<td>E7 Interop/API/Plugins</td>
+<td style="text-align: right;">66</td>
+<td>T-290…T-344(+T-320a-e/334a/343a)</td>
+<td>W2–W3</td>
+<td>CAP+full-EDXL round-trip, envelope, auth/RBAC, SSE, <strong>22 API operations / 21 paths</strong> (incl. /health/adapters), sustainability+CAMARA plugins</td>
+</tr>
+<tr class="even">
+<td>E8 Frontend COP</td>
+<td style="text-align: right;">59</td>
+<td>T-345…T-394 (+T-345a/348a/350a/364a/b/c/389a/394a)</td>
+<td>W3–W4</td>
+<td>MapLibre+deck.gl COP, layers+badges (incl. distinct power-outage + cell-coverage layers, D-31), SitRep panel, logistics, SOS/verify, a11y, golden-path e2e</td>
+</tr>
+<tr class="odd">
+<td>E9 Test/Eval/CI</td>
+<td style="text-align: right;">59</td>
+<td>T-395…T-444e (+T-423a/430a)</td>
+<td>W1–W5</td>
+<td>full test matrix, BDD-per-FR triads, 3 redundancy acceptance tests, evals, F1–F19 index, CI wiring</td>
+</tr>
+<tr class="even">
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>~496</strong></td>
+<td>—</td>
+<td>W0–W5</td>
+<td>build-ready backlog</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="5-parallel-execution-plan-s05-loop--for-when-the-gate-is-approved">5. Parallel execution plan (S05 loop — for when the gate is approved)</h2>
+<p>Per <code>guides/processes/loki-sdlc-phases.md</code> S05 and the RARV/TDD cycle:</p>
+<ol type="1">
+<li><strong><code>orch-planner</code></strong> reads this index → selects the next wave's independent <code>TODO</code> tasks (a <em>Parallel Group</em>) → assigns each <code>E&lt;epic&gt;·T-&lt;n&gt;</code> to its persona with context (AGENTS + CONTINUITY + Trace target).</li>
+<li>Each <strong>eng-*</strong> runs <strong>RARV</strong>: Reason (mini-plan) → <strong>Act (TDD Red test FIRST → <code>safety-scan</code> → minimal impl)</strong> → Reflect (boundaries/security) → <strong>Verify</strong> (test GREEN, <code>tsc</code>, lint, agentic-linter).</li>
+<li><strong><code>orch-judge</code></strong> runs the 7 quality gates per task (coverage ≥99%, EARS/triad coverage, SAST/deps, complexity, boundaries); <code>orch-coordinator</code> routes failures / raises HITL.</li>
+<li>Update status → <code>DONE</code>; refresh <code>RESUME_POINTER</code>; repeat until the wave drains, then advance.</li>
+</ol>
+<ul>
+<li><strong>Recommended fan-out:</strong> W1 and W4 sustain the most concurrency (~high <code>[PARALLEL]</code> density). E6's proxy chain runs <strong>one agent, sequentially</strong>. Adapters (E4 Part B) are embarrassingly parallel (one file each).</li>
+</ul>
+<hr />
+<h2 id="6-consolidated-open-items">6. Consolidated open items</h2>
+<p><strong>✅ RESOLVED at the gate (2026-07-01, D-27) — user-approved fixes applied before S05:</strong></p>
+<ul>
+<li><strong><code>GET /health/adapters</code> added</strong> to <code>openapi.yaml</code> (path + <code>AdapterHealth</code>/<code>AdaptersHealthReport</code> + <code>System</code> tag) and SPEC §2.2; new route task <code>E7·T-334a</code>. Endpoint count → <strong>23</strong>.</li>
+<li><strong>Seed region set to Romania (EU Flood)</strong> — <code>MIGRATION_PLAN.md <a href="../../../../repo/docs/archive/project/TASKS.md.html#5-parallel-execution-plan-s05-loop--for-when-the-gate-is-approved">§5</a></code> (name/scope=COUNTRY/bbox/adapters +meteoalarm-ro +worldpop + MeteoAlarm-RO source_record + Bucharest/IGSU shelter), <code>schema.sql</code> comment, SPEC §3.4. <strong>EFAS vs GloFAS reconciled:</strong> GloFAS (global) seeded; EFAS (European) documented as the live upgrade — distinct Copernicus products.</li>
+<li><strong>Compliance-proxy cost caps CONFIRMED (Conservative):</strong> <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/policies.yml" title="open on GitHub" rel="noopener">config/policies.yml</a></code> already carries <code>escalation_threshold_usd=0.50</code>/call, <code>per_incident_usd=5</code>, <code>per_region_usd=50</code>, <code>log_retention_days=365</code>.</li>
+<li><strong>ADR-008a confirmed to exist</strong> (<code>ADR-008a-vision-provider-profiles.md</code>, covers Gemma).</li>
+<li><strong>AUDIT_EVENT hash-chain persisted:</strong> <code>prev_hash</code>/<code>hash</code> columns added to <code>schema.sql</code> + OpenAPI <code>AuditEvent</code> (<code>E1·T-082/083</code> ↔︎ <code>E3·T-104</code>).</li>
+<li><strong>E8 COP layout = docked/collapsible panels in one COP</strong> (not separate routes; <code>E8·T-350</code>).</li>
+</ul>
+<p><strong>🟠 Remaining for S05 (build-time; do not block the gate):</strong></p>
+<ul>
+<li><strong>Live re-verification</strong> of every <code>⚠</code> source before <code>SOURCE_*_MODE=live</code> (USGS new OGC host, ReliefWeb registered appname, NWPS/NFHL reachability); finalize exact Romania endpoints/keys. RO is CACHED; US-only sources return <code>NOT_COVERED</code> for RO.</li>
+</ul>
+<p><strong>🟡 Confirm values at S05 (defaults are usable):</strong></p>
+<ul>
+<li><strong>Priority/confidence tunables</strong> (<code>E5</code>): <code>vulnerability</code> boost + normalization ceiling, <code>population</code> normalization basis, <code>capacity-match</code> composite direction, <code>TREND_DEADBAND</code> boundary — all config-injected.</li>
+<li><strong>UX (<code>E8</code>):</strong> exact "act-in-one-click" target(s); shelter capacity encoding (chose numeric non-color); whether a standalone EDXL export view is wanted (currently covered by the verifier CAP-emit control).</li>
+</ul>
+<p><em>(Tracked in the epic files' "Open items" footers and <code>agents/memory/AUDIT_LOG.md</code>.)</em></p>
+<hr />
+<h2 id="7-s04-gate-orch-judge-self-check">7. S04 gate (orch-judge self-check)</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Gate question</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>All tasks atomic (≈≤15 min, single file/concern, no "and")?</td>
+<td>✅ ~496 tasks; adapter/route groups split; only E4 Part-B per-adapter rows are deliberately one-each (template-driven)</td>
+</tr>
+<tr class="even">
+<td>Coverage matches SPEC acceptance criteria?</td>
+<td>✅ every FR-1…16 + F1–F19 + the 3 redundancy tests + 22 API operations (21 paths) + 19 entities + <strong>37 source adapters (+FIRMS exemplar)</strong> trace to ≥1 task</td>
+</tr>
+<tr class="odd">
+<td>Parallel groups correctly identified?</td>
+<td>✅ <code>[PARALLEL]</code> on non-colliding tasks; waves W0–W5; DAG encodes cross-epic order</td>
+</tr>
+<tr class="even">
+<td>Blast-radius / security segregation?</td>
+<td>✅ E6 proxy chain strictly sequential + fail-closed; E7 auth precedes routes; security-sibling tests injected</td>
+</tr>
+<tr class="odd">
+<td>Golden thread intact (req→spec→test→code→audit)?</td>
+<td>✅ Trace column on every row; TDD-first ordering (test before impl)</td>
+</tr>
+<tr class="even">
+<td>Change-resilience (the flexibility mandate)?</td>
+<td>✅ <a href="../../../../repo/docs/archive/project/TASKS.md.html#1-change-management--flexibility-model-how-tasks-stay-adaptable">§1</a> model — epic-modular files, composite IDs, label deps, flag/registry affordances, change protocol</td>
+</tr>
+<tr class="odd">
+<td>Verdict</td>
+<td><strong>PASS — build-ready backlog; awaiting human S04 gate approval.</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Next (on approval):</strong> begin <strong>S05</strong> at Wave W0 (E0 scaffold) → W1 fan-out. <strong>Do not start until the user approves.</strong> No auto-commit; AGENTS.md/CONSTITUTION.md FROZEN; Phase-2 untouched.</p>
+<hr />
+<p><em>Generated at S04 by prod-tech-lead + orch-planner via 9 parallel GABBE-persona decomposition agents, 2026-07-01. Task tables: <a href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/docs/archive/project/tasks"><code>project/tasks/</code></a>.</em></p>
+<hr />
+<h2 id="8-e12--live-demo-delivery-increment-post-s08-2026-08-07">8. E12 — Live-Demo Delivery Increment (post-S08, 2026-08-07)</h2>
+<p>Plan of record: <a href="../docs/LIVE_DEMO_DELIVERY_PLAN.md"><code>docs/LIVE_DEMO_DELIVERY_PLAN.md</code></a> (20 locked decisions in <a href="../../../../repo/docs/archive/project/TASKS.md.html#0-status-ledger-2026-07-16--read-this-first">§0</a>). Requirements: <a href="../../../../repo/docs/requirements/EARS_ADDENDUM_LIVE_DEMO.md.html"><code>docs/requirements/EARS_ADDENDUM_LIVE_DEMO.md</code></a> (FR-LD-1…). Decision record: <a href="../../../../repo/docs/architecture/decisions/ADR-037-live-demo-delivery-increment.md.html"><code>ADR-037</code></a>.</p>
+<p>Tracked per SESSION rather than per atomic task — the increment's GABBE cadence is batched by explicit entrant decision (plan §1.8, decision 20), with Article I enforced at each session gate: nothing ships without a test, and the full battery runs before a session is called done.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Session</th>
+<th>Scope</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S1</td>
+<td>Backend: durable pg logistics + shared store contract · sitrep/citation/evac write paths · editable <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/shelters.json" title="open on GitHub" rel="noopener">config/shelters.json</a></code> · honest 5xx on schema faults · <code>CAPACITY_MATCH_DIRECTION</code> wired · 5 planned GET routes + all-clear documented · scheduler seam + retention purge scheduled · demo monitoring watcher · <code>FEATURE_EXTERNAL_VIEWS</code> consumer</td>
+<td><strong>DONE 2026-08-07</strong> (commit 3be1e5e; 4020 tests, all gates green)</td>
+</tr>
+<tr class="even">
+<td>S2</td>
+<td><strong>NEXT</strong> — All remaining sources live (Mastodon social, ~11 adapters, AirQuality port, FIRMS+GDACS per region, mode truth-up) + live vision ladder (<code>VISION_*</code> wired, OpenRouter provider, GIBS/Copernicus imagery)</td>
+<td>TODO</td>
+</tr>
+<tr class="odd">
+<td>S3</td>
+<td>UI completion (5 D4/D6 panels, MapFeatureList ×14, ShelterCapacityWidget, session persistence) + docs truth-up + full sweep + single batched baseline re-mint</td>
+<td>TODO</td>
+</tr>
+<tr class="even">
+<td>S4</td>
+<td>Live dry-run of every demo scenario with rehearsed fallbacks · Railway check · judge repo · final evidence</td>
+<td>TODO</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="e12-status-line--2026-09-13-appended-rows-above-kept-verbatim">E12 status line — 2026-09-13 (appended; rows above kept verbatim)</h3>
+<p>S2 (sources live, AirQuality port, vision ladder) and S3 (panels, docs truth-up, baseline re-mint) were delivered across 2026-08-08 → 2026-09-13 (see <code>agents/memory/AUDIT_LOG.md</code>). S4 is in progress: the live deployment is verified from outside (<code>docs/audit/FULL-VERIFICATION-2026-09-13.md</code> <a href="../../../../repo/docs/archive/project/TASKS.md.html#2-persona--skill-map-gabbe-swarm-assignment">§2</a>); the judge repo and final evidence wait on the owner's confirmation that live works after the #29 redeploy (V3 plan <a href="../../../../repo/docs/archive/project/TASKS.md.html#5-parallel-execution-plan-s05-loop--for-when-the-gate-is-approved">§5</a>).</p>
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>

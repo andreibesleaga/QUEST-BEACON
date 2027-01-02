@@ -1,0 +1,177 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BEACON — LIVE Verification (Phase B) · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../../../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../../../index.html">Start</a><a href="../../../repo/index.html">Documents</a><a href="../../../pictures.html">Pictures</a><a href="../../../phase2/index.html">Phase 2</a><a href="../../../ref/reference.html">How it runs today</a><a href="../../../ref/reference-2.html">Questions and answers</a><a href="../../../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta"><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/audit/LIVE_VERIFICATION.md" rel="noopener">open on GitHub</a><code>docs/audit/LIVE_VERIFICATION.md</code></p><details class="toc" open><summary>On this page (9)</summary><ul><li class="l2"><a href="#0-gate-status-whole-tree-after-integration">0. Gate status (whole tree, after integration)</a></li><li class="l2"><a href="#1-full-docker-stack--docker-compose-up-end-to-end-b3-infra">1. Full docker stack — docker compose up end-to-end (B3 infra)</a></li><li class="l2"><a href="#2-live-source-adapters-b1--real-network-fetch--npm-run-liveprobe">2. Live source adapters (B1) — real network fetch — npm run live:probe</a></li><li class="l2"><a href="#3-durable-postgres-persistence-b3--real-db--npm-run-pgprobe">3. Durable Postgres persistence (B3) — real DB — npm run pg:probe</a></li><li class="l2"><a href="#4-real-per-user-jwt-identity-b4">4. Real per-user JWT identity (B4)</a></li><li class="l3"><a href="#2026-08-25--closed-the-real-model-run-is-now-demonstrated">§2026-08-25 — CLOSED: the real-model run is now demonstrated</a></li><li class="l2"><a href="#5-live-ai-narration-through-the-compliance-proxy-b5">5. Live AI narration through the compliance proxy (B5)</a></li><li class="l2"><a href="#honest-limitations-carried-forward">Honest limitations carried forward</a></li><li class="l2"><a href="#reproduce">Reproduce</a></li></ul></details><h1 id="beacon--live-verification-phase-b">BEACON — LIVE Verification (Phase B)</h1>
+<blockquote>
+<p><strong>Older record (2026-07-13).</strong> This is the first live verification, kept at this path because the code comments and the contest entry name it. It is not maintained. The current state of the live deployment is <a href="../../../repo/docs/LIVE_STATUS_SOURCE_OF_TRUTH.md.html"><code>../LIVE_STATUS_SOURCE_OF_TRUTH.md</code></a>; the latest audit is <a href="../../../repo/docs/audit/FINAL-AUDIT-2026-12-07.md.html"><code>FINAL-AUDIT-2026-12-07.md</code></a>.</p>
+</blockquote>
+<p><em>Phase 3 · captured 2026-07-13 on the <code>phase-b-live</code> branch. Evidence that BEACON runs on <strong>real data, real persistence, and real auth identity</strong> end-to-end — with the deterministic offline path preserved as the redundancy floor (Art. XVI). Companion to <code>docs/audit/S09_RELEASE_GATE.md</code> (which documented the pre-Phase-B offline build) and Phase B of the master delivery plan.</em></p>
+<blockquote>
+<p><strong>What changed in Phase B.</strong> The 4 leaf lanes (live source adapters, Postgres durable store, real per-user JWT, live AI ladder) were built and then <strong>wired into the composition root</strong> so the running app honours three added rungs via env, each defaulting OFF (offline-first stays the zero-config default): <code>DATA_SOURCE_COMPOSITION=adapters</code> · <code>FEATURE_STORE=postgres</code> · <code>AI_MODE=cloud|local</code>.</p>
+</blockquote>
+<blockquote>
+<p><strong>⚠️ SCOPE STAMP — added 2026-08-02 (lens-1/lens-7), because two documents disagree about this one.</strong></p>
+<p><strong>What this file DOES evidence</strong> (captured 2026-07-13, with real output): a full <code>docker compose</code> stack, <strong>real network fetches</strong> over live egress from <code>open-meteo</code> and <code>nwps</code> carrying real 2026-07-13 timestamps (<a href="../../../repo/docs/audit/LIVE_VERIFICATION.md.html#2-live-source-adapters-b1--real-network-fetch--npm-run-liveprobe">§2</a>), durable Postgres persistence (<a href="../../../repo/docs/audit/LIVE_VERIFICATION.md.html#3-durable-postgres-persistence-b3--real-db--npm-run-pgprobe">§3</a>), and real per-user JWT identity (<a href="../../../repo/docs/audit/LIVE_VERIFICATION.md.html#4-real-per-user-jwt-identity-b4">§4</a>).</p>
+<p><strong>What it explicitly does NOT evidence, and says so in <a href="../../../repo/docs/audit/LIVE_VERIFICATION.md.html#5-live-ai-narration-through-the-compliance-proxy-b5">§5</a>:</strong> a real MODEL call. There was no Ollama and no cloud key on that host. <strong>Any doc that cites this file for "cloud AI proven" is over-claiming</strong> — <code><a href="../../../repo/docs/SUMMARY.md.html">docs/SUMMARY.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/SUMMARY.md" title="open on GitHub" rel="noopener">↗</a></code> <a href="../../../repo/docs/SUMMARY.md.html#2-where-we-are-process">§2</a> did, and now carries a correction.</p>
+<p><strong>Conversely,</strong> the earlier sign-off plan <a href="../../../repo/docs/audit/LIVE_VERIFICATION.md.html#2-live-source-adapters-b1--real-network-fetch--npm-run-liveprobe">§2</a>/§6 says <em>"Every gate to date ran offline/MOCK … No live API call has been made."</em> Taken literally that is contradicted by <a href="../../../repo/docs/audit/LIVE_VERIFICATION.md.html#2-live-source-adapters-b1--real-network-fetch--npm-run-liveprobe">§2</a> below. The accurate statement is: <strong>the full live matrix (sign-off plan §6.2, L1–L18) has never been run, no KEYED source has ever been exercised live, and no real model has ever been called</strong> — which is the substance the sign-off plan means and is still the project's largest untested surface.</p>
+<p><strong>Gate figures in <a href="../../../repo/docs/audit/LIVE_VERIFICATION.md.html#0-gate-status-whole-tree-after-integration">§0</a> are from 2026-07-13 and are stale.</strong> Machine truth 2026-08-02: <code>vitest run</code> → <strong>304 files / 3742 tests, 3 FAILING</strong> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_lib/hooks.mutations.e2e.test.tsx" title="open on GitHub" rel="noopener">app/_lib/hooks.mutations.e2e.test.tsx</a></code>; <code><a href="../../../repo/docs/SPEC.md.html">docs/SPEC.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/SPEC.md" title="open on GitHub" rel="noopener">↗</a></code> <a href="../../../repo/docs/SPEC.md.html#1313--resolved--the-unit-gate-was-red-three-art-xiii-approve-with-cap-tests-found-2026-08-02-lens-7-fixed-same-day-as-f-417">§13.13</a>); <code>depcruise src app</code> → <strong>730 modules / 0 violations</strong> (<code>depcruise src</code> → 570). Re-derive, do not quote.</p>
+</blockquote>
+<hr />
+<h2 id="0-gate-status-whole-tree-after-integration">0. Gate status (whole tree, after integration)</h2>
+<p><code>tsc 0 · eslint . 0 · depcruise 302 modules / 0 violations · vitest 1050 passed / 2 skipped · coverage application 100/100/100/100, domain 100 stmts/99.56 branch, all-files 100/99.22 · next build ✅</code>. The two skips are host-gated live tests (real Ollama / real Postgres) that run only when their env is present.</p>
+<hr />
+<h2 id="1-full-docker-stack--docker-compose-up-end-to-end-b3-infra">1. Full docker stack — <code>docker compose up</code> end-to-end (B3 infra)</h2>
+<p><code>docker compose -f <a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/infra/docker-compose.yml" title="open on GitHub" rel="noopener">infra/docker-compose.yml</a> up -d --build</code> → exit 0. This is the flow the S09 package listed as "CI-ready but never executed end-to-end" — now executed:</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Service</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>db</code> (postgres:16.10-alpine, sha-pinned)</td>
+<td><strong>Up (healthy)</strong></td>
+</tr>
+<tr class="even">
+<td><code>migrate</code> (<code>drizzle-kit migrate</code>)</td>
+<td><strong>Exited(0)</strong> — clean apply of both migrations</td>
+</tr>
+<tr class="odd">
+<td><code>app</code> (<code>next start</code>)</td>
+<td><strong>Up (healthy)</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>GET /api/v1/health</code> → <code>{"status":"ok"}</code> · <code>GET /api/v1/status</code> → <code>{data, provenance[], freshness}</code> envelope with headline · <code>GET /.well-known/sustainability</code> → schema-valid (<code>measurement-method: third-party-modeled</code>) · <strong>19</strong> public base tables.</p>
+<h2 id="2-live-source-adapters-b1--real-network-fetch--npm-run-liveprobe">2. Live source adapters (B1) — real network fetch — <code>npm run live:probe</code></h2>
+<p>Env: <code>DATA_SOURCE_COMPOSITION=adapters</code>, <code>SOURCE_{NWS,NWPS,OPEN_METEO,GDACS}_MODE=live</code>, <code>FIRMS=mock</code> (needs a free <code>FIRMS_MAP_KEY</code>), <code>GLOFAS/METEOALARM_RO=cached</code>. Drives the real composition (<code>createHttpDepsLive → handleHttp</code>) in-process over working egress:</p>
+<pre><code>/api/v1/status              → 200   firms MOCK   open-meteo LIVE (2026-07-13T15:36:53Z, real)
+/api/v1/regions/us-ca/map   → 200   firms MOCK   nwps LIVE   open-meteo LIVE   (real 2026-07-13 timestamps)
+/api/v1/regions/ro/map      → 200   glofas MOCK  meteoalarm-ro MOCK   (cached-empty → mock rung, honest)</code></pre>
+<ul>
+<li><strong>Real LIVE fetches flow through the registry → RedundancyEngine ladder → derivation → envelope.</strong> The derivation bridge (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/live-seed.ts" title="open on GitHub" rel="noopener">src/main/live-seed.ts</a></code>) currently <strong>consumes</strong> <code>firms</code> + <code>open-meteo</code> (CA incident), <code>firms</code>/<code>nwps</code>/<code>open-meteo</code> (CA map), and <code>glofas</code>/<code>nwps</code>/<code>meteoalarm-ro</code> (RO) — which is exactly what the probe above shows feed the COP. <strong><code>nws</code> and <code>gdacs</code> are built + registered adapters but are NOT YET consumed by the derivation bridge</strong> (roadmap — a <code>Weather</code>-alert and <code>HazardSource</code> slice respectively wait on the next wiring pass); flipping their <code>SOURCE_*_MODE=live</code> fetches real data but does not yet change the COP. Provenance is mode-labelled, never fabricated.</li>
+<li><strong>Hybrid scope (honest):</strong> no adapter yet supplies infrastructure nodes, population, or trend history (Overpass/WorldPop are planned — <code><a href="../../../repo/config/planned-sources.md.html">config/planned-sources.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/planned-sources.md" title="open on GitHub" rel="noopener">↗</a></code>), so those slices stay seeded; the live hazards/ weather/gauges compute over them. GloFAS implements a gauge port (not hazards), so RO hazards stay seeded.</li>
+<li><strong>Never dead-ends (Art. XVI):</strong> a source that is down/uncovered falls back to cache→mock→seed and is labelled; the COP always renders.</li>
+<li><strong>Fix landed here:</strong> <code>assembleLiveCoreSeed</code> now refreshes the per-region <code>sources</code> projection (read by <code>/status</code>) from the enriched provenance — otherwise <code>/status</code> showed seeded MOCK while <code>/map</code> was live.</li>
+</ul>
+<h2 id="3-durable-postgres-persistence-b3--real-db--npm-run-pgprobe">3. Durable Postgres persistence (B3) — real DB — <code>npm run pg:probe</code></h2>
+<p>Env: <code>FEATURE_STORE=postgres</code>, <code>DATABASE_URL=postgres://…@127.0.0.1:5432/beacon</code> (a real URL, not the local placeholder the fail-fast refine rejects).</p>
+<ul>
+<li><strong>Store round-trip</strong> vs the live docker Postgres (<code>DATABASE_URL_TEST=… vitest read-models.test.ts</code>): intake → triage → list with a <strong>continuous hash chain</strong> → PASS (10/10, incl. the DB-gated case).</li>
+<li><strong>HTTP durability across a "restart":</strong> POST <code>/reports</code> → 201; a <strong>freshly-built</strong> <code>createHttpDepsLive()</code> instance then <code>GET /reports</code> sees the report (<code>before=1 → after=2</code>, read from the DB, not in-memory); PUBLIC <code>GET /reports</code> → <strong>403</strong> (RBAC / Art. XIII intact). The triage audit is committed durably to <code>audit_event</code> (tamper-evident chain), not lost on restart.</li>
+<li>The incident COP/map/draft-alerts still derive per-read in memory (decision: durable where it matters — reports + audit + regions + sources).</li>
+</ul>
+<h2 id="4-real-per-user-jwt-identity-b4">4. Real per-user JWT identity (B4)</h2>
+<ul>
+<li>A verified bearer JWT's <code>sub</code> claim is recorded as the true audit actor (<code>actorId = sub ?? role-key</code>); the offline dev-header path keeps the role-key fallback so the offline demo audit is byte-unchanged.</li>
+<li><code>POST /auth/dev-login</code> is a <strong>demo IdP, opt-in</strong> (needs <code>AUTH_SECRET</code> <strong>and</strong> <code>AUTH_DEV_LOGIN=on</code>) — a secret alone never exposes an arbitrary-role minter (least-privilege hardening applied at integration).</li>
+<li>RBAC + rate-limit stay keyed on the resolved role (spoof-proof); a body <code>actorId</code> → 400 (the resume-8 fix).</li>
+</ul>
+<h3 id="2026-08-25--closed-the-real-model-run-is-now-demonstrated">§2026-08-25 — CLOSED: the real-model run is now demonstrated</h3>
+<p>The two caveats below (no cloud key on this host ⇒ AI proven only through the in-process provider) are <strong>superseded</strong>. <code>npm run ai:probe</code> was executed against a <strong>real cloud model via OpenRouter</strong>, through the full compliance gateway, on the live <code>us-ca</code> composition:</p>
+<pre><code>status      : 200
+aiMode      : cloud
+citations   : 28
+ai_call     : gen_ai.operation.name=llm.narrate · tier=CLOUD · in 2266 / out 1751 tokens
+              · cost_usd=0.011021 · stage=upstream · outcome=allow
+F3/F-340 (prose carries no figure): PASS</code></pre>
+<p>Three things this proves that the mock provider could not:</p>
+<ol type="1">
+<li><strong>A real model was reached through the gateway</strong> — the audited <code>ai_call</code> record carries a real tier, real token counts and a real cost, and the gateway stamped it <code>allow</code> at the <code>upstream</code> stage.</li>
+<li><strong>The F3/F-340 guarantee holds against a real model</strong>, not just a deterministic stub: the generated prose contains <strong>no figure at all</strong>, while all 28 cited claims are rendered from the deterministic record (exposure, population, weather, and 20 authority-ranked news fields).</li>
+<li><strong>The news grounding ran on live sources</strong> — latimes.com, fema.gov, gdacs.org, reliefweb.int, insurancejournal.com, noozhawk.com, meteoinfo.ru and NASA LANCE were cited by name, with Bluesky and Mastodon items separately labelled <em>"Unverified social report — not corroborated by any authoritative source"</em>.</li>
+</ol>
+<p>Reproduce: <code>PROBE_ROLE=EM AUTH_DEV_TRUST_HEADER=on npm run ai:probe</code> (the compliance proxy's role-scope denies the CLOUD tier to PUBLIC by policy, so the probe needs an authorized role; both flags are process-local and neither is set on the cloud deployment).</p>
+<h2 id="5-live-ai-narration-through-the-compliance-proxy-b5">5. Live AI narration through the compliance proxy (B5)</h2>
+<ul>
+<li><code>AI_MODE=cloud|local</code> wires the real env-driven LLM ladder (Groq → OpenRouter → Ollama) <strong>through the ComplianceGateway</strong>; the offline MOCK provider remains the fallback when no tier is configured, and deterministic-only stays the default. The F3 "LLM never emits a number" guard holds on every rung.</li>
+<li><strong>Not exercised against a real model here:</strong> this box has no Ollama installed and no cloud key (Groq returns 403 = reachable-but-unauthenticated). The path is proven end-to-end via the in-process mock provider (gateway → seal → ladder → validator → narration). To exercise a real model, set the cloud profile in <code>.env</code> (see <code>LLM_TIER_DEFAULT_{MODEL,BASE,KEY}</code> in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.env.example" title="open on GitHub" rel="noopener">.env.example</a></code>) — pending the user's Groq/OpenRouter key.</li>
+</ul>
+<hr />
+<h2 id="honest-limitations-carried-forward">Honest limitations carried forward</h2>
+<ul>
+<li><strong>AI real-model run</strong> is documented/wired-ready, not demonstrated on this host (no Ollama / no key).</li>
+<li><strong>FIRMS live</strong> needs a free key (<code>FIRMS_MAP_KEY</code>); <strong>GloFAS live</strong> is keyless but needs <code>SOURCE_GLOFAS_POINTS</code> (<code>GLOFAS_CDS_KEY</code> is not read); they stay CACHED/MOCK otherwise.</li>
+<li><strong>Production mock/cached fixture fallback</strong>: the adapters resolve their <code>__fixtures__</code> dir from <code>import.meta.url</code>, which points into <code>.next</code> in a bundled production build — so the <em>fixture</em> fallback rung is a dev/docker affordance; production live-mode relies on the network rung (live) then typed-unavailable. The offline <strong>seed</strong> default is unaffected. (<code>next build</code> no longer bundles those fixtures — <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/next.config.mjs" title="open on GitHub" rel="noopener">next.config.mjs</a></code> <code>module.parser.javascript.url=false</code>.)</li>
+<li><strong>Source-record region scoping</strong>: <code>source_record</code> has no region column; the pg source read-model returns all configured sources for any region (per-region scoping stays available via region-registry overrides).</li>
+</ul>
+<h2 id="reproduce">Reproduce</h2>
+<pre class="bash"><code># offline default (no flags) — everything works air-gapped:
+npm run dev
+# live sources (keyless):
+DATA_SOURCE_COMPOSITION=adapters SOURCE_NWS_MODE=live SOURCE_NWPS_MODE=live \
+  SOURCE_OPEN_METEO_MODE=live SOURCE_GDACS_MODE=live NWS_USER_AGENT=&quot;BEACON (contact: you@example.org)&quot; \
+  npm run live:probe
+# durable Postgres:
+docker compose -f infra/docker-compose.yml up -d db
+FEATURE_STORE=postgres DATABASE_URL=postgres://beacon:beacon@127.0.0.1:5432/beacon npm run pg:probe
+# full stack:
+docker compose -f infra/docker-compose.yml up -d --build</code></pre>
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>

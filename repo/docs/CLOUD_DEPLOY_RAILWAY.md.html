@@ -1,0 +1,230 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BEACON — Cloud deploy (Railway) + judge access · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../../index.html">Start</a><a href="../../repo/index.html">Documents</a><a href="../../pictures.html">Pictures</a><a href="../../phase2/index.html">Phase 2</a><a href="../../ref/reference.html">How it runs today</a><a href="../../ref/reference-2.html">Questions and answers</a><a href="../../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta"><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/CLOUD_DEPLOY_RAILWAY.md" rel="noopener">open on GitHub</a><code>docs/CLOUD_DEPLOY_RAILWAY.md</code></p><details class="toc" open><summary>On this page (5)</summary><ul><li class="l2"><a href="#1-auth--authorization--named-accounts-per-persona">1. Auth &amp; authorization — named accounts, per persona</a></li><li class="l2"><a href="#2-deploy-steps-railway">2. Deploy steps (Railway)</a></li><li class="l2"><a href="#3-judge-instructions-paste-into-the-submission-notes-with-the-account-credentials">3. Judge instructions (paste into the submission notes, with the account credentials)</a></li><li class="l2"><a href="#4-what-cloud-deliberately-does-not-have">4. What cloud deliberately does NOT have</a></li><li class="l2"><a href="#5-make-it-run-live--every-variable-in-order-added-2026-09-12">5. Make it run live — every variable, in order (added 2026-09-12)</a></li></ul></details><h1 id="beacon--cloud-deploy-railway--judge-access">BEACON — Cloud deploy (Railway) + judge access</h1>
+<p><strong>Written 2026-08-04.</strong> The internet-reachable deployment judges can open in a browser, with <strong>real auth</strong>: the spoofable demo paths are hard-off in cloud, and privileged roles come only from signed bearer tokens minted offline. Local/docker instructions live in <a href="../../repo/docs/FINAL_LIVE_TEST_AND_DEMO.md.html">FINAL_LIVE_TEST_AND_DEMO.md</a>; this file is only the cloud lane.</p>
+<hr />
+<h2 id="1-auth--authorization--named-accounts-per-persona">1. Auth &amp; authorization — named accounts, per persona</h2>
+<p>On <code>DEPLOY_MODE=cloud</code> the server — deliberately, finding F-344 —</p>
+<ul>
+<li><strong>ignores</strong> the <code>x-beacon-role</code> demo header (<code>rbac.ts</code> returns PUBLIC unconditionally), and</li>
+<li><strong>404s</strong> <code>POST /auth/dev-login</code> (the arbitrary-role minter never runs on an internet-reachable host).</li>
+</ul>
+<p>The real auth surface is <strong><code>POST /auth/login</code></strong>, which works in <em>every</em> posture (local, docker, cloud) because it grants only the role its <strong>configured account</strong> already carries — a request cannot ask for a role at all. That is the structural difference from dev-login, and the reason this one is cloud-safe.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Persona</th>
+<th>How you become it</th>
+<th>What it can do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>PUBLIC</strong></td>
+<td>nothing — the default for every anonymous visitor</td>
+<td>aggregate COP, submit a consented SOS report. <strong>No</strong> precise locations, no queue, no approvals</td>
+</tr>
+<tr class="even">
+<td><strong>RESPONDER</strong></td>
+<td>sign in with a RESPONDER account</td>
+<td>+ precise report geometry (Art. XIV), logistics tasking, routing, pre-positioning</td>
+</tr>
+<tr class="odd">
+<td><strong>VERIFIER</strong></td>
+<td>sign in with a VERIFIER account</td>
+<td>+ the triage queue: read a claim, TRIAGE → VERIFY / REJECT; draft an alert and approve a DRAFT alert → ACTUAL CAP + Telegram broadcast (HITL, Art. XIII)</td>
+</tr>
+<tr class="even">
+<td><strong>EM</strong></td>
+<td>sign in with an EM account</td>
+<td>+ the threshold rules (<code>GET /threshold-rules</code>) and the EDXL-SitRep export (<code>POST /edxl/sitrep</code>), the two EM-only operations in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/api/openapi.yaml" title="open on GitHub" rel="noopener">docs/api/openapi.yaml</a></code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Accounts are config</strong> (<code>AUTH_USERS</code>, <code>id:ROLE:password</code> triples), so the same mechanism works air-gapped with <code>FEATURE_STORE=memory</code> and on a cloud deploy with no DB seeding step. A production system would use a real IdP — that is recorded in <code><a href="../../repo/docs/features/ROADMAP-POST-V1.md.html">docs/features/ROADMAP-POST-V1.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/features/ROADMAP-POST-V1.md" title="open on GitHub" rel="noopener">↗</a></code>, not pretended.</p>
+<p><strong>How the password is handled:</strong> never stored or compared as plaintext. Each is stretched with <strong>scrypt</strong> (memory-hard, node stdlib — no new dependency) under a salt bound to <code>AUTH_SECRET</code>, and compared with <code>timingSafeEqual</code>. An unknown user still runs a full derivation before failing, so response timing cannot enumerate accounts, and 401 is byte-identical for "no such user" and "wrong password". Because the salt includes <code>AUTH_SECRET</code>, the same password on two deployments derives two different keys.</p>
+<p><strong>The token:</strong> a 12-hour HS256 bearer (≈ one operational shift) whose <code>sub</code> is the <strong>real account id</strong> — so the hash-chained triage audit records <em>a person</em>, not <code>role:EM</code>.</p>
+<p><strong>Verified end-to-end 2026-08-04 in <code>DEPLOY_MODE=cloud</code>:</strong> correct password → <code>200 {role: EM, userId: em@beacon.demo}</code> · wrong password → <code>401</code> · unknown user → the <em>same</em> <code>401</code> · <code>dev-login</code> → <code>404</code> · token on <code>GET /reports</code> → <code>200</code> · spoofed <code>x-beacon-role: EM</code> → <code>403</code> · <code>GET /me</code> → <code>{role: EM, sub: em@beacon.demo}</code>.</p>
+<p><strong>Rotation / revocation:</strong> change <code>AUTH_SECRET</code> on Railway → every outstanding token AND every derived account key is invalidated at once. <strong>Cost exposure:</strong> an anonymous visitor is PUBLIC, and PUBLIC is refused the cloud LLM tier by the compliance proxy (verified live: <code>403 role 'PUBLIC' may not use model tier CLOUD</code>), with per-role rate limits and <a href="../../repo/docs/architecture/decisions/ADR-018-cost-guardrails-budget.md.html" title="ADR-018: Cost guardrails + budget posture (5 minimum-viable guardrails, pre-step reservation, soft-within-budget / hard-block-on-cap)">ADR-018</a> budget caps (<code>BUDGET_PER_*_USD</code>) behind it.</p>
+<blockquote>
+<p>The offline token minter (<code>npm run auth:mint-tokens</code>) still exists for headless/API use — it signs the same bearer. Interactive users should sign in instead.</p>
+</blockquote>
+<h2 id="2-deploy-steps-railway">2. Deploy steps (Railway)</h2>
+<ol type="1">
+<li><p><strong>New project → Deploy from GitHub repo.</strong> Select this repository.</p></li>
+<li><p><strong>Service settings:</strong></p>
+<ul>
+<li>Root directory: the repository root</li>
+<li>Builder: <strong>Dockerfile</strong>, path <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/infra/Dockerfile" title="open on GitHub" rel="noopener">infra/Dockerfile</a></code> (multi-stage, non-root, pinned digest).</li>
+</ul></li>
+<li><p><strong>Add Postgres</strong> (Railway plugin) — it injects <code>DATABASE_URL</code>.</p></li>
+<li><p><strong>Variables</strong> (Service → Variables). Everything is env-driven; nothing is hardcoded:</p>
+<pre class="bash"><code># Posture — cloud hard-offs the demo auth paths
+DEPLOY_MODE=cloud
+APP_BASE_URL=https://&lt;your-app&gt;.up.railway.app
+AUTH_SECRET=&lt;64+ random chars — the token-verify secret; keep it OFF your local .env if you want distinct local/cloud tokens&gt;
+AUTH_USERS=&lt;id:ROLE:password triples — the judge accounts you provision (see §1); comma-separated&gt;
+NEXT_PUBLIC_AUTH_TOKEN_LOGIN=on   # BUILD-time flag (inlined by `next build`) — reveals the toolbar sign-in
+NEXT_PUBLIC_DEPLOY_POSTURE=live   # BUILD-time flag — green LIVE chip; hides the DEV tag + role switcher
+# Store: memory = demo posture (fresh seed every boot, fastest); postgres = durable (needs step 5)
+FEATURE_STORE=memory
+DATABASE_URL=${{Postgres.DATABASE_URL}}
+# Live data + AI — same values as the local live profile in .env:
+DATA_SOURCE_COMPOSITION=adapters
+AI_MODE=off       # deterministic-only; with cloud the SitRep read waits at most AI_NARRATION_DEADLINE_MS (default 1500) for the model (ADR-038) — see docs/DEPLOYMENT.md §6
+COMPLIANCE_PROXY_ENABLED=on
+# …then copy every SOURCE_*_MODE, key (FIRMS_MAP_KEY, SOURCE_GLOFAS_POINTS, OPENCELLID_API_KEY,
+# WINDY_WEBCAMS_API_KEY, RELIEFWEB_APPNAME, ORS_API_KEY), LLM_TIER_*, NWS_USER_AGENT,
+# TELEGRAM_BOT_TOKEN + TELEGRAM_ALERT_CHAT_IDS from the working local .env.
+# Do NOT set: AUTH_DEV_TRUST_HEADER, AUTH_DEV_LOGIN, NEXT_PUBLIC_AUTH_DEV_LOGIN (dev-only paths).</code></pre>
+<p>Secrets live <strong>only</strong> in Railway's variable store — never in a file, never in the image.</p>
+<blockquote>
+<p><strong>Set the <code>NEXT_PUBLIC_*</code> variables BEFORE the first build.</strong> They are inlined at <code>next build</code> time, and two things must both hold for them to reach the build: the variable exists in Railway's store, <strong>and</strong> <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/infra/Dockerfile" title="open on GitHub" rel="noopener">infra/Dockerfile</a></code> declares it as an <code>ARG</code> (it does for seven flags, the two above among them; the list and what to do for any other flag are in <code><a href="../../repo/docs/DEPLOYMENT.md.html">docs/DEPLOYMENT.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/DEPLOYMENT.md" title="open on GitHub" rel="noopener">↗</a></code> <a href="../../repo/docs/DEPLOYMENT.md.html#6-build-time-vs-runtime-variables--the-one-trap-on-every-platform">§6</a>). A variable added after the first deploy needs a rebuild to take effect.</p>
+</blockquote></li>
+<li><p><strong>Run migrations, then the seed.</strong> (Since 2026-09-14 the app also seeds itself at boot when it finds the database unseeded — <a href="../../repo/docs/architecture/decisions/ADR-046-self-seeding.md.html" title="ADR-046 — The app seeds its own database when it finds it unseeded">ADR-046</a> — so a missed pre-deploy command costs one boot, not the demo. Keep the command anyway: migrations must run before the app starts.) Set the service's pre-deploy command (Settings → <strong>Deploy → Pre-deploy command</strong>) to</p>
+<pre><code>node scripts/migrate.mjs &amp;&amp; node scripts/seed.mjs</code></pre>
+<p>Both run inside the runtime image before each deploy goes live. Neither <code>drizzle-kit</code> nor <code>tsx</code> is in that image (devDependencies); the runner ships <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/drizzle" title="open on GitHub" rel="noopener">drizzle/</a></code> + <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/scripts/migrate.mjs" title="open on GitHub" rel="noopener">scripts/migrate.mjs</a></code>, and — since 2026-09-12 — <code>scripts/seed.mjs</code>, the seed bundled for plain node at build time (<code>npm run build:seed</code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/scripts/build-seed.mjs" title="open on GitHub" rel="noopener">scripts/build-seed.mjs</a></code>). The seed is idempotent on every table's natural key and never overwrites an operator's later edit, so running it on every deploy is safe. <em>Why in-image:</em> Railway's Postgres exposes no public URL and the container accepts no SSH, so on 2026-09-12 there was no other way to seed the live database at all. Off-box fallback, from a machine that CAN reach the database: <code>DATABASE_URL=&lt;url&gt; npm run migrate &amp;&amp; DATABASE_URL=&lt;url&gt; npm run db:seed</code>.</p></li>
+<li><p><strong>Provision the judge accounts</strong> — add one <code>id:ROLE:password</code> triple per judge persona to the <code>AUTH_USERS</code> variable (see <a href="../../repo/docs/CLOUD_DEPLOY_RAILWAY.md.html#1-auth--authorization--named-accounts-per-persona">§1</a>) and hand each judge their account id + password. For headless/API use only, <code>npm run auth:mint-tokens</code> can still sign a bearer against the Railway <code>AUTH_SECRET</code> (sent as an <code>Authorization: Bearer</code> header):</p>
+<pre class="bash"><code>AUTH_SECRET=&lt;the Railway value&gt; npm run auth:mint-tokens        # 90-day tokens — headless/API only</code></pre></li>
+<li><p><strong>Smoke-check the deployed posture:</strong></p>
+<pre class="bash"><code>BASE=https://&lt;your-app&gt;.up.railway.app
+curl -s $BASE/api/v1/status | head -c 300                     # 200, provenance visible
+curl -s -H &#39;x-beacon-role: EM&#39; $BASE/api/v1/reports -o /dev/null -w &#39;%{http_code}\n&#39;   # 403 — spoof dead
+curl -s -H &quot;Authorization: Bearer $EM_TOKEN&quot; $BASE/api/v1/reports -o /dev/null -w &#39;%{http_code}\n&#39;  # 200</code></pre></li>
+</ol>
+<p><strong>As deployed for judging (2026-08-26):</strong> <code>FEATURE_STORE=memory</code>, <code>AI_MODE=off</code>, posture <code>live</code>, named accounts on, 9 sources LIVE on <code>us-ca</code>. The Postgres service stays populated (migrated + seeded) and is browsable through the Directus admin UI — <a href="../../repo/docs/DEMO_INFRA_RAILWAY.md.html"><code>DEMO_INFRA_RAILWAY.md</code></a>. Flip <code>FEATURE_STORE=postgres</code> to make the app write to it.</p>
+<p>TLS: terminated by Railway's edge (automatic HTTPS on <code>*.up.railway.app</code>) — the app needs no TLS config of its own.</p>
+<h2 id="3-judge-instructions-paste-into-the-submission-notes-with-the-account-credentials">3. Judge instructions (paste into the submission notes, with the account credentials)</h2>
+<blockquote>
+<p><strong>Hosted demo:</strong> <code>https://&lt;your-app&gt;.up.railway.app</code> — open it; you are the <strong>PUBLIC</strong> persona (aggregate view only — no precise SOS coordinates, by design, Art. XIV).</p>
+<p><strong>Privileged personas:</strong> click the toolbar's <strong>sign-in</strong> control and enter one of the account ids + passwords below (the accounts the operator provisioned via <code>AUTH_USERS</code>); the server grants only the role that account carries:</p>
+<ul>
+<li><code>EM</code> — approve DRAFT alerts (HITL), see decision support, trigger the Telegram broadcast</li>
+<li><code>VERIFIER</code> — the verify queue: confirm/reject citizen SOS reports</li>
+<li><code>RESPONDER</code> — precise report locations on the map, logistics tasking</li>
+</ul>
+<p><strong>Everything numeric is deterministic</strong> (the LLM narrates cited facts only — turn AI off and the COP still ranks); every response carries <code>provenance[]</code> + freshness; live sources degrade to labelled CACHED/MOCK, never a dead-end.</p>
+<p><strong>Fully-local reproduction (no keys, no account, ~$0):</strong> see the README quickstart — <code>docker compose -f <a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/infra/docker-compose.yml" title="open on GitHub" rel="noopener">infra/docker-compose.yml</a> up -d --build</code> renders the full COP air-gapped. <strong>Full live reproduction:</strong> <a href="../../repo/docs/FINAL_LIVE_TEST_AND_DEMO.md.html">FINAL_LIVE_TEST_AND_DEMO.md</a>.</p>
+</blockquote>
+<h2 id="4-what-cloud-deliberately-does-not-have">4. What cloud deliberately does NOT have</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Capability</th>
+<th>Cloud behaviour</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>x-beacon-role</code> header trust</td>
+<td>Ignored → PUBLIC</td>
+<td>Spoofable; F-344 hard-off</td>
+</tr>
+<tr class="even">
+<td><code>POST /auth/dev-login</code></td>
+<td>404</td>
+<td>Demo IdP never mints on the internet</td>
+</tr>
+<tr class="odd">
+<td>Role switcher without signing in</td>
+<td>Cosmetic (server stays PUBLIC); hidden when <code>NEXT_PUBLIC_DEPLOY_POSTURE=live</code></td>
+<td>Server is the only authority</td>
+</tr>
+<tr class="even">
+<td>Air-gapped guarantee</td>
+<td>N/A (cloud has egress by definition)</td>
+<td>The local lane proves Art. XVI</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-make-it-run-live--every-variable-in-order-added-2026-09-12">5. Make it run live — every variable, in order (added 2026-09-12)</h2>
+<p>This is the sequence that was actually needed to take the reference deployment from "site up, everything mock" to live. Each step exists because its absence produced a specific, observed failure that day. The complete variable list, classified by what actually happens when you set it, is <a href="../../repo/docs/RELEASE_GUIDE.md.html"><code>docs/RELEASE_GUIDE.md</code></a> <a href="../../repo/docs/RELEASE_GUIDE.md.html#3-what-a-live-deployment-must-set">§3</a> and §7.</p>
+<p><strong>1. Point the CLI at the right service.</strong> <code>railway variables</code> and <code>railway run</code> act on the LINKED service. Linked to <code>directus</code> or <code>Postgres</code>, they show that service's variables and inject them — which looks exactly like "my local vars differ from the live deploy".</p>
+<pre class="bash"><code>railway status                                   # shows the linked project / environment / service
+railway link                                     # pick the project + the production environment
+railway service Quest-BEACON                     # or pass --service Quest-BEACON on every command</code></pre>
+<p><strong>2. Switch the live path on.</strong> These two gate everything else. <code>DATA_SOURCE_COMPOSITION</code> defaults to <code>seed</code>, under which <strong>no adapter is consulted whatever its own mode says</strong> — every source then reports MOCK and it reads like 38 broken upstreams. <code>LIVE_REINGEST_INTERVAL_SEC=0</code> (the default) assembles the picture once at boot and never again.</p>
+<pre><code>DATA_SOURCE_COMPOSITION=adapters
+LIVE_REINGEST_INTERVAL_SEC=300
+FEATURE_STORE=postgres
+DEPLOY_MODE=cloud
+NEXT_PUBLIC_DEPLOY_POSTURE=live</code></pre>
+<p><strong>3. Set sources to <code>live</code>, not <code>cached</code>.</strong> On a platform whose cache is in-memory and whose container restarts on every deploy, <code>cached</code> means MOCK permanently: the last-known-good cache is written only by a live fetch, and a <code>cached</code> source never performs one. See <code><a href="../../repo/docs/architecture/CONFIGURATION.md.html">docs/architecture/CONFIGURATION.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/CONFIGURATION.md" title="open on GitHub" rel="noopener">↗</a></code> <a href="../../repo/docs/architecture/CONFIGURATION.md.html#6-data-sources-per-adapter-mode--key--interval">§6</a> and the three tests in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/_shared/redundancy.test.ts" title="open on GitHub" rel="noopener">src/adapters/_shared/redundancy.test.ts</a></code> that pin it. Which sources need a credential is <code><a href="../../repo/docs/LIVE_PRODUCTION_GUIDE.md.html">docs/LIVE_PRODUCTION_GUIDE.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/LIVE_PRODUCTION_GUIDE.md" title="open on GitHub" rel="noopener">↗</a></code> <a href="../../repo/docs/LIVE_PRODUCTION_GUIDE.md.html#1-the-honest-ceiling--what-all-live-actually-means">§1</a>; the six inert variables are the <code>SOURCE_*_MODE</code> rows marked <code>NOT WIRED</code> in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.env.example" title="open on GitHub" rel="noopener">.env.example</a></code>.</p>
+<p><strong>4. Fix the two placeholders that block real data.</strong> <code>NWS_USER_AGENT</code> and <code>METNO_USER_AGENT</code> ship as <code>BEACON (contact: you@example.org)</code>. met.no refuses that outright; NWS is entitled to. Put a real address in.</p>
+<p><strong>5. Migrate, then seed — as the pre-deploy command, not from your machine.</strong> <code>railway run</code> executes on YOUR laptop with the service's variables injected, and the app's <code>DATABASE_URL</code> points at <code>postgres.railway.internal</code>, which only resolves inside Railway (<code>getaddrinfo EAI_AGAIN</code> is the tell). The Postgres service exposes no public URL, so set the pre-deploy command in the dashboard instead:</p>
+<pre><code>node scripts/migrate.mjs &amp;&amp; node scripts/seed.mjs</code></pre>
+<p>Both ship in the runtime image (<a href="../../repo/docs/CLOUD_DEPLOY_RAILWAY.md.html#2-deploy-steps-railway">§2</a> step 5). The seed is idempotent on every table's natural key and never overwrites an operator's later edit. If it fails, the deploy log prints the Postgres constraint, SQLSTATE and detail line under the driver's "Failed query" wrapper — the part that says what went wrong.</p>
+<p><strong>6. Redeploy, then prove it from outside.</strong> A variable change does not always restart the process that is serving traffic; the give-away is <code>/api/v1/sources</code> reporting <code>fetchedAt</code> values OLDER than the <code>startedAtMs</code> in <code>/api/v1/health</code>.</p>
+<pre class="bash"><code>railway redeploy --service Quest-BEACON
+node scripts/check-live.mjs --base https://&lt;your-app&gt;.up.railway.app</code></pre>
+<p><code>check-live</code> prints a <code>live posture</code> line BEFORE the per-source list, because the posture overrules the list. Then read the runtime log for lines beginning <code>[beacon] source degraded:</code> — one per source that fell back, naming the rung it wanted, the rung it got, and why (credentials redacted).</p>
+<pre class="bash"><code>railway logs --service Quest-BEACON | grep &#39;source degraded&#39;</code></pre>
+<p><strong>What a judge needs from the operator:</strong> the hosted URL, one account id + password per persona from <a href="../../repo/docs/CLOUD_DEPLOY_RAILWAY.md.html#3-judge-instructions-paste-into-the-submission-notes-with-the-account-credentials">§3</a>, and nothing else. Everything in this section is the operator's side.</p>
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>

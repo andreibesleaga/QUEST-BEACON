@@ -1,0 +1,192 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Messaging-Channel Options — Open-Source IM vs. Telegram (Possibility Report) · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../../../../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../../../../index.html">Start</a><a href="../../../../repo/index.html">Documents</a><a href="../../../../pictures.html">Pictures</a><a href="../../../../phase2/index.html">Phase 2</a><a href="../../../../ref/reference.html">How it runs today</a><a href="../../../../ref/reference-2.html">Questions and answers</a><a href="../../../../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta"><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/archive/architecture/MESSAGING_CHANNEL_OPTIONS.md" rel="noopener">open on GitHub</a><code>docs/archive/architecture/MESSAGING_CHANNEL_OPTIONS.md</code></p><details class="toc" open><summary>On this page (7)</summary><ul><li class="l2"><a href="#1-what-implementing-a-channel-costs-in-beacon-the-proven-seam">1. What &quot;implementing a channel&quot; costs in BEACON (the proven seam)</a></li><li class="l2"><a href="#2-candidates">2. Candidates</a></li><li class="l3"><a href="#matrix-matrixorg---recommended-open-source-channel">Matrix (matrix.org) — ★ recommended open-source channel</a></li><li class="l3"><a href="#xmpp-rfc-61206121--viable-more-plumbing">XMPP (RFC 6120/6121) — viable, more plumbing</a></li><li class="l3"><a href="#self-hosted-team-chat-rocketchat-mit-core--mattermost-mit-core--zulip-apache-20">Self-hosted team chat: Rocket.Chat (MIT core) / Mattermost (MIT core) / Zulip (Apache-2.0)</a></li><li class="l3"><a href="#ruled-out-honest-reasons">Ruled out (honest reasons)</a></li><li class="l2"><a href="#3-better-for-the-demo-or-not-verdict">3. Better for the demo or not? (verdict)</a></li></ul></details><h1 id="messaging-channel-options--open-source-im-vs-telegram-possibility-report">Messaging-Channel Options — Open-Source IM vs. Telegram (Possibility Report)</h1>
+<blockquote>
+<p><strong>Archived record.</strong> Correct on its own date; not maintained since. The current documents are listed in <a href="../../../../repo/docs/README.md.html"><code>docs/README.md</code></a>; what to read instead of this one is in <a href="../../../../repo/docs/archive/README.md.html"><code>docs/archive/README.md</code></a>.</p>
+</blockquote>
+<blockquote>
+<p>Phase-D W5 evaluation (2026-07-15). Question: now that the Telegram channel is REAL end-to-end (<a href="../../../../repo/docs/architecture/decisions/ADR-023-multi-channel-interaction.md.html" title="ADR-023 — Multi-channel interaction: CLI + messaging comm adapters (channel-agnostic core)">ADR-023</a> addendum, <a href="../../../../repo/docs/architecture/decisions/ADR-026-telegram-alert-broadcast-subscriber-registry.md.html" title="ADR-026 — Telegram alert broadcast &amp; subscriber registry">ADR-026</a>), would a fully open-source instant-messaging protocol (XMPP, Matrix, …) — free software, free API usage, cross-platform (desktop/mobile/web) — be a better demo channel? Verdict summary: <strong>keep Telegram for reach; add Matrix as the open-source flagship channel when time permits — it is the only candidate that strengthens the rubric story (100% OSS + offline-first).</strong></p>
+</blockquote>
+<h2 id="1-what-implementing-a-channel-costs-in-beacon-the-proven-seam">1. What "implementing a channel" costs in BEACON (the proven seam)</h2>
+<p>The Telegram lane (W4b) proved the channel seam; every candidate below plugs into the SAME four points, with <strong>zero core change</strong> (mirror of the adapter-registry discipline):</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Seam</th>
+<th>What it is</th>
+<th>Telegram precedent</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Outbound transport</td>
+<td><code>MessagingPort</code> impl: one <code>send(chatId, text) → Result</code> (injected fetch/socket, err-never-throw)</td>
+<td><code>TelegramLiveTransport</code> (~60 lines + 7 tests)</td>
+</tr>
+<tr class="even">
+<td>Notifier wrapper</td>
+<td><strong>channel-agnostic, already built</strong> — PII-redact → firewall → hash-chained audit</td>
+<td><code>makeNotifier</code> reused as-is</td>
+</tr>
+<tr class="odd">
+<td>Inbound</td>
+<td>map platform message → <code>InboundMessage</code> → existing trust pipeline (<code>handleInbound</code>)</td>
+<td>webhook route + <code>telegram-poll.ts</code></td>
+</tr>
+<tr class="even">
+<td>Composition</td>
+<td>env-gated wiring in <code>feature-seed.ts</code> (mock default, Art. XVI)</td>
+<td><code>makeBroadcastDeps</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>So the marginal cost of any new channel ≈ the W4b lane: <strong>one adapter directory + one route/poller + composition + tests</strong>. The HITL invariant (broadcast only after an approved ACTUAL emits) and the PII/audit guarantees are inherited, not re-implemented.</p>
+<h2 id="2-candidates">2. Candidates</h2>
+<h3 id="matrix-matrixorg---recommended-open-source-channel">Matrix (matrix.org) — ★ recommended open-source channel</h3>
+<ul>
+<li><strong>Openness:</strong> open protocol + spec; servers: Synapse/Dendrite (AGPL-3.0, Element), <strong>Conduit (Apache-2.0, Rust, tiny)</strong>; clients: Element (web/desktop/iOS/Android), many others. Client–Server API is plain HTTP+JSON, free, no key/quota.</li>
+<li><strong>Outbound:</strong> <code>PUT /_matrix/client/v3/rooms/{roomId}/send/m.room.message/{txnId}</code> with a bot access token — pure <code>fetch</code>, same shape as the Telegram transport. Room id ≈ chat id; the subscriber registry maps 1:1.</li>
+<li><strong>Inbound:</strong> <code>/sync</code> long-poll (direct analogue of <code>getUpdates</code> — the poller script pattern reuses) or an Application-Service webhook (analogue of the Telegram webhook, with its own <code>hs_token</code> verification).</li>
+<li><strong>Demo strengths:</strong> the ONLY candidate that can run <strong>fully inside <code>docker compose</code> air-gapped</strong> (Conduit + Element Web) — an alert channel that works with zero internet, which directly reinforces Art. XVI and the local-first rubric story; federation = resilience narrative; E2EE exists (use an unencrypted ops room for the bot to keep the adapter simple).</li>
+<li><strong>Effort:</strong> ≈ 1 W4b-sized lane. Caveats: room-membership bootstrapping (bot must join/create the room — a small setup script), and self-hosting adds one compose service.</li>
+</ul>
+<h3 id="xmpp-rfc-61206121--viable-more-plumbing">XMPP (RFC 6120/6121) — viable, more plumbing</h3>
+<ul>
+<li><strong>Openness:</strong> IETF standard; servers Prosody (MIT), ejabberd (GPLv2); clients Conversations (Android), Monal (iOS), Gajim/Dino (desktop), Converse.js (web). Completely free.</li>
+<li><strong>Implementation:</strong> outbound is NOT plain HTTP — needs a persistent XML stream (add <code>xmpp.js</code>), which breaks the injected-fetch idiom (transport would own a socket lifecycle). Inbound rides the same socket (no separate webhook/poller needed). Mobile push depends on XEP-0357 support server+client side — historically the weak spot.</li>
+<li><strong>Effort:</strong> ~1.5× the Telegram lane (new dependency, connection lifecycle, reconnect/backoff). Fine as a v1.x adapter; not the best first OSS channel.</li>
+</ul>
+<h3 id="self-hosted-team-chat-rocketchat-mit-core--mattermost-mit-core--zulip-apache-20">Self-hosted team chat: Rocket.Chat (MIT core) / Mattermost (MIT core) / Zulip (Apache-2.0)</h3>
+<ul>
+<li><strong>Trivial integration:</strong> incoming webhook = ONE HTTP POST (even smaller than Telegram); outgoing webhooks for inbound. All docker-self-hostable.</li>
+<li><strong>But:</strong> they read as <em>team collaboration tools</em>, not public-alerting channels — weaker demo semantics ("push alerts to the EOC's ops chat" is honest and cheap, though). Good opportunistic add; not a differentiator.</li>
+</ul>
+<h3 id="ruled-out-honest-reasons">Ruled out (honest reasons)</h3>
+<ul>
+<li><strong>Signal:</strong> clients OSS, but <strong>no official bot API</strong>; <code>signal-cli</code> needs a phone number and sits in ToS gray space — conflicts with the "no ToS-protected scraping/unofficial APIs" rule.</li>
+<li><strong>IRC:</strong> trivial bots, fully open, but no mobile push, no media, dated UX — hurts the demo.</li>
+<li><strong>Delta Chat (email transport):</strong> interesting resilience angle (works wherever SMTP/IMAP works) but delivery latency ill-suited to alerting; email is already reachable via standard channels if needed.</li>
+<li><strong>Briar / Meshtastic (P2P/LoRa mesh):</strong> thematically aligned with the disclosed <code>mobile-mesh-ews</code> prior work and a compelling FUTURE roadmap line (true infrastructure-less alerts), but no practical server-side bot seam today — roadmap note, not an adapter.</li>
+</ul>
+<h2 id="3-better-for-the-demo-or-not-verdict">3. Better for the demo or not? (verdict)</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Criterion</th>
+<th>Telegram (built)</th>
+<th>Matrix</th>
+<th>XMPP</th>
+<th>Team-chat</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Judge reach (already on their phone)</td>
+<td>★★★</td>
+<td>★</td>
+<td>★</td>
+<td>★</td>
+</tr>
+<tr class="even">
+<td>100% open-source stack claim</td>
+<td>✗ (server proprietary; Bot API free+official)</td>
+<td>★★★</td>
+<td>★★★</td>
+<td>★★</td>
+</tr>
+<tr class="odd">
+<td>Air-gapped/offline demo (Art. XVI)</td>
+<td>✗</td>
+<td>★★★ (compose service)</td>
+<td>★★</td>
+<td>★★</td>
+</tr>
+<tr class="even">
+<td>Implementation cost on the seam</td>
+<td>done</td>
+<td>≈ W4b lane</td>
+<td>~1.5×</td>
+<td>trivial</td>
+</tr>
+<tr class="odd">
+<td>Mobile push quality</td>
+<td>★★★</td>
+<td>★★ (Element)</td>
+<td>★</td>
+<td>★★</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Telegram stays</strong>: it is the <em>reach</em> demo (any judge's phone, zero infra, official free API — ToS-clean), and it is already built, tested, and HITL-safe. Its one honest blemish — the server is not open-source — is documented, not hidden.</li>
+<li><strong>Matrix is the right second channel</strong> if budget allows: it converts the blemish into a strength (fully-OSS, self-hosted, works with the internet DOWN — on camera: kill the network, the alert still reaches Element Web served from the same compose stack). Effort is bounded and proven by the W4b template. Recommended as the next adapter (v1.1), with Conduit (Apache-2.0) + Element Web in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/infra/docker-compose.yml" title="open on GitHub" rel="noopener">infra/docker-compose.yml</a></code>.</li>
+<li>XMPP and team-chat webhooks remain documented possibilities on the same seam; Signal/IRC/Briar are honestly out of scope for the reasons above.</li>
+</ul>
+<p><em>Author: Phase-D W5 lane. Related: <a href="../../../../repo/docs/architecture/decisions/ADR-023-multi-channel-interaction.md.html" title="ADR-023 — Multi-channel interaction: CLI + messaging comm adapters (channel-agnostic core)">ADR-023</a> (+addendum), <a href="../../../../repo/docs/architecture/decisions/ADR-026-telegram-alert-broadcast-subscriber-registry.md.html" title="ADR-026 — Telegram alert broadcast &amp; subscriber registry">ADR-026</a>, THREAT_MODEL T2.9/T5.9/T7.10-11.</em></p>
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>

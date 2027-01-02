@@ -1,0 +1,909 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>V2 CSS-POLISH REVIEW (WS-B) — evidence package for owner sign-off · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../../../../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../../../../index.html">Start</a><a href="../../../../repo/index.html">Documents</a><a href="../../../../pictures.html">Pictures</a><a href="../../../../phase2/index.html">Phase 2</a><a href="../../../../ref/reference.html">How it runs today</a><a href="../../../../ref/reference-2.html">Questions and answers</a><a href="../../../../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta"><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/archive/audit/V2-CSS-POLISH-REVIEW.md" rel="noopener">open on GitHub</a><code>docs/archive/audit/V2-CSS-POLISH-REVIEW.md</code></p><details class="toc" open><summary>On this page (16)</summary><ul><li class="l2"><a href="#1-what-landed-and-when">§1 What landed, and when</a></li><li class="l2"><a href="#2-method--which-background-each-token-is-actually-rendered-on">§2 Method — which background each token is actually rendered on</a></li><li class="l2"><a href="#3-token-diff-table--before--after-with-contrast-in-both-themes">§3 Token diff table — before → after, with contrast in both themes</a></li><li class="l3"><a href="#dark">DARK</a></li><li class="l3"><a href="#light">LIGHT</a></li><li class="l3"><a href="#prefers-contrast-more-the-block-itself-is-new-in-this-wp">prefers-contrast: more (the block itself is new in this WP)</a></li><li class="l2"><a href="#4-rationale-per-group-and-the-honest-gaps">§4 Rationale per group, and the honest gaps</a></li><li class="l3"><a href="#pairings-that-do-not-occur-reported-rather-than-fixed">Pairings that do NOT occur, reported rather than &quot;fixed&quot;</a></li><li class="l2"><a href="#5-files-changed-this-session">§5 Files changed this session</a></li><li class="l2"><a href="#6-visual-baselines--what-should-move-and-why-each-is-non-structural">§6 Visual baselines — what should move, and why each is non-structural</a></li><li class="l2"><a href="#7-open-items--plan-deltas-raised-rather-than-acted-on">§7 Open items / PLAN-DELTAs raised rather than acted on</a></li><li class="l2"><a href="#8-verification">§8 Verification</a></li><li class="l3"><a href="#gate-run-from-phase3-node-v24180-via-nvm">Gate (run from Phase3/, Node v24.18.0 via nvm)</a></li><li class="l3"><a href="#screenshots--captured-from-the-running-app">Screenshots — captured from the running app</a></li><li class="l3"><a href="#responsive--reduced-motion--rtl">Responsive + reduced motion + RTL</a></li><li class="l2"><a href="#9-forbidden-list--explicit-per-item-statement">§9 Forbidden list — explicit per-item statement</a></li></ul></details><h1 id="v2-css-polish-review-ws-b--evidence-package-for-owner-sign-off">V2 CSS-POLISH REVIEW (WS-B) — evidence package for owner sign-off</h1>
+<blockquote>
+<p><strong>Archived record.</strong> Correct on its own date; not maintained since. The current documents are listed in <a href="../../../../repo/docs/README.md.html"><code>docs/README.md</code></a>; what to read instead of this one is in <a href="../../../../repo/docs/archive/README.md.html"><code>docs/archive/README.md</code></a>.</p>
+</blockquote>
+<p><strong>Work package:</strong> <code>docs/features/V2-LIVE-OPS-COMMAND-PLAN.md</code> §3 (B-1 / B0 / B2 / B3) <strong>Branch:</strong> <code>feat/v2-live-production</code> · <strong>Date:</strong> 2026-09-11 · <strong>Role:</strong> implementer-b <strong>Prime directive under test:</strong> <em>a judge who saw V1 must recognise V2 instantly as the same product, better finished.</em> Success = "this looks sharper and more modern". Failure = "this is a different UI".</p>
+<blockquote>
+<p><strong>Owner action required:</strong> read §6 (baselines) and §7 (open items), then re-mint visual baselines yourself (<code>npx playwright test --update-snapshots</code>). Agent re-mint stays classifier-blocked; no agent re-minted anything for this WP.</p>
+</blockquote>
+<hr />
+<h2 id="1-what-landed-and-when">§1 What landed, and when</h2>
+<p>This WP was executed across two sessions. <strong>The first session's work was committed by the owner inside <code>65ab5ca "v2 A12"</code></strong> — it is already on the branch, not pending. The second session (this one) verified it, found and fixed one real accessibility defect plus two interaction-consistency gaps, and produced this document, which the first session never got to.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Pass</th>
+<th>Content</th>
+<th>Where</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 — token values</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/globals.css" title="open on GitHub" rel="noopener">app/globals.css</a></code> palette re-tune, elevation ramp, radius scale, scrollbar/selection finish, <code>prefers-contrast: more</code> block</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/globals.css" title="open on GitHub" rel="noopener">app/globals.css</a></code></td>
+<td><strong>committed</strong> in <code>65ab5ca</code></td>
+</tr>
+<tr class="even">
+<td>2 — component finish</td>
+<td><code>transition-colors duration-150 ease-out</code> on interactive elements; table-row hover</td>
+<td>8 <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/app/_components" title="open on GitHub" rel="noopener">app/_components/</a>**</code> files</td>
+<td><strong>committed</strong> in <code>65ab5ca</code></td>
+</tr>
+<tr class="odd">
+<td>3 — verification + fixes (this session)</td>
+<td>contrast re-check of every pair in both themes; 1 a11y fix; 2 consistency fixes; this document</td>
+<td>3 files (§5)</td>
+<td><strong>uncommitted</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Nothing in pass 1 or 2 was rebuilt or re-litigated. The V1 design, information architecture, component set, routes and copy are untouched — see the before/after screenshots in §3 and the assertions in §4.</p>
+<hr />
+<h2 id="2-method--which-background-each-token-is-actually-rendered-on">§2 Method — which background each token is actually rendered on</h2>
+<p>The B2 gate is "contrast ≥ 7:1 body, script-checked on every token pair, in BOTH themes". A token pair is only meaningful against the background the token is <em>actually rendered on</em>, so the pairings below were derived from the code, not assumed:</p>
+<ul>
+<li>Every BEACON status badge — severity, mode, freshness, unverified — renders through <code>BadgeShell</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/ui/badge.tsx#L20" title="open on GitHub" rel="noopener">app/_components/ui/badge.tsx:20</a></code>), which <strong>hard-codes <code>bg-surface</code></strong>. So <code>--sev-*</code>, <code>--warn</code>, <code>--ok</code>, <code>--unverified</code>, <code>--stale</code> inside a badge sit on <code>--surface</code>.</li>
+<li><code>Card</code> / <code>Panel</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/ui/card.tsx#L11" title="open on GitHub" rel="noopener">app/_components/ui/card.tsx:11</a>,28</code>) are <code>bg-surface</code>. Bare <code>text-alert</code> paragraphs (login, SOS, verifier, logistics, routing, draft-alert errors) therefore sit on <code>--surface</code>; the two header-bar sites sit on <code>--bg</code>.</li>
+<li>Every <code>bg-surface-2</code> container in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/app" title="open on GitHub" rel="noopener">app/</a>**</code> was enumerated. They contain only <code>text-fg</code>, <code>text-fg-muted</code>, <code>text-unverified</code> and <code>text-stale</code> — verified at <code>verifier-queue.tsx:90,105,158,520</code>, <code>routing-panel.tsx:36</code>, <code>decision-support.tsx:89</code>, <code>locale-switcher.tsx:39</code>, plus the <code>hover:bg-surface-2</code> states in <code>MapFeatureList</code>, <code>dialog</code>, <code>dropdown-menu</code>, <code>tabs</code> and <code>command-palette</code>.</li>
+<li><code>--primary-fg</code> is text <strong>on a coloured fill</strong> in two button variants (<code>button.tsx:17</code> primary, <code>:19</code> danger → <code>bg-alert</code>), so it is checked against both fills at the 7:1 text bar.</li>
+<li><code>--line</code> (hairline) and <code>--focus</code> (ring) are <strong>non-text UI</strong>, judged against WCAG 1.4.11 (3:1), not 7:1.</li>
+</ul>
+<p>Checker: a throwaway no-dependency Node script implementing WCAG 2.x relative luminance + contrast ratio, run in the session scratchpad (<strong>not</strong> added to the repo, no new dependency). Every ratio in §3 is its output.</p>
+<hr />
+<h2 id="3-token-diff-table--before--after-with-contrast-in-both-themes">§3 Token diff table — before → after, with contrast in both themes</h2>
+<p>"Worst real pairing" = the actual rendered background that yields this token's <strong>lowest</strong> ratio, per §2.</p>
+<h3 id="dark">DARK</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>token</th>
+<th>before</th>
+<th>after</th>
+<th>changed</th>
+<th>worst real pairing (bg)</th>
+<th>before</th>
+<th>after</th>
+<th>bar</th>
+<th>verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>--bg</code></td>
+<td><code>#0b0f14</code></td>
+<td><code>#0b0f14</code></td>
+<td>—</td>
+<td>(background token)</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><code>--surface</code></td>
+<td><code>#121a24</code></td>
+<td><code>#121a24</code></td>
+<td>—</td>
+<td>(background token)</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><code>--surface-2</code></td>
+<td><code>#1a2532</code></td>
+<td><code>#1a2532</code></td>
+<td>—</td>
+<td>(background token)</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><code>--overlay</code></td>
+<td><code>#0e1620e6</code></td>
+<td><code>#0e1620e6</code></td>
+<td>—</td>
+<td>(background token, unreferenced — §7·D1)</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><code>--line</code></td>
+<td><code>#26313f</code></td>
+<td><code>#2c3847</code></td>
+<td><strong>yes</strong></td>
+<td>surface-2 (hairline)</td>
+<td>1.18</td>
+<td>1.30</td>
+<td>n/a — §4·G6</td>
+<td>by design</td>
+</tr>
+<tr class="even">
+<td><code>--fg</code></td>
+<td><code>#e8eef5</code></td>
+<td><code>#e8eef5</code></td>
+<td>—</td>
+<td>surface-2</td>
+<td>13.27</td>
+<td>13.27</td>
+<td>7:1 text</td>
+<td>PASS</td>
+</tr>
+<tr class="odd">
+<td><code>--fg-muted</code></td>
+<td><code>#9fb0c3</code></td>
+<td><code>#a3b4c6</code></td>
+<td><strong>yes</strong></td>
+<td>surface-2</td>
+<td>6.99</td>
+<td>7.31</td>
+<td>7:1 text</td>
+<td>PASS</td>
+</tr>
+<tr class="even">
+<td><code>--primary</code></td>
+<td><code>#4aa3ff</code></td>
+<td><code>#69b3ff</code></td>
+<td><strong>yes</strong></td>
+<td>surface</td>
+<td>6.65</td>
+<td>7.92</td>
+<td>7:1 text</td>
+<td>PASS</td>
+</tr>
+<tr class="odd">
+<td><code>--primary-fg</code></td>
+<td><code>#04121f</code></td>
+<td><code>#04121f</code></td>
+<td>—</td>
+<td>on <code>--alert</code> (danger button fill)</td>
+<td>5.64</td>
+<td>7.88</td>
+<td>7:1 text</td>
+<td>PASS</td>
+</tr>
+<tr class="even">
+<td><code>--focus</code></td>
+<td><code>#7cc0ff</code></td>
+<td><code>#7cc0ff</code></td>
+<td>—</td>
+<td>bg (ring, non-text)</td>
+<td>9.92</td>
+<td>9.92</td>
+<td>3:1 non-text</td>
+<td>PASS</td>
+</tr>
+<tr class="odd">
+<td><code>--sev-minor</code></td>
+<td><code>#59c3a5</code></td>
+<td><code>#59c3a5</code></td>
+<td>—</td>
+<td>surface</td>
+<td>8.15</td>
+<td>8.15</td>
+<td>7:1 text</td>
+<td>PASS</td>
+</tr>
+<tr class="even">
+<td><code>--sev-moderate</code></td>
+<td><code>#e2b53d</code></td>
+<td><code>#e2b53d</code></td>
+<td>—</td>
+<td>surface</td>
+<td>9.10</td>
+<td>9.10</td>
+<td>7:1 text</td>
+<td>PASS</td>
+</tr>
+<tr class="odd">
+<td><code>--sev-severe</code></td>
+<td><code>#ef8a3c</code></td>
+<td><code>#f08e42</code></td>
+<td><strong>yes</strong></td>
+<td>surface</td>
+<td>6.98</td>
+<td>7.22</td>
+<td>7:1 text</td>
+<td>PASS</td>
+</tr>
+<tr class="even">
+<td><code>--sev-extreme</code></td>
+<td><code>#f2565f</code></td>
+<td><code>#ff8189</code></td>
+<td><strong>yes</strong></td>
+<td>surface</td>
+<td>5.23</td>
+<td>7.30</td>
+<td>7:1 text</td>
+<td>PASS</td>
+</tr>
+<tr class="odd">
+<td><code>--alert</code></td>
+<td><code>#f2565f</code></td>
+<td><code>#ff8189</code></td>
+<td><strong>yes</strong></td>
+<td>surface</td>
+<td>5.23</td>
+<td>7.30</td>
+<td>7:1 text</td>
+<td>PASS</td>
+</tr>
+<tr class="even">
+<td><code>--ok</code></td>
+<td><code>#59c3a5</code></td>
+<td><code>#59c3a5</code></td>
+<td>—</td>
+<td>surface</td>
+<td>8.15</td>
+<td>8.15</td>
+<td>7:1 text</td>
+<td>PASS</td>
+</tr>
+<tr class="odd">
+<td><code>--warn</code></td>
+<td><code>#e2b53d</code></td>
+<td><code>#e2b53d</code></td>
+<td>—</td>
+<td>surface</td>
+<td>9.10</td>
+<td>9.10</td>
+<td>7:1 text</td>
+<td>PASS</td>
+</tr>
+<tr class="even">
+<td><code>--warn-strong</code></td>
+<td><code>#e2b53d</code></td>
+<td><code>#e2b53d</code></td>
+<td>—</td>
+<td>surface</td>
+<td>9.10</td>
+<td>9.10</td>
+<td>7:1 text</td>
+<td>PASS</td>
+</tr>
+<tr class="odd">
+<td><code>--stale</code></td>
+<td><code>#9fb0c3</code></td>
+<td><code>#a3b4c6</code></td>
+<td><strong>yes</strong></td>
+<td>surface-2</td>
+<td>6.99</td>
+<td>7.31</td>
+<td>7:1 text</td>
+<td>PASS</td>
+</tr>
+<tr class="even">
+<td><code>--unverified</code></td>
+<td><code>#b892ff</code></td>
+<td><code>#bf9dff</code></td>
+<td><strong>yes</strong></td>
+<td>surface-2</td>
+<td>6.34</td>
+<td>7.00</td>
+<td>7:1 text</td>
+<td>PASS</td>
+</tr>
+<tr class="odd">
+<td><code>--elev-1/2/3</code></td>
+<td><em>(did not exist)</em></td>
+<td>3-step ramp</td>
+<td><strong>new value</strong></td>
+<td>shadow only</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>non-colour</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="light">LIGHT</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>token</th>
+<th>before</th>
+<th>after</th>
+<th>changed</th>
+<th>worst real pairing (bg)</th>
+<th>before</th>
+<th>after</th>
+<th>bar</th>
+<th>verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>--bg</code></td>
+<td><code>#f6f8fb</code></td>
+<td><code>#f6f8fb</code></td>
+<td>—</td>
+<td>(background token)</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><code>--surface</code></td>
+<td><code>#ffffff</code></td>
+<td><code>#ffffff</code></td>
+<td>—</td>
+<td>(background token)</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><code>--surface-2</code></td>
+<td><code>#eef2f7</code></td>
+<td><code>#eef2f7</code></td>
+<td>—</td>
+<td>(background token)</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><code>--overlay</code></td>
+<td><code>#ffffffe6</code></td>
+<td><code>#ffffffe6</code></td>
+<td>—</td>
+<td>(background token, unreferenced — §7·D1)</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><code>--line</code></td>
+<td><code>#d6dee8</code></td>
+<td><code>#cbd6e3</code></td>
+<td><strong>yes</strong></td>
+<td>surface-2 (hairline)</td>
+<td>1.21</td>
+<td>1.31</td>
+<td>n/a — §4·G6</td>
+<td>by design</td>
+</tr>
+<tr class="even">
+<td><code>--fg</code></td>
+<td><code>#0d1826</code></td>
+<td><code>#0d1826</code></td>
+<td>—</td>
+<td>surface-2</td>
+<td>15.89</td>
+<td>15.89</td>
+<td>7:1 text</td>
+<td>PASS</td>
+</tr>
+<tr class="odd">
+<td><code>--fg-muted</code></td>
+<td><code>#4a5b6e</code></td>
+<td><code>#414f60</code></td>
+<td><strong>yes</strong></td>
+<td>surface-2</td>
+<td>6.20</td>
+<td>7.44</td>
+<td>7:1 text</td>
+<td>PASS</td>
+</tr>
+<tr class="even">
+<td><code>--primary</code></td>
+<td><code>#0b6bd6</code></td>
+<td><code>#0850a0</code></td>
+<td><strong>yes</strong></td>
+<td>bg</td>
+<td>4.83</td>
+<td>7.41</td>
+<td>7:1 text</td>
+<td>PASS</td>
+</tr>
+<tr class="odd">
+<td><code>--primary-fg</code></td>
+<td><code>#ffffff</code></td>
+<td><code>#ffffff</code></td>
+<td>—</td>
+<td>on <code>--alert</code> (danger button fill)</td>
+<td>6.00</td>
+<td>7.87</td>
+<td>7:1 text</td>
+<td>PASS</td>
+</tr>
+<tr class="even">
+<td><code>--focus</code></td>
+<td><code>#0b6bd6</code></td>
+<td><code>#0b6bd6</code></td>
+<td>—</td>
+<td>bg (ring, non-text)</td>
+<td>4.83</td>
+<td>4.83</td>
+<td>3:1 non-text</td>
+<td>PASS</td>
+</tr>
+<tr class="odd">
+<td><code>--sev-minor</code></td>
+<td><code>#1f8a6d</code></td>
+<td><code>#155c49</code></td>
+<td><strong>yes</strong></td>
+<td>surface</td>
+<td>4.27</td>
+<td>7.90</td>
+<td>7:1 text</td>
+<td>PASS</td>
+</tr>
+<tr class="even">
+<td><code>--sev-moderate</code></td>
+<td><code>#9a6b00</code></td>
+<td><code>#6d4c00</code></td>
+<td><strong>yes</strong></td>
+<td>surface</td>
+<td>4.69</td>
+<td>7.82</td>
+<td>7:1 text</td>
+<td>PASS</td>
+</tr>
+<tr class="odd">
+<td><code>--sev-severe</code></td>
+<td><code>#b5521a</code></td>
+<td><code>#853c13</code></td>
+<td><strong>yes</strong></td>
+<td>surface</td>
+<td>5.02</td>
+<td>7.92</td>
+<td>7:1 text</td>
+<td>PASS</td>
+</tr>
+<tr class="even">
+<td><code>--sev-extreme</code></td>
+<td><code>#c11f2c</code></td>
+<td><code>#a01a25</code></td>
+<td><strong>yes</strong></td>
+<td>surface</td>
+<td>6.00</td>
+<td>7.87</td>
+<td>7:1 text</td>
+<td>PASS</td>
+</tr>
+<tr class="odd">
+<td><code>--alert</code></td>
+<td><code>#c11f2c</code></td>
+<td><code>#a01a25</code></td>
+<td><strong>yes</strong></td>
+<td>bg</td>
+<td>5.64</td>
+<td>7.39</td>
+<td>7:1 text</td>
+<td>PASS</td>
+</tr>
+<tr class="even">
+<td><code>--ok</code></td>
+<td><code>#1f8a6d</code></td>
+<td><code>#155c49</code></td>
+<td><strong>yes</strong></td>
+<td>surface</td>
+<td>4.27</td>
+<td>7.90</td>
+<td>7:1 text</td>
+<td>PASS</td>
+</tr>
+<tr class="odd">
+<td><code>--warn</code></td>
+<td><code>#9a6b00</code></td>
+<td><code>#6d4c00</code></td>
+<td><strong>yes</strong></td>
+<td>surface</td>
+<td>4.69</td>
+<td>7.82</td>
+<td>7:1 text</td>
+<td>PASS</td>
+</tr>
+<tr class="even">
+<td><code>--warn-strong</code></td>
+<td><code>#8a5f00</code></td>
+<td><code>#6d4c00</code></td>
+<td><strong>yes</strong></td>
+<td>bg</td>
+<td>5.31</td>
+<td>7.35</td>
+<td>7:1 text</td>
+<td>PASS</td>
+</tr>
+<tr class="odd">
+<td><code>--stale</code></td>
+<td><code>#4a5b6e</code></td>
+<td><code>#414f60</code></td>
+<td><strong>yes</strong></td>
+<td>surface-2</td>
+<td>6.20</td>
+<td>7.44</td>
+<td>7:1 text</td>
+<td>PASS</td>
+</tr>
+<tr class="even">
+<td><code>--unverified</code></td>
+<td><code>#6b3fd1</code></td>
+<td><code>#5c2fc5</code></td>
+<td><strong>yes</strong></td>
+<td>surface-2</td>
+<td>5.74</td>
+<td>7.00</td>
+<td>7:1 text</td>
+<td>PASS</td>
+</tr>
+<tr class="odd">
+<td><code>--elev-1/2/3</code></td>
+<td><em>(did not exist)</em></td>
+<td>3-step ramp</td>
+<td><strong>new value</strong></td>
+<td>shadow only</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>non-colour</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="prefers-contrast-more-the-block-itself-is-new-in-this-wp"><code>prefers-contrast: more</code> (the block itself is new in this WP)</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>theme</th>
+<th>token</th>
+<th>default</th>
+<th>with <code>prefers-contrast: more</code></th>
+<th>on bg / surface / surface-2</th>
+<th>bar</th>
+<th>verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>dark</td>
+<td><code>--line</code></td>
+<td><code>#2c3847</code></td>
+<td><code>#667487</code> <em>(fixed this session — was <code>#55657a</code>)</em></td>
+<td>4.04 / 3.68 / 3.26</td>
+<td>3:1 non-text</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr class="even">
+<td>dark</td>
+<td><code>--fg-muted</code></td>
+<td><code>#a3b4c6</code></td>
+<td><code>#c3d0dd</code></td>
+<td>12.25 / 11.17 / 9.88</td>
+<td>7:1 text</td>
+<td>PASS</td>
+</tr>
+<tr class="odd">
+<td>light</td>
+<td><code>--line</code></td>
+<td><code>#cbd6e3</code></td>
+<td><code>#7c8da0</code></td>
+<td>3.20 / 3.40 / 3.03</td>
+<td>3:1 non-text</td>
+<td>PASS</td>
+</tr>
+<tr class="even">
+<td>light</td>
+<td><code>--fg-muted</code></td>
+<td><code>#414f60</code></td>
+<td><code>#2c3a4a</code></td>
+<td>10.90 / 11.59 / 10.31</td>
+<td>7:1 text</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The one real accessibility defect found and fixed this session.</strong> The committed <code>prefers-contrast: more</code> value <code>#55657a</code> cleared 3:1 only against <code>--bg</code> (3.23). On the panels it still measured <strong>2.94:1 on <code>--surface</code> and 2.61:1 on <code>--surface-2</code></strong> — i.e. a reader who explicitly asked for <em>more</em> contrast did not actually receive a conforming hairline where most of the UI lives. Raised to <code>#667487</code> (the same slate hue lifted 10% toward white): <strong>4.04 / 3.68 / 3.26</strong>, now comparable to the light theme's 3.20 / 3.40 / 3.03. This value is only ever applied for users who request more contrast, so <strong>the default appearance in both themes is unchanged</strong> and no baseline can move because of it.</p>
+<hr />
+<h2 id="4-rationale-per-group-and-the-honest-gaps">§4 Rationale per group, and the honest gaps</h2>
+<p><strong>G1 — surfaces (<code>--bg</code>, <code>--surface</code>, <code>--surface-2</code>, <code>--overlay</code>): unchanged.</strong> The layering was already correct. Changing it would have moved every panel's tone, which is exactly the "different UI" failure.</p>
+<p><strong>G2 — hairline (<code>--line</code>): lifted one step in both themes.</strong> At <code>#26313f</code> the dark hairline measured 1.18:1 against <code>--surface-2</code> — effectively invisible on a raised surface, so cards lost their edge exactly where the eye needs it. One step (<code>#2c3847</code>; light <code>#d6dee8</code> → <code>#cbd6e3</code>) makes the 1px border read as a crisp hairline without becoming a drawn box.</p>
+<p><strong>G3 — muted text (<code>--fg-muted</code>, <code>--stale</code>): the AAA gap closed.</strong> <code>--fg-muted</code> carries 145 of the app's labels. It measured 6.99:1 (dark) / 6.20:1 (light) against <code>--surface-2</code> — a hair under the 7:1 AAA body bar in the one place it is most used (raised chips and hover rows). Now 7.31 / 7.44. <code>--stale</code> tracks it by design, so it moved with it.</p>
+<p><strong>G4 — accent (<code>--primary</code>) and severity/status hues.</strong> In <strong>light</strong> the old ramp was the real problem: <code>--primary</code> at 4.83:1, <code>--ok</code>/<code>--sev-minor</code> at 4.27:1, <code>--warn</code> at 4.69:1 — all merely AA, several failing AA for small text, and white-on-<code>--primary</code> measured <strong>5.14:1, an outright AA miss on the primary button</strong>. The light ramp was deepened until every one clears 7:1 as text <em>and</em> the button fill clears 7:1. In <strong>dark</strong> only three moved: <code>--primary</code> (6.65 → 7.92), and <code>--alert</code>/<code>--sev-extreme</code> (5.23 → 7.30), which were the weakest colours in the palette while carrying the most urgent meaning. Hue was held in every case — saturation was raised rather than lowered where lightness had to move — so the palette reads as the same palette, better tuned. <strong>Severity semantics are untouched: every severity is still colour + distinct icon shape + text label</strong> (<code>severity-tag.tsx</code>), never colour alone.</p>
+<p><strong>G5 — <code>--warn</code> and <code>--warn-strong</code> converge in light.</strong> <code>--warn-strong</code> existed only because <code>--warn</code> (<code>#9a6b00</code>, 4.41:1) was too weak for small text. Now that <code>--warn</code> itself clears 7:1, the two hold the same value — exactly as they already did in dark. <strong>Both tokens remain defined; nothing was renamed or removed</strong>, so every call site keeps working.</p>
+<p><strong>G6 — the hairline is deliberately below the 3:1 non-text bar in the default themes, and that is a judgement call the owner should see.</strong> <code>--line</code> measures 1.30:1 (dark) / 1.31:1 (light) on <code>--surface-2</code>. It is not raised to 3:1 because doing so would turn every card, chip, input and table rule into a drawn box — a visible redesign, and precisely the "different UI" failure this WP exists to avoid. The controls that use <code>border-line</code> (map zoom buttons, palette trigger, provenance trigger, external-view links) remain identifiable without it, by fill, label and focus ring, which is the WCAG 1.4.11 test. Readers who need more get a conforming 3.03–4.04:1 hairline via <code>prefers-contrast: more</code>. <strong>If you disagree, this is the one value to push back on</strong> — it is a one-line change per theme.</p>
+<p><strong>G7 — elevation, radius, scrollbar, selection: value-level only.</strong> The three-step shadow ramp replaced ad-hoc per-component shadows, but every call site keeps its existing <code>shadow-sm/md/lg</code> class — only the value each resolves to changed. <code>--radius: 0.375rem</code> replaces Tailwind's bare <code>0.25rem</code> default so chips and badges relate to the <code>0.625rem</code> panels; <strong>no <code>className</code> was edited to achieve it</strong>. Scrollbars and <code>::selection</code> are token-coloured so the dock and tables stop drawing a bright OS-default bar across a dark EOC screen.</p>
+<p><strong>G8 — interaction finish.</strong> Interactive elements ease their hover/selected state over 150 ms with <code>ease-out</code> (inside the plan's 120–160 ms window). The global <code>prefers-reduced-motion</code> bypass already collapses all of it to 0.01 ms and was left exactly as it was.</p>
+<h3 id="pairings-that-do-not-occur-reported-rather-than-fixed">Pairings that do NOT occur, reported rather than "fixed"</h3>
+<p>The script flags six token/background pairs below 7:1 that I deliberately did <strong>not</strong> chase, because §2 shows they are never rendered:</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>pair</th>
+<th>ratio</th>
+<th>why it is not a defect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>dark <code>--sev-severe</code> / <code>--sev-extreme</code> on <code>--surface-2</code></td>
+<td>6.39 / 6.46</td>
+<td>severity text renders only inside <code>BadgeShell</code>, which is <code>bg-surface</code> (7.22 / 7.30 — PASS)</td>
+</tr>
+<tr class="even">
+<td>dark <code>--alert</code> on <code>--surface-2</code></td>
+<td>6.46</td>
+<td>every <code>text-alert</code> site is a bare <code>&lt;p&gt;</code>/<code>&lt;span&gt;</code> inside a <code>Panel</code>/<code>Card</code> (<code>bg-surface</code>) or the header (<code>bg</code>)</td>
+</tr>
+<tr class="odd">
+<td>light <code>--sev-moderate</code> / <code>--warn</code> / <code>--warn-strong</code> on <code>--surface-2</code></td>
+<td>6.96</td>
+<td>same — badge text is on <code>bg-surface</code>; the machine-translation notice is on the header, not the <code>bg-surface-2</code> <code>&lt;select&gt;</code> beside it</td>
+</tr>
+</tbody>
+</table></div>
+<p>Chasing them would have meant lightening the alert red further — weakening the one colour reserved for alerts — to satisfy a combination the UI never produces. <strong>Recorded here so that any future component that does place a severity, warn or alert colour on a raised surface knows it must re-check this pairing first.</strong></p>
+<hr />
+<h2 id="5-files-changed-this-session">§5 Files changed this session</h2>
+<p>All three are value-or-<code>className</code> only. No markup element was added, removed, moved or re-nested.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>file</th>
+<th>change</th>
+<th>nature</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/globals.css" title="open on GitHub" rel="noopener">app/globals.css</a></code></td>
+<td>dark <code>prefers-contrast: more</code> <code>--line</code> <code>#55657a</code> → <code>#667487</code>, + explanatory comment</td>
+<td><strong>CSS value</strong> inside an existing token, in an existing block</td>
+</tr>
+<tr class="even">
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/db-admin-link.tsx" title="open on GitHub" rel="noopener">app/_components/db-admin-link.tsx</a></code></td>
+<td>added <code>transition-colors duration-150 ease-out</code> to the existing <code>className</code> string</td>
+<td><strong>className only</strong> — the only interactive element in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/app" title="open on GitHub" rel="noopener">app/</a>**</code> still missing the hover easing (the file was created in <code>65ab5ca</code>, after the sweep)</td>
+</tr>
+<tr class="odd">
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/ui/button.tsx" title="open on GitHub" rel="noopener">app/_components/ui/button.tsx</a></code></td>
+<td>base variant string <code>transition-colors</code> → <code>transition-[color,background-color,border-color,opacity]</code></td>
+<td><strong>className only</strong> — the <code>primary</code> and <code>danger</code> variants hover on <code>opacity</code>, which <code>transition-colors</code> does not animate, so those two snapped while every other control eased</td>
+</tr>
+</tbody>
+</table></div>
+<p>No test asserts a <code>className</code> on either component (checked <code>button.test.tsx</code>, <code>db-admin-link.test.tsx</code>), and neither change is observable in a screenshot at rest — transitions only exist mid-hover.</p>
+<p><strong>Evidence images:</strong> <code>docs/audit/v2-css-polish/{before,after}-{dark,light}-1280.png</code> (1.9 MB total, map tiles dominate). Delete the directory if you would rather eyeball the running app than carry the bytes.</p>
+<hr />
+<h2 id="6-visual-baselines--what-should-move-and-why-each-is-non-structural">§6 Visual baselines — what should move, and why each is non-structural</h2>
+<p>Baselines were <strong>not</strong> re-minted. <code>--update-snapshots</code> was never run. Expect movement in every visual baseline that captures chrome, and in <strong>both</strong> themes:</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>what moves</th>
+<th>cause</th>
+<th>why it is a colour/spacing delta, not structural</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>all panel/card edges</td>
+<td><code>--line</code> one step lighter (dark) / darker (light)</td>
+<td>same 1px border on the same element at the same position; only the RGB of the border changes</td>
+</tr>
+<tr class="even">
+<td>all secondary/muted label text</td>
+<td><code>--fg-muted</code>, <code>--stale</code> one step</td>
+<td>same glyphs, same font, same metrics, same box — fill colour only</td>
+</tr>
+<tr class="odd">
+<td>links, primary buttons, meter fill</td>
+<td><code>--primary</code> re-tuned (large move in light)</td>
+<td>same elements, same size; fill/text colour only</td>
+</tr>
+<tr class="even">
+<td>alert text, danger button, EXTREME/SEVERE badges</td>
+<td><code>--alert</code>, <code>--sev-extreme</code>, <code>--sev-severe</code> re-tuned</td>
+<td>same glyph + same icon + same label; colour only. Severity pairing unchanged</td>
+</tr>
+<tr class="odd">
+<td>every light-theme severity/status badge</td>
+<td>light ramp deepened across the board</td>
+<td>colour only; the badge box, icon and text are byte-identical markup</td>
+</tr>
+<tr class="even">
+<td>panels, popovers, dialogs, map buttons carrying <code>shadow-*</code></td>
+<td><code>shadow-sm/md/lg</code> now resolve to the <code>--elev-*</code> ramp</td>
+<td>shadow is painted outside the box; element geometry is unchanged. A shadow <em>can</em> change a screenshot's bounding pixels — expected, still non-structural</td>
+</tr>
+<tr class="odd">
+<td>chips, badges, inputs, kbd</td>
+<td><code>--radius</code> <code>0.25rem</code> → <code>0.375rem</code></td>
+<td>2px of corner rounding on existing elements; no size, position or layout change</td>
+</tr>
+<tr class="even">
+<td>any scroller in frame</td>
+<td>scrollbar now thin + token-coloured</td>
+<td>replaces the OS default bar; can alter content width by a few px where a scroller is visible</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>A structural diff — a moved, added, removed or resized panel/column/control — would be a bug in this WP.</strong> I found none: the before/after screenshots in <code>docs/audit/v2-css-polish/</code> show identical layout at 1280, and the responsive probe in §8 shows identical scroll geometry at all three breakpoints.</p>
+<hr />
+<h2 id="7-open-items--plan-deltas-raised-rather-than-acted-on">§7 Open items / PLAN-DELTAs raised rather than acted on</h2>
+<p><strong>D1 — <code>--overlay</code> is a dead token.</strong> Defined in both themes (<code>#0e1620e6</code> / <code>#ffffffe6</code>) but mapped into no <code>--color-*</code> in <code>@theme inline</code> and referenced by no <code>var()</code> anywhere in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/app" title="open on GitHub" rel="noopener">app/</a>**</code>. Removing it would be a change to the token <em>set</em>, which B0 does not allow, so it was left exactly as-is. Owner call whether to drop it or wire it to the map chrome.</p>
+<p><strong>D2 — the hairline 3:1 judgement (G6).</strong> Raising <code>--line</code> to the WCAG 1.4.11 non-text bar in the default themes is a one-line change per theme but a visible one. Not taken unilaterally; flagged for your decision.</p>
+<p><strong>D3 — no wrapper elements were added.</strong> No polish in this pass needed one, so no markup PLAN-DELTA arises.</p>
+<hr />
+<h2 id="8-verification">§8 Verification</h2>
+<h3 id="gate-run-from-phase3-node-v24180-via-nvm">Gate (run from <code>Phase3/</code>, Node v24.18.0 via nvm)</h3>
+<pre><code>$ npx tsc --noEmit
+src/adapters/channels/http/routes/feature-router.ts(691,46): error TS2322: ...
+src/adapters/channels/http/routes/panels.test.ts(53,18): error TS2339: ...
+  [11 errors total]
+TSC_EXIT=2</code></pre>
+<p><strong>All 11 errors are in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/channels/http" title="open on GitHub" rel="noopener">src/adapters/channels/http/</a>**</code> — WS-A's lane</strong>, from the concurrently-running A12 DB-backed-panels work (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/ports/panels.ts" title="open on GitHub" rel="noopener">src/ports/panels.ts</a></code> untracked, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/ports/index.ts" title="open on GitHub" rel="noopener">src/ports/index.ts</a></code> modified at the time of the run). <strong>Zero errors in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/app" title="open on GitHub" rel="noopener">app/</a>**</code>.</strong> Bucketed: <code>11 <a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters" title="open on GitHub" rel="noopener">src/adapters/</a></code>, <code>0 <a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/app" title="open on GitHub" rel="noopener">app/</a></code>. This WP changed one CSS file and two <code>className</code> strings and cannot produce a <code>Promise&lt;PanelHttpResult&gt;</code> type error.</p>
+<pre><code>$ npx eslint .
+ESLINT_EXIT=0        (clean, no output)</code></pre>
+<pre><code>$ npx vitest run app/
+ Test Files  63 passed (63)
+      Tests  530 passed (530)
+   Duration  44.48s
+VITEST_EXIT=0</code></pre>
+<h3 id="screenshots--captured-from-the-running-app">Screenshots — captured from the running app</h3>
+<p><code>npm run dev</code> came up cleanly (Next.js 15.5.22, ready in 7.5s, <code>GET / 200</code>). Captured with the repo's own Playwright chromium against <code>http://localhost:3000</code>, theme forced through the same <code>data-theme</code> attribute the real toggle sets, verified by computed <code>body</code> background:</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>file</th>
+<th>theme</th>
+<th>verified <code>body</code> background</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>docs/audit/v2-css-polish/before-dark-1280.png</code></td>
+<td>dark</td>
+<td><code>rgb(11,15,20)</code> = <code>#0b0f14</code></td>
+</tr>
+<tr class="even">
+<td><code>docs/audit/v2-css-polish/after-dark-1280.png</code></td>
+<td>dark</td>
+<td><code>rgb(11,15,20)</code> = <code>#0b0f14</code></td>
+</tr>
+<tr class="odd">
+<td><code>docs/audit/v2-css-polish/before-light-1280.png</code></td>
+<td>light</td>
+<td><code>rgb(246,248,251)</code> = <code>#f6f8fb</code></td>
+</tr>
+<tr class="even">
+<td><code>docs/audit/v2-css-polish/after-light-1280.png</code></td>
+<td>light</td>
+<td><code>rgb(246,248,251)</code> = <code>#f6f8fb</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The "before" pair was produced by temporarily restoring the pre-polish <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/globals.css" title="open on GitHub" rel="noopener">app/globals.css</a></code> from <code>65ab5ca~1</code>, letting the dev server rebuild, capturing, then restoring the working file — restore verified byte-identical by <code>diff</code>.</p>
+<p><strong>Coverage limit, stated plainly:</strong> these are the <strong>default COP view</strong> (map + SitRep dock + logistics dock) in both themes. The role-gated views (EM / VERIFIER / RESPONDER) and the modal surfaces (command palette, provenance popover, draft-alert review, SOS form) were <strong>not</strong> captured — they need seeded data and an authenticated session, which was outside the screenshot time-box. Those surfaces use the same tokens and the same <code>BadgeShell</code> / <code>Panel</code> / <code>Button</code> primitives measured in §3, so the §6 expectations apply to them unchanged, but <strong>no screenshot evidence is offered for them and none should be assumed.</strong> Views for you to eyeball after re-mint: verifier queue (unverified badges, confidence meters, dashed <code>border-warn</code> chips), draft-alert review (alert red on <code>bg-surface</code>), logistics board, SOS form error text, provenance popover (mode badges), command palette, and the map legend.</p>
+<h3 id="responsive--reduced-motion--rtl">Responsive + reduced motion + RTL</h3>
+<p>Measured on the running app in both themes: <strong>no horizontal scroll at any breakpoint.</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>breakpoint</th>
+<th>dark <code>scrollWidth</code>/<code>clientWidth</code></th>
+<th>light <code>scrollWidth</code>/<code>clientWidth</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>360px</td>
+<td>360 / 360 — ok</td>
+<td>360 / 360 — ok</td>
+</tr>
+<tr class="even">
+<td>768px</td>
+<td>768 / 768 — ok</td>
+<td>768 / 768 — ok</td>
+</tr>
+<tr class="odd">
+<td>1280px</td>
+<td>1280 / 1280 — ok</td>
+<td>1280 / 1280 — ok</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <code>prefers-reduced-motion</code> bypass, the RTL-safe logical-property skip link, <code>font-feature-settings:'tnum'</code> and the focus-ring rule are all unchanged from V1 and were re-read to confirm it.</p>
+<hr />
+<h2 id="9-forbidden-list--explicit-per-item-statement">§9 Forbidden list — explicit per-item statement</h2>
+<p>Every item from plan §3·B0 "Forbidden", stated individually. <strong>I did not do any of these.</strong></p>
+<ol type="1">
+<li><strong>Touched <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src" title="open on GitHub" rel="noopener">src/</a>**</code>, API shapes, or anything in WS-A's lane</strong> — NOT DONE. The only files changed are <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/globals.css" title="open on GitHub" rel="noopener">app/globals.css</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/db-admin-link.tsx" title="open on GitHub" rel="noopener">app/_components/db-admin-link.tsx</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/ui/button.tsx" title="open on GitHub" rel="noopener">app/_components/ui/button.tsx</a></code>, plus this doc and its four evidence PNGs under <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/docs/audit" title="open on GitHub" rel="noopener">docs/audit/</a></code>.</li>
+<li><strong>New/moved/removed panel, section, column, control or route</strong> — NOT DONE. No JSX element was added, removed or re-nested; no file under <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/app" title="open on GitHub" rel="noopener">app/</a></code> was created or deleted; no route touched.</li>
+<li><strong>Information-architecture change</strong> — NOT DONE. Same panels, same docks, same tab groups, same order.</li>
+<li><strong>Responsive-breakpoint restructuring</strong> — NOT DONE. No breakpoint class was added, removed or changed; §8 shows identical scroll geometry at 360/768/1280.</li>
+<li><strong>New components</strong> — NOT DONE. No new component file, no new exported component.</li>
+<li><strong>New design language</strong> — NOT DONE. Same tokens by name, same primitives, same layout; values only.</li>
+<li><strong>New fonts</strong> — NOT DONE. <code>--font-sans</code> is byte-identical; Inter Variable + Noto, self-hosted.</li>
+<li><strong>New dependencies</strong> — NOT DONE. <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/package.json" title="open on GitHub" rel="noopener">package.json</a></code> was not opened by me. The contrast checker is a throwaway zero-dependency script in the session scratchpad, outside the repo.</li>
+<li><strong>Imported mock markup</strong> — NOT DONE. Nothing was copied in from any mock or redesign.</li>
+<li><strong>Markup edits beyond <code>className</code> / style-hook attributes</strong> — NOT DONE. The two component edits are each a single string literal inside an existing <code>className</code>; §5 documents both.</li>
+<li><strong>Added a wrapper element</strong> — NOT DONE. No polish required one (§7·D3).</li>
+<li><strong><code>data-testid</code> change</strong> — NOT DONE. No <code>data-testid</code> added, removed or renamed.</li>
+<li><strong>i18n key change</strong> — NOT DONE. No message key or catalog touched.</li>
+<li><strong>ARIA name/role change</strong> — NOT DONE. No <code>aria-*</code>, <code>role</code> or accessible name altered.</li>
+<li><strong>Copy change</strong> — NOT DONE. No user-visible string changed.</li>
+<li><strong>Severity-semantic change</strong> — NOT DONE. <code>SEVERITY_META</code> is untouched: each severity keeps its distinct colour <strong>and</strong> distinct icon shape <strong>and</strong> text label. Severity is never conveyed by colour alone.</li>
+<li><strong>Ran <code>--update-snapshots</code> or <code>vitest -u</code></strong> — NOT DONE. Never invoked. No baseline was re-minted; §6 reports the expected deltas for the owner to re-mint.</li>
+<li><strong>Ran a git command that writes</strong> — NOT DONE. Only <code>git status</code>, <code>git log</code>, <code>git diff</code>, <code>git show</code> (all read-only). No commit, no stash, no checkout, no tag, no push.</li>
+</ol>
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>

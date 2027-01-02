@@ -1,0 +1,504 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ADR-030 — Localization: next-intl v4 without i18n routing, English-source catalogs, deterministic core untouched · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../../../../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../../../../index.html">Start</a><a href="../../../../repo/index.html">Documents</a><a href="../../../../pictures.html">Pictures</a><a href="../../../../phase2/index.html">Phase 2</a><a href="../../../../ref/reference.html">How it runs today</a><a href="../../../../ref/reference-2.html">Questions and answers</a><a href="../../../../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta"><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/decisions/ADR-030-i18n-architecture.md" rel="noopener">open on GitHub</a><code>docs/architecture/decisions/ADR-030-i18n-architecture.md</code></p><details class="toc" open><summary>On this page (16)</summary><ul><li class="l2"><a href="#context">Context</a></li><li class="l2"><a href="#decision">Decision</a></li><li class="l3"><a href="#1-library--mode-next-intl-v4-without-i18n-routing-cookie-resolved-server-render--client-provider">1. Library + mode: next-intl v4, &quot;without i18n routing&quot;, cookie-resolved server render + client provider</a></li><li class="l3"><a href="#2-catalog-shape--the-two-part-registry-messageslocalejson-icu-catalogs-descriptors-in-config">2. Catalog shape + the two-part registry: messages/&lt;locale&gt;.json ICU catalogs, descriptors in config</a></li><li class="l3"><a href="#3-fourteen-shipped-locales-everything-else-is-add-by-config">3. Fourteen shipped locales; everything else is add-by-config</a></li><li class="l3"><a href="#4-rtl-dir-on-html-logical-css-only-and-the-map-never-mirrors">4. RTL: dir on &lt;html&gt;, logical CSS only, and the map never mirrors</a></li><li class="l3"><a href="#5-fonts-system-stack-first-bundled-ofl-noto-subsets-for-core-scripts-only-1-mb-no-cdn">5. Fonts: system stack first, bundled OFL Noto subsets for core scripts only, ≤1 MB, no CDN</a></li><li class="l3"><a href="#6-the-deterministic-core-boundary-constitutionally-load-bearing">6. The deterministic-core boundary (constitutionally load-bearing)</a></li><li class="l3"><a href="#7-interop-multilingual-cap-edxl-language-fields">7. Interop: multilingual CAP, EDXL language fields</a></li><li class="l3"><a href="#8-budgets-security-qa">8. Budgets, security, QA</a></li><li class="l2"><a href="#consequences">Consequences</a></li><li class="l2"><a href="#alternatives-considered">Alternatives considered</a></li><li class="l2"><a href="#verification">Verification</a></li><li class="l2"><a href="#implementation-complete-partial--a1-landed-2026-07-26-a2a5-pending-wave-mw-a-master-plan-3">Implementation complete: Partial — A1 landed 2026-07-26; A2–A5 pending (wave MW-A, master plan §3)</a></li><li class="l2"><a href="#correction-2026-07-27-finding-f-58--romanian-review-status">Correction (2026-07-27, finding F-58) — Romanian review status</a></li><li class="l2"><a href="#resolution-2026-07-28--romanian-review-completed">Resolution (2026-07-28) — Romanian review completed</a></li></ul></details><h1 id="adr-030--localization-next-intl-v4-without-i18n-routing-english-source-catalogs-deterministic-core-untouched">ADR-030 — Localization: next-intl v4 without i18n routing, English-source catalogs, deterministic core untouched</h1>
+<ul>
+<li><strong>Status:</strong> Accepted (2026-07-26)</li>
+<li><strong>Deciders:</strong> Entrant + prod-architect (master-plan wave MW-A / MW-B)</li>
+<li><strong>Relates to:</strong> <a href="../../../../repo/docs/architecture/decisions/ADR-002-frontend-stack.md.html" title="ADR-002: Frontend — Next.js + MapLibre GL + deck.gl + Zustand + TanStack Query">ADR-002</a> (frontend stack — Next.js App Router + Zustand + Tailwind v4, the surfaces this ADR localizes), <a href="../../../../repo/docs/architecture/decisions/ADR-001-hexagonal-ports-and-adapters.md.html" title="ADR-001: Hexagonal Ports-and-Adapters + Anti-Corruption Layer as the Core">ADR-001</a> (hexagonal — <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/domain" title="open on GitHub" rel="noopener">src/domain</a></code>/<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/application" title="open on GitHub" rel="noopener">src/application</a></code> stay framework-free; catalogs and the client provider live in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/app" title="open on GitHub" rel="noopener">app/</a></code>, the locale registry in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/config" title="open on GitHub" rel="noopener">src/config/</a></code> so the server can emit multilingual CAP), <a href="../../../../repo/docs/architecture/decisions/ADR-009-total-redundancy-offline-first.md.html" title="ADR-009: Total Redundancy &amp; Offline-First — Feature-Flagged Fallback Ladders on Every Layer">ADR-009</a>/<a href="../../../../repo/docs/architecture/decisions/ADR-024-phase-b-live-composition-durable-store.md.html" title="ADR-024 — Phase-B live composition + durable Postgres store">ADR-024</a> (redundancy ladders — English is the fallback rung for strings, exactly as cache is for data), <a href="../../../../repo/docs/architecture/decisions/ADR-010-interop-cap-edxl-geojson.md.html" title="ADR-010: Interop Standards — CAP v1.2 + Full EDXL-RM Round-Trip + EDXL-SitRep + GeoJSON/OGC">ADR-010</a> (interop CAP/EDXL/GeoJSON — multilingual CAP is a multi-<code>&lt;info&gt;</code> emit, enum tokens never translated), <a href="../../../../repo/docs/architecture/decisions/ADR-011-multi-region-registry.md.html" title="ADR-011: Multi-Region — Region-Registry Model (CA Live + 1 Non-US Cached; Global-Equivalent Adapters)">ADR-011</a> (multi-region registry — region <code>lang</code>/<code>tz</code> become live inputs), <a href="../../../../repo/docs/architecture/decisions/ADR-012-config-for-everything.md.html" title="ADR-012: Config-for-Everything — 12-Factor, Env-Driven Models/Providers/Keys/Flags, Fail-Fast Validation">ADR-012</a> (config-for-everything — locale is config + UI state, never code), <a href="../../../../repo/docs/architecture/decisions/ADR-023-multi-channel-interaction.md.html" title="ADR-023 — Multi-channel interaction: CLI + messaging comm adapters (channel-agnostic core)">ADR-023</a> (multi-channel interaction — the <code>InteractionRequest</code> locale seam; see Finding 5), <a href="../../../../repo/docs/architecture/decisions/ADR-031-region-generic-composition.md.html" title="ADR-031 — Region-generic composition: one config-driven path, coverage-matched enrichment, two aggregator adapters">ADR-031</a> (region-generic composition — the shipped-zone set that promotes <code>fil</code> + <code>el</code>), CONSTITUTION Art. XII (deterministic source of truth — the LLM never emits a number, in any language), Art. XVI (redundancy / degrade-never-dead-end — a missing catalog is a degraded rung, never a blank screen)</li>
+<li><strong>Requirements:</strong> <code><a href="../../../../repo/docs/requirements/EARS_FINAL_VERSION.md.html">docs/requirements/EARS_FINAL_VERSION.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/requirements/EARS_FINAL_VERSION.md" title="open on GitHub" rel="noopener">↗</a></code> <a href="../../../../repo/docs/requirements/EARS_FINAL_VERSION.md.html#1-localization-fr-i18n---wave-mw-a">§1</a> — FR-I18N-1…8 (FU-1…FU-5, FEV-1/FEV-2, FST-1, FOP-1, FUW-1/FUW-2)</li>
+<li><strong>Threat model:</strong> <code><a href="../../../../repo/docs/architecture/THREAT_MODEL.md.html">docs/architecture/THREAT_MODEL.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/THREAT_MODEL.md" title="open on GitHub" rel="noopener">↗</a></code> TB4 — new rows required: locale-id injection / path-traversal via the message loader, ICU-message denial (malformed catalog), font supply-chain (OFL Noto WOFF2 subsets committed in-repo with hashes), and the explicit "no new egress host" assertion (catalogs and fonts are build-time static imports; zero CDN, Art. XVI)</li>
+</ul>
+<h2 id="context">Context</h2>
+<p>BEACON's COP is a single-page, <code>'use client'</code> operator screen (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/page.tsx#L102" title="open on GitHub" rel="noopener">app/page.tsx:102</a></code>) served over API routes; every user-facing string in it is an English literal today (~260–310 strings across ~28 components plus ~33 aria-labels). A wildfire/flood COP whose operators cannot read it is unusable in exactly the regions that need it most, and MW-B ships three non-anglophone zones (<code>ph</code>, <code>es</code>, <code>gr</code>) whose national languages must therefore ship as locales (coverage-completeness rule, master plan <a href="../../../../repo/docs/architecture/decisions/ADR-030-i18n-architecture.md.html#2-catalog-shape--the-two-part-registry-messageslocalejson-icu-catalogs-descriptors-in-config">§2</a>A).</p>
+<p>Four properties of the current tree constrain every option:</p>
+<ol type="1">
+<li><strong>English rendering must stay byte-identical.</strong> ~200 exact-English assertions across the app test files and <strong>four</strong> Playwright visual baselines (<code>e2e/visual.spec.ts-snapshots/cop-{desktop-dark,desktop-light,tablet,phone}-linux.png</code>) pin the <code>en</code> render. The master plan §5.3 allows exactly two baseline regenerations across the whole feature, neither of them "because i18n".</li>
+<li><strong>There is no SSR/SEO requirement.</strong> The COP is an authenticated EOC tool behind a single route; the API is versioned under <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/app/api/v1" title="open on GitHub" rel="noopener">app/api/v1/</a></code>. Nothing rewards a <code>/[locale]/…</code> URL space.</li>
+<li><strong>Offline-first is constitutional (Art. XVI).</strong> Catalogs and fonts must be in-repo static assets, never CDN-fetched. <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/globals.css#L4" title="open on GitHub" rel="noopener">app/globals.css:4</a></code> already records the doctrine verbatim — "No CDN: Inter is self-hosted via <code>@fontsource-variable/inter</code> (imported in layout.tsx). Offline-identical." — and <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/layout.tsx#L6" title="open on GitHub" rel="noopener">app/layout.tsx:6</a></code> is that import.</li>
+<li><strong>The deterministic core is frozen for this wave.</strong> Deterministic fact claims are composed as complete English sentences deep in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/application" title="open on GitHub" rel="noopener">src/application</a></code> (<code>derive-cop.ts:293</code>, <code>:339</code>, <code>:349</code>, <code>:372</code>, <code>:381</code>; <code>news-grounding.ts:205</code>) and cross the wire pre-composed. Refactoring them to <code>{key, params}</code> would put a 99%-coverage-floor module under churn for cosmetic gain and is explicitly out of scope (master plan <a href="../../../../repo/docs/architecture/decisions/ADR-030-i18n-architecture.md.html#2-catalog-shape--the-two-part-registry-messageslocalejson-icu-catalogs-descriptors-in-config">§2</a>A).</li>
+</ol>
+<p><strong>Finding 1 — MW-A A1 landed while this ADR was being written; the ADR is written against the built code.</strong> This ADR was authored 2026-07-26 in parallel with an active MW-A A1 implementation session. At the start of the S02 read the tree was pre-i18n (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/layout.tsx#L22" title="open on GitHub" rel="noopener">app/layout.tsx:22</a></code> <code>&lt;html lang="en"&gt;</code> hardcoded, no <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/messages" title="open on GitHub" rel="noopener">messages/</a></code>, no next-intl); by the end it was not. Verified current state: <code>next-intl@^4.13.4</code> declared (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/package.json" title="open on GitHub" rel="noopener">package.json</a>:60</code>) and installed (4.13.4), plus <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/config/locales.ts" title="open on GitHub" rel="noopener">src/config/locales.ts</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/locales.json" title="open on GitHub" rel="noopener">config/locales.json</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/messages/en.json" title="open on GitHub" rel="noopener">messages/en.json</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_lib/i18n.tsx" title="open on GitHub" rel="noopener">app/_lib/i18n.tsx</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_lib/messages.server.ts" title="open on GitHub" rel="noopener">app/_lib/messages.server.ts</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/ui/locale-switcher.tsx" title="open on GitHub" rel="noopener">app/_components/ui/locale-switcher.tsx</a></code>, and a rewritten <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/layout.tsx" title="open on GitHub" rel="noopener">app/layout.tsx</a></code>. <strong>Every decision below now cites the shipped file, not a plan.</strong> The pre-announced <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/package.json" title="open on GitHub" rel="noopener">package.json</a></code> protected-file escalation for next-intl is therefore already spent; any <em>additional</em> dependency (font packages) still needs one. Two decisions in the P1 annex were superseded by A1 and are recorded as such here rather than silently: locale is resolved <strong>server-side from the cookie</strong> (not from a Zustand slice — <a href="../../../../repo/docs/architecture/decisions/ADR-030-i18n-architecture.md.html#1-library--mode-next-intl-v4-without-i18n-routing-cookie-resolved-server-render--client-provider">§1</a>), and the fallback is a <strong>server-side deep merge over English</strong> (not a per-key runtime ladder — <a href="../../../../repo/docs/architecture/decisions/ADR-030-i18n-architecture.md.html#2-catalog-shape--the-two-part-registry-messageslocalejson-icu-catalogs-descriptors-in-config">§2</a>). Both changes are improvements and are adopted as the decision.</p>
+<h2 id="decision">Decision</h2>
+<h3 id="1-library--mode-next-intl-v4-without-i18n-routing-cookie-resolved-server-render--client-provider">1. Library + mode: next-intl v4, "without i18n routing", cookie-resolved server render + client provider</h3>
+<p><strong>No <code>[locale]</code> route segment, no <code>middleware.ts</code> rewrite, no route restructuring.</strong> Locale is UI state carried by a cookie, resolved on the server so the first byte is already correct:</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Mechanism</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>The switcher writes the <code>beacon-locale</code> cookie and calls <code>router.refresh()</code></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/ui/locale-switcher.tsx#L27" title="open on GitHub" rel="noopener">app/_components/ui/locale-switcher.tsx:27</a></code>–<code>:28</code>; cookie name <code>LOCALE_COOKIE = 'beacon-locale'</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/config/locales.ts#L62" title="open on GitHub" rel="noopener">src/config/locales.ts:62</a></code>) — the same naming convention as <code>theme-toggle.tsx:11</code>'s <code>'beacon-theme'</code></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>The async root layout resolves it: <code>resolveLocale()</code> reads the cookie via <code>next/headers</code> and <strong>coerces anything unrecognised to English</strong></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_lib/messages.server.ts#L42" title="open on GitHub" rel="noopener">app/_lib/messages.server.ts:42</a></code>–<code>:45</code>, using <code>toLocaleId</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/config/locales.ts#L85" title="open on GitHub" rel="noopener">src/config/locales.ts:85</a></code>–<code>:87</code>)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>loadMessages(locale)</code> returns the catalog <strong>deep-merged over English</strong></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_lib/messages.server.ts#L51" title="open on GitHub" rel="noopener">app/_lib/messages.server.ts:51</a></code>–<code>:56</code></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>&lt;html lang={locale} dir={dir}&gt;</code> is <strong>server-rendered</strong>; <code>IntlProvider</code> mounts the merged catalog for the client tree</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/layout.tsx" title="open on GitHub" rel="noopener">app/layout.tsx</a></code> (<code>localeDir</code> from <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/config/locales.ts#L95" title="open on GitHub" rel="noopener">src/config/locales.ts:95</a></code>–<code>:97</code>); <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_lib/i18n.tsx#L41" title="open on GitHub" rel="noopener">app/_lib/i18n.tsx:41</a></code>–<code>:48</code></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Absent everything</td>
+<td><code>DEFAULT_LOCALE = 'en'</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/config/locales.ts#L59" title="open on GitHub" rel="noopener">src/config/locales.ts:59</a></code>) — the universal floor (FUW-1)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Server-side resolution beats the client-state design the P1 annex sketched</strong> (a Zustand <code>locale</code> slice mirroring <code>theme</code>), and A1 correctly chose it: <code>lang</code>/<code>dir</code> are right on the first paint, so a screen reader and the bidi algorithm never see a wrong answer, and RTL never arrives as a post-hydration layout jump. There is consequently <strong>no locale field in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_lib/store.ts" title="open on GitHub" rel="noopener">app/_lib/store.ts</a></code></strong> — the store keeps owning only client-transient state (<code>activeRegionId</code>, <code>layers</code>, <code>selectedIncidentId</code>, <code>theme</code>, <code>actorRole</code>), which is the cleaner boundary.</p>
+<p><strong>The provider wraps next-intl's core, not its hooks — deliberately.</strong> <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_lib/i18n.tsx" title="open on GitHub" rel="noopener">app/_lib/i18n.tsx</a></code> exposes <code>useT</code> / <code>useFormat</code> built on <code>createTranslator</code> / <code>createFormatter</code> (<code>:14</code>, <code>:65</code>–<code>:90</code>) behind a context whose <strong>default value is the English catalog</strong> (<code>FALLBACK</code>, <code>:33</code>). <code>NextIntlClientProvider</code> + <code>useTranslations</code> would <em>throw</em> without a surrounding provider, forcing a provider wrapper into ~50 existing component tests and making the English render depend on test plumbing (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_lib/i18n.tsx#L4" title="open on GitHub" rel="noopener">app/_lib/i18n.tsx:4</a></code>–<code>:12</code>). With the English-default context, a provider-less render produces identical English — which is exactly what keeps the existing suite and the four visual baselines valid, and means a provider-less render can never leak a raw key. Keys are <strong>compile-checked</strong> against <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/messages/en.json" title="open on GitHub" rel="noopener">messages/en.json</a></code> (<code>Messages = typeof enMessages</code>, <code>:19</code>; <code>MessageNamespace</code>, <code>:22</code>), so a typo is a <code>tsc</code> error rather than a runtime blank.</p>
+<p><code>NEXT_PUBLIC_DEFAULT_LOCALE</code> remains the documented deployment override for the default (<a href="../../../../repo/docs/architecture/decisions/ADR-012-config-for-everything.md.html" title="ADR-012: Config-for-Everything — 12-Factor, Env-Driven Models/Providers/Keys/Flags, Fail-Fast Validation">ADR-012</a>); it is a build-inlined client flag on the two-track <code>NEXT_PUBLIC_*</code> precedent (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/page.tsx#L55" title="open on GitHub" rel="noopener">app/page.tsx:55</a></code>, <code>:61</code>; <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.env.example" title="open on GitHub" rel="noopener">.env.example</a>:280</code>, <code>:283</code>) and deliberately does <strong>not</strong> enter <code>EnvSchema</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/config/index.ts#L14" title="open on GitHub" rel="noopener">src/config/index.ts:14</a></code>), which governs server config. It must still be documented in <code>CONFIGURATION.md</code> + <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.env.example" title="open on GitHub" rel="noopener">.env.example</a></code>.</p>
+<p>Rationale for <em>not</em> using routing mode:</p>
+<ul>
+<li><strong>Byte-identical <code>en</code> is cheapest to guarantee when the URL never changes.</strong> A <code>[locale]</code> segment moves <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/page.tsx" title="open on GitHub" rel="noopener">app/page.tsx</a></code> and every e2e path; the four visual baselines and the Playwright specs (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/e2e/golden-path.spec.ts" title="open on GitHub" rel="noopener">e2e/golden-path.spec.ts</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/e2e/layers-phase-d.spec.ts" title="open on GitHub" rel="noopener">e2e/layers-phase-d.spec.ts</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/e2e/a11y.spec.ts" title="open on GitHub" rel="noopener">e2e/a11y.spec.ts</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/e2e/perf.spec.ts" title="open on GitHub" rel="noopener">e2e/perf.spec.ts</a></code>) all navigate to <code>/</code>.</li>
+<li><strong>No SEO/SSR benefit exists</strong> for an EOC tool (Context <a href="../../../../repo/docs/architecture/decisions/ADR-030-i18n-architecture.md.html#2-catalog-shape--the-two-part-registry-messageslocalejson-icu-catalogs-descriptors-in-config">§2</a>), which is the only thing routing mode buys.</li>
+<li><strong>Air-gapped operation.</strong> Middleware rewriting adds a request-path dependency for zero offline benefit.</li>
+<li><strong>The API surface is untouched.</strong> <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/api/v1/%5B...path%5D/route.ts" title="open on GitHub" rel="noopener">app/api/v1/[...path]/route.ts</a></code> and the <code>Envelope</code> contract (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/ports/interaction.ts#L52" title="open on GitHub" rel="noopener">src/ports/interaction.ts:52</a></code>) keep exactly their current shapes — no wire change in MW-A.</li>
+</ul>
+<h3 id="2-catalog-shape--the-two-part-registry-messageslocalejson-icu-catalogs-descriptors-in-config">2. Catalog shape + the two-part registry: <code>messages/&lt;locale&gt;.json</code> ICU catalogs, descriptors in config</h3>
+<pre><code>messages/
+  en.json            ← SOURCE OF TRUTH (authored; never machine-generated)
+  ro.json  ar.json  …
+  en-XA.json         ← pseudo-locale, QA-only, excluded from the switcher
+config/locales.json  ← DATA truth: per-locale descriptors (endonym, dir, script, review, font)
+src/config/locales.ts← TYPE truth: LOCALE_IDS literal union + guards, importable server AND client</code></pre>
+<p><strong>The registry is deliberately split in two, drift-guarded</strong> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/config/locales.ts#L5" title="open on GitHub" rel="noopener">src/config/locales.ts:5</a></code>–<code>:10</code>): <code>LOCALE_IDS</code> (<code>:14</code>–<code>:29</code>) is a <code>const</code> tuple, so the switcher and every <code>t()</code> call site are compile-checked; the display data lives in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/locales.json" title="open on GitHub" rel="noopener">config/locales.json</a></code> and is loaded into <code>SHIPPED_LOCALES</code> (<code>:69</code>–<code>:74</code>), which <strong>throws at import time</strong> if a row is missing — a build defect, never a runtime fallback. It lives in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/config" title="open on GitHub" rel="noopener">src/config/</a></code> rather than <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/app" title="open on GitHub" rel="noopener">app/</a></code> precisely because the <strong>server</strong> needs it too, for CAP multi-language emission and closed-vocabulary localization (<a href="../../../../repo/docs/architecture/decisions/ADR-030-i18n-architecture.md.html#6-the-deterministic-core-boundary-constitutionally-load-bearing">§6</a>–<a href="../../../../repo/docs/architecture/decisions/ADR-030-i18n-architecture.md.html#7-interop-multilingual-cap-edxl-language-fields">§7</a>). <code>LocaleDescriptor</code> (<code>:44</code>–<code>:56</code>):</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>field</th>
+<th>type</th>
+<th>role</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td><code>LocaleId</code></td>
+<td>must match <code>LOCALE_IDS</code> (drift guard)</td>
+</tr>
+<tr class="even">
+<td><code>englishName</code> / <code>nativeName</code></td>
+<td>string</td>
+<td>a11y label / switcher endonym (<code>Español</code>, <code>العربية</code>, <code>简体中文</code>, <code>Ελληνικά</code>)</td>
+</tr>
+<tr class="odd">
+<td><code>dir</code></td>
+<td><code>'ltr' | 'rtl'</code></td>
+<td>drives <code>&lt;html dir&gt;</code>; single source, no second hardcoded RTL list (<code>localeDir</code>, <code>:95</code>)</td>
+</tr>
+<tr class="even">
+<td><code>script</code></td>
+<td>ISO-15924-ish tag</td>
+<td>selects the bundled font family</td>
+</tr>
+<tr class="odd">
+<td><code>review</code></td>
+<td><code>'source' | 'human' | 'machine'</code></td>
+<td><strong>the honesty field</strong> — <code>isMachineTranslated</code> (<code>:100</code>–<code>:102</code>) drives the in-UI notice (FU-4)</td>
+</tr>
+<tr class="even">
+<td><code>font</code></td>
+<td>string</td>
+<td>bundled self-hosted family covering the script — never a CDN (<a href="../../../../repo/docs/architecture/decisions/ADR-030-i18n-architecture.md.html#5-fonts-system-stack-first-bundled-ofl-noto-subsets-for-core-scripts-only-1-mb-no-cdn">§5</a>, Art. XVI)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><p><strong>Namespaces = surfaces.</strong> One top-level key per rendering surface, so <code>useT('toolbar')</code> maps 1:1 to a file region. Shipped so far (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/messages/en.json" title="open on GitHub" rel="noopener">messages/en.json</a></code>): <code>locale</code>, <code>app</code>, <code>toolbar</code>, …; the migration extends this to <code>map</code>, <code>map.legend</code>, <code>map.layers</code> (the <code>LAYER_META</code> labels/caveats at <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/map/build-layers.ts#L56" title="open on GitHub" rel="noopener">app/_components/map/build-layers.ts:56</a></code>), <code>panel.sitrep</code>, <code>panel.logistics</code>, <code>panel.verifier</code>, <code>panel.routing</code>, <code>panel.decision</code>, <code>panel.drafts</code>, <code>form.sos</code>, <code>badge</code>, <code>palette</code>, <code>a11y</code>, <code>error</code>, <code>time</code>, <code>units</code>.</p></li>
+<li><p><strong>ICU MessageFormat</strong> throughout (next-intl v4 native). Non-negotiable because <code>ar</code> uses all six CLDR plural categories and <code>ru</code>/<code>ro</code> use <code>few</code>/<code>many</code>.</p></li>
+<li><p><strong>Per-catalog <code>_meta</code> block, first key in every file</strong> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/messages/en.json#L2" title="open on GitHub" rel="noopener">messages/en.json:2</a></code>–<code>:7</code>): <code>locale</code> (must equal the filename stem — drift guard), <code>review</code>, <code>machineTranslated</code>, <code>comment</code>. <strong>Recommended addition, not yet present: <code>sourceRevision</code></strong> — the <code>en.json</code> content hash the translation was generated from, so a stale translation is <em>detectable</em> rather than merely unknown. A mismatch is a lint warning, never a render failure. (Descriptor-level provenance lives in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/locales.json" title="open on GitHub" rel="noopener">config/locales.json</a></code>; the in-file <code>_meta</code> keeps a catalog self-describing when read in isolation. The drift-guard test asserts the two agree.)</p></li>
+<li><p><strong>English is the source of truth and the fallback at every level</strong> (FU-2, FUW-1), implemented as <strong>two independent layers</strong> — this is stronger than the single per-key ladder the P1 annex described, and both layers must be kept:</p>
+<ol type="1">
+<li><strong>Server-side deep merge.</strong> <code>loadMessages</code> merges the active catalog <em>over</em> English (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_lib/messages.server.ts#L51" title="open on GitHub" rel="noopener">app/_lib/messages.server.ts:51</a></code>–<code>:56</code>; <code>mergeMessages</code> <code>:25</code>–<code>:39</code>), treating an <strong>empty string as "not translated"</strong> (<code>:30</code>) — a blank label is worse than an English one. A missing or unparseable catalog degrades to English rather than throwing (<code>importCatalog</code> <code>:62</code>–<code>:69</code>, Art. XVI). So an untranslated key cannot even reach the client.</li>
+<li><strong>Client-side <code>getMessageFallback</code>.</strong> <code>englishFallback</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_lib/i18n.tsx#L107" title="open on GitHub" rel="noopener">app/_lib/i18n.tsx:107</a></code>–<code>:110</code>) substitutes the English message; if English were somehow absent (impossible while keys are type-checked) it degrades to the final key segment rather than blanking. ICU/lookup errors are surfaced in dev and swallowed in production (<code>reportIntlError</code>, <code>:113</code>–<code>:118</code>) — a crisis screen degrades, it never crashes.</li>
+</ol>
+<p>A raw key must never render in production; the raw-key-leak scan (Verification <a href="../../../../repo/docs/architecture/decisions/ADR-030-i18n-architecture.md.html#5-fonts-system-stack-first-bundled-ofl-noto-subsets-for-core-scripts-only-1-mb-no-cdn">§5</a>) enforces it end-to-end.</p></li>
+<li><p><strong>Never translated</strong> (glossary, enforced by a lint rule): <code>BEACON</code>, <code>CAP</code>, <code>EDXL</code>, layer ids, CAP/EDXL enum tokens (FUW-2), provenance source names, place names, and the <code>DATA_ATTRIBUTION</code> legal credit lines ("Webcams provided by windy.com", "ALERTCalifornia | UC San Diego") which are verbatim licence obligations (<a href="../../../../repo/docs/architecture/decisions/ADR-027-live-camera-sources.md.html" title="ADR-027 — Live camera sources as SourceAdapterPort&lt;CameraFeed&gt;">ADR-027</a> <a href="../../../../repo/docs/architecture/decisions/ADR-030-i18n-architecture.md.html#5-fonts-system-stack-first-bundled-ofl-noto-subsets-for-core-scripts-only-1-mb-no-cdn">§5</a>, THREAT_MODEL T5.11).</p></li>
+</ul>
+<h3 id="3-fourteen-shipped-locales-everything-else-is-add-by-config">3. Fourteen shipped locales; everything else is add-by-config</h3>
+<p><strong>12 core</strong> — <code>en zh-Hans hi es ar fr bn pt-BR id ur ru ro</code> — <strong>plus 2 promoted by MW-B's shipped zones</strong>: <code>fil</code> (Philippines) and <code>el</code> (Greece) ⇒ <strong>14</strong>, in switcher order, as shipped at <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/config/locales.ts#L14" title="open on GitHub" rel="noopener">src/config/locales.ts:14</a></code>–<code>:29</code> (FR-I18N-1, FR-ZONE-6). RTL: <code>ar</code>, <code>ur</code> (<code>dir</code> per row in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/locales.json" title="open on GitHub" rel="noopener">config/locales.json</a></code>). <code>ro</code> ships <code>review: 'human'</code>; the other 12 non-<code>en</code> catalogs ship <code>review: 'machine'</code> and are labelled in-UI.</p>
+<p><strong>The add-by-config contract (FR-I18N-7 / FOP-1) — a contributor adds exactly these and nothing else:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Artefact</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/messages" title="open on GitHub" rel="noopener">messages/</a>&lt;locale&gt;.json</code> (key parity with <code>en.json</code>, ICU-valid, <code>_meta</code> complete)</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/messages" title="open on GitHub" rel="noopener">messages/</a></code></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>One descriptor row (<code>id</code>, <code>englishName</code>, <code>nativeName</code>, <code>dir</code>, <code>script</code>, <code>review</code>, <code>font</code>)</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/locales.json" title="open on GitHub" rel="noopener">config/locales.json</a></code></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>One id in the <code>LOCALE_IDS</code> tuple</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/config/locales.ts#L14" title="open on GitHub" rel="noopener">src/config/locales.ts:14</a></code> — the only <em>source</em> file touched, and only so the literal union stays the compile-time truth</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><em>Optional</em> — one self-hosted OFL WOFF2 subset + its NOTICE entry, <strong>only if the script is new</strong></td>
+<td>fonts dir + <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/NOTICE" title="open on GitHub" rel="noopener">NOTICE</a></code></td>
+</tr>
+</tbody>
+</table></div>
+<p>No component, no route, no API, no server-logic change: <code>loadMessages</code> resolves the catalog by id at runtime (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_lib/messages.server.ts#L8" title="open on GitHub" rel="noopener">app/_lib/messages.server.ts:8</a></code>–<code>:9</code>, <code>:62</code>–<code>:69</code>), so nothing in the loader knows the locale list. The registry is a fixed allowlist and is the security boundary for <a href="../../../../repo/docs/architecture/decisions/ADR-030-i18n-architecture.md.html#8-budgets-security-qa">§8</a>.</p>
+<h3 id="4-rtl-dir-on-html-logical-css-only-and-the-map-never-mirrors">4. RTL: <code>dir</code> on <code>&lt;html&gt;</code>, logical CSS only, and the map never mirrors</h3>
+<ul>
+<li><p><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/layout.tsx" title="open on GitHub" rel="noopener">app/layout.tsx</a></code> was <code>&lt;html lang="en" data-theme="dark"&gt;</code> — <strong>hardcoded</strong>, a real pre-existing WCAG 3.1.1 defect the moment a non-English string renders. It is now <code>&lt;html lang={locale} dir={dir} data-theme="dark"&gt;</code>, <strong>server-rendered</strong> from the cookie (<a href="../../../../repo/docs/architecture/decisions/ADR-030-i18n-architecture.md.html#1-library--mode-next-intl-v4-without-i18n-routing-cookie-resolved-server-render--client-provider">§1</a>), so RTL is correct on the first byte rather than after hydration (FEV-1). <code>data-theme</code> keeps its existing client-toggle mechanism (<code>theme-toggle.tsx:21</code>) — the two attributes are independent by design.</p></li>
+<li><p><strong>Logical CSS properties only</strong> in chrome. The physical-utility debt is small and fully enumerated — 16 occurrences across <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/app/_components" title="open on GitHub" rel="noopener">app/_components</a></code> + <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/page.tsx" title="open on GitHub" rel="noopener">app/page.tsx</a></code>. Concrete risks found:</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Location</th>
+<th>Utility</th>
+<th>Treatment</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/globals.css#L118" title="open on GitHub" rel="noopener">app/globals.css:118</a></code>, <code>:127</code></td>
+<td><code>.skip-link { left: -9999px }</code> / <code>left: 0.5rem</code> on focus</td>
+<td>→ <code>inset-inline-start</code> (the <strong>only</strong> physical CSS in the 129-line stylesheet)</td>
+</tr>
+<tr class="even">
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/ui/dialog.tsx#L26" title="open on GitHub" rel="noopener">app/_components/ui/dialog.tsx:26</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/command-palette.tsx#L101" title="open on GitHub" rel="noopener">app/_components/command-palette.tsx:101</a></code></td>
+<td><code>left-1/2</code> + <code>-translate-x-1/2</code> centring</td>
+<td>keep — a symmetric centring transform is direction-invariant; do <strong>not</strong> churn it (baseline risk)</td>
+</tr>
+<tr class="odd">
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/ui/dialog.tsx#L35" title="open on GitHub" rel="noopener">app/_components/ui/dialog.tsx:35</a></code></td>
+<td><code>absolute right-3 top-3</code> (close button)</td>
+<td>→ <code>end-3</code></td>
+</tr>
+<tr class="even">
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/map/MapFeatureList.tsx#L134" title="open on GitHub" rel="noopener">app/_components/map/MapFeatureList.tsx:134</a></code>–<code>:155</code></td>
+<td><code>text-left</code>, <code>pr-3</code> (table head/cells)</td>
+<td>→ <code>text-start</code>, <code>pe-3</code></td>
+</tr>
+<tr class="odd">
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/panels/verifier-queue.tsx#L185" title="open on GitHub" rel="noopener">app/_components/panels/verifier-queue.tsx:185</a></code></td>
+<td><code>text-right</code> (numeric confidence)</td>
+<td>→ <code>text-end</code></td>
+</tr>
+<tr class="even">
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/panels/decision-support.tsx#L48" title="open on GitHub" rel="noopener">app/_components/panels/decision-support.tsx:48</a></code>, <code>MapFeatureList.tsx:149</code></td>
+<td><code>ml-1</code>, <code>ml-2</code> (unit/icon spacing)</td>
+<td>→ <code>ms-1</code>, <code>ms-2</code></td>
+</tr>
+<tr class="odd">
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/map/LayerTogglePanel.tsx#L59" title="open on GitHub" rel="noopener">app/_components/map/LayerTogglePanel.tsx:59</a></code></td>
+<td><code>pl-6</code> (caveat indent)</td>
+<td>→ <code>ps-6</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Because <code>en</code> is LTR, every logical utility resolves to the identical physical value, so the four visual baselines stay green — that is the reason the migration is safe (FST-1).</p></li>
+<li><p><strong>The map canvas, geographic axes, and map labels never mirror</strong> (FST-1). The <code>MapView</code> container is explicitly <code>dir="ltr"</code>, and neither the MapLibre canvas nor <code>build-layers.ts</code> output is direction-aware.</p></li>
+<li><p><strong>Finding 2 — the <code>name:en</code> label claim does not apply to this basemap.</strong> The default style is <code>OPEN_RASTER_STYLE</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/map/style.ts#L8" title="open on GitHub" rel="noopener">app/_components/map/style.ts:8</a></code>–<code>:18</code>): <strong>raster</strong> OSM PNG tiles (<code>tile.openstreetmap.org/{z}/{x}/{y}.png</code>), one <code>raster</code> layer, no vector source. Labels are baked into the tile bitmaps; there is no <code>text-field</code> and therefore <strong>no <code>name:en</code> to select and no <code>setRTLTextPlugin</code> concern at all</strong>. The correct honest statement is: <em>basemap labels are whatever the raster tile renders (predominantly local-language OSM <code>name</code>) and BEACON cannot and does not localize them</em> — documented as a known limitation, with the vector-style + <code>name:en</code> + RTL-plugin option recorded as post-v1 (it becomes relevant only if the offline vector/GIBS tile path in <code>style.ts:2</code> is adopted).</p>
+<ul>
+<li><strong>Amendment, 2026-09-12 — the post-v1 option was adopted, for a different reason.</strong> The raster host was found to be refusing this deployment outright (200 OK carrying an "Access blocked" image), so the online basemap became a ladder whose preferred rungs are the keyless <strong>vector</strong> hosts OpenFreeMap and VersaTiles. Vector tiles carry <code>name:&lt;lang&gt;</code> per feature, so <code>localizeLabels</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/map/style.ts" title="open on GitHub" rel="noopener">app/_components/map/style.ts</a></code>) now rewrites every symbol layer's <code>text-field</code> to <code>coalesce(name:&lt;lang&gt;, name:latin, name)</code> — the basemap finally speaks the operator's language, and a language the tiles do not carry degrades to exactly the previous behaviour rather than to a blank label. <strong>Finding 2's limitation therefore no longer holds for the vector rungs; it still holds verbatim for the raster rung</strong>, which remains last in the ladder.</li>
+<li><strong>RTL is still excluded, and that is a decision rather than an oversight.</strong> Shaping Arabic/Urdu vector labels requires <code>setRTLTextPlugin</code>, whose build is fetched from a CDN at runtime — the same external dependency <a href="../../../../repo/docs/architecture/decisions/ADR-030-i18n-architecture.md.html#5-fonts-system-stack-first-bundled-ofl-noto-subsets-for-core-scripts-only-1-mb-no-cdn">§5</a> declines for fonts. RTL locales stay on the latin label, which is what they already had; pinned in <code>style.test.ts</code> so nobody "fixes" it into unshaped, reversed text.</li>
+</ul></li>
+</ul>
+<h3 id="5-fonts-system-stack-first-bundled-ofl-noto-subsets-for-core-scripts-only-1-mb-no-cdn">5. Fonts: system stack first, bundled OFL Noto subsets for core scripts only, ≤1 MB, no CDN</h3>
+<ul>
+<li><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/globals.css#L77" title="open on GitHub" rel="noopener">app/globals.css:77</a></code> is <code>--font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif</code>. It gains a <strong>script-aware system fallback tail</strong> before any download: <code>system-ui, "Segoe UI", "Noto Sans", "Nirmala UI", "Noto Sans Arabic", "Noto Sans Devanagari", "Noto Sans Bengali", "Microsoft YaHei", "PingFang SC", sans-serif</code>. Zero bytes on any OS that already has the script.</li>
+<li><strong>Bundled self-hosted OFL Noto WOFF2 subsets for CORE scripts only</strong>: Arabic (serves <code>ar</code> <strong>and</strong> <code>ur</code>), Devanagari (<code>hi</code>), Bengali (<code>bn</code>), and a <strong>subsetted</strong> Noto Sans SC for <code>zh-Hans</code>. Loaded lazily per active locale via <code>unicode-range</code>-scoped <code>@font-face</code>, so a <code>zh-Hans</code> operator never downloads Arabic. <strong>Budget: ≤1 MB total</strong> (master plan §5.1). Licences → <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/NOTICE" title="open on GitHub" rel="noopener">NOTICE</a></code>; file hashes → THREAT_MODEL supply-chain row.</li>
+<li><strong>Finding 3 — the Greek claim is CORRECT, and the P1 annex's font claim is WRONG.</strong> The shipped <code>@fontsource-variable/inter</code> <strong>does</strong> ship Greek: <code>node_modules/@fontsource-variable/inter/index.css:31</code>–<code>:38</code> declares <code>inter-greek-wght-normal</code> with <code>unicode-range: U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF</code>, and <code>:21</code>–<code>:28</code> declares <code>inter-greek-ext</code> (<code>U+1F00-1FFF</code>). So the master plan <a href="../../../../repo/docs/architecture/decisions/ADR-030-i18n-architecture.md.html#2-catalog-shape--the-two-part-registry-messageslocalejson-icu-catalogs-descriptors-in-config">§2</a>B statement "Inter covers Greek, no font cost" holds and <strong><code>el</code> adds zero font bytes</strong>; <code>CURRENT-PLAN.md:93</code>'s claim that Inter "covers Latin+Cyrillic ONLY" is factually wrong and must not be carried into the spec. (Cyrillic for <code>ru</code> is likewise already covered — <code>index.css:1</code>–<code>:19</code>.)</li>
+<li>No CDN, ever: fonts are <code>npm</code>/in-repo assets imported from <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/layout.tsx#L6" title="open on GitHub" rel="noopener">app/layout.tsx:6</a></code>'s pattern (FU-5, Art. XVI).</li>
+<li>Honest caveats stated in-UI/docs: Urdu renders in <strong>naskh</strong>, not Nastaliq; minimal-OS installs fall through to the bundled subset; CJK is a <strong>subset</strong>, so a rare glyph may fall back.</li>
+</ul>
+<h3 id="6-the-deterministic-core-boundary-constitutionally-load-bearing">6. The deterministic-core boundary (constitutionally load-bearing)</h3>
+<p>This is the part that must not be softened. <strong>Translation is presentation. Facts are computation.</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Layer</th>
+<th>Language policy</th>
+<th>Verified seam</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/domain" title="open on GitHub" rel="noopener">src/domain</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/application" title="open on GitHub" rel="noopener">src/application</a></code></td>
+<td><strong>English only, unchanged in MW-A.</strong> No <code>t()</code>, no locale parameter, no ICU.</td>
+<td>Art. XII / <a href="../../../../repo/docs/architecture/decisions/ADR-001-hexagonal-ports-and-adapters.md.html" title="ADR-001: Hexagonal Ports-and-Adapters + Anti-Corruption Layer as the Core">ADR-001</a>; boundaries proven each wave by <code>depcruise</code> + <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/tests/architecture" title="open on GitHub" rel="noopener">tests/architecture</a></code></td>
+</tr>
+<tr class="even">
+<td>Deterministic <code>GroundedFact.claim</code></td>
+<td>Stays <strong>English</strong>, rendered with <code>lang="en"</code> part-markup (WCAG 3.1.2), with a visible "fact claims are shown in English" note</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/derivation/derive-cop.ts#L293" title="open on GitHub" rel="noopener">src/application/derivation/derive-cop.ts:293</a></code>–<code>:299</code> (exposure), <code>:339</code>–<code>:347</code> (population), <code>:349</code>–<code>:357</code> (priority), <code>:372</code>–<code>:379</code> (weather), <code>:381</code>–<code>:388</code> (crest); <code>:364</code>–<code>:370</code> <code>rankedToPriorities</code> (<code>blended risk score X</code>); <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/sitrep-synthesis/news-grounding.ts#L205" title="open on GitHub" rel="noopener">src/application/sitrep-synthesis/news-grounding.ts:205</a></code></td>
+</tr>
+<tr class="odd">
+<td>LLM narrator</td>
+<td><strong>Receives a locale, still never emits a number.</strong> <code>NarrativeRequest</code> gains <code>locale?: string</code>; the prompt says "narrate in <code>&lt;locale&gt;</code>; cite the supplied facts verbatim; introduce no figures".</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/ports/intel.ts#L43" title="open on GitHub" rel="noopener">src/ports/intel.ts:43</a></code>–<code>:46</code> (<code>NarrativeRequest = {facts, style?}</code> — no locale today); <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/sitrep-synthesis/sitrep-synthesis.ts#L107" title="open on GitHub" rel="noopener">src/application/sitrep-synthesis/sitrep-synthesis.ts:107</a></code>–<code>:123</code> <code>narrate()</code></td>
+</tr>
+<tr class="even">
+<td>Server closed vocabularies</td>
+<td>Localized <strong>at the presentation edge</strong>, not in the domain: the token is emitted, the client renders the label.</td>
+<td><code>compass8()</code> — <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/shared/map-geometry.ts#L123" title="open on GitHub" rel="noopener">src/application/shared/map-geometry.ts:123</a></code>, consumed inside a composed English sentence at <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/map-projection/map-projection.ts#L331" title="open on GitHub" rel="noopener">src/application/map-projection/map-projection.ts:331</a></code>; <code>HAZARD_LABEL</code> — <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/sitrep-synthesis/news-grounding.ts#L66" title="open on GitHub" rel="noopener">src/application/sitrep-synthesis/news-grounding.ts:66</a></code>, consumed at <code>:205</code></td>
+</tr>
+<tr class="odd">
+<td>CAP/EDXL enum tokens</td>
+<td><strong>Never translated</strong> (FUW-2)</td>
+<td><code>SEVERITY_MAP</code> <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/interop/cap-mapper.ts#L77" title="open on GitHub" rel="noopener">src/adapters/interop/cap-mapper.ts:77</a></code>; <code>capCategory</code> <code>:85</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why this preserves Art. XII.</strong> The <code>isGrounded</code> check (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/sitrep-synthesis/sitrep-synthesis.ts#L126" title="open on GitHub" rel="noopener">src/application/sitrep-synthesis/sitrep-synthesis.ts:126</a></code>–<code>:129</code>) accepts narration only if every citation it returns was in the fact set BEACON supplied. That check is language-agnostic — it compares source ids, not prose — so threading a locale into the prompt cannot weaken it. The narrator's permitted input set is still exactly <code>toCitedFacts(...)</code> (<code>:131</code>), whose numbers are engine outputs. <strong>Adding a locale changes the prose style, never the number provenance.</strong> AI-parity tests stay valid for the same reason: they assert "deterministic-only summary ≡ the joined engine claims" (<code>deterministicSummary</code>, <code>:101</code>–<code>:103</code>) and the AI-disabled path (<code>:73</code>) — both operate on the English <code>GroundedFact.claim</code> strings, which MW-A does not touch. The whole i18n layer is a pure lookup at render time: no runtime machine translation, no LLM in the string path (Art. XII), so a translated UI is still a deterministic UI.</p>
+<p><strong>Presentation-edge localization pattern.</strong> Where a closed vocabulary must be localized without touching the domain, the <em>sentence</em> stays English and the <em>token</em> is additionally exposed as a structured field the client can render (e.g. the wind label keeps its English <code>label</code> and gains <code>directionToken: 'NE'</code>). This is additive only, and the <code>{key, params}</code> structured-fact refactor for the full ~40–60 sentence inventory is recorded here as the <strong>post-v1 seam</strong> — deliberately out of MW-A (master plan <a href="../../../../repo/docs/architecture/decisions/ADR-030-i18n-architecture.md.html#2-catalog-shape--the-two-part-registry-messageslocalejson-icu-catalogs-descriptors-in-config">§2</a>A "NO deterministic-core refactor").</p>
+<h3 id="7-interop-multilingual-cap-edxl-language-fields">7. Interop: multilingual CAP, EDXL language fields</h3>
+<ul>
+<li><strong>CAP v1.2 multilingual = one <code>&lt;info&gt;</code> per language.</strong> Locked policy: <strong>region language + English, always</strong> (FEV-2, FR-I18N-6). <code>ro</code> ⇒ two blocks (<code>ro</code>, <code>en</code>); <code>us-ca</code> ⇒ one (<code>en</code>); <code>es</code>/<code>gr</code>/<code>ph</code> ⇒ two. The resolver is <strong>already built and unit-testable</strong>: <code>alertLocalesFor(regionLocales)</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/config/locales.ts#L108" title="open on GitHub" rel="noopener">src/config/locales.ts:108</a></code>–<code>:113</code>) returns the region's shipped locales followed by English, deduplicated and order-stable, appending <code>en</code> unconditionally. It has <strong>no caller yet</strong> — wiring it is A4's job, and it is the reason the locale registry lives in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/config" title="open on GitHub" rel="noopener">src/config/</a></code> rather than <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/app" title="open on GitHub" rel="noopener">app/</a></code> (<a href="../../../../repo/docs/architecture/decisions/ADR-030-i18n-architecture.md.html#2-catalog-shape--the-two-part-registry-messageslocalejson-icu-catalogs-descriptors-in-config">§2</a>).</li>
+<li><strong>Finding 4 — the emitter is single-<code>&lt;info&gt;</code> and the language field has no caller.</strong> <code>CapOptions.language</code> is declared (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/interop/cap-mapper.ts#L74" title="open on GitHub" rel="noopener">src/adapters/interop/cap-mapper.ts:74</a></code>) and forwarded into the block (<code>buildInfo</code>, <code>:111</code>), but <code>buildCapAlert</code> hardcodes <strong>one</strong> block: <code>info: [buildInfo(alert, opts)]</code> (<code>:135</code>), and the sole caller — <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/alerting/alert-sink.ts#L70" title="open on GitHub" rel="noopener">src/adapters/alerting/alert-sink.ts:70</a></code>, spreading <code>deps.capOptions</code> (<code>:45</code>) — never populates <code>language</code>. MW-A A4 must therefore (a) widen <code>buildCapAlert</code> to emit <code>info: CapInfo[]</code> from a per-language options list, and (b) wire the region language from the region registry. <strong>Machine-readable parity across blocks is a hard invariant</strong>: <code>category</code>, <code>urgency</code>, <code>severity</code>, <code>certainty</code>, <code>responseType</code>, <code>area</code>/<code>polygon</code>, and all identifiers/timestamps must be <strong>identical</strong> in every block; only <code>headline</code>/<code>description</code>/<code>instruction</code>/<code>senderName</code> differ. A structural test asserts it.</li>
+<li><strong>EDXL</strong> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/interop/edxl-rm-mapper.ts" title="open on GitHub" rel="noopener">src/adapters/interop/edxl-rm-mapper.ts</a></code>, <code>edxl-sitrep-mapper.ts</code>) gains the schema's language field, populated from the same resolution.</li>
+<li><strong>Telegram digest</strong> labels come from the catalogs (<code>renderDigest</code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/channels/messaging/handle-inbound.ts#L41" title="open on GitHub" rel="noopener">src/adapters/channels/messaging/handle-inbound.ts:41</a></code>, called at <code>:68</code>).</li>
+<li><strong>Finding 5 — the channel envelope does NOT carry a locale.</strong> <a href="../../../../repo/docs/architecture/decisions/ADR-023-multi-channel-interaction.md.html" title="ADR-023 — Multi-channel interaction: CLI + messaging comm adapters (channel-agnostic core)">ADR-023</a> <a href="../../../../repo/docs/architecture/decisions/ADR-030-i18n-architecture.md.html#1-library--mode-next-intl-v4-without-i18n-routing-cookie-resolved-server-render--client-provider">§1</a> (lines 28–29) documents the contract as <code>{ actor (role+id), command, args, locale }</code>, but the implemented <code>InteractionRequest</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/ports/interaction.ts#L160" title="open on GitHub" rel="noopener">src/ports/interaction.ts:160</a></code>–<code>:172</code>) has <strong>no <code>locale</code> field</strong> (and no <code>args</code>). The seam is ADR-documented-but-unimplemented; MW-A A4 adds <code>readonly locale?: string</code> as an additive optional field and threads it to the narrator and the CAP language resolution.</li>
+</ul>
+<h3 id="8-budgets-security-qa">8. Budgets, security, QA</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Control</th>
+<th>Target / mechanism</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Added client JS</td>
+<td><strong>≤ +300 KB gz</strong> total for MW-A (next-intl + provider + switcher); Playwright perf spec asserts it; TTTP stays <strong>&lt; 10 s</strong></td>
+</tr>
+<tr class="even">
+<td>Catalog shipping</td>
+<td><strong>Only the active locale's catalog reaches the client</strong> — dynamic <code>import()</code> per locale, so 14 catalogs never become 14 payloads</td>
+</tr>
+<tr class="odd">
+<td>Fonts</td>
+<td>≤ 1 MB total, lazy per active locale, self-hosted (<a href="../../../../repo/docs/architecture/decisions/ADR-030-i18n-architecture.md.html#5-fonts-system-stack-first-bundled-ofl-noto-subsets-for-core-scripts-only-1-mb-no-cdn">§5</a>)</td>
+</tr>
+<tr class="even">
+<td>ICU compile lint</td>
+<td>every catalog parsed + compiled in CI; a malformed message fails the gate, and at runtime falls back to English rather than throwing (FUW-1)</td>
+</tr>
+<tr class="odd">
+<td>Key parity</td>
+<td>every shipped catalog's key set ≡ <code>en.json</code>'s (no missing, no extra)</td>
+</tr>
+<tr class="even">
+<td>Raw-key-leak scan</td>
+<td>Playwright walks the rendered DOM under each locale asserting no <code>namespace.key</code>-shaped text node</td>
+</tr>
+<tr class="odd">
+<td><strong>Locale-id allowlist</strong></td>
+<td><strong>Implemented.</strong> <code>isLocaleId</code> / <code>toLocaleId</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/config/locales.ts#L80" title="open on GitHub" rel="noopener">src/config/locales.ts:80</a></code>–<code>:87</code>) coerce <em>any</em> untrusted value (cookie, header, query) to a member of the fixed <code>LOCALE_IDS</code> tuple, defaulting to <code>en</code>. <code>resolveLocale</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_lib/messages.server.ts#L42" title="open on GitHub" rel="noopener">app/_lib/messages.server.ts:42</a></code>–<code>:45</code>) applies it before the id can reach an import specifier (<code>:64</code>), so <strong>no caller-controlled string can traverse a path</strong> (<code>../../etc/passwd</code>, <code>%2e%2e</code>, an oversized id). This is the security boundary and it is stated as such in both files (<code>locales.ts:77</code>–<code>:79</code>, <code>messages.server.ts:11</code>–<code>:12</code>). THREAT_MODEL row still required.</td>
+</tr>
+<tr class="even">
+<td>Pseudo-locale</td>
+<td><code>en-XA</code> (accented + 40 % expanded + bracketed) catalog, QA/dev only, excluded from the switcher — catches hardcoded literals and layout overflow before a real translation exists</td>
+</tr>
+<tr class="odd">
+<td>Accessibility</td>
+<td>axe run under <code>en</code> + <code>ar</code> (RTL) + one CJK locale, zero serious/critical</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li><strong>Positive.</strong> The largest single usability lever in the project (rubric 4) for a bounded, mechanical change: no route change, no API change, no DB change, no domain change. <code>en</code> stays byte-identical, so the existing 1832-test suite and all four visual baselines remain the regression net rather than becoming collateral. Adding language #15 is one JSON file plus one registry row — the same "zero core change" claim the adapter registry makes for data sources (<a href="../../../../repo/docs/architecture/decisions/ADR-011-multi-region-registry.md.html" title="ADR-011: Multi-Region — Region-Registry Model (CA Live + 1 Non-US Cached; Global-Equivalent Adapters)">ADR-011</a>/<a href="../../../../repo/docs/architecture/decisions/ADR-027-live-camera-sources.md.html" title="ADR-027 — Live camera sources as SourceAdapterPort&lt;CameraFeed&gt;">ADR-027</a> <a href="../../../../repo/docs/architecture/decisions/ADR-030-i18n-architecture.md.html#7-interop-multilingual-cap-edxl-language-fields">§7</a>). Multilingual CAP is a genuine standards-depth win (rubric 3): CAP v1.2's own multilingual mechanism, used correctly, with machine-readable parity enforced. The <code>dir</code>/<code>lang</code> fix repairs a real pre-existing WCAG 3.1.1 defect (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/layout.tsx#L22" title="open on GitHub" rel="noopener">app/layout.tsx:22</a></code>).</li>
+<li><strong>Negative / accepted — machine translation is the headline limitation, and it is disclosed three ways.</strong> Twelve of the fourteen catalogs are LLM/MT-generated and <strong>not reviewed by a native speaker</strong>. Emergency wording is exactly where a mistranslation costs most. Mitigation is honesty plus containment, not a claim of quality: (a) <strong>in-file</strong> — <code>_meta.machineTranslated: true</code>, <code>_meta.reviewedBy: null</code>, and <code>_meta.sourceRevision</code> so drift is detectable; (b) <strong>in-UI</strong> — a persistent one-line notice while such a locale is active ("Machine-translated, not reviewed by a native speaker — English is authoritative"), per FU-4; (c) <strong>in-docs</strong> — a row in the SPEC consolidated "Known limitations" ledger (master plan §5.10). Structural containment: <strong>every emitted alert always carries the English <code>&lt;info&gt;</code> block</strong> (<a href="../../../../repo/docs/architecture/decisions/ADR-030-i18n-architecture.md.html#7-interop-multilingual-cap-edxl-language-fields">§7</a>), so the authoritative wording is never absent from a public artefact, and <strong>enum tokens are never translated</strong>, so machine-readable interoperability cannot be damaged by a bad string. <code>ro</code> is the one human-reviewed non-English catalog and is labelled as such. Community review is the upgrade path: a reviewer flips <code>machineTranslated: false</code> / sets <code>reviewedBy</code> with no code change.</li>
+<li><strong>Negative / accepted — English fact claims in a translated UI.</strong> Deterministic <code>GroundedFact</code> sentences and SitRep priorities render in English inside an otherwise Arabic or Filipino screen (<a href="../../../../repo/docs/architecture/decisions/ADR-030-i18n-architecture.md.html#6-the-deterministic-core-boundary-constitutionally-load-bearing">§6</a>). This is a visible seam, mitigated by <code>lang="en"</code> part-markup (so screen readers switch voice correctly, WCAG 3.1.2) and an explicit note. It is the deliberate price of not destabilizing a 99 %-coverage deterministic core mid-feature.</li>
+<li><strong>Negative / accepted — basemap labels are not localized</strong> and, on the raster default, cannot be (Finding 2). Documented, not hidden.</li>
+<li><strong>Negative / accepted — ongoing catalog maintenance.</strong> Every new user-facing string is now 14 edits, or one edit plus 13 fallbacks-to-English. Key parity + <code>sourceRevision</code> make the debt visible instead of silent.</li>
+<li><strong>Neutral.</strong> Units are <strong>universal metric (SI), always labelled</strong>, in every locale (FU-3) — so <code>units</code> in the region registry stays intentionally dormant. See <a href="../../../../repo/docs/architecture/decisions/ADR-031-region-generic-composition.md.html" title="ADR-031 — Region-generic composition: one config-driven path, coverage-matched enrichment, two aggregator adapters">ADR-031</a> Finding 6 for the <code>us-ca</code> <code>"units": "imperial"</code> value that is now actively misleading. Locale-aware <em>formatting</em> (dates/numbers/relative time) is separate and does apply. A1 built the mechanism (<code>useFormat</code> → <code>createFormatter({locale, timeZone})</code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_lib/i18n.tsx#L87" title="open on GitHub" rel="noopener">app/_lib/i18n.tsx:87</a></code>–<code>:90</code>) but <strong>no rendering code calls it yet</strong>: there is still <strong>no direct <code>Intl.*</code> call anywhere</strong> in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src" title="open on GitHub" rel="noopener">src/</a></code> or <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/app" title="open on GitHub" rel="noopener">app/</a></code>, and <code>formatRelativeTime</code> remains hand-rolled English (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/ui/relative-time.ts#L20" title="open on GitHub" rel="noopener">app/_components/ui/relative-time.ts:20</a></code>–<code>:25</code> — <code>"…s ago"</code>/<code>"…m ago"</code>/<code>"…h ago"</code>/<code>"…d ago"</code>), consumed by <code>freshness-badge.tsx</code> and <code>provenance-popover.tsx</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/ui/index.ts#L64" title="open on GitHub" rel="noopener">app/_components/ui/index.ts:64</a></code>). A2 replaces it with <code>Intl.RelativeTimeFormat(locale)</code>. Also: <code>IntlValue.timeZone</code> is still the literal <code>'UTC'</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/layout.tsx#L42" title="open on GitHub" rel="noopener">app/layout.tsx:42</a></code>); the region's <code>tz</code> reaching it is MW-B work (<a href="../../../../repo/docs/architecture/decisions/ADR-031-region-generic-composition.md.html" title="ADR-031 — Region-generic composition: one config-driven path, coverage-matched enrichment, two aggregator adapters">ADR-031</a> item 12), and until then FU-3's "in the active region's timezone" clause is not yet satisfied. (Note: the helper is at <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/ui/relative-time.ts" title="open on GitHub" rel="noopener">app/_components/ui/relative-time.ts</a></code>, not <code>app/_lib/relative-time.ts</code> as the P1 annex states.)</li>
+</ul>
+<h2 id="alternatives-considered">Alternatives considered</h2>
+<ul>
+<li><strong>next-intl in routing mode (<code>/[locale]/…</code> + middleware)</strong> — rejected. It buys SSR/SEO per locale, which an authenticated single-page EOC tool does not need (Context <a href="../../../../repo/docs/architecture/decisions/ADR-030-i18n-architecture.md.html#2-catalog-shape--the-two-part-registry-messageslocalejson-icu-catalogs-descriptors-in-config">§2</a>), and costs the one thing MW-A cannot spend: it moves <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/page.tsx" title="open on GitHub" rel="noopener">app/page.tsx</a></code> and every e2e path, putting all four visual baselines and ~200 exact-English assertions at risk for zero operator benefit.</li>
+<li><strong>A hand-rolled zero-dependency dictionary (<code>Record&lt;locale, Record&lt;key,string&gt;&gt;</code> + a <code>t()</code> helper)</strong> — rejected. It saves ~0 KB (next-intl is already installed, Finding 1) and loses ICU. Arabic needs all six CLDR plural forms and <code>ru</code>/<code>ro</code> need <code>few</code>/<code>many</code>; re-implementing CLDR plural selection would be new untested logic in exactly the place a bug is invisible to an English-speaking author. The catalog layout is deliberately kept swappable to this pattern if next-intl were ever dropped.</li>
+<li><strong>Runtime machine translation (translate-on-render via an API or a local model)</strong> — rejected on three independent grounds: it violates offline-first (Art. XVI — a network dependency for the UI to render text), it puts a model in the string path (Art. XII), and it makes rendering non-deterministic, breaking the fixed-clock/zero-network test contract. Translation happens <strong>once, at authoring time</strong>, and is committed as reviewable JSON.</li>
+<li><strong>Refactoring deterministic facts to <code>{key, params}</code> in MW-A</strong> — rejected for this wave (master plan <a href="../../../../repo/docs/architecture/decisions/ADR-030-i18n-architecture.md.html#2-catalog-shape--the-two-part-registry-messageslocalejson-icu-catalogs-descriptors-in-config">§2</a>A lock). It is the <em>correct</em> long-term design and is recorded above as the post-v1 seam, but it churns <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/application" title="open on GitHub" rel="noopener">src/application</a></code> modules under a 99 % coverage floor and changes the wire shape mid-feature. English + <code>lang="en"</code> part-markup + an honest limitation is the accepted interim.</li>
+<li><strong>Server-side locale negotiation via <code>Accept-Language</code></strong> — rejected as the primary mechanism: an operator's browser language is often not the language they want the COP in, and it would reintroduce a request-dependent render. Available later as a <em>first-visit hint</em> only, never an override of a stored choice.</li>
+<li><strong>Bundling all 14 catalogs into the main chunk</strong> — rejected: it blows the +300 KB budget for no benefit, since an operator uses one locale at a time. Per-locale dynamic import is the decision.</li>
+<li><strong>Translating the <code>DATA_ATTRIBUTION</code> credit lines</strong> — rejected: they are verbatim licence obligations (<a href="../../../../repo/docs/architecture/decisions/ADR-027-live-camera-sources.md.html" title="ADR-027 — Live camera sources as SourceAdapterPort&lt;CameraFeed&gt;">ADR-027</a> <a href="../../../../repo/docs/architecture/decisions/ADR-030-i18n-architecture.md.html#5-fonts-system-stack-first-bundled-ofl-noto-subsets-for-core-scripts-only-1-mb-no-cdn">§5</a>), and altering them is a compliance defect, not a localization improvement.</li>
+</ul>
+<h2 id="verification">Verification</h2>
+<p>Every item below is a gate, not a TODO (Gate 7 golden thread — FR → test).</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Gate / test</th>
+<th>Proves</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>tests/i18n/key-parity.test.ts</code> — each shipped catalog's key set ≡ <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/messages/en.json" title="open on GitHub" rel="noopener">messages/en.json</a></code>'s</td>
+<td>FR-I18N-2, FOP-1</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>tests/i18n/icu-lint.test.ts</code> — every message in every catalog compiles; plural categories valid for the locale</td>
+<td>FUW-1</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>tests/i18n/fallback-ladder.test.ts</code> — missing key → English; malformed ICU → English; missing catalog → English; <strong>never throws, never blanks</strong> (registered in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/gabbe.config.json" title="open on GitHub" rel="noopener">gabbe.config.json</a></code> <code>required_acceptance_tests</code>; protected-file escalation pre-announced)</td>
+<td>FR-I18N-2, FUW-1, Art. XVI</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/config/locales.test.ts" title="open on GitHub" rel="noopener">src/config/locales.test.ts</a></code> + <code>tests/i18n/meta.test.ts</code> — <strong>registry drift guard</strong>: <code>LOCALE_IDS</code> ≡ <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/locales.json" title="open on GitHub" rel="noopener">config/locales.json</a></code> rows exactly (both directions); every id has a shipped catalog; <code>_meta</code> well-formed with <code>locale</code> ≡ filename; <code>review</code>/<code>machineTranslated</code> agree between catalog and descriptor; <code>ro</code> is <code>human</code>, all other non-<code>en</code> are <code>machine</code></td>
+<td>FR-I18N-5, FOP-1</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/e2e/i18n-rtl.spec.ts" title="open on GitHub" rel="noopener">e2e/i18n-rtl.spec.ts</a></code> — raw-key-leak scan of the rendered DOM per locale; <code>&lt;html lang&gt;</code>/<code>dir</code> correct after switching; <strong>one</strong> <code>ar</code> RTL visual smoke (a new snapshot, not a regeneration of the four <code>en</code> baselines)</td>
+<td>FR-I18N-1, FR-I18N-3, FEV-1, FST-1</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/e2e/visual.spec.ts" title="open on GitHub" rel="noopener">e2e/visual.spec.ts</a></code> — the four existing <code>cop-*-linux.png</code> baselines pass <strong>unchanged</strong></td>
+<td>byte-identical <code>en</code></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/e2e/a11y.spec.ts" title="open on GitHub" rel="noopener">e2e/a11y.spec.ts</a></code> — axe zero serious/critical under <code>en</code>, <code>ar</code>, and one CJK locale</td>
+<td>master plan §5.9</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/e2e/perf.spec.ts" title="open on GitHub" rel="noopener">e2e/perf.spec.ts</a></code> — added client JS ≤ +300 KB gz; only the active locale's catalog in the payload; TTTP &lt; 10 s</td>
+<td>master plan §5.1</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><code>tests/i18n/locale-allowlist.test.ts</code> — traversal/oversize/unknown locale ids (<code>../</code>, <code>%2e%2e</code>, <code>en%00</code>, a trailing-space id, 500-char) all resolve to <code>en</code> and never touch the filesystem</td>
+<td>THREAT_MODEL locale-injection row</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/interop/cap-mapper.test.ts" title="open on GitHub" rel="noopener">src/adapters/interop/cap-mapper.test.ts</a></code> — multi-<code>&lt;info&gt;</code> emit; <strong>English block always present</strong>; machine-readable fields byte-identical across blocks; enum tokens untranslated</td>
+<td>FR-I18N-6, FEV-2, FUW-2</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/application/sitrep-synthesis" title="open on GitHub" rel="noopener">src/application/sitrep-synthesis/</a>*.test.ts</code> — AI-disabled parity and <code>isGrounded</code> rejection unchanged with a locale threaded; narrator output containing a digit not present in the supplied facts is rejected</td>
+<td><strong>Art. XII</strong></td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td><code>tests/i18n/pseudo-locale.test.ts</code> + a manual <code>en-XA</code> pass</td>
+<td>no hardcoded literals; layout survives 40 % expansion</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/tests/architecture" title="open on GitHub" rel="noopener">tests/architecture/</a>*</code> + <code>npx depcruise</code> — zero new edges from <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/domain" title="open on GitHub" rel="noopener">src/domain</a></code>/<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/application" title="open on GitHub" rel="noopener">src/application</a></code> into <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/app" title="open on GitHub" rel="noopener">app/</a></code> or <code>next-intl</code></td>
+<td><a href="../../../../repo/docs/architecture/decisions/ADR-001-hexagonal-ports-and-adapters.md.html" title="ADR-001: Hexagonal Ports-and-Adapters + Anti-Corruption Layer as the Core">ADR-001</a> boundary</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td><code>tests/i18n/fonts.test.ts</code> + NOTICE check — bundled subsets ≤ 1 MB, no CDN URL in any built asset, every OFL font has a NOTICE entry and a recorded hash</td>
+<td>FU-5, Art. XVI</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="implementation-complete-partial--a1-landed-2026-07-26-a2a5-pending-wave-mw-a-master-plan-3">Implementation complete: Partial — A1 landed 2026-07-26; A2–A5 pending (wave MW-A, master plan §3)</h2>
+<p><strong>A1 scaffold — DONE</strong> (verified in tree, Finding 1): <code>next-intl@^4.13.4</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/package.json" title="open on GitHub" rel="noopener">package.json</a>:60</code>); two-part locale registry (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/config/locales.ts" title="open on GitHub" rel="noopener">src/config/locales.ts</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/locales.json" title="open on GitHub" rel="noopener">config/locales.json</a></code>); server catalog loader with English deep-merge and the allowlist boundary (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_lib/messages.server.ts" title="open on GitHub" rel="noopener">app/_lib/messages.server.ts</a></code>); English-default client provider + <code>useT</code>/<code>useFormat</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_lib/i18n.tsx" title="open on GitHub" rel="noopener">app/_lib/i18n.tsx</a></code>); cookie switcher + <code>router.refresh()</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/ui/locale-switcher.tsx" title="open on GitHub" rel="noopener">app/_components/ui/locale-switcher.tsx</a></code>, mounted before <code>ThemeToggle</code> in the <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/page.tsx" title="open on GitHub" rel="noopener">app/page.tsx</a></code> toolbar); server-rendered <code>&lt;html lang/dir&gt;</code> + localized <code>generateMetadata</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/layout.tsx" title="open on GitHub" rel="noopener">app/layout.tsx</a></code>); <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/messages/en.json" title="open on GitHub" rel="noopener">messages/en.json</a></code> seeded.</p>
+<p><strong>Pending:</strong> <strong>A2</strong> component migration to <code>t()</code> keys + <code>Intl</code> formatting (incl. replacing the hand-rolled <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/ui/relative-time.ts#L20" title="open on GitHub" rel="noopener">app/_components/ui/relative-time.ts:20</a></code>–<code>:25</code> with <code>Intl.RelativeTimeFormat</code>, and threading the active region's <code>tz</code> into <code>IntlValue.timeZone</code> — today the document default is <code>'UTC'</code>) → <strong>A3</strong> the 13 non-<code>en</code> catalogs + font subsets + pseudo-locale + the logical-CSS pass (<a href="../../../../repo/docs/architecture/decisions/ADR-030-i18n-architecture.md.html#4-rtl-dir-on-html-logical-css-only-and-the-map-never-mirrors">§4</a> table) → <strong>A4</strong> alert/channel wiring (multi-<code>&lt;info&gt;</code> CAP per Finding 4 — note <code>alertLocalesFor</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/config/locales.ts#L108" title="open on GitHub" rel="noopener">src/config/locales.ts:108</a></code>–<code>:113</code>) already implements "region language + English always" and is ready for its caller; EDXL language; Telegram digest; <code>InteractionRequest.locale</code> per Finding 5; narrator locale; closed vocabularies) → <strong>A5</strong> the test battery above + docs (SPEC §3.5, CONFIGURATION, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.env.example" title="open on GitHub" rel="noopener">.env.example</a></code>, NOTICE, THREAT_MODEL rows, CHANGELOG, <code><a href="../../../../repo/llms.txt.html">llms.txt</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/llms.txt" title="open on GitHub" rel="noopener">↗</a></code>).</p>
+<p>Findings 1–5 are inputs to A2–A4 and must be reflected in the S03 spec deltas.</p>
+<hr />
+<h2 id="correction-2026-07-27-finding-f-58--romanian-review-status">Correction (2026-07-27, finding F-58) — Romanian review status</h2>
+<p>Three statements above (§Decision "ro ships <code>review: 'human'</code>", §Consequences "<code>ro</code> is the one human-reviewed non-English catalog", §Verification row 4 "<code>ro</code> is <code>human</code>") were <strong>aspirational, not factual</strong>: no human review of <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/messages/ro.json" title="open on GitHub" rel="noopener">messages/ro.json</a></code> has happened. The catalog's own <code>_meta</code> carried the same unearned claim ("reviewed by a human translator"), and during A4.3b a consistency pass harmonized the registry TOWARD that claim — the wrong direction. All surfaces now say <code>review: 'machine'</code> / <code>machineTranslated: true</code> for <code>ro</code>, and the in-UI machine-translation notice shows for Romanian, until the entrant (a native speaker) actually reviews the catalog and flips BOTH <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/messages/ro.json" title="open on GitHub" rel="noopener">messages/ro.json</a></code> <code>_meta</code> and the <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/locales.json" title="open on GitHub" rel="noopener">config/locales.json</a></code> row together. The statements above are retained verbatim as the intended END state; this note records that they describe the state AFTER that review, not before. (See also S03 delta "Known limitations" item 1 / finding F-42, which already stated the truthful version.)</p>
+<h2 id="resolution-2026-07-28--romanian-review-completed">Resolution (2026-07-28) — Romanian review completed</h2>
+<p>The correction above is now <strong>discharged</strong>. The entrant (a native Romanian speaker) reviewed <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/messages/ro.json" title="open on GitHub" rel="noopener">messages/ro.json</a></code> on 2026-07-28 and confirmed it. <code>review: 'human'</code> / <code>machineTranslated: false</code> were set on <strong>both</strong> surfaces together — the catalog's <code>_meta</code> and the <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/locales.json" title="open on GitHub" rel="noopener">config/locales.json</a></code> row — per the F-58 rule that the two may only ever move as a pair, and <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/config/locales.test.ts" title="open on GitHub" rel="noopener">src/config/locales.test.ts</a></code> now pins <code>isMachineTranslated('ro') === false</code>. The original §Decision / §Consequences / §Verification statements that <code>ro</code> is the one human-reviewed non-English catalog are therefore <strong>accurate as written</strong>, and the in-UI machine-translation notice correctly no longer shows for Romanian. The other 12 non-English catalogs remain <code>machine</code> and keep their notice.</p>
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>

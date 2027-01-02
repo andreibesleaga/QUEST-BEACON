@@ -1,0 +1,556 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BEACON — Architecture · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../../index.html">Start</a><a href="../../repo/index.html">Documents</a><a href="../../pictures.html">Pictures</a><a href="../../phase2/index.html">Phase 2</a><a href="../../ref/reference.html">How it runs today</a><a href="../../ref/reference-2.html">Questions and answers</a><a href="../../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta">Phase 2 document as submitted · <code>submission/ARCHITECTURE.md</code></p><details class="toc" open><summary>On this page (16)</summary><ul><li class="l2"><a href="#1-c4--level-1-system-context">1. C4 — Level 1: System Context</a></li><li class="l2"><a href="#2-c4--level-2-containers">2. C4 — Level 2: Containers</a></li><li class="l2"><a href="#3-c4--level-3-components-hexagonal-core">3. C4 — Level 3: Components (hexagonal core)</a></li><li class="l2"><a href="#4-data-ingestion--real-time-flow">4. Data-ingestion &amp; real-time flow</a></li><li class="l2"><a href="#5-sequence--crowdsourced-sos--verified-alert">5. Sequence — crowdsourced SOS → verified alert</a></li><li class="l2"><a href="#6-user-scenario--emergency-manager-journey">6. User scenario — Emergency Manager journey</a></li><li class="l2"><a href="#7-domain-model-canonical-entities">7. Domain model (canonical entities)</a></li><li class="l3"><a href="#7-core--hazard-exposure--prediction">7. Core — hazard, exposure &amp; prediction</a></li><li class="l3"><a href="#71-operations-intel--governance">7.1 Operations, intel &amp; governance</a></li><li class="l3"><a href="#72-canonical-model-portsentities--contracts-spec-driven-gate">7.2 Canonical model, ports↔︎entities &amp; contracts (spec-driven gate)</a></li><li class="l2"><a href="#8-state-diagrams">8. State diagrams</a></li><li class="l2"><a href="#9-deployment--local-first-cloud-optional">9. Deployment — local-first, cloud-optional</a></li><li class="l2"><a href="#10-development-strategy--rapid-golden-path">10. Development Strategy — Rapid Golden Path</a></li><li class="l2"><a href="#11-technology-choices-summary">11. Technology choices (summary)</a></li><li class="l2"><a href="#12-scalability--build-completeness-why-a-phase-3-build-reaches-100-functional">12. Scalability &amp; build-completeness (why a Phase-3 build reaches 100% functional)</a></li><li class="l2"><a href="#13-decision-making--information-intelligence-classic--ai">13. Decision-making &amp; information intelligence (classic + AI)</a></li></ul></details><h1 id="beacon--architecture">BEACON — Architecture</h1>
+<p><em>Diagram-driven, ADD/DDD-compliant. All diagrams are mermaid so they render in the submission and in the repo.</em></p>
+<p>Layered explicitly across <strong>frontend / backend / messaging / database / modularity (adapters–plugins–protocols)</strong>, designed as <strong>hexagonal ports-and-adapters</strong> so the system is DDD-clean and extensible to any region, hazard, or data source without core changes.</p>
+<hr />
+<h2 id="1-c4--level-1-system-context">1. C4 — Level 1: System Context</h2>
+<figure class="diagram"><a href="../../assets/diagrams/01-system-context.png"><img loading="lazy" src="../../assets/diagrams/01-system-context.png" alt="Diagram" style="max-width:100%;height:auto;background:#fff"></a><details class="src"><summary>Diagram source (Mermaid)</summary><pre class="mermaid-src"><code>C4Context
+    title BEACON — System Context
+    Person(em, &quot;Emergency Manager&quot;, &quot;EOC: monitors, predicts, allocates resources&quot;)
+    Person(fr, &quot;First Responder / IC&quot;, &quot;Field: hazard geometry, routes, tasking&quot;)
+    Person(pub, &quot;Public reporter&quot;, &quot;Consented web/SMS distress report&quot;)
+    System(beacon, &quot;BEACON&quot;, &quot;Open-source near-real-time COP for wildfires &amp; floods&quot;)
+    System_Ext(hazard, &quot;Hazard data&quot;, &quot;NASA FIRMS, NIFC/EFFIS, NOAA NWPS, USGS, GloFAS&quot;)
+    System_Ext(weather, &quot;Weather/alerts&quot;, &quot;NWS api.weather.gov (CAP), Open-Meteo&quot;)
+    System_Ext(infra, &quot;Infrastructure &amp; lifelines&quot;, &quot;OSM Overpass, EAGLE-I, OpenCelliD, ITU DCM, CAMARA&quot;)
+    System_Ext(news, &quot;Authoritative news/intel&quot;, &quot;ReliefWeb, GDACS, InciWeb, agency RSS, GDELT&quot;)
+    System_Ext(partners, &quot;Alert partners&quot;, &quot;IPAWS / CAP consumers&quot;)
+
+    Rel(em, beacon, &quot;Monitors &amp; decides&quot;)
+    Rel(fr, beacon, &quot;Routes &amp; tasks&quot;)
+    Rel(pub, beacon, &quot;Submits report&quot;)
+    Rel(beacon, hazard, &quot;Pulls (adapters)&quot;)
+    Rel(beacon, weather, &quot;Pulls (adapters)&quot;)
+    Rel(beacon, infra, &quot;Pulls (adapters)&quot;)
+    Rel(beacon, news, &quot;Pulls (adapters)&quot;)
+    Rel(beacon, partners, &quot;Emits CAP alerts&quot;)</code></pre></details></figure>
+<h2 id="2-c4--level-2-containers">2. C4 — Level 2: Containers</h2>
+<figure class="diagram"><a href="../../assets/diagrams/02-containers.png"><img loading="lazy" src="../../assets/diagrams/02-containers.png" alt="Diagram" style="max-width:100%;height:auto;background:#fff"></a><details class="src"><summary>Diagram source (Mermaid)</summary><pre class="mermaid-src"><code>C4Container
+    title BEACON — Containers
+    Person(user, &quot;Responders / EOC&quot;, &quot;Browser&quot;)
+    Container_Boundary(b, &quot;BEACON&quot;) {
+        Container(web, &quot;Web UI&quot;, &quot;Next.js + MapLibre + deck.gl&quot;, &quot;Responsive COP, intel panel, logistics board&quot;)
+        Container(bff, &quot;API Layer&quot;, &quot;Next.js APIs or lightweight backend&quot;, &quot;Modular API endpoints; domain services&quot;)
+        Container(workers, &quot;Task Workers&quot;, &quot;Async Queues or Cron&quot;, &quot;Poll sources, normalize, synthesize&quot;)
+        ContainerDb(pg, &quot;Datastore / GeoCompute&quot;, &quot;PostGIS or Client-side (Turf.js)&quot;, &quot;Incidents, geometries, resources&quot;)
+        ContainerDb(redis, &quot;Cache / Queue&quot;, &quot;Redis or Memory Cache&quot;, &quot;Transient state, fast retrieval&quot;)
+        Container(llm, &quot;LLM router&quot;, &quot;LiteLLM&quot;, &quot;Groq→OpenRouter→Claude Haiku→Ollama&quot;)
+    }
+    Rel(user, web, &quot;HTTPS&quot;)
+    Rel(web, bff, &quot;REST/GraphQL + WebSocket/SSE&quot;)
+    Rel(bff, pg, &quot;Read/Write&quot;)
+    Rel(bff, redis, &quot;enqueue&quot;)
+    Rel(workers, redis, &quot;consume&quot;)
+    Rel(workers, pg, &quot;write&quot;)
+    Rel(workers, llm, &quot;synthesize (grounded)&quot;)</code></pre></details></figure>
+<h2 id="3-c4--level-3-components-hexagonal-core">3. C4 — Level 3: Components (hexagonal core)</h2>
+<figure class="diagram"><a href="../../assets/diagrams/03-components.png"><img loading="lazy" src="../../assets/diagrams/03-components.png" alt="Diagram" style="max-width:100%;height:auto;background:#fff"></a><details class="src"><summary>Diagram source (Mermaid)</summary><pre class="mermaid-src"><code>flowchart TB
+    subgraph UI[Frontend]
+      MAP[MapLibre/deck.gl COP] --- INTEL[AI Intel Panel] --- LOG[Logistics Board]
+    end
+    subgraph CORE[&quot;Domain core (DDD bounded contexts) — provider-agnostic&quot;]
+      HZ[Hazard] --- FL[Flood] --- IX[Infra-Exposure]
+      MP[Modeling/Prediction] --- IF[Intel-Fusion] --- PR[Public-Reports/SOS]
+      RL[Logistics/Resources] --- AL[Alerting] --- RT[Routing]
+      SR[SitRep-Synthesis] --- DS[&quot;Decision-Support (classic + AI)&quot;]
+    end
+    subgraph PORTS[&quot;Ports (driven) + persistence/event-bus secondary ports&quot;]
+      P1[HazardSourcePort] &amp; P2[WeatherSourcePort] &amp; P3[FloodGaugePort]
+      P4[InfrastructureSourcePort] &amp; P5[OutagePort] &amp; P6[NewsIntelPort]
+      P7[PublicReportPort] &amp; P8[RoutingPort] &amp; P9[ResourceLogisticsPort]
+      P10[AlertSinkPort] &amp; P11[LLMPort] &amp; P12[PopulationPort] &amp; P13[TelecomPort]
+      P14[RepositoryPort] &amp; P15[EventBusPort]
+    end
+    subgraph ADAPTERS[&quot;Adapters / plugins (swappable, registry+manifest)&quot;]
+      A1[FIRMS] &amp; A2[NIFC/EFFIS] &amp; A3[NWS/Open-Meteo] &amp; A4[NWPS/USGS/GloFAS]
+      A5[Overpass +archived layers] &amp; A6[EAGLE-I] &amp; A7[ReliefWeb/GDELT/RSS]
+      A8[Crowdsource intake] &amp; A9[ORS/Valhalla] &amp; A10[CAP sink] &amp; A11[LiteLLM]
+      A12[WorldPop/Census] &amp; A13[CAMARA/GSMA] &amp; A14[PostGIS repo] &amp; A15[Redis Streams]
+    end
+    UI &lt;--&gt; CORE
+    CORE --&gt; PORTS
+    PORTS --&gt; ADAPTERS
+    ADAPTERS --&gt;|Anti-corruption layer| CORE</code></pre></details></figure>
+<h2 id="4-data-ingestion--real-time-flow">4. Data-ingestion &amp; real-time flow</h2>
+<figure class="diagram"><a href="../../assets/diagrams/04-ingestion.png"><img loading="lazy" src="../../assets/diagrams/04-ingestion.png" alt="Diagram" style="max-width:100%;height:auto;background:#fff"></a><details class="src"><summary>Diagram source (Mermaid)</summary><pre class="mermaid-src"><code>flowchart LR
+    SRC[External source] --&gt; ADP[Adapter/plugin]
+    ADP --&gt; ACL[Anti-corruption layer&lt;br/&gt;normalize to canonical model]
+    ACL --&gt; DOM[Domain: risk intersection + synthesis]
+    DOM --&gt; DB[(PostGIS / Redis)]
+    DOM --&gt; CAP{{CAP v1.2 event}}
+    CAP --&gt; BUS[Redis Streams]
+    BUS --&gt; WS[WebSocket/SSE]
+    WS --&gt; UI[Browser COP]
+    CAP --&gt; SINK[CAP AlertSink → IPAWS/partners]</code></pre></details></figure>
+<h2 id="5-sequence--crowdsourced-sos--verified-alert">5. Sequence — crowdsourced SOS → verified alert</h2>
+<figure class="diagram"><a href="../../assets/diagrams/05-sequence.png"><img loading="lazy" src="../../assets/diagrams/05-sequence.png" alt="Diagram" style="max-width:100%;height:auto;background:#fff"></a><details class="src"><summary>Diagram source (Mermaid)</summary><pre class="mermaid-src"><code>sequenceDiagram
+    actor P as Public reporter
+    participant UI as Web UI
+    participant BFF
+    participant Q as Worker (BullMQ)
+    participant LLM as LiteLLM
+    participant H as Human verifier (EOC)
+    P-&gt;&gt;UI: Submit report (+consent)
+    UI-&gt;&gt;BFF: POST /reports
+    BFF-&gt;&gt;Q: enqueue triage job
+    Q-&gt;&gt;LLM: geocode + classify + confidence (grounded)
+    LLM--&gt;&gt;Q: {location, urgency, confidence, citations}
+    Q--&gt;&gt;BFF: store as &quot;Unverified&quot; + provenance
+    BFF--&gt;&gt;UI: push pin (badged Unverified)
+    H-&gt;&gt;UI: review → Verify
+    UI-&gt;&gt;BFF: PATCH /reports/:id verified
+    BFF-&gt;&gt;Q: emit CAP alert
+    Q-&gt;&gt;SINK: CAP v1.2 → partners</code></pre></details></figure>
+<h2 id="6-user-scenario--emergency-manager-journey">6. User scenario — Emergency Manager journey</h2>
+<figure class="diagram"><a href="../../assets/diagrams/06-journey.png"><img loading="lazy" src="../../assets/diagrams/06-journey.png" alt="Diagram" style="max-width:100%;height:auto;background:#fff"></a><details class="src"><summary>Diagram source (Mermaid)</summary><pre class="mermaid-src"><code>journey
+    title Emergency Manager: wildfire morning
+    section Monitor
+      Open COP, select region: 5: EM
+      See active fire + freshness: 5: EM
+    section Assess
+      Read AI SitRep (cited): 5: EM
+      Check exposed hospitals/outages: 4: EM
+    section Decide
+      Review escalation trend + crest forecast: 4: EM
+      Pick evacuation zones + routes: 4: EM
+    section Act
+      Pre-position resources on logistics board: 5: EM
+      Issue CAP alert: 5: EM</code></pre></details></figure>
+<h2 id="7-domain-model-canonical-entities">7. Domain model (canonical entities)</h2>
+<p><em>Two views of one canonical model: <a href="../../phase2/submission/ARCHITECTURE.html#7-domain-model-canonical-entities">§7</a> the hazard–exposure core, <a href="../../phase2/submission/ARCHITECTURE.html#71-operations-intel--governance">§7.1</a> operations/intel/governance. Every ingested datum is anchored to a <code>SOURCE_RECORD</code> (provenance) and every AI claim to a <code>CITATION</code> — the structural basis of the anti-hallucination guarantee.</em></p>
+<h3 id="7-core--hazard-exposure--prediction">7. Core — hazard, exposure &amp; prediction</h3>
+<figure class="diagram"><a href="../../assets/diagrams/07-domain-core.png"><img loading="lazy" src="../../assets/diagrams/07-domain-core.png" alt="Diagram" style="max-width:100%;height:auto;background:#fff"></a><details class="src"><summary>Diagram source (Mermaid)</summary><pre class="mermaid-src"><code>erDiagram
+    REGION ||--o{ INCIDENT : scopes
+    INCIDENT ||--o{ HAZARD_GEOMETRY : has
+    INCIDENT ||--o{ EXPOSURE : computes
+    INCIDENT ||--o{ PREDICTION : projects
+    INFRASTRUCTURE_NODE ||--o{ EXPOSURE : appears_in
+    GAUGE ||--o{ HAZARD_GEOMETRY : informs
+    HAZARD_GEOMETRY ||--o{ PREDICTION : seeds
+    REGION {
+      uuid id
+      string name
+      string scope &quot;COMMUNITY|STATE|COUNTRY&quot;
+      geometry bbox
+    }
+    INCIDENT {
+      uuid id
+      string type &quot;WILDFIRE|FLOOD&quot;
+      string status &quot;ACTIVE|CONTAINED|CLOSED&quot;
+      timestamp updated_at
+    }
+    HAZARD_GEOMETRY {
+      uuid id
+      string kind &quot;HOTSPOT|PERIMETER|FLOOD_REACH&quot;
+      geometry geom
+      float intensity
+      timestamp observed_at
+      uuid source_id &quot;FK SOURCE_RECORD&quot;
+    }
+    GAUGE {
+      uuid id
+      geometry geom
+      float stage
+      string flood_category &quot;NONE|ACTION|MINOR|MODERATE|MAJOR&quot;
+      float crest_forecast
+      timestamp crest_time
+    }
+    INFRASTRUCTURE_NODE {
+      uuid id
+      string type &quot;HOSPITAL|NURSING_HOME|POWER|CELL|ROAD|RAIL&quot;
+      geometry geom
+      string status &quot;ONLINE|AT_RISK|OFFLINE&quot;
+    }
+    EXPOSURE {
+      uuid id
+      uuid incident_id
+      uuid node_id
+      bool inside_hazard
+      float distance_m
+      string reason &quot;IN_POLYGON|IN_BUFFER|OUTAGE&quot;
+    }
+    PREDICTION {
+      uuid id
+      string kind &quot;FIRE_CONE|FLOOD_INUNDATION|ESCALATION&quot;
+      geometry geom
+      string method
+      float uncertainty
+      timestamp horizon
+    }</code></pre></details></figure>
+<h3 id="71-operations-intel--governance">7.1 Operations, intel &amp; governance</h3>
+<figure class="diagram"><a href="../../assets/diagrams/08-domain-ops.png"><img loading="lazy" src="../../assets/diagrams/08-domain-ops.png" alt="Diagram" style="max-width:100%;height:auto;background:#fff"></a><details class="src"><summary>Diagram source (Mermaid)</summary><pre class="mermaid-src"><code>erDiagram
+    INCIDENT ||--o{ PUBLIC_REPORT : receives
+    INCIDENT ||--o{ SITREP : summarized_by
+    INCIDENT ||--o{ ALERT : emits
+    INCIDENT ||--o{ RESOURCE_TASK : coordinates
+    INCIDENT ||--o{ EVAC_ROUTE : recommends
+    THRESHOLD_RULE ||--o{ ALERT : triggers
+    SITREP ||--o{ CITATION : cites
+    SOURCE_RECORD ||--o{ CITATION : referenced_by
+    RESOURCE ||--o{ RESOURCE_TASK : assigned_to
+    SHELTER ||--o{ RESOURCE_TASK : staffed_by
+    APP_USER ||--o{ AUDIT_EVENT : performs
+    PUBLIC_REPORT {
+      uuid id
+      string source &quot;WEB|SMS|SOCIAL&quot;
+      float confidence
+      string status &quot;UNVERIFIED|TRIAGED|VERIFIED|REJECTED&quot;
+      geometry geom
+      uuid source_id &quot;FK SOURCE_RECORD&quot;
+    }
+    SITREP {
+      uuid id
+      timestamp generated_at
+      string summary
+      string priorities
+      string trend &quot;ESCALATING|STEADY|DEESCALATING&quot;
+    }
+    CITATION { uuid id uuid sitrep_id uuid source_id string claim }
+    SOURCE_RECORD {
+      uuid id
+      string source
+      string adapter
+      timestamp fetched_at
+      string license
+    }
+    ALERT {
+      uuid id
+      string cap_status &quot;DRAFT|ACTUAL&quot;
+      string category
+      string severity &quot;MINOR|MODERATE|SEVERE|EXTREME&quot;
+      geometry area
+      timestamp sent_at
+    }
+    THRESHOLD_RULE {
+      uuid id
+      string target &quot;GAUGE_CATEGORY|HAZARD_BUFFER&quot;
+      string operator &quot;crosses|gte&quot;
+      float value
+    }
+    RESOURCE {
+      uuid id
+      string kind &quot;CREW|ENGINE|AIRCRAFT|MEDICAL|SUPPLY&quot;
+      string status &quot;AVAILABLE|ASSIGNED|OOS&quot;
+      geometry geom
+    }
+    RESOURCE_TASK {
+      uuid id
+      uuid resource_id
+      uuid incident_id
+      string status &quot;PROPOSED|TASKED|ENROUTE|ONSCENE|CLEARED&quot;
+      geometry target
+    }
+    SHELTER {
+      uuid id
+      geometry geom
+      int capacity
+      int occupancy
+      string status &quot;OPEN|FULL|CLOSED&quot;
+    }
+    EVAC_ROUTE {
+      uuid id
+      geometry geom
+      bool avoids_hazard
+      timestamp suggested_start
+    }
+    APP_USER { uuid id string role &quot;PUBLIC|RESPONDER|VERIFIER|EM&quot; string org }
+    AUDIT_EVENT { uuid id uuid actor_id string action string target timestamp at }</code></pre></details></figure>
+<h3 id="72-canonical-model-portsentities--contracts-spec-driven-gate">7.2 Canonical model, ports↔︎entities &amp; contracts (spec-driven gate)</h3>
+<p>Each <strong>port</strong> owns a slice of the canonical model; adapters normalize raw source formats into it through the anti-corruption layer.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Port</th>
+<th>Produces/consumes</th>
+<th>Key entities</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HazardSource / FloodGauge / Weather</td>
+<td>hazard geometry, gauge stage, alerts</td>
+<td><code>HAZARD_GEOMETRY</code>, <code>GAUGE</code>, <code>ALERT</code></td>
+</tr>
+<tr class="even">
+<td>Infrastructure / Outage / Telecom / Population</td>
+<td>lifelines, outages, connectivity, exposure base</td>
+<td><code>INFRASTRUCTURE_NODE</code>, <code>EXPOSURE</code></td>
+</tr>
+<tr class="odd">
+<td>NewsIntel + LLM</td>
+<td>fused, cited synthesis</td>
+<td><code>SITREP</code>, <code>CITATION</code>, <code>SOURCE_RECORD</code></td>
+</tr>
+<tr class="even">
+<td>PublicReport</td>
+<td>consented SOS</td>
+<td><code>PUBLIC_REPORT</code></td>
+</tr>
+<tr class="odd">
+<td>Routing / ResourceLogistics</td>
+<td>evac + logistics</td>
+<td><code>EVAC_ROUTE</code>, <code>RESOURCE</code>, <code>RESOURCE_TASK</code>, <code>SHELTER</code></td>
+</tr>
+<tr class="even">
+<td>AlertSink</td>
+<td>outbound interop</td>
+<td><code>ALERT</code> (CAP v1.2)</td>
+</tr>
+<tr class="odd">
+<td>Repository / EventBus</td>
+<td>persistence + push</td>
+<td>all (PostGIS) · deltas (Redis Streams)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Contract surface validated at the <a href="../../phase2/submission/ARCHITECTURE.html#10-development-strategy--rapid-golden-path">§10</a> <code>spec-validate</code> gate</strong> (OpenAPI + JSON-Schema + CAP/EDXL):</p>
+<ul>
+<li><code>GET /regions/:id/incidents</code> · <code>GET /incidents/:id</code> (incident + geometries + exposure + predictions)</li>
+<li><code>GET /incidents/:id/sitrep</code> (cited <code>SITREP</code>) · <code>GET /incidents/:id/exposure</code></li>
+<li><code>POST /reports</code> · <code>PATCH /reports/:id</code> (state transition; emits <code>ALERT</code> on <code>VERIFIED</code>)</li>
+<li><code>POST /routes</code> (hazard-avoidance) · <code>GET/POST /resources</code> · <code>POST /resource-tasks</code></li>
+<li><code>POST /alerts</code> → <strong>CAP v1.2</strong> payload; <code>EDXL-RM</code> for resource import/export</li>
+<li><code>GET /stream</code> (WebSocket/SSE delta channel, keyed by region)</li>
+</ul>
+<p>Canonical outbound <strong>CAP v1.2</strong> event (JSON-Schema-validated before emit):</p>
+<pre class="json"><code>{ &quot;identifier&quot;:&quot;beacon-&lt;uuid&gt;&quot;, &quot;sender&quot;:&quot;beacon@agency&quot;, &quot;status&quot;:&quot;Actual&quot;,
+  &quot;msgType&quot;:&quot;Alert&quot;, &quot;scope&quot;:&quot;Public&quot;,
+  &quot;info&quot;:{ &quot;category&quot;:&quot;Fire|Met&quot;, &quot;event&quot;:&quot;&lt;incident.type&gt;&quot;,
+    &quot;urgency&quot;:&quot;Immediate&quot;, &quot;severity&quot;:&quot;Severe&quot;, &quot;certainty&quot;:&quot;Observed&quot;,
+    &quot;area&quot;:{ &quot;areaDesc&quot;:&quot;&lt;region&gt;&quot;, &quot;polygon&quot;:&quot;&lt;hazard_geometry&gt;&quot; } } }</code></pre>
+<p>Every API response carries <code>provenance[]</code> (→ <code>SOURCE_RECORD</code>) and a <code>freshness</code> timestamp; every <code>SITREP</code> field carries <code>citations[]</code> — enforced by schema, so an ungrounded build literally fails the contract test.</p>
+<p>Representative acceptance criterion (one Gherkin per FR drives the BDD gate, <a href="../../phase2/submission/ARCHITECTURE.html#10-development-strategy--rapid-golden-path">§10</a>):</p>
+<pre class="gherkin"><code>Scenario: Gauge crossing flood category raises a threshold alert (FR-11)
+  Given an incident with a GAUGE at &quot;Action&quot; stage
+  When NWPS reports the stage crossing into &quot;Moderate&quot;
+  Then a THRESHOLD_RULE fires and a draft ALERT is created
+  And the ALERT carries provenance to the NWPS SOURCE_RECORD
+  And no CAP is emitted until a VERIFIER approves it</code></pre>
+<h2 id="8-state-diagrams">8. State diagrams</h2>
+<figure class="diagram"><a href="../../assets/diagrams/09-state-infra.png"><img loading="lazy" src="../../assets/diagrams/09-state-infra.png" alt="Diagram" style="max-width:100%;height:auto;background:#fff"></a><details class="src"><summary>Diagram source (Mermaid)</summary><pre class="mermaid-src"><code>stateDiagram-v2
+    [*] --&gt; ONLINE
+    ONLINE --&gt; AT_RISK: hazard polygon within threshold
+    AT_RISK --&gt; OFFLINE: inside high-intensity polygon / outage confirmed
+    OFFLINE --&gt; ONLINE: hazard clears / power restored</code></pre></details></figure>
+<figure class="diagram"><a href="../../assets/diagrams/10-state-report.png"><img loading="lazy" src="../../assets/diagrams/10-state-report.png" alt="Diagram" style="max-width:100%;height:auto;background:#fff"></a><details class="src"><summary>Diagram source (Mermaid)</summary><pre class="mermaid-src"><code>stateDiagram-v2
+    [*] --&gt; Unverified
+    Unverified --&gt; Triaged: AI geocode + confidence
+    Triaged --&gt; Verified: human approves
+    Triaged --&gt; Rejected: human rejects / misinformation
+    Verified --&gt; [*]: emits CAP</code></pre></details></figure>
+<h2 id="9-deployment--local-first-cloud-optional">9. Deployment — local-first, cloud-optional</h2>
+<figure class="diagram"><a href="../../assets/diagrams/11-deployment.png"><img loading="lazy" src="../../assets/diagrams/11-deployment.png" alt="Diagram" style="max-width:100%;height:auto;background:#fff"></a><details class="src"><summary>Diagram source (Mermaid)</summary><pre class="mermaid-src"><code>flowchart TB
+    subgraph LOCAL[&quot;docker-compose up (locally, ≈ $0)&quot;]
+      W[web] --- G[bff] --- K[workers] --- DB[(postgis)] --- R[(redis)] --- O[ollama]
+    end
+    subgraph CLOUD[&quot;Cloud / remote (same artifacts, near-$0 free tiers)&quot;]
+      WC[web] --- GC[bff] --- KC[workers] --- DBC[(Neon PostGIS)] --- RC[(Upstash Redis)] --- LLMC[Groq/OpenRouter]
+    end
+    LOCAL -. identical images, config-driven .-&gt; CLOUD</code></pre></details></figure>
+<h2 id="10-development-strategy--rapid-golden-path">10. Development Strategy — Rapid Golden Path</h2>
+<figure class="diagram"><a href="../../assets/diagrams/12-strategy.png"><img loading="lazy" src="../../assets/diagrams/12-strategy.png" alt="Diagram" style="max-width:100%;height:auto;background:#fff"></a><details class="src"><summary>Diagram source (Mermaid)</summary><pre class="mermaid-src"><code>flowchart LR
+    CORE[Core Golden Path Demo] --&gt; API[Core APIs: FIRMS, NWS, Overpass]
+    API --&gt; MOCK[Mock/Cache slow secondary APIs]
+    MOCK --&gt; UI[MapLibre + AI SitRep UI]
+    UI --&gt; QA[Rubric Self-Score = 5/5]
+    QA --&gt; PASS([Final Submission])</code></pre></details></figure>
+<p><strong>Implementation Philosophy:</strong> To ensure a 100% functional and polished project within the hackathon timeframe, we prioritize a rapid, flexible prototyping approach. Strict architectural dogmas (e.g., rigid DDD/BDD) are relaxed in favor of modularity. If an external API is flaky, it will be cached or mocked. If server-side PostGIS spatial joins are too complex to deploy quickly, client-side Turf.js will be used. The goal is a perfect, rubric-compliant demo of the core capabilities.</p>
+<hr />
+<h2 id="11-technology-choices-summary">11. Technology choices (summary)</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Layer</th>
+<th>Choice</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Frontend</td>
+<td>Next.js, MapLibre GL JS, deck.gl, Tailwind, Zustand, TanStack Query</td>
+<td>Free, fast WebGL maps, responsive, industry-standard, sustainable</td>
+</tr>
+<tr class="even">
+<td>Backend</td>
+<td>TypeScript, Next.js API Routes (or lightweight backend)</td>
+<td>Modular, rapid development; flexible API surface</td>
+</tr>
+<tr class="odd">
+<td>Messaging</td>
+<td>Async queues (e.g., BullMQ) or simple CRON</td>
+<td>Decoupled ingestion; easily downgraded to polling for speed of build</td>
+</tr>
+<tr class="even">
+<td>Database</td>
+<td>PostGIS, standard SQL, or client-side (Turf.js)</td>
+<td>Flexible spatial synthesis; adapts to deployment constraints</td>
+</tr>
+<tr class="odd">
+<td>AI</td>
+<td>LiteLLM → Llama 3 via Groq → OpenRouter → Claude Haiku fallback → local Ollama</td>
+<td>Provider-agnostic, open-weight-first, reliable fallback, local-capable</td>
+</tr>
+<tr class="even">
+<td>Protocols</td>
+<td>GeoJSON, CAP v1.2, EDXL (RM/SitRep), OGC, CAMARA, SMS</td>
+<td>Standards-based interoperability with agencies &amp; partners</td>
+</tr>
+<tr class="odd">
+<td>Deploy</td>
+<td>Docker Compose; any container host</td>
+<td>100% OSS, local-first, cloud-portable, near-zero cost</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Optional extensions (e.g. GraphQL Mesh for sources with a real OpenAPI spec, additional hazards, additional feeds) plug into the same adapter framework without changing the core — they are possible extensions, not Phase-2/3 scope.</em></p>
+<hr />
+<h2 id="12-scalability--build-completeness-why-a-phase-3-build-reaches-100-functional">12. Scalability &amp; build-completeness (why a Phase-3 build reaches 100% functional)</h2>
+<p><strong>Horizontal by construction.</strong> The BFF is stateless (scale behind a load balancer); ingestion/AI run as <strong>BullMQ workers</strong> that scale out independently and are <strong>partitioned by region</strong> so adding regions adds workers, not core changes. PostGIS scales vertically then via read-replicas; Redis Streams provide consumer-group fan-out; map tiles/static layers sit behind a CDN. Each adapter declares a <strong>rate-limit budget</strong> and uses <strong>last-known-good cache + circuit-breaker + backpressure</strong>, so free-tier quotas and a single-source outage degrade gracefully rather than cascade.</p>
+<p><strong>Completeness contract.</strong> "100% functional" is defined precisely as <strong>the Golden-Path acceptance suite green on live primary sources</strong> (FIRMS, NWS, NWPS, USGS, Overpass, ORS) with secondary adapters cached/mocked behind the <em>same</em> port — never a UI dead-end. The <a href="../../phase2/submission/ARCHITECTURE.html#10-development-strategy--rapid-golden-path">§10</a> CI gates make this measurable, not aspirational:</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Build-readiness dimension</th>
+<th>Where it is pinned down</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Domain ontology (entities + states + provenance)</td>
+<td><a href="../../phase2/submission/ARCHITECTURE.html#7-domain-model-canonical-entities">§7</a> / <a href="../../phase2/submission/ARCHITECTURE.html#71-operations-intel--governance">§7.1</a> — every feature &amp; FR maps to an entity</td>
+</tr>
+<tr class="even">
+<td>Contracts (REST + CAP/EDXL + JSON-Schema)</td>
+<td><a href="../../phase2/submission/ARCHITECTURE.html#72-canonical-model-portsentities--contracts-spec-driven-gate">§7.2</a> — validated at the <code>spec-validate</code> gate</td>
+</tr>
+<tr class="odd">
+<td>Bounded contexts &amp; dependency inversion</td>
+<td><a href="../../phase2/submission/ARCHITECTURE.html#3-c4--level-3-components-hexagonal-core">§3</a> hexagonal core; adapters swappable via manifest</td>
+</tr>
+<tr class="even">
+<td>Acceptance criteria</td>
+<td>every PRD FR-1…FR-12 has a Gherkin scenario (BDD gate, <a href="../../phase2/submission/ARCHITECTURE.html#10-development-strategy--rapid-golden-path">§10</a>)</td>
+</tr>
+<tr class="odd">
+<td>Real-time + reliability</td>
+<td><a href="../../phase2/submission/ARCHITECTURE.html#4-data-ingestion--real-time-flow">§4</a> push flow; retries/circuit-breaker/last-known-good</td>
+</tr>
+<tr class="even">
+<td>Scalability</td>
+<td>this section — stateless BFF, region-partitioned workers, CDN, replicas</td>
+</tr>
+</tbody>
+</table></div>
+<p>This is what makes the design <strong>executable end-to-end by an agentic build</strong>: the ontology says <em>what exists</em>, the contracts say <em>what each call must return</em>, the gates say <em>when it is done</em>, and the adapter spine says <em>how it scales to any region without touching the core</em>.</p>
+<hr />
+<h2 id="13-decision-making--information-intelligence-classic--ai">13. Decision-making &amp; information intelligence (classic + AI)</h2>
+<p>The platform's purpose is <strong>better decisions, faster</strong> — so decision intelligence is a first-class bounded context (<code>Decision-Support</code>), not a by-product of the map. It runs <strong>two cooperating engines</strong> with a strict division of labour: deterministic algorithms own the <em>facts and rankings</em>; the LLM owns <em>synthesis and explanation</em>; a human owns <em>the decision</em>. This keeps recommendations explainable, reproducible, and auditable (rubric Cat-3/Cat-5).</p>
+<figure class="diagram"><a href="../../assets/diagrams/13-decision.png"><img loading="lazy" src="../../assets/diagrams/13-decision.png" alt="Diagram" style="max-width:100%;height:auto;background:#fff"></a><details class="src"><summary>Diagram source (Mermaid)</summary><pre class="mermaid-src"><code>flowchart LR
+    subgraph IN[Canonical model]
+      H[Hazard geometry] &amp; G[Gauges] &amp; N[Infra nodes] &amp; W[Weather] &amp; P[Population] &amp; R[Reports/News]
+    end
+    subgraph CLASSIC[&quot;Classic decision intelligence (deterministic · explainable · reproducible)&quot;]
+      X[Risk intersection&lt;br/&gt;PostGIS/Turf] --&gt; SC[Weighted priority score&lt;br/&gt;proximity×vulnerability×population]
+      TH[Threshold rules&lt;br/&gt;FR-11] --&gt; RANK[Ranked &#39;attention areas&#39;]
+      SC --&gt; RANK
+      RT2[Hazard-avoidance routing&lt;br/&gt;constraint solve] --&gt; PLAN[Evac + shelter match&lt;br/&gt;capacity vs demand]
+      ALLOC[Resource assignment&lt;br/&gt;need↔availability] --&gt; PLAN
+    end
+    subgraph AI[&quot;AI information intelligence (grounded · cited)&quot;]
+      FUSE[Intel fusion&lt;br/&gt;official+social] --&gt; TRIAGE[NL triage / classify&lt;br/&gt;confidence]
+      TRIAGE --&gt; SYN[SitRep synthesis&lt;br/&gt;narrative + rationale]
+      SYN --&gt; FLAG[Misinformation / conflict flagging]
+    end
+    IN --&gt; CLASSIC
+    IN --&gt; FUSE
+    RANK --&gt; SYN
+    PLAN --&gt; SYN
+    SYN --&gt; DEC{{Cited SitRep + ranked recommended actions}}
+    FLAG --&gt; DEC
+    DEC --&gt; HUMAN[/Human approve · EOC/]
+    HUMAN --&gt; ACT[CAP alert · task resources · issue route]</code></pre></details></figure>
+<p><strong>Classic (deterministic) decision intelligence</strong> — numbers and rankings the build computes, never the LLM:</p>
+<ul>
+<li><strong>Risk-intersection exposure</strong> (hazard polygon ∩ infrastructure/population) → who/what is in the path.</li>
+<li><strong>Weighted priority ranking</strong> of "areas needing immediate attention" = f(proximity, asset criticality, population, vulnerability, outage) — transparent weights, reproducible.</li>
+<li><strong>Threshold rules</strong> (FR-11) — gauge crossing a flood category / hazard entering an infrastructure buffer → early-warning trigger.</li>
+<li><strong>Constraint-based routing</strong> — evacuation paths that <em>avoid</em> the hazard polygon; <strong>capacity matching</strong> shelters vs demand; <strong>resource assignment</strong> need↔︎availability.</li>
+<li><strong>Escalation trend</strong> — time-series slope on hotspots/stage → escalating/steady/de-escalating + suggested evacuation start time.</li>
+</ul>
+<p><strong>AI information intelligence</strong> — grounded synthesis on top of those facts:</p>
+<ul>
+<li><strong>Intel fusion</strong> of authoritative news + vetted social + the geospatial layer.</li>
+<li><strong>NL triage/classification</strong> of public reports (geocode, urgency, confidence).</li>
+<li><strong>SitRep synthesis</strong> — a cited narrative <em>that quotes the classic engine's numbers</em>, with rationale for the ranking.</li>
+<li><strong>Misinformation / conflict flagging</strong> — low-authority or contradictory signals surfaced, never merged as fact.</li>
+</ul>
+<p><strong>The handshake:</strong> classic → AI → human. The deterministic layer is the source of truth for every figure; the AI explains and communicates it with citations; nothing acts without human approval. If the LLM is unavailable, the deterministic layer still produces ranked, usable decisions (graceful degradation) — the AI is an <em>amplifier of</em> the decision engine, not a single point of failure.</p>
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>

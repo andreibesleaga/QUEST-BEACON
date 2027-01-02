@@ -1,0 +1,236 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BEACON V2 — full system audit, 2026-09-11 · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../../../../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../../../../index.html">Start</a><a href="../../../../repo/index.html">Documents</a><a href="../../../../pictures.html">Pictures</a><a href="../../../../phase2/index.html">Phase 2</a><a href="../../../../ref/reference.html">How it runs today</a><a href="../../../../ref/reference-2.html">Questions and answers</a><a href="../../../../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta"><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/archive/audit/V2-SYSTEM-AUDIT-2026-09-11.md" rel="noopener">open on GitHub</a><code>docs/archive/audit/V2-SYSTEM-AUDIT-2026-09-11.md</code></p><details class="toc" open><summary>On this page (19)</summary><ul><li class="l2"><a href="#executive-summary--what-stands-between-this-repo-and-a-55">Executive summary — what stands between this repo and a 5/5</a></li><li class="l2"><a href="#severity-counts-by-area">Severity counts by area</a></li><li class="l2"><a href="#fixed-during-this-audit-2026-09-11">Fixed during this audit (2026-09-11)</a></li><li class="l2"><a href="#open--blocking">Open — blocking</a></li><li class="l3"><a href="#b-1--the-basemap-breaks-the-air-gapped-claim-silently">B-1 · The basemap breaks the air-gapped claim, silently</a></li><li class="l3"><a href="#b-2---swallowed-the-keystroke--fixed-2026-09-11">B-2 · ? swallowed the keystroke — FIXED 2026-09-11</a></li><li class="l3"><a href="#b-3--the-map-has-no-non-visual-equivalent-on-the-shipped-path">B-3 · The map has no non-visual equivalent on the shipped path</a></li><li class="l3"><a href="#b-4--no-h1-anywhere-in-the-application--fixed-2026-09-11">B-4 · No &lt;h1&gt; anywhere in the application — FIXED 2026-09-11</a></li><li class="l3"><a href="#b-5--k8s-init-container-deadlocks-against-the-migrate-jobs-ttl--fixed-2026-09-11">B-5 · k8s init-container deadlocks against the migrate Job&#x27;s TTL — FIXED 2026-09-11</a></li><li class="l3"><a href="#b-6--documentation-claims-five-capabilities-that-do-not-exist--fixed-2026-09-11">B-6 · Documentation claims five capabilities that do not exist — FIXED 2026-09-11</a></li><li class="l3"><a href="#b-7--four-adrs-covering-shipped-tiers-still-say-not-started--fixed-2026-09-11">B-7 · Four ADRs covering shipped tiers still say &quot;Not started&quot; — FIXED 2026-09-11</a></li><li class="l2"><a href="#open--should-fix-grouped">Open — should-fix, grouped</a></li><li class="l2"><a href="#recommended-order-of-work">Recommended order of work</a></li><li class="l2"><a href="#a-note-on-method-because-it-is-the-recurring-lesson">A note on method, because it is the recurring lesson</a></li><li class="l2"><a href="#addendum--the-two-recovered-audits-documentation-truth-production-readiness--i18n">Addendum — the two recovered audits (documentation truth; production readiness + i18n)</a></li><li class="l3"><a href="#documentation-truth--11-blocking--22-should-fix--10-nits">Documentation truth — 11 blocking · 22 should-fix · 10 nits</a></li><li class="l3"><a href="#production-readiness--4-blocking--6-should-fix--4-nits">Production readiness — 4 blocking · 6 should-fix · 4 nits</a></li><li class="l3"><a href="#internationalisation--1-blocking--4-should-fix--3-nits">Internationalisation — 1 blocking · 4 should-fix · 3 nits</a></li><li class="l3"><a href="#what-this-changes-about-the-order-of-work">What this changes about the order of work</a></li></ul></details><h1 id="beacon-v2--full-system-audit-2026-09-11">BEACON V2 — full system audit, 2026-09-11</h1>
+<blockquote>
+<p><strong>Archived record.</strong> Correct on its own date; not maintained since. The current documents are listed in <a href="../../../../repo/docs/README.md.html"><code>docs/README.md</code></a>; what to read instead of this one is in <a href="../../../../repo/docs/archive/README.md.html"><code>docs/archive/README.md</code></a>.</p>
+</blockquote>
+<p>Commissioned by the owner with one bar: <strong>what stands between this repository and a 5/5?</strong> Phase 2 scored 4.48. The instruction was to be rigorous rather than flattering, and to avoid manufacturing findings to look thorough.</p>
+<p>Six parallel audits ran: architecture-docs-vs-code, deployment artifacts, security, accessibility, documentation truth, and production-readiness + i18n. Every finding below carries a <code>file:line</code> citation and is marked <strong>PROVEN</strong> or <strong>SUSPECTED</strong>. Where an area was genuinely sound, it is stated in one line.</p>
+<hr />
+<h2 id="executive-summary--what-stands-between-this-repo-and-a-55">Executive summary — what stands between this repo and a 5/5</h2>
+<p>Ordered by how much damage each would do if a judge found it.</p>
+<p><strong>1. The project's own Gate 5 was failing.</strong> <code>npm audit --audit-level=high</code> — a command the docs tell a judge to run — exited 1 with <strong>2 critical and 3 high</strong> advisories, including unauthenticated RCE in Next.js and an XSS sanitizer bypass in the map library that renders the entire COP. A reviewer running one documented command and seeing <code>2 critical</code> is the single most damaging avoidable finding. <strong>FIXED 2026-09-11</strong> — now exits 0 (7 moderate remain, all dev-only or below the gate).</p>
+<p><strong>2. The documented "air-gapped judge path" was neither air-gapped nor safe.</strong> <code>npm run docker:up</code> rendered <code>DEPLOY_MODE=local</code> into a container publishing port 3000 on all interfaces — which unlocks the spoofable <code>x-beacon-role</code> header. Anyone reaching that port could claim EM, read precise SOS coordinates (Art. XIV) and promote a DRAFT alert to an ACTUAL CAP (Art. XIII). Setting <code>AUTH_SECRET</code> did <strong>not</strong> close it. <strong>FIXED 2026-09-11</strong>, with a test that pins the shipped profiles and was verified to fail against the old one.</p>
+<p><strong>3. The air-gapped claim still breaks on one axis: the basemap.</strong> Fonts, scripts, AI and data are all genuinely local — verified. But the map's default style points at <code>https://tile.openstreetmap.org</code>, with no config override and no bundled fallback. Disconnected, the COP renders incident markers floating on a blank background with no coastline, road or place name, and <strong>no label saying the basemap is unavailable</strong> — which contradicts the project's own "degrade, label, never dead-end" rule. <strong>OPEN.</strong></p>
+<p><strong>4. A screen reader could not use the product.</strong> A per-second clock sat inside a polite live region, so the page announced the ticking second forever and queued every other announcement behind it. Separately, the <code>?</code> shortcut was globally armed and swallowed the character, so a citizen could not type "Is anyone coming?" into the SOS field. <strong>Both FIXED 2026-09-11</strong> — the clock's live region was scoped to the counts, and the <code>?</code> handler now skips any input, textarea, select or contenteditable target.</p>
+<p><strong>5. On the normal production path the map has no non-visual equivalent at all.</strong> The accessible feature table exists and is well built, but is rendered only in the WebGL-failure branch — and every axe scan disables WebGL, so CI structurally cannot see this. <strong>OPEN.</strong></p>
+<p><strong>6. Several architecture documents claim capabilities that do not exist.</strong> MFA, a verifier-agent, OpenTelemetry spans, a <code>QueuePort</code> implementation, and a port-parity test across four rungs are all recorded as implemented; none exist. Four ADRs covering shipped flagship tiers still say "Not started". <strong>OPEN</strong> — and this is the category most likely to be checked by a careful reviewer, because the compliance matrix invites exactly that check.</p>
+<p><strong>The good news, stated once and meant:</strong> the authorization model is genuinely strong (fail-closed at every branch, one rank table, server-derived actor identity, scrypt with a dummy-derivation branch that does not enumerate accounts); SQL injection, command execution, path traversal and SSRF are each structurally absent, not merely unobserved; the PII gate is the strongest control in the codebase; Playwright e2e plus axe run blocking in CI behind an exhaustively pinned offline profile; coverage floors are real and enforced; base images are digest-pinned; and <code><a href="../../../../repo/docs/CI_CD.md.html">docs/CI_CD.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/CI_CD.md" title="open on GitHub" rel="noopener">↗</a></code> contains an unusually honest as-built reconciliation in which no inaccuracy was found.</p>
+<hr />
+<h2 id="severity-counts-by-area">Severity counts by area</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Area</th>
+<th>Blocking</th>
+<th>Should-fix</th>
+<th>Nit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Security</td>
+<td>2</td>
+<td>7</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Deployment artifacts</td>
+<td>4</td>
+<td>12</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>Accessibility (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/app" title="open on GitHub" rel="noopener">app/</a>**</code>)</td>
+<td>4</td>
+<td>10</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>Architecture docs vs code</td>
+<td>8</td>
+<td>15</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>Documentation truth</td>
+<td>11</td>
+<td>22</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>Production readiness</td>
+<td>4</td>
+<td>6</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>Internationalisation</td>
+<td>1</td>
+<td>4</td>
+<td>3</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last three rows were re-dispatched after the first attempts died on an API spend limit; their full deliverables are <code>V2-DOCS-AUDIT-2026-09-11.md</code> and <code>V2-PRODREADY-I18N-AUDIT-2026-09-11.md</code>, and their headline findings are summarised in the addendum at the end of this document.</p>
+<hr />
+<h2 id="fixed-during-this-audit-2026-09-11">Fixed during this audit (2026-09-11)</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Finding</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SEC-F2</td>
+<td><code>npm audit</code> exits 1: 2 critical (Next.js RCE ×2, maplibre-gl XSS), 3 high (sharp/libheif, js-yaml, browserslist)</td>
+<td><code>npm audit fix</code> for the non-breaking set; <code>maplibre-gl</code> 5→6 for the critical XSS, which required porting the v6 named export (<code>map-engine.ts:5</code>). Gate now exits <strong>0</strong>; build, tsc, eslint and the 98 map tests all pass</td>
+</tr>
+<tr class="even">
+<td>SEC-F1</td>
+<td><code>docker:up</code> opened the spoofable role header on a published port</td>
+<td><code>DEPLOY_MODE</code>, <code>AI_MODE</code>, <code>AUTH_DEV_TRUST_HEADER</code>, <code>AUTH_DEV_LOGIN</code> pinned as literals in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/infra/docker-compose.yml#L88-L105" title="open on GitHub" rel="noopener">infra/docker-compose.yml:88-105</a></code>; new <code>rbac.compose-profile.test.ts</code> pins every shipped profile, mutation-verified to fail against the old values</td>
+</tr>
+<tr class="odd">
+<td>DEP-B2</td>
+<td><code>npm ci || npm install</code> silently defeated the lockfile in two stages</td>
+<td>fallback removed (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/infra/Dockerfile#L19" title="open on GitHub" rel="noopener">infra/Dockerfile:19</a>,44</code>). A desync now fails the build loudly instead of producing an image whose tree matches no committed artifact</td>
+</tr>
+<tr class="even">
+<td>A11Y-F11</td>
+<td>a per-second clock inside a polite live region starved every other announcement</td>
+<td>live region scoped to the counts only; clock moved outside it and marked <code>aria-live="off"</code>; two tests pin the structure (<code>status-strip.tsx:183-205</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="open--blocking">Open — blocking</h2>
+<h3 id="b-1--the-basemap-breaks-the-air-gapped-claim-silently">B-1 · The basemap breaks the air-gapped claim, silently</h3>
+<p><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/map/style.ts#L13" title="open on GitHub" rel="noopener">app/_components/map/style.ts:13</a></code> hardcodes <code>https://tile.openstreetmap.org/{z}/{x}/{y}.png</code> as the unconditional default; <code>map-engine.ts:109</code> falls back to it and no caller ever supplies <code>opts.style</code>. There is no <code>MAP_STYLE</code>/<code>TILE_URL</code> env var anywhere, so an operator cannot swap it without editing source. <code><a href="../../../../repo/docs/LIBRARIES.md.html">docs/LIBRARIES.md:38</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/LIBRARIES.md#L38" title="open on GitHub" rel="noopener">↗</a></code> lists PMTiles as the offline basemap — it is not a dependency and no <code>.pmtiles</code> file exists.</p>
+<p>A failed raster tile does not throw, so <code>MapView</code> never sets <code>failed</code>: the canvas mounts, deck.gl draws every BEACON layer correctly, and the basemap underneath is simply empty. A responder cannot tell which road a task is on, and nothing on screen says why. <strong>PROVEN.</strong></p>
+<p><em>Remedy (small):</em> add <code>MAP_STYLE_URL</code>/<code>MAP_TILES_MODE</code>, default to a bundled no-basemap style when <code>DEPLOY_MODE=local</code>, and render a visible "basemap: offline" chip. Until then, amend <code><a href="../../../../repo/README.md.html">README.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/README.md" title="open on GitHub" rel="noopener">↗</a>:83,193</code> and the honest-limitations list at <code><a href="../../../../repo/README.md.html">README.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/README.md" title="open on GitHub" rel="noopener">↗</a>:161-191</code>, which currently omits this.</p>
+<h3 id="b-2---swallowed-the-keystroke--fixed-2026-09-11"><del>B-2</del> · <code>?</code> swallowed the keystroke — <strong>FIXED 2026-09-11</strong></h3>
+<p><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/command-palette.tsx#L41-L43" title="open on GitHub" rel="noopener">app/_components/command-palette.tsx:41-43</a></code> listens on <code>document</code>, never inspects <code>e.target</code>, and calls <code>preventDefault()</code>. WCAG 2.1.4 (Level A) failure, and a data-loss bug: a citizen cannot type a question mark into the SOS textarea (<code>sos-form.tsx:122</code>), and a modal opens over the form instead. <strong>PROVEN.</strong> <em>Fixed:</em> <code>isTypingTarget()</code> now guards the branch, so the shortcut is restricted to a focused component exactly as the success criterion prescribes. <code>Ctrl/Cmd+K</code> is deliberately left unguarded — a modifier combination is not a character key and is expected to work while typing.</p>
+<h3 id="b-3--the-map-has-no-non-visual-equivalent-on-the-shipped-path">B-3 · The map has no non-visual equivalent on the shipped path</h3>
+<p><code>MapFeatureList</code> is rendered only inside <code>if (failed)</code> (<code>MapView.tsx:101</code>). The success branch renders the <code>aria-hidden</code> canvas plus three camera buttons and nothing else. Every axe scan disables WebGL (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/e2e/a11y.spec.ts#L11-L13" title="open on GitHub" rel="noopener">e2e/a11y.spec.ts:11-13</a></code>), so CI can never see this. <strong>PROVEN.</strong> <em>Fixed 2026-09-11:</em> rendered in BOTH branches using the skip-link pattern (<code>sr-only focus-within:not-sr-only</code>), so assistive technology always reaches the table and a sighted keyboard operator sees it on focus instead of tabbing through invisible controls. Guarded by a test that asserts the list in both the working and the failing engine branch, and mutation-verified. The a11y scan without <code>disableWebGL</code> is still owed.</p>
+<h3 id="b-4--no-h1-anywhere-in-the-application--fixed-2026-09-11"><del>B-4</del> · No <code>&lt;h1&gt;</code> anywhere in the application — <strong>FIXED 2026-09-11</strong></h3>
+<p>15 headings, none of them <code>h1</code> (<code>ui/card.tsx:32</code> renders the shell title as <code>h2</code>). A screen-reader user pressing <code>1</code> to orient lands nowhere. Invisible to the gate because <code>page-has-heading-one</code> is tagged best-practice and the axe tag set omits it. <strong>PROVEN.</strong> <em>Fixed:</em> a <code>headingLevel</code> prop on <code>Panel</code>, defaulting to <code>h2</code>, with the shell passing <code>h1</code>. Same classes at either level, so the document outline is corrected without moving a pixel.</p>
+<h3 id="b-5--k8s-init-container-deadlocks-against-the-migrate-jobs-ttl--fixed-2026-09-11"><del>B-5</del> · k8s init-container deadlocks against the migrate Job's TTL — <strong>FIXED 2026-09-11</strong></h3>
+<p><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/infra/k8s/50-app.yaml#L19-L22" title="open on GitHub" rel="noopener">infra/k8s/50-app.yaml:19-22</a></code> blocks every pod until <code>kubectl get job beacon-migrate</code> reports success; <code>40-migrate-job.yaml:11</code> garbage-collects that Job after one hour. From then on no pod can ever become Ready, so the HPA cannot scale and any rescheduled pod hangs. <strong>PROVEN.</strong> <em>Fixed:</em> the kubectl-poller is gone. The app now migrates in an init container running <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/scripts/migrate.mjs" title="open on GitHub" rel="noopener">scripts/migrate.mjs</a></code> from its own image, so the precondition enforced is the real one — the schema is current — rather than a proxy Kubernetes is entitled to garbage-collect. The Job, the <code>bitnami/kubectl:latest</code> image and the jobs-reading Role and RoleBinding are all deleted; BEACON's pods now hold no cluster permissions at all. <code>migrate.mjs</code> takes a Postgres advisory lock, so two replicas racing at first boot is safe — which it was not before, on Railway either.</p>
+<h3 id="b-6--documentation-claims-five-capabilities-that-do-not-exist--fixed-2026-09-11"><del>B-6</del> · Documentation claims five capabilities that do not exist — <strong>FIXED 2026-09-11</strong></h3>
+<p><code>COMPLIANCE_MATRIX.md:77</code> (MFA), <code>:83</code> (verifier-agent), <code>:81</code> + <code>C4_ARCHITECTURE.md:606</code> (OTel spans), <code>C4_ARCHITECTURE.md:135,207,272,428</code> + <a href="../../../../repo/docs/architecture/decisions/ADR-004-queue-cron-bullmq-flag.md.html" title="ADR-004: Queue/Workers — CRON Default, Redis+BullMQ Behind a QueuePort Flag">ADR-004</a> (<code>QueuePort</code> implementations), <code>C4_ARCHITECTURE.md:598</code> (port-parity test across four rungs — three of the four have no adapters at all). Each is marked <code>implemented</code>, and the matrix defines that word as "BUILT, wired, and test/gate-verified". <strong>PROVEN.</strong> <em>Fixed:</em> a <code>not-implemented</code> status was added to the matrix legend and applied to C20, C24 and C26, each row now saying exactly what exists and what does not — short-lived JWTs yes and MFA no; cost attribution yes and OTel spans no; no verifier agent, with a note that Art. XII removes the need for one by never letting the LLM produce a figure. The C4 queue and realtime rows, the port-parity row F11 and the cost row F19 were corrected the same way. Where a rung is specified but unbuilt the docs now say so and explain what the port still buys.</p>
+<h3 id="b-7--four-adrs-covering-shipped-tiers-still-say-not-started--fixed-2026-09-11"><del>B-7</del> · Four ADRs covering shipped tiers still say "Not started" — <strong>FIXED 2026-09-11</strong></h3>
+<p><a href="../../../../repo/docs/architecture/decisions/ADR-033-forecast-likelihood-and-outlook.md.html" title="ADR-033 — Forecast likelihood classes, plural predictions, and the ranked Outlook">ADR-033</a>, <a href="../../../../repo/docs/architecture/decisions/ADR-034-anticipatory-action-engine.md.html" title="ADR-034 — Anticipatory action engine: EAP-as-validated-data + deterministic ensemble trigger + governance ledger + drill mode">ADR-034</a>, <a href="../../../../repo/docs/architecture/decisions/ADR-035-predicted-impact-methods.md.html" title="ADR-035 — Predicted-impact methods: four reproducible quantifications + the D6 basic-aggregate tier">ADR-035</a> and <a href="../../../../repo/docs/architecture/decisions/ADR-036-response-coordination-tier.md.html" title="docs/architecture/decisions/ADR-036-response-coordination-tier.md">ADR-036</a> all carry "Implementation status / Not started" while their subjects — forecast likelihood, the anticipatory-action engine, predicted-impact methods and the warning tier — are fully built and shipping. A reviewer reading these concludes the flagship anticipatory capability was never delivered. <strong>PROVEN.</strong> <em>Fixed:</em> all four now read <strong>SHIPPED</strong>, with the original S02 planning text preserved beneath as a block quote rather than deleted. A decision record that lags the code is not a neutral omission; it actively misinforms the one audience it exists for.</p>
+<hr />
+<h2 id="open--should-fix-grouped">Open — should-fix, grouped</h2>
+<p><strong>Security.</strong> The rate limiter is keyed by role, so every anonymous caller shares one bucket — a single client at &gt;30 rps returns 429 to every citizen, including SOS submission (<code>rbac.ts:87-89</code>, <code>rate-limit.ts:23-24</code>). <code>POST /routes</code> has no authorization yet writes a durable row and can burn the operator's ORS quota (<code>feature-router.ts:202</code>, <code>logistics.ts:171,191</code>). Org scoping is client-supplied, so "org-scoped" currently means "scoped to whatever the client claims" (<code>feature-router.ts:270,445</code>). No request body size limit (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/api/v1/%5B...path%5D/route.ts#L11" title="open on GitHub" rel="noopener">app/api/v1/[...path]/route.ts:11</a></code>). No CSP and no HSTS (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/next.config.mjs" title="open on GitHub" rel="noopener">next.config.mjs</a>:7-21</code>) — the CSP omission is reasoned, but a baseline policy would also blunt the map XSS advisory. <code>PgReportStore.list()</code> is unbounded (<code>read-models.ts:305</code>).</p>
+<p><strong>Deployment.</strong> Healthchecks and the k8s readiness probe test a hardcoded literal, so an app with a dead database reports healthy forever (<code>http-dispatcher.ts:282-283</code>, <code>k8s/50-app.yaml:37-40</code>). No resource limits in compose, while k8s has them. <code>db</code> has no restart policy while <code>app</code> does. Postgres is published on all interfaces with <code>beacon/beacon</code>. Two divergent migration paths, and the one that runs in production (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/scripts/migrate.mjs" title="open on GitHub" rel="noopener">scripts/migrate.mjs</a></code>) has no CI coverage. Seven <code>NEXT_PUBLIC_*</code> flags are undeclared build args, so two features cannot be turned on and five cannot be turned off in any container. The security lane is <code>continue-on-error</code> while <code><a href="../../../../repo/README.md.html">README.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/README.md" title="open on GitHub" rel="noopener">↗</a>:105</code> presents its result as a gate. <code>release.yml:4</code> claims a CI gate it does not have. No Railway IaC exists anywhere in the repo.</p>
+<p><strong>Accessibility.</strong> <code>role="alert"</code> on a static "Uncited" marker fires once per uncited field (<code>sitrep-panel.tsx:42-45</code>). Two nested <code>&lt;main&gt;</code> landmarks (<code>page.tsx:434</code>, <code>cop-layout.tsx:91</code>). Form control borders measure 1.30–1.47:1 against their own container — axe does not test 1.4.11, so the gate is green on it (<code>globals.css:22,56</code>). Hardcoded English in the entire citizen SOS form, the routing panel and the verifier queue, including two <code>Panel</code> titles and two <code>aria-label</code>s that are accessible names — under <code>lang="ar"</code> a screen reader applies Arabic pronunciation to English text (WCAG 3.1.2, Level AA). SSE updates the picture with no announcement at all (<code>region-stream.tsx:28</code>).</p>
+<p><strong>Architecture docs.</strong> The ADR index stops at <a href="../../../../repo/docs/architecture/decisions/ADR-036-response-coordination-tier.md.html" title="docs/architecture/decisions/ADR-036-response-coordination-tier.md">ADR-036</a> while <a href="../../../../repo/docs/architecture/decisions/ADR-037-live-demo-delivery-increment.md.html" title="ADR-037 — Live-Demo Delivery Increment: durable logistics, a scheduler seam, live social + vision, and a monitoring-only demo watcher">ADR-037</a>–041 ship. The port inventory says "P1–P15 fixed" while 33 port interfaces exist and <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/ports/panels.ts" title="open on GitHub" rel="noopener">src/ports/panels.ts</a></code> numbers itself P16. LiteLLM is named as the LLM router and is not a dependency. <code>DOMAIN_MODEL.md</code> is six entity-level divergences and eight undocumented entities behind the domain layer. A duplicate, headerless <a href="../../../../repo/docs/architecture/decisions/ADR-036-response-coordination-tier.md.html" title="docs/architecture/decisions/ADR-036-response-coordination-tier.md">ADR-036</a> file states the D4 modules are "currently inert" — they are routed, DB-backed and tested.</p>
+<hr />
+<h2 id="recommended-order-of-work">Recommended order of work</h2>
+<ol type="1">
+<li><strong>B-2 and B-4</strong> — two small edits, one of them a Level A failure with a data-loss bug attached.</li>
+<li><strong>B-3</strong> — ~10 lines, and it is the substantive accessibility gap.</li>
+<li><strong>B-1</strong> — the basemap. Either implement the config override or amend the claim; leaving both is the only unacceptable option.</li>
+<li><strong>B-6 and B-7</strong> — documentation truth. Cheap, and it is the category a careful reviewer checks first.</li>
+<li><strong>The security should-fix set</strong>, rate limiter first.</li>
+<li><strong>The test-gate widening</strong> — add <code>best-practice</code> to the axe tags, gate on <code>moderate</code>, and run one scan with WebGL enabled. That single change would have caught four of the accessibility findings on its own, which is the strongest argument for doing it before the rest.</li>
+</ol>
+<hr />
+<h2 id="a-note-on-method-because-it-is-the-recurring-lesson">A note on method, because it is the recurring lesson</h2>
+<p>Three of the six audits found the same shape of defect: <strong>a gate that cannot see the thing it claims to cover.</strong> The axe scans disable WebGL, so the shipped map path is never scanned. The npm audit step is <code>continue-on-error</code>, so a red result merges green. The A2 unit tests drove fakes that asserted statement shape, so three blocking SQL defects shipped behind a green suite.</p>
+<p>In each case the check existed, was documented, and was trusted — and was structurally incapable of failing for the reason it was created. That is worth more attention than any individual finding in this document.</p>
+<hr />
+<h2 id="addendum--the-two-recovered-audits-documentation-truth-production-readiness--i18n">Addendum — the two recovered audits (documentation truth; production readiness + i18n)</h2>
+<p>Both first attempts died on an API spend limit and were re-run. Full reports: <code>V2-DOCS-AUDIT-2026-09-11.md</code> (1,140 lines) and <code>V2-PRODREADY-I18N-AUDIT-2026-09-11.md</code> (614 lines). Their headline findings change the priority order above, so they are summarised here.</p>
+<h3 id="documentation-truth--11-blocking--22-should-fix--10-nits">Documentation truth — 11 blocking · 22 should-fix · 10 nits</h3>
+<p>The docs are not inflating the core thesis. The limitations ledgers are real and the "the model never produces a number" discipline is genuinely structural. <strong>The damage is drift</strong>: the documentation describes the repository as of 2026-08-25, and five weeks of V2 work moved underneath it.</p>
+<p>The four that would cost the most, in the order a judge would meet them:</p>
+<ol type="1">
+<li><strong><code>npm test</code> exits 1.</strong> The README advertises "4536 passed / 2 skipped, exit 0" — the first command a judge runs, against a project whose pitch is that its numbers are machine-produced rather than asserted. <em>(Cause: the <code>shelters-fema</code> handoff, being wired now. PROVEN.)</em></li>
+<li><strong><code><a href="../../../../repo/JUDGE_MATRIX.md.html">JUDGE_MATRIX.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/JUDGE_MATRIX.md" title="open on GitHub" rel="noopener">↗</a></code> does not exist in this repo and never has</strong> — untracked in all git history — yet it is the README's literal first line to judges, repeated three more times, heading four other documents, and named in the submission-portal note. <strong>Eight dead links.</strong> It exists in the judge repo; this repo points at a file it does not contain.</li>
+<li><strong>The README's own "What is honestly not done" list is stale</strong> — the worst possible place for drift. It still says forecast evidence is not served (closed 2026-09-10) and that the GloFAS feed was decommissioned (re-verified live and keyless the same day).</li>
+<li><strong>Four cost-guardrail environment variables are inert.</strong> <code>BUDGET_PER_INCIDENT_USD</code>, <code>BUDGET_PER_REGION_USD</code>, <code>BUDGET_ESCALATION_THRESHOLD_USD</code> and <code>REQUIRE_HUMAN_ABOVE_THRESHOLD</code> are read by <strong>no code</strong>. Enforcement is real but driven solely by <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/policies.yml" title="open on GitHub" rel="noopener">config/policies.yml</a></code>, so raising a cap in <code>.env</code> silently does nothing. This is one of only two findings with consequences outside the competition — an operator could believe they had set a spending limit.</li>
+</ol>
+<p>Also blocking: the adapter registry is <strong>45</strong>, not the 44 stated in ~25 places; <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/NOTICE" title="open on GitHub" rel="noopener">NOTICE</a></code> has <strong>no attribution entry for <code>shelters-fema</code></strong>, so a FEMA dataset currently ships unattributed, which is a licensing defect rather than a documentation one; <code>PRD.md:255-268</code> says five endpoints 404 when all five are served; and <strong>five entrant-only documents ship</strong>, one of which publishes judge account emails and the source of their password. That last item is the owner's to decide on, and it is the reason it is called out here rather than quietly fixed.</p>
+<p>Recomputed ground truths for whoever fixes the numbers: <strong>45</strong> adapters · <strong>43</strong> ADR files (including the duplicated <a href="../../../../repo/docs/architecture/decisions/ADR-036-response-coordination-tier.md.html" title="docs/architecture/decisions/ADR-036-response-coordination-tier.md">ADR-036</a>) · <strong>878</strong> modules · 36 paths / 39 operations / <strong>66</strong> schemas · 5 regions · 14 locales · <strong>29</strong> hollow environment variables · <strong>13</strong> broken internal links.</p>
+<h3 id="production-readiness--4-blocking--6-should-fix--4-nits">Production readiness — 4 blocking · 6 should-fix · 4 nits</h3>
+<p>The internals are unusually well built: one client with a bounded timeout behind every outbound fetch, a real per-source breaker and last-known-good cache, a genuinely labelled LIVE→CACHED→MOCK ladder, a symmetric failure contract inside <code>handleHttp</code>, a capped SSE channel, and an atomic re-ingest swap. All three outage scenarios degrade rather than dead-end.</p>
+<p>The problems were at the edges that matter on Railway, and three of them compounded into one failure mode: the Next delegators had <strong>no error boundary at all</strong>, so the hardened contract began one stack frame too late; the composition root runs lazily on the first request and performs 120 adapter consultations with no overall deadline; and a <strong>failed composition was memoised permanently</strong>, because a rejected promise is not <code>undefined</code>. Together: one typo in an environment variable meant a container reporting healthy, every request returning an unshaped 500 forever, no retry after the cause cleared, and no log line — because there is no request or error logging at all outside the AI cost sink.</p>
+<p><strong>The memo and the delegator boundary are FIXED (2026-09-11)</strong>, with the memo policy extracted so the test drives the real code rather than a copy of it. The missing deadline on first-request composition and the absent boot validation and logging remain <strong>OPEN</strong>.</p>
+<h3 id="internationalisation--1-blocking--4-should-fix--3-nits">Internationalisation — 1 blocking · 4 should-fix · 3 nits</h3>
+<p>The catalogue layer is excellent and was verified independently of the suite: 393 keys × 14 catalogues, zero missing, zero orphaned, correct CLDR plural categories including Arabic's six and Romanian's <code>de</code>, and right-to-left handled properly with exactly one physical direction class in the whole of <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/app" title="open on GitHub" rel="noopener">app/</a>**</code>.</p>
+<p>Two holes. <strong><code>routing-panel.tsx</code> and <code>verifier-queue.tsx</code> contain no translation hook at all</strong> — wholly hardcoded English including eight accessible names and both panel titles, on the two surfaces where an operator takes an irreversible action (publish an alert, dispatch an evacuation). And <strong>the entire <code>anticipatory.*</code> namespace — 29 keys including two safety disclaimers — is byte-identical across all 13 non-English catalogues</strong>, mirrored structurally to satisfy the parity test and never translated. The parity test cannot see this, because it has no untranslated-value check. Filipino is separately the weakest catalogue at 28%, and the Philippines is a shipped region.</p>
+<h3 id="what-this-changes-about-the-order-of-work">What this changes about the order of work</h3>
+<p><code>npm test</code> exiting 1 and the eight dead <code><a href="../../../../repo/JUDGE_MATRIX.md.html">JUDGE_MATRIX.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/JUDGE_MATRIX.md" title="open on GitHub" rel="noopener">↗</a></code> links now rank above everything in the original list: they are what a judge meets in the first five minutes, and both are cheap. The inert budget variables and the missing <code>shelters-fema</code> attribution follow, because both are wrong outside the contest as well as inside it.</p>
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>

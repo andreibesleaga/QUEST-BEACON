@@ -1,0 +1,1444 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BEACON — Data Source Verification · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../../../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../../../index.html">Start</a><a href="../../../repo/index.html">Documents</a><a href="../../../pictures.html">Pictures</a><a href="../../../phase2/index.html">Phase 2</a><a href="../../../ref/reference.html">How it runs today</a><a href="../../../ref/reference-2.html">Questions and answers</a><a href="../../../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta"><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/audit/DATA_SOURCE_VERIFICATION.md" rel="noopener">open on GitHub</a><code>docs/audit/DATA_SOURCE_VERIFICATION.md</code></p><details class="toc" open><summary>On this page (22)</summary><ul><li class="l2"><a href="#0-wired-as-adapter-status-phase-d-2026-07-counts-corrected-2026-07-31--e1-s2-expansion-2026-08-08-s3-airquality-trio-2026-08-08">0. Wired-as-adapter status (Phase-D 2026-07; counts corrected 2026-07-31 — E1; S2 expansion 2026-08-08; S3 AirQuality trio 2026-08-08)</a></li><li class="l3"><a href="#2026-09-16--final-audit-recount-45-registered--41-consumed--4-not-consumed">2026-09-16 — final audit recount: 45 registered / 41 consumed / 4 not consumed</a></li><li class="l3"><a href="#2026-08-08--s3-lane-a-the-airquality-trio-is-registered-and-consulted--41--44-registered">2026-08-08 — S3 Lane A: the AirQuality trio is REGISTERED and CONSULTED — 41 → 44 registered</a></li><li class="l3"><a href="#2026-08-08-s3-later--d-38-executed-per-slot-enablement-of-10-of-the-11-s2-adapters">2026-08-08 (S3, later) — D-38 EXECUTED: per-slot enablement of 10 of the 11 S2 adapters</a></li><li class="l3"><a href="#2026-08-08--live-demo-increment-s2-30--41-registered-adapters">2026-08-08 — live-demo increment S2: 30 → 41 registered adapters</a></li><li class="l2"><a href="#1-wildfire">1. Wildfire</a></li><li class="l2"><a href="#2-flood">2. Flood</a></li><li class="l2"><a href="#3-weather--warnings">3. Weather &amp; warnings</a></li><li class="l2"><a href="#4-critical-infrastructure--lifelines">4. Critical infrastructure &amp; lifelines</a></li><li class="l2"><a href="#5-authoritative-news--official-information">5. Authoritative news &amp; official information</a></li><li class="l2"><a href="#6-population-communications--vetted-social">6. Population communications &amp; vetted social</a></li><li class="l2"><a href="#7-population-history--routing">7. Population, history &amp; routing</a></li><li class="l2"><a href="#8-imagerycompute--damage-assessment-vision-layer--stretch">8. Imagery/compute &amp; damage assessment (vision layer — stretch)</a></li><li class="l2"><a href="#9-standards-status">9. Standards (status)</a></li><li class="l2"><a href="#9a-live-camera-sources-e11-live-views-verified-2026-07-17">9a. Live camera sources (E11 &quot;Live Views&quot;, verified 2026-07-17)</a></li><li class="l2"><a href="#10-fallback--corroboration-deep-catalog-added-2026-07-04-d-32">10. Fallback &amp; corroboration deep catalog (added 2026-07-04, D-32)</a></li><li class="l3"><a href="#101-romania--verified-deep-set-endpoints-live-checked-2026-07-02">10.1 Romania — verified deep set (endpoints live-checked 2026-07-02)</a></li><li class="l3"><a href="#102-lineage-reusables-from-mobile-mesh-ews-the-disclosed-prior-work">10.2 Lineage reusables (from mobile-mesh-ews, the disclosed prior work)</a></li><li class="l3"><a href="#103-worldwide-all-country-verified-feeds-web-verified-2026-07-per-layer-2-free-global-fallbacks">10.3 Worldwide all-country verified feeds (web-verified 2026-07; per-layer ≥2 free global fallbacks)</a></li><li class="l3"><a href="#104-citizenemergence-of-information-corroboration--verified-news-aggregation-web-verified-2026-07">10.4 Citizen/&quot;emergence-of-information&quot; corroboration + verified news aggregation (web-verified 2026-07)</a></li><li class="l3"><a href="#105-alternative-channels--tvbroadcaster-rss-cams-road-outage-proxy-search-final-sweep-verified-2026-07-02">10.5 Alternative channels — TV/broadcaster RSS, cams, road, outage-proxy, search (final sweep, verified 2026-07-02)</a></li><li class="l2"><a href="#key-findings--changes-since-phase-2">Key findings / changes since Phase 2</a></li></ul></details><h1 id="beacon--data-source-verification">BEACON — Data Source Verification</h1>
+<p><em>Authoritative verification of every data source/API in the BEACON catalog, for Phase 3. Pairs with <code>v1/PHASE2_AUDIT.md</code> + <code>v1/CLARIFICATIONS.md</code>. Each source gets a <strong>demo verdict: LIVE / CACHED / MOCK</strong> (governed at runtime by <code>SOURCE_&lt;NAME&gt;_MODE</code>, see <code>../architecture/CONFIGURATION.md</code>).</em></p>
+<blockquote>
+<p><strong>Method &amp; honesty note:</strong> consolidated from the Phase-2 catalog, the Phase-2 liveness check (3 Jun 2026), and three live web-research passes in this audit. Some endpoints could not be re-fetched from this environment; those carry the best-known canonical URL + a <strong>conservative</strong> verdict and a <strong>"re-verify live at build (S05)"</strong> flag. No source is assumed live without a path to cache/mock fallback (Constitution XVI). First-class <strong>free-world data only</strong> (Constitution XI).</p>
+</blockquote>
+<p>Legend — <strong>Verdict:</strong> LIVE = reliable to call live on the golden path · CACHED = snapshot nightly/periodic (slow/heavy/gated-but-open) · MOCK = gated/impractical/again-license → recorded fixtures. <strong>⚠ re-verify</strong> = confirm endpoint/terms during S05 build.</p>
+<hr />
+<h2 id="0-wired-as-adapter-status-phase-d-2026-07-counts-corrected-2026-07-31--e1-s2-expansion-2026-08-08-s3-airquality-trio-2026-08-08">0. Wired-as-adapter status (Phase-D 2026-07; counts corrected 2026-07-31 — E1; S2 expansion 2026-08-08; S3 AirQuality trio 2026-08-08)</h2>
+<blockquote>
+<h3 id="2026-09-16--final-audit-recount-45-registered--41-consumed--4-not-consumed">2026-09-16 — final audit recount: <strong>45 registered / 41 consumed / 4 not consumed</strong></h3>
+<p><code>shelters-fema</code> (FEMA ESF#6 open-shelters directory; keyless; US public domain; port ShelterDirectory) was registered on 2026-09-11 and is consumed by <code>us-ca</code> as the shelter-directory slot — 44 → <strong>45</strong>. <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/adapters.json" title="open on GitHub" rel="noopener">config/adapters.json</a></code> now holds <strong>45 rows</strong> and <code>ADAPTER_FACTORIES</code> <strong>45 entries</strong> (equality asserted by <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/adapter-registry.test.ts" title="open on GitHub" rel="noopener">src/main/adapter-registry.test.ts</a></code>); every "44 rows"/"44 registered" line further down this file belongs to its dated block and is the record of that day, not the current count. Not consumed: <code>itu</code>, <code>camara-gsma</code> (MOCK-only by design), <code>hifld</code> (held), <code>dot511</code> (covers Georgia only; removed from <code>us-ca</code>). The blocks below are preserved as the dated records they are.</p>
+</blockquote>
+<blockquote>
+<h3 id="2026-08-08--s3-lane-a-the-airquality-trio-is-registered-and-consulted--41--44-registered">2026-08-08 — S3 Lane A: the AirQuality trio is REGISTERED <strong>and CONSULTED</strong> — 41 → <strong>44 registered</strong></h3>
+<p><code>openaq</code>, <code>airnow</code>, <code>sensorcommunity</code> (AirQuality port P17) were held at S2 because F-52 forbids enabling a port no assembly consults. <strong>Their consumer now exists</strong>: <code>derive-cop</code>'s deterministic, cited SitRep air-quality threshold fact (source-published AQI at/above Unhealthy-for-Sensitive-Groups, or a concentration-only PM2.5 reading at/above the fixed 35.5 µg/m³ constant — never a category derived from a concentration, Art. XII), fed by <code>live-seed.ts</code>'s new <strong>incident-only</strong> <code>airQuality</code> slot (SitRep/<code>status</code> path; it paints no map layer, so the map cites no AQ source). All three are in <code>enabled_adapters</code>, coverage-honest per zone: <code>us-ca</code> = airnow → openaq; <code>ro</code>/<code>es</code>/<code>gr</code> = sensorcommunity → openaq; <code>ph</code> = openaq only. This was the SAFE enablement case the S2 warning below reserves: the slot is NEW, so nothing was displaced and no existing slot's precedence moved — the B1.8 characterisation snapshots confirm only provenance lists and the new <code>airQuality</code> input changed.</p>
+</blockquote>
+<blockquote>
+<h3 id="2026-08-08-s3-later--d-38-executed-per-slot-enablement-of-10-of-the-11-s2-adapters">2026-08-08 (S3, later) — D-38 EXECUTED: per-slot enablement of 10 of the 11 S2 adapters</h3>
+<p>The consumption design the S2 revert demanded now exists, and the enablement ran per slot with the characterisation snapshots as the proof (<strong>zero removed lines across all ten snapshot diffs — pure additions</strong>): every id was APPENDED after its slot's existing sources, so no existing winner moved. <code>metno</code> (all zones) + <code>anm</code> (ro) are weather fallback rungs; <code>mastodon</code>/<code>caphub</code>/<code>lanceflood</code> (all zones) + <code>openfema</code> (us-ca) grow the NewsIntel fusion batch; <code>eonet</code>/<code>cemsrm</code> (all zones) are EVENT hazard feeds — cited, never drawn (<code>HAZARD_FOOTPRINT_SOURCES</code>); <code>nri</code> (us-ca) and <code>hdxpop</code> (ro) are LAST population rungs. Two coupled fixes landed with it: <strong>populationGrounding</strong> is now minted for the first-serving population adapter (F-66(b) had reopened — a served census/WorldPop figure rode UNCITED; the seeded planning number stays ungrounded on purpose), and the population-down tests now prove the full ladder (census down + worldpop down ⇒ nri serves AND cites itself).</p>
+<p><strong><code>hifld</code> is the one hold-out, deliberately:</strong> the S2 trial's evidence stands — its static-2019 node set displaces the seeded infrastructure slice and silently breaks the derived "ASSUMED offline" outage marking. It stays registered-but-unconsulted until the infrastructure slot gets a merge-not-replace design. Consumed count: <strong>41 of 44</strong> (36 COP/<code>status</code> + 5 cameras); NOT consumed: <code>hifld</code> (held, above) + <code>itu</code>/<code>camara-gsma</code> (operator-gated MOCK plugins by design).</p>
+</blockquote>
+<blockquote>
+<h3 id="2026-08-08--live-demo-increment-s2-30--41-registered-adapters">2026-08-08 — live-demo increment S2: 30 → <strong>41 registered adapters</strong></h3>
+<p>Eleven adapters were implemented and registered: <code>mastodon</code>, <code>metno</code>, <code>anm</code>, <code>hdxpop</code>, <code>hifld</code>, <code>eonet</code>, <code>cemsrm</code>, <code>openfema</code>, <code>caphub</code>, <code>lanceflood</code>, <code>nri</code> (rows appended to the table below).</p>
+<p><strong>CRITICAL DISTINCTION — registered ≠ consulted.</strong> <em>(This paragraph is the S2-close record; SUPERSEDED the same day by the D-38 note above — 10 of the 11 are now enabled per-slot, <code>hifld</code> held.)</em> All eleven were in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/adapters.json" title="open on GitHub" rel="noopener">config/adapters.json</a></code> and <code>ADAPTER_FACTORIES</code>, but <strong>none was in any region's <code>enabled_adapters</code> allowlist</strong> in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/regions.json" title="open on GitHub" rel="noopener">config/regions.json</a></code>, so <strong>no region consulted them</strong>. <code>enabled_adapters</code> is a PERMISSION list, not an obligation (<code>adapter-registry.test.ts</code>), so nothing here is mis-declared — but do not read "41 registered" as "41 feeding the COP". The consumed count is unchanged at <strong>28</strong> (23 COP/<code>status</code> + 5 camera), plus <code>itu</code>/<code>camara-gsma</code> as by-design mock plugins.</p>
+<p><strong>Region enablement was TRIED at S2 close and deliberately REVERTED</strong>, because it is not the config-only change it appears to be. Enabling <code>hifld</code> for <code>us-ca</code> <strong>displaced the seeded infrastructure slice</strong>, and because HIFLD is a static 2019 node set whose nodes do not intersect the seeded EAGLE-I outage polygon, the derived <strong>"ASSUMED offline" outage computation silently marked nothing</strong> — <code>outageNodeIds</code> returned <code>['hifld:4:11212']</code> where the feature expects <code>ca-substation-north</code>. Enabling a source changes <em>which</em> source wins a domain slot, so it needs the per-slot precedence + fallback design that belongs with its consumption work (session 3), not a config append at a session close. Recorded here so the next session starts from the evidence rather than rediscovering it.</p>
+<p><strong>Mode truth-up: four candidate keyless LIVE flips were live-probed 2026-08-08; NONE passed.</strong> The plan was "flip only what passes" — nothing did, and all four correctly stay CACHED/MOCK:</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Candidate</th>
+<th>Probe result</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>effis</code> → LIVE</td>
+<td>The pinned ArcGIS query <strong>301s</strong> to <code>data.effis.emergency.copernicus.eu</code>, which returns S3 <code>&lt;Code&gt;NoSuchKey&lt;/Code&gt;</code> <strong>404</strong>. The FeatureServer endpoint is <strong>GONE</strong>, not merely unconfirmed.</td>
+<td>Stays CACHED. Upgrades the standing "endpoint unconfirmed (honest)" note to <strong>confirmed dead</strong> — the recorded fixture is the only working path, and re-pointing the adapter is real S3+ work.</td>
+</tr>
+<tr class="even">
+<td><code>worldpop</code> → LIVE</td>
+<td><code>api.worldpop.org/v1/services/stats</code> returns <code>{"status":"created","taskid":…}</code> after <strong>16.7 s</strong> — it is an <strong>ASYNCHRONOUS task API</strong>, not a data response.</td>
+<td>Stays CACHED. A LIVE rung would need task-polling the adapter does not implement; the 16.7 s first leg alone breaks the TTTP budget.</td>
+</tr>
+<tr class="odd">
+<td><code>usgs-water</code> → LIVE</td>
+<td>OGC root <code>api.waterdata.usgs.gov/ogcapi/v0/collections</code> is healthy (<strong>200</strong>, <code>latest-continuous</code> present), but the adapter's <code>buildUrl</code> still appends <strong>legacy IV query params</strong> (documented-partial).</td>
+<td>Stays MOCK. The host is alive; our <em>query construction</em> is the blocker. Flipping would send legacy params to the OGC host — a wrong-data risk, worse than an honest MOCK.</td>
+</tr>
+<tr class="even">
+<td><code>eagle-i</code> → LIVE</td>
+<td>Its base is an ORNL dataset <strong>explore page</strong>, not an API.</td>
+<td>Stays CACHED (historical + derived "ASSUMED offline"), exactly as documented.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>RE-PROBED 2026-09-10 (WP A3) — three of the four verdicts above still stand; ONE has changed.</strong> The table above is the 2026-08-08 record and is kept verbatim; this is the delta. · <code>worldpop</code> — unchanged: <code>200 application/json 152B</code>, body <code>{"status":"created","taskid":…}</code>. Still async. CACHED. · <code>usgs-water</code> — unchanged: OGC root <code>200 application/json 199377B</code>, <code>latest-continuous</code> present; our <code>buildUrl</code> (<code>usgs-water-adapter.ts:132-134</code>) still emits legacy IV params. MOCK. · <code>eagle-i</code> — unchanged: <code>200 text/html 88551B</code>, <code>&lt;title&gt;EAGLE-I historic outages 2014-2025 …&lt;/title&gt;</code>. CACHED. · <strong><code>effis</code> — CHANGED.</strong> The pinned ArcGIS query is still dead (<code>404 application/xml 360B</code> after the 301), but a <strong>free, unauthenticated</strong> replacement now demonstrably exists — the endpoint the official EFFIS V2 viewer itself calls: <code>https://api.effis.emergency.copernicus.eu/rest/2/burntareas/current/</code> → <code>200 application/json 509469B</code>, <code>count=127594</code>, real <code>MultiPolygon</code> burnt areas, newest <code>lastupdate 2026-09-10T14:58</code>. Per-country probes: <code>RO 5554</code> · <code>ES 12597</code> · <code>EL 2542</code> (Greece is <code>EL</code>, <code>GR</code> returns 0) · <code>US 0</code> · <code>PH 0</code>. <code>bbox=</code> is silently ignored; <code>format=geojson</code> 404s. <strong><code>effis</code> nevertheless STAYS CACHED</strong>: the response is a Django-REST envelope <code>{count,next,previous,results[]}</code> with geometry at <code>shape</code>, while <code>parseEffisFeatures</code> (<code>effis-acl.ts:57-61</code>) reads a GeoJSON <code>FeatureCollection</code> — it would parse <strong>zero</strong> features today. The blocker moved from "no endpoint" to "our ACL"; full evidence + the proposed ACL port in <code><a href="../../../repo/docs/archive/audit/V2-A3-SOURCE-VERIFICATION-2026-09-10.md.html">docs/archive/audit/V2-A3-SOURCE-VERIFICATION-2026-09-10.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/archive/audit/V2-A3-SOURCE-VERIFICATION-2026-09-10.md" title="open on GitHub" rel="noopener">↗</a></code> (PLAN-DELTA §5.1). Not implemented under A3.</p>
+</blockquote>
+<p>**44 sources are registered as <code>SourceAdapterPort</code> adapters — registered in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/adapter-registry.ts" title="open on GitHub" rel="noopener">src/main/adapter-registry.ts</a></code></p>
+<ul>
+<li><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/adapters.json" title="open on GitHub" rel="noopener">config/adapters.json</a></code> (an exact match: every manifest row has a factory, every factory has a manifest row). 41 are consumed by the live composition** (count updated with the D-38 enablement above): 36 data sources on the COP/<code>status</code> pipeline via the live-seed derivation bridge (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/live-seed.ts" title="open on GitHub" rel="noopener">src/main/live-seed.ts</a></code> — incl. NIFC/EFFIS fire perimeters merged beside FIRMS hotspots, the three AirQuality sources on the incident-only <code>airQuality</code> slot, and the ten D-38 fallback/corroboration rungs), plus 5 camera sources on the E11 <code>cameras</code> map layer (see the note below the table). <strong>3 are registered but NOT consumed:</strong> <code>hifld</code> (deliberately HELD — see the D-38 note) and <code>itu</code> + <code>camara-gsma</code> (operator-gated <strong>MOCK-only plugins</strong>: wired and mock-consumable <strong>by design</strong>, not fused onto the COP — a real operator/DCM feed would enable them). <code>Default mode</code> = the shipped <code>SOURCE_*_MODE</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/adapters.json" title="open on GitHub" rel="noopener">config/adapters.json</a></code>); each has a documented flag-to-live path (fail-fast if LIVE without its key). The per-source LIVE/CACHED/MOCK <strong>verdicts</strong> in §<a href="../../../repo/docs/audit/DATA_SOURCE_VERIFICATION.md.html#1-wildfire">§1</a>–8 are the source-capability tiers and remain unchanged — this table records the <em>manifest wiring</em>, not a re-verdict.</li>
+</ul>
+<blockquote>
+<p><strong>2026-07-31 correction (E1 docs truth-up):</strong> this section previously read "27 registered / 24 consumed / 3 not consumed," undercounting the three MW-B B3 aggregator rows (<code>meteoalarm-gr</code>, <code>meteoalarm-es</code>, <code>wmo-swic</code> — added B3.2/B3.3, verified live keyless for GR/ES, <code>wmo-swic</code> resolving F-21 for <code>ph</code>) that were already registered in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/adapters.json" title="open on GitHub" rel="noopener">config/adapters.json</a></code>/<code>ADAPTER_FACTORIES</code> but never added as rows here. Also, <code>usgs-water</code>'s "not consumed" verdict was stale: the region-generic <code>consultationPlan</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/live-seed.ts#L507" title="open on GitHub" rel="noopener">src/main/live-seed.ts:507</a></code>) consults every adapter in a region's <code>enabled_adapters</code> whose port fills a used slot, and <code>us-ca</code>'s <code>enabled_adapters</code> includes <code>usgs-water</code> alongside <code>nwps</code> — both are consulted and cited for the <code>gauges</code> slot (<code>nwps</code> serves first by precedence order). Both corrections verified directly against the code, not carried over from a prior document.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Adapter id</th>
+<th>Port/entity</th>
+<th>Default mode</th>
+<th>Key/gate</th>
+<th>Wired</th>
+<th>Consumed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>firms</code></td>
+<td>HazardSource</td>
+<td>LIVE</td>
+<td><code>FIRMS_MAP_KEY</code> (else MOCK fixture)</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td><code>nws</code></td>
+<td>Weather</td>
+<td>LIVE</td>
+<td><code>NWS_USER_AGENT</code></td>
+<td>✅</td>
+<td>✅ (Phase-D — was built-not-consumed)</td>
+</tr>
+<tr class="odd">
+<td><code>nwps</code></td>
+<td>FloodGauge</td>
+<td>LIVE</td>
+<td>keyless</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td><code>glofas</code></td>
+<td>FloodGauge</td>
+<td>CACHED</td>
+<td><del><code>GLOFAS_CDS_KEY</code> for live</del> → <strong>keyless (2026-09-10, WP A11)</strong>: the strict OGC <strong>WMS 1.3.0</strong> service <code>ows.globalfloods.eu/glofas-ows/ows.py</code> needs <strong>no credential</strong> and <code>GLOFAS_CDS_KEY</code> is no longer read. Re-verified independently 2026-09-10: <code>GetCapabilities</code> <code>200 text/xml 147665B</code>; <code>GetFeatureInfo</code> on the RO Siret/Lungoci point <code>200 text/html 26315B</code> (Point ID <code>SI001084</code>, forecast date <code>2026-09-10</code>). <strong>LIVE coverage = the configured <code>SOURCE_GLOFAS_POINTS</code> list only</strong> (GetFeatureInfo is a click protocol, ~0.02° tolerance — an in-bbox coordinate that is not a real reporting point returns <code>200</code> with an empty body)</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td><code>gdacs</code></td>
+<td>HazardSource</td>
+<td>LIVE</td>
+<td>keyless</td>
+<td>✅</td>
+<td>✅ (Phase-D — was built-not-consumed)</td>
+</tr>
+<tr class="even">
+<td><code>meteoalarm-ro</code></td>
+<td>NewsIntel</td>
+<td>CACHED</td>
+<td>keyless feeds</td>
+<td>✅</td>
+<td>✅ (RO news fusion)</td>
+</tr>
+<tr class="odd">
+<td><code>open-meteo</code></td>
+<td>Weather</td>
+<td>LIVE</td>
+<td>keyless</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td><code>usgs-water</code></td>
+<td>FloodGauge</td>
+<td>MOCK</td>
+<td>keyless (OGC API)</td>
+<td>✅</td>
+<td>✅ (gauge-redundancy rung: consulted + cited alongside <code>nwps</code> for <code>us-ca</code>'s <code>gauges</code> slot, <code>live-seed.ts:507</code> <code>consultationPlan</code>; <code>nwps</code> serves first by precedence order)</td>
+</tr>
+<tr class="odd">
+<td><code>meteoalarm-gr</code></td>
+<td>NewsIntel</td>
+<td>CACHED</td>
+<td>keyless feeds</td>
+<td>✅</td>
+<td>✅ (<code>gr</code> news fusion; live-verified keyless 2026-07-18)</td>
+</tr>
+<tr class="even">
+<td><code>meteoalarm-es</code></td>
+<td>NewsIntel</td>
+<td>CACHED</td>
+<td>keyless feeds</td>
+<td>✅</td>
+<td>✅ (<code>es</code> news fusion; live-verified keyless 2026-07-18)</td>
+</tr>
+<tr class="odd">
+<td><code>wmo-swic</code></td>
+<td>NewsIntel</td>
+<td>CACHED (LIVE-capable)</td>
+<td>keyless</td>
+<td>✅</td>
+<td>✅ (<code>ph</code> news fusion; PAGASA relay, resolves F-21)</td>
+</tr>
+<tr class="even">
+<td><code>gdelt</code></td>
+<td>NewsIntel</td>
+<td>LIVE</td>
+<td>keyless (429 backoff)</td>
+<td>✅</td>
+<td>✅ (news fusion)</td>
+</tr>
+<tr class="odd">
+<td><code>reliefweb</code></td>
+<td>NewsIntel</td>
+<td>CACHED</td>
+<td><code>RELIEFWEB_APPNAME</code> for live</td>
+<td>✅</td>
+<td>✅ (news fusion)</td>
+</tr>
+<tr class="even">
+<td><code>agency-rss</code></td>
+<td>NewsIntel</td>
+<td>LIVE</td>
+<td><code>AGENCYRSS_FEEDS</code>/<code>_RO</code></td>
+<td>✅</td>
+<td>✅ (news fusion; incl. InciWeb feed)</td>
+</tr>
+<tr class="odd">
+<td><code>bluesky</code></td>
+<td>NewsIntel (vetted-social)</td>
+<td>MOCK</td>
+<td>keyless (LIVE-capable)</td>
+<td>✅</td>
+<td>✅ (corroboration-only, never auto-trusted)</td>
+</tr>
+<tr class="even">
+<td><code>nifc</code></td>
+<td>HazardSource (perimeters)</td>
+<td>CACHED</td>
+<td>keyless (ArcGIS REST)</td>
+<td>✅</td>
+<td>✅ (US fire PERIMETER merged beside FIRMS hotspots)</td>
+</tr>
+<tr class="odd">
+<td><code>effis</code></td>
+<td>HazardSource</td>
+<td>CACHED</td>
+<td>keyless — <strong>CACHED-only; former endpoint confirmed DEAD 2026-08 (301 → S3 NoSuchKey), re-point is an open item</strong> — <strong>2026-09-10 (WP A3): the re-point TARGET is now known and proven.</strong> <code>api.effis.emergency.copernicus.eu/rest/2/burntareas/current/</code> → <code>200 application/json 509469B</code>, <code>count=127594</code> real burnt-area polygons, <code>lastupdate 2026-09-10</code>, no credential. <strong>Still CACHED</strong> because the ACL parses a GeoJSON <code>FeatureCollection</code> and the API returns a DRF <code>{count,…,results[]}</code> envelope (<code>effis-acl.ts:57-61</code>) — zero features would be read. Filter by <code>country=</code> (Greece = <code>EL</code>); <code>bbox=</code> ignored; <code>US</code>/<code>PH</code> empty. Port proposed as PLAN-DELTA §5.1 in <code><a href="../../../repo/docs/archive/audit/V2-A3-SOURCE-VERIFICATION-2026-09-10.md.html">docs/archive/audit/V2-A3-SOURCE-VERIFICATION-2026-09-10.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/archive/audit/V2-A3-SOURCE-VERIFICATION-2026-09-10.md" title="open on GitHub" rel="noopener">↗</a></code></td>
+<td>✅</td>
+<td>✅ (EU/global fire merged into the RO hazards + provenance)</td>
+</tr>
+<tr class="even">
+<td><code>osm-overpass</code></td>
+<td>Infrastructure</td>
+<td>CACHED</td>
+<td>keyless (ODbL)</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td><code>worldpop</code></td>
+<td>Population</td>
+<td>CACHED</td>
+<td>keyless (CC BY 4.0)</td>
+<td>✅</td>
+<td>✅ (blended exposure)</td>
+</tr>
+<tr class="even">
+<td><code>census</code></td>
+<td>Population</td>
+<td>CACHED</td>
+<td><code>CENSUS_API_KEY</code> for live</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td><code>nfhl</code></td>
+<td>FloodZone</td>
+<td>CACHED</td>
+<td>keyless (ArcGIS REST)</td>
+<td>✅</td>
+<td>✅ (layer + NFHL∩crest prediction)</td>
+</tr>
+<tr class="even">
+<td><code>eagle-i</code></td>
+<td>Outage</td>
+<td>CACHED</td>
+<td>keyless — derives <strong>"ASSUMED offline"</strong></td>
+<td>✅</td>
+<td>✅ (outage layer)</td>
+</tr>
+<tr class="odd">
+<td><code>opencellid</code></td>
+<td>Telecom</td>
+<td>CACHED</td>
+<td><code>OPENCELLID_API_KEY</code> for live</td>
+<td>✅</td>
+<td>✅ (cell layer)</td>
+</tr>
+<tr class="even">
+<td><code>itu</code></td>
+<td>Telecom</td>
+<td><strong>MOCK-only</strong></td>
+<td>gated data</td>
+<td>✅</td>
+<td>plugin (mock) — by design (not on the COP)</td>
+</tr>
+<tr class="odd">
+<td><code>camara-gsma</code></td>
+<td>Telecom</td>
+<td><strong>MOCK-only</strong></td>
+<td>operator-gated</td>
+<td>✅</td>
+<td>plugin (mock) — by design (not on the COP)</td>
+</tr>
+<tr class="even">
+<td><code>caltrans-cctv</code></td>
+<td>CameraDirectory/CameraFeed</td>
+<td><strong>LIVE</strong></td>
+<td>keyless</td>
+<td>✅</td>
+<td>map-only (E11 <code>cameras</code> layer; not in <code>/status</code>)</td>
+</tr>
+<tr class="odd">
+<td><code>alertwildfire</code></td>
+<td>CameraDirectory/CameraFeed</td>
+<td>CACHED</td>
+<td>keyless (ArcGIS REST)</td>
+<td>✅</td>
+<td>map-only (E11 <code>cameras</code> layer)</td>
+</tr>
+<tr class="even">
+<td><code>windy-webcams</code></td>
+<td>CameraDirectory/CameraFeed</td>
+<td>CACHED</td>
+<td><code>WINDY_WEBCAMS_API_KEY</code> for live</td>
+<td>✅</td>
+<td>map-only (E11 <code>cameras</code> layer)</td>
+</tr>
+<tr class="odd">
+<td><code>dot511</code></td>
+<td>CameraDirectory/CameraFeed</td>
+<td>CACHED</td>
+<td><code>DOT511_API_KEY</code> (per-state) for live</td>
+<td>✅</td>
+<td>map-only (E11 <code>cameras</code> layer)</td>
+</tr>
+<tr class="even">
+<td><code>cnadnr-ro</code></td>
+<td>CameraDirectory/CameraFeed</td>
+<td><strong>MOCK-only</strong></td>
+<td>none (hand-curated)</td>
+<td>✅</td>
+<td>map-only (E11 <code>cameras</code> layer, RO)</td>
+</tr>
+<tr class="odd">
+<td><code>mastodon</code></td>
+<td>NewsIntel (vetted-social)</td>
+<td><strong>LIVE</strong></td>
+<td>keyless (public instance API)</td>
+<td>✅</td>
+<td>✅ (S3 D-38: NewsIntel batch, ALL zones — the demo's live social source; live-fetch proven off-gate)</td>
+</tr>
+<tr class="even">
+<td><code>metno</code></td>
+<td>Weather</td>
+<td><strong>LIVE</strong></td>
+<td><code>METNO_USER_AGENT</code> <strong>fail-fast</strong> (their ToS mandates a contact UA)</td>
+<td>✅</td>
+<td>✅ (S3 D-38: weather fallback rung, ALL zones — appended last, winner unchanged)</td>
+</tr>
+<tr class="odd">
+<td><code>anm</code></td>
+<td>Weather</td>
+<td>CACHED</td>
+<td>keyless</td>
+<td>✅</td>
+<td>✅ (S3 D-38: <code>ro</code> weather fallback rung). <strong>CACHED not by choice:</strong> the ANM host <del><strong>refused our TLS handshake</strong> from this environment</del>; the fixture is a recorded real response. <strong>RE-PROBED 2026-09-10 (WP A3): the refusal DID NOT REPRODUCE.</strong> The exact path <code>AnmAdapter.fetchLive</code> builds (<code>anm-adapter.ts:52-53,129-130</code>), <code>meteoromania.ro/wp-json/meteoapi/v2/starea-vremii</code>, answered <code>200 application/json 65582B</code> in 1.14 s with a live <code>FeatureCollection</code> dated <code>2026-09-10T20:00:00+03:00</code>; <code>…/avertizari-generale</code> likewise <code>200 application/json 88174B</code> (warning issued <code>2026-09-10T10:00</code>). The block was <strong>environmental</strong>, so re-check from the deploy network before flipping — but "CACHED not by choice" is no longer an upstream fact</td>
+</tr>
+<tr class="even">
+<td><code>hdxpop</code></td>
+<td>Population</td>
+<td>CACHED</td>
+<td>keyless (per-dataset licence)</td>
+<td>✅</td>
+<td>✅ (S3 D-38: <code>ro</code> LAST population rung behind worldpop; serves only when worldpop is down, and then cites itself via populationGrounding)</td>
+</tr>
+<tr class="odd">
+<td><code>hifld</code></td>
+<td>Infrastructure</td>
+<td>CACHED</td>
+<td>keyless</td>
+<td>✅</td>
+<td>❌ <strong>HELD (deliberate, D-38)</strong> — the ONE S2 adapter still unconsulted: its <strong>STATIC 2019</strong> node set displaces the seeded infrastructure slice and silently breaks the derived "ASSUMED offline" outage marking (the reverted S2 trial). Needs a merge-not-replace infrastructure-slot design. <strong>Re-verified 2026-09-10 (WP A3): "static 2019" is now the service's OWN timestamp, not our inference</strong> — the FeatureServer answered <code>200 application/json 5875B</code> and its <em>Electric Power Generation Plants</em> layer reports <code>editingInfo.dataLastEditDate = 1560435855899</code> = <strong>2019-06-13</strong></td>
+</tr>
+<tr class="even">
+<td><code>eonet</code></td>
+<td>HazardSource</td>
+<td><strong>LIVE</strong></td>
+<td>keyless</td>
+<td>✅</td>
+<td>✅ (S3 D-38: EVENT hazard feed, ALL zones — cited, never drawn). <strong>HONEST LIMIT: EONET's <code>floods</code> category is EMPTY upstream</strong> — wildfire events are the real yield, so it is not a flood rung</td>
+</tr>
+<tr class="odd">
+<td><code>cemsrm</code></td>
+<td>HazardSource</td>
+<td>CACHED</td>
+<td>keyless</td>
+<td>✅</td>
+<td>✅ (S3 D-38: EVENT hazard feed, ALL zones — cited, never drawn; EMSR758 = the RO demo fixture)</td>
+</tr>
+<tr class="even">
+<td><code>openfema</code></td>
+<td>NewsIntel</td>
+<td><strong>LIVE</strong></td>
+<td>keyless</td>
+<td>✅</td>
+<td>✅ (S3 D-38: <code>us-ca</code> NewsIntel batch — declared-disaster/program context as cited intel)</td>
+</tr>
+<tr class="odd">
+<td><code>caphub</code></td>
+<td>NewsIntel</td>
+<td>CACHED</td>
+<td>keyless</td>
+<td>✅</td>
+<td>✅ (S3 D-38: NewsIntel batch, ALL zones). <strong>No aggregate licence grant</strong> — each relayed alert carries its own issuing authority + terms, cited per-alert; that is why it ships CACHED</td>
+</tr>
+<tr class="even">
+<td><code>lanceflood</code></td>
+<td>NewsIntel</td>
+<td>CACHED</td>
+<td><code>EARTHDATA_TOKEN</code> for live</td>
+<td>✅</td>
+<td>✅ (S3 D-38: NewsIntel batch, ALL zones). <strong>HONEST LIMIT: emits GRANULE AVAILABILITY</strong> (which NRT products cover a bbox/date) — <strong>NOT observed flood extent</strong>. Do not cite it as observed flooding</td>
+</tr>
+<tr class="odd">
+<td><code>nri</code></td>
+<td>Population</td>
+<td>CACHED</td>
+<td>keyless</td>
+<td>✅</td>
+<td>✅ (S3 D-38: <code>us-ca</code> LAST population rung behind census→worldpop; its POPULATION column is the 2020 Decennial figure verbatim, whole-county centroid caveat in the ACL). <strong>Risk indices remain PARSED but NOT emitted</strong> as a domain fact</td>
+</tr>
+<tr class="even">
+<td><code>airnow</code></td>
+<td>AirQuality/AirQualityReading</td>
+<td><strong>LIVE</strong></td>
+<td>keyless (the Hourly AQ Obs FILE product needs no <code>AIRNOW_API_KEY</code>)</td>
+<td>✅ (S3)</td>
+<td>✅ <code>us-ca</code> primary airQuality rung (SitRep threshold fact). <strong>NOT_COVERED outside North America</strong> (BBOX coverage) — enabled nowhere else. Source-published AQI + category stated verbatim; data are PRELIMINARY per EPA</td>
+</tr>
+<tr class="odd">
+<td><code>sensorcommunity</code></td>
+<td>AirQuality/AirQualityReading</td>
+<td><strong>LIVE</strong></td>
+<td>keyless (ODbL 1.0 — attribution + <strong>share-alike</strong>)</td>
+<td>✅ (S3)</td>
+<td>✅ <code>ro</code>/<code>es</code>/<code>gr</code> primary airQuality rung (dense EU citizen PM network). <strong>Concentrations only</strong> — the fact compares against the fixed 35.5 µg/m³ constant and NEVER derives an AQI category</td>
+</tr>
+<tr class="even">
+<td><code>openaq</code></td>
+<td>AirQuality/AirQualityReading</td>
+<td>CACHED</td>
+<td><code>OPENAQ_API_KEY</code> for LIVE (v3 401s without it)</td>
+<td>✅ (S3)</td>
+<td>✅ global fallback airQuality rung on all 5 zones; <code>ph</code>'s only rung. Aggregate of per-location open licences (attribution required)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>E11 "Live Views" note (2026-07-17; count corrected 2026-07-31 — E1).</strong> The five <code>CameraDirectory</code>/ <code>CameraFeed</code> adapters above were originally counted as bringing the registry to 27; that count predates the MW-B B3 <code>meteoalarm-gr</code>/<code>meteoalarm-es</code>/<code>wmo-swic</code> rows added above. <strong>The registry (44 rows in this table as of 2026-08-08) matches <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/adapters.json" title="open on GitHub" rel="noopener">config/adapters.json</a></code> ↔︎ <code>ADAPTER_FACTORIES</code> exactly</strong> (verified by direct count; the count was 30 at 2026-07-31, 41 after the S2 expansion, 44 after the S3 AirQuality trio). Camera adapters are <strong>map-only</strong> (the default-OFF <code>cameras</code> COP layer, <code>FEATURE_CAMERAS</code>) — a link-out overlay, not part of <code>/status</code>. All are <strong>link-only</strong> (never embed/proxy/rehost — Art. XII): a <code>CameraFeed.viewUrl</code> is https-host-validated and opens the provider's own page in a new tab. See the dedicated "Live camera sources (E11)" section below for verified endpoints/licenses, and <a href="../../../repo/docs/architecture/decisions/ADR-027-live-camera-sources.md.html" title="ADR-027 — Live camera sources as SourceAdapterPort&lt;CameraFeed&gt;">ADR-027</a>.</p>
+</blockquote>
+<blockquote>
+<p><strong>Built but deliberately NOT in the 41 — RESOLVED 2026-08-08 (S3).</strong> The hold this note recorded is closed: the three air-quality adapters registered the same day their consumer (the deterministic cited SitRep fact on an AQI threshold, <code>derive-cop</code> <code>airQualityFact</code>) landed, exactly as promised — one manifest row each plus their <code>ADAPTER_FACTORIES</code> entries, and their <code>SOURCE_*_MODE</code> flags now drive real behaviour. See their three ✅ rows in the table above and the S3 note at the top of this section. The hold's record is kept in <code><a href="../../../repo/config/planned-sources.md.html">config/planned-sources.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/planned-sources.md" title="open on GitHub" rel="noopener">↗</a></code> ("Built-but-held — RESOLVED").</p>
+<p><strong>Vision imagery is a live source too, and is not in this table</strong> because it is not a <code>SourceAdapterPort</code>: the <code>burn-area</code> vision rung fetches <strong>NASA GIBS</strong> WMTS snapshots (keyless, US public domain) and sends them to a vision model. Note GIBS does <strong>not</strong> serve Sentinel-2 keylessly — it serves MODIS/VIIRS, so the "Sentinel-2 NBR" catalog entry is satisfied at a coarser resolution than its name implies. Proven live off-gate 2026-08-08 (real GIBS fetch → real model → "possible burn scar" over the 2024 Park Fire scar; a control image of unburned terrain correctly returned "no burn scar visible"). Attribution in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/NOTICE" title="open on GitHub" rel="noopener">NOTICE</a></code>.</p>
+</blockquote>
+<hr />
+<h2 id="1-wildfire">1. Wildfire</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>Live?</th>
+<th>Endpoint</th>
+<th>Free/Auth</th>
+<th>License</th>
+<th>Cadence</th>
+<th>Coverage</th>
+<th>Verdict</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>NASA FIRMS</strong></td>
+<td>✅</td>
+<td><code>firms.modaps.eosdis.nasa.gov/api</code></td>
+<td>Free, MAP_KEY</td>
+<td>NASA open / attribution</td>
+<td>NRT (US/CA real-time, global ≤3h)</td>
+<td><strong>Global</strong></td>
+<td><strong>LIVE</strong></td>
+<td>Hotspots ≠ perimeters; thermal false positives; 375m/1km. Core golden-path.</td>
+</tr>
+<tr class="even">
+<td><strong>NIFC / IRWIN</strong></td>
+<td>✅</td>
+<td>NIFC ArcGIS Hub (<code>data-nifc.opendata.arcgis.com</code>)</td>
+<td>Free</td>
+<td>US public domain</td>
+<td>per incident</td>
+<td>US</td>
+<td><strong>CACHED</strong> ⚠</td>
+<td>Official US perimeters; ArcGIS REST.</td>
+</tr>
+<tr class="odd">
+<td><strong>Copernicus EFFIS / GWIS</strong></td>
+<td>✅</td>
+<td><code>forest-fire.emergency.copernicus.eu</code> (alias <code>effis.emergency.copernicus.eu</code>; old <code>effis.jrc.ec.europa.eu</code> superseded), <code>gwis.jrc.ec.europa.eu</code></td>
+<td>Free (open WMS; acct only for raw burned-area extracts)</td>
+<td>Copernicus (free, attribution)</td>
+<td>daily+</td>
+<td><strong>Global</strong></td>
+<td><strong>CACHED</strong></td>
+<td>Global fire danger/perimeters — non-US equivalent. Endpoint verified 2026-06-29.</td>
+</tr>
+<tr class="even">
+<td><strong>Sentinel-2 (burn area/NBR)</strong></td>
+<td>✅</td>
+<td>Copernicus Data Space / MS Planetary Computer STAC</td>
+<td>Free acct</td>
+<td>Copernicus open</td>
+<td>~5-day revisit</td>
+<td><strong>Global</strong></td>
+<td><strong>CACHED</strong> (vision)</td>
+<td>Cloud gaps; processing needed. Vision-layer (stretch).</td>
+</tr>
+<tr class="odd">
+<td><strong>Vantor (ex-Maxar) + Planet disaster open programs</strong></td>
+<td>✅</td>
+<td>Vantor Open Data Program (Maxar rebranded Oct 2025) + Planet Disaster Data program</td>
+<td>Free (crisis activations)</td>
+<td><strong>CC-BY-NC (non-commercial)</strong></td>
+<td>per event</td>
+<td>Global</td>
+<td><strong>CACHED</strong> ⚠</td>
+<td>Free crisis imagery for major events. (Correction 2026-06-29: the Mar-2025 Planet–Anthropic deal is an AI-analysis partnership, <strong>not</strong> a free-imagery program — do not conflate.) Confirm per-activation terms.</td>
+</tr>
+<tr class="even">
+<td><strong>xView2 / xBD</strong></td>
+<td>✅</td>
+<td><code>xview2.org</code></td>
+<td>Free</td>
+<td><strong>CC BY-NC-SA 4.0</strong> ❌</td>
+<td>static</td>
+<td>Global</td>
+<td><strong>MOCK/eval-only</strong></td>
+<td><strong>Non-commercial + ShareAlike</strong> — do NOT bundle in the Apache-2.0 product; eval reference or model-only.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-flood">2. Flood</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>Live?</th>
+<th>Endpoint</th>
+<th>Free/Auth</th>
+<th>License</th>
+<th>Cadence</th>
+<th>Coverage</th>
+<th>Verdict</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>NOAA NWPS</strong></td>
+<td>✅</td>
+<td><code>api.water.noaa.gov/nwps/v1</code> (OpenAPI docs at <code>/nwps/v1/docs/</code>)</td>
+<td>Free, none</td>
+<td>US public domain</td>
+<td>sub-hourly–hourly</td>
+<td>US</td>
+<td><strong>LIVE</strong></td>
+<td>Crest forecast + flood categories. <strong>Confirmed live 2026-06-29</strong> (re-verify flag cleared).</td>
+</tr>
+<tr class="even">
+<td><strong>USGS Water Data</strong></td>
+<td>✅</td>
+<td><code>api.waterdata.usgs.gov</code> (OGC API)</td>
+<td>Free, none</td>
+<td>US public domain</td>
+<td>~15-min</td>
+<td>US</td>
+<td><strong>LIVE</strong></td>
+<td>Use the new OGC API; legacy <code>waterservices.usgs.gov</code> <strong>decommission = Q1 2027</strong> (degradation no earlier than Aug 2026) — pin the new endpoint. Verified 2026-06-29.</td>
+</tr>
+<tr class="odd">
+<td><strong>Copernicus GloFAS</strong></td>
+<td>✅</td>
+<td><code>global-flood.emergency.copernicus.eu</code> / CDS API</td>
+<td>Free acct</td>
+<td>Copernicus open</td>
+<td>daily</td>
+<td><strong>Global</strong></td>
+<td><strong>CACHED</strong></td>
+<td>Global flood forecast — non-US equivalent.</td>
+</tr>
+<tr class="even">
+<td><strong>Google FloodHub</strong></td>
+<td>✅</td>
+<td><code>sites.research.google/floods/</code> + API</td>
+<td>Free, <strong>waitlist+key+GCP; API is non-commercial-only</strong></td>
+<td><strong>CC BY 4.0</strong> (forecasts)</td>
+<td>daily, ≤7-day lead</td>
+<td><strong>Global (150+ ctry)</strong></td>
+<td><strong>CACHED/MOCK</strong></td>
+<td>Strong non-US riverine input but API gated + non-commercial → cache/mock for demo.</td>
+</tr>
+<tr class="odd">
+<td><strong>GDACS</strong></td>
+<td>✅</td>
+<td><code>gdacs.org</code> REST/RSS</td>
+<td>Free, none</td>
+<td>open</td>
+<td>on event</td>
+<td><strong>Global</strong></td>
+<td><strong>LIVE</strong></td>
+<td>Coarse alert polygons.</td>
+</tr>
+<tr class="even">
+<td><strong>FEMA NFHL</strong></td>
+<td>✅</td>
+<td><code>hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer</code></td>
+<td>Free, none</td>
+<td>US public domain</td>
+<td>effective maps</td>
+<td>US</td>
+<td><strong>CACHED</strong></td>
+<td><strong>Confirmed live 2026-06-29</strong> (JSON/GeoJSON queries; re-verify flag cleared). Slow under load → nightly cache to DB.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-weather--warnings">3. Weather &amp; warnings</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>Live?</th>
+<th>Endpoint</th>
+<th>Free/Auth</th>
+<th>License</th>
+<th>Cadence</th>
+<th>Coverage</th>
+<th>Verdict</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>NWS api.weather.gov</strong></td>
+<td>✅</td>
+<td><code>api.weather.gov</code></td>
+<td>Free, <strong>User-Agent required</strong></td>
+<td>US public domain</td>
+<td>on issuance</td>
+<td>US</td>
+<td><strong>LIVE</strong></td>
+<td>Alerts + CAP. Set <code>NWS_USER_AGENT</code>. Core golden-path.</td>
+</tr>
+<tr class="even">
+<td><strong>Open-Meteo</strong></td>
+<td>✅</td>
+<td><code>api.open-meteo.com</code></td>
+<td>Free (non-commercial tier)</td>
+<td>CC BY 4.0</td>
+<td>hourly</td>
+<td><strong>Global</strong></td>
+<td><strong>LIVE</strong></td>
+<td>Global weather; no official warnings.</td>
+</tr>
+<tr class="odd">
+<td><strong>MeteoAlarm</strong></td>
+<td>✅</td>
+<td><code>meteoalarm.org</code> free Atom/CAP feeds (+ new token-gated <code>api.meteoalarm.org</code> REST/EDR)</td>
+<td>Free (feeds) / token (API)</td>
+<td>per-provider</td>
+<td>on issuance</td>
+<td><strong>Europe</strong></td>
+<td><strong>CACHED</strong></td>
+<td>EU official warnings — non-US equivalent. Free CAP feeds are the public path; the new API portal needs a requested token. <strong>Wired per-country (B3.1, 2026-07-27):</strong> ONE generic adapter over <code>feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-&lt;country&gt;</code> — rows <code>meteoalarm-ro</code> (recorded fixture), <code>meteoalarm-gr</code>, <code>meteoalarm-es</code> (GR/ES feeds live-verified keyless 2026-07-18; their fixture bodies are hand-authored recorded-style, labelled in-file). Legacy <strong>RSS</strong> variant dead since 2026-01 — Atom only.</td>
+</tr>
+<tr class="even">
+<td><strong>PAGASA public alerts (CAP)</strong> ⭐</td>
+<td>✅ (live-probed 2026-07-27)</td>
+<td>primary <code>https://severeweather.wmo.int/v2/cap-alerts/ph-pagasa-en/rss.xml</code> (WMO SWIC relay, 71 items, newest same-day); native <code>https://publicalert.pagasa.dost.gov.ph/feeds/</code> (Atom → <code>output/{gfa,acp}/&lt;uuid&gt;.cap</code>)</td>
+<td><strong>Free, keyless</strong></td>
+<td><strong>CC BY 4.0</strong> (declared verbatim in the native feed); relay additionally under WMO Unified Data Policy Res. 1</td>
+<td>on issuance</td>
+<td><strong>Philippines (PAR)</strong></td>
+<td><strong>LIVE</strong> (ships CACHED)</td>
+<td>CAP v1.2, <code>sender PAGASA-DOST</code>, SWIC OID <code>urn:oid:2.49.0.0.608.0</code> — <strong>resolves F-21, which was wrong</strong>. Wired as <code>wmo-swic</code> (B3.2), source id per config. Flood (<code>gfa</code>) = province-level polygons + SAME geocode. TC (<code>acp</code>) area = the <strong>whole Area of Responsibility ⇒ advisory alerting extent only, NEVER hazard geometry (F-48)</strong>; the adapter emits only <code>NewsItem</code>s so it cannot reach exposure/footprint rendering, and PH storm/flood footprints come from <code>gdacs</code>/<code>glofas</code>. Multi-<code>&lt;polygon&gt;</code> per <code>&lt;area&gt;</code> + CAP <code>lat,lon</code> order both handled (F-49). Attribution: "PAGASA-DOST / WMO Severe Weather Information Centre". <strong>Not claimed (F-51):</strong> any other alert family (only <code>gfa</code>+<code>acp</code> observed), any published rate limit, relay-vs-native parity, archive depth (UUID-keyed ⇒ feed-discovery only).</td>
+</tr>
+<tr class="odd">
+<td><strong>PHIVOLCS</strong></td>
+<td>❌ (no feed)</td>
+<td><code>earthquake.phivolcs.dost.gov.ph</code>, <code>phivolcs.dost.gov.ph/earthquake-information/</code> (HTML bulletins)</td>
+<td>n/a</td>
+<td>none declared</td>
+<td>n/a</td>
+<td>PH</td>
+<td><strong>UNUSABLE — do not wire</strong></td>
+<td>Only third-party HTML scraping exists (<code>lindol</code> R package); earthquake/volcano is out of BEACON's hazard scope regardless.</td>
+</tr>
+<tr class="even">
+<td><strong>NDRRMC / OCD</strong></td>
+<td>❌ (no API verified)</td>
+<td><code>ndrrmc.gov.ph</code>, <code>monitoring-dashboard.ndrrmc.gov.ph/page/situations</code></td>
+<td>n/a</td>
+<td>none declared</td>
+<td>per event (PDF)</td>
+<td>PH</td>
+<td><strong>link-out only</strong></td>
+<td>PDF/dashboard sitreps; no machine-readable endpoint found. Recorded as UNVERIFIED, not "unavailable".</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-critical-infrastructure--lifelines">4. Critical infrastructure &amp; lifelines</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>Live?</th>
+<th>Endpoint</th>
+<th>Free/Auth</th>
+<th>License</th>
+<th>Cadence</th>
+<th>Coverage</th>
+<th>Verdict</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>OSM Overpass</strong></td>
+<td>✅</td>
+<td>public Overpass instances</td>
+<td>Free (rate-limited)</td>
+<td><strong>ODbL</strong> (attribution)</td>
+<td>static (cache)</td>
+<td><strong>Global</strong></td>
+<td><strong>LIVE→CACHED</strong></td>
+<td>Rate-limited → cache aggressively; respect ODbL. Core golden-path infra.</td>
+</tr>
+<tr class="even">
+<td><strong>MS Global ML Building Footprints</strong></td>
+<td>✅</td>
+<td>GitHub release</td>
+<td>Free</td>
+<td><strong>CDLA Permissive 2.0</strong></td>
+<td>static</td>
+<td>Global</td>
+<td><strong>CACHED</strong></td>
+<td>~1.4B buildings — exposure base. (License verified 2026-06-29: CDLA-Permissive-2.0, not ODbL.)</td>
+</tr>
+<tr class="odd">
+<td><strong>HIFLD (Next / archived)</strong></td>
+<td>⚠</td>
+<td>ArcGIS Hub + archived layers</td>
+<td>Free</td>
+<td>US public domain</td>
+<td>periodic</td>
+<td>US</td>
+<td><strong>CACHED</strong></td>
+<td><strong>HIFLD Open portal closed 2025</strong> → use OSM + ArcGIS Hub + HHS hospital data.</td>
+</tr>
+<tr class="even">
+<td><strong>OpenCelliD</strong></td>
+<td>✅</td>
+<td><code>opencellid.org</code></td>
+<td>Free key</td>
+<td>CC BY-SA</td>
+<td>periodic</td>
+<td><strong>Global</strong></td>
+<td><strong>CACHED</strong></td>
+<td>Crowdsourced gaps.</td>
+</tr>
+<tr class="odd">
+<td><strong>ITU Disaster Connectivity Maps</strong></td>
+<td>✅</td>
+<td>ITU DCM</td>
+<td>Free</td>
+<td>ITU terms</td>
+<td>per event</td>
+<td>Global</td>
+<td><strong>MOCK</strong></td>
+<td>Event-based; sparse.</td>
+</tr>
+<tr class="even">
+<td><strong>DOE/ORNL EAGLE-I</strong></td>
+<td>⚠</td>
+<td>public dataset + ArcGIS dashboard</td>
+<td>Free (open dataset)</td>
+<td>US public domain</td>
+<td>15-min (historical); live = gov-operational</td>
+<td>US (county)</td>
+<td><strong>CACHED</strong></td>
+<td><strong>Live feed gov-operational</strong> → use public historical + derive "assumed-offline" via hazard∩infra.</td>
+</tr>
+<tr class="odd">
+<td><strong>CAMARA / GSMA Open Gateway</strong></td>
+<td>⚠</td>
+<td>operator sandboxes</td>
+<td><strong>Operator-gated</strong></td>
+<td>operator terms</td>
+<td>real-time</td>
+<td>varies</td>
+<td><strong>MOCK</strong></td>
+<td>Demo-mocked; real only where an operator sandbox is reachable.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-authoritative-news--official-information">5. Authoritative news &amp; official information</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>Live?</th>
+<th>Endpoint</th>
+<th>Free/Auth</th>
+<th>License</th>
+<th>Cadence</th>
+<th>Coverage</th>
+<th>Verdict</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>NWS / IPAWS CAP</strong></td>
+<td>✅/⚠</td>
+<td>NWS CAP feeds (public); IPAWS aggregate gated</td>
+<td>Free (NWS); IPAWS needs FEMA approval</td>
+<td>US public domain</td>
+<td>on issuance</td>
+<td>US</td>
+<td><strong>LIVE</strong> (NWS) / <strong>MOCK</strong> (IPAWS)</td>
+<td>Consume CAP; <strong>no live IPAWS origination</strong>.</td>
+</tr>
+<tr class="even">
+<td><strong>UN OCHA ReliefWeb</strong></td>
+<td>✅</td>
+<td><code>api.reliefweb.int/v2</code></td>
+<td>Free, <strong>pre-approved <code>appname</code></strong></td>
+<td>UN OCHA terms (attribution)</td>
+<td>continuous</td>
+<td><strong>Global</strong></td>
+<td><strong>LIVE</strong></td>
+<td><strong>v1 decommissioned (410); use v2.</strong> Note (2026-06-29): since <strong>2025-11-01</strong> the <code>appname</code> must be <strong>registered/approved</strong> (no longer self-declared).</td>
+</tr>
+<tr class="odd">
+<td><strong>GDACS</strong></td>
+<td>✅</td>
+<td><code>gdacs.org</code></td>
+<td>Free</td>
+<td>open</td>
+<td>on event</td>
+<td>Global</td>
+<td><strong>LIVE</strong></td>
+<td>(also <a href="../../../repo/docs/audit/DATA_SOURCE_VERIFICATION.md.html#2-flood">§2</a>)</td>
+</tr>
+<tr class="even">
+<td><strong>USGS/FEMA/NIFC InciWeb</strong></td>
+<td>✅</td>
+<td><code>inciweb.wildfire.gov</code> RSS/REST (old <code>inciweb.nwcg.gov</code> superseded)</td>
+<td>Free</td>
+<td>US public domain</td>
+<td>per update</td>
+<td>US</td>
+<td><strong>CACHED</strong></td>
+<td>Host verified 2026-06-29 (RSS 2.0 feeds).</td>
+</tr>
+<tr class="odd">
+<td><strong>Agency RSS/Atom (e.g. Cal Fire)</strong></td>
+<td>✅</td>
+<td>per-agency</td>
+<td>Free</td>
+<td>per-agency</td>
+<td>per update</td>
+<td>regional</td>
+<td><strong>LIVE</strong></td>
+<td>Per-agency formats.</td>
+</tr>
+<tr class="even">
+<td><strong>GDELT Project</strong></td>
+<td>✅</td>
+<td><code>api.gdeltproject.org</code></td>
+<td>Free</td>
+<td>open</td>
+<td>15-min</td>
+<td><strong>Global</strong></td>
+<td><strong>LIVE</strong></td>
+<td>Throttles (429) on rapid poll → backoff. Noisy; authority-rank.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-population-communications--vetted-social">6. Population communications &amp; vetted social</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>Live?</th>
+<th>Free/Auth</th>
+<th>Handling</th>
+<th>Verdict</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Consented crowdsourced intake</strong></td>
+<td>n/a (BEACON's own API)</td>
+<td>n/a</td>
+<td>consent + provenance + confidence + "Unverified" + human verify</td>
+<td><strong>LIVE</strong></td>
+<td>Primary social method (Constitution XIV).</td>
+</tr>
+<tr class="even">
+<td><strong>Official agency social</strong></td>
+<td>✅</td>
+<td>RSS/public API</td>
+<td>authoritative-news tier</td>
+<td><strong>CACHED</strong></td>
+<td>Trusted accounts.</td>
+</tr>
+<tr class="odd">
+<td><strong>Bluesky firehose (Jetstream)</strong></td>
+<td>✅</td>
+<td>Free</td>
+<td>AI extraction; never auto-trusted; misinformation flagged</td>
+<td><strong>MOCK</strong> (optional)</td>
+<td>Signal-to-investigate only.</td>
+</tr>
+<tr class="even">
+<td><strong>X/Twitter</strong></td>
+<td>❌</td>
+<td><strong>no free tier since Feb 2023</strong></td>
+<td>—</td>
+<td><strong>EXCLUDED</strong></td>
+<td>ToS/cost — not used (Constitution XIV).</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="7-population-history--routing">7. Population, history &amp; routing</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>Live?</th>
+<th>Endpoint</th>
+<th>Free/Auth</th>
+<th>License</th>
+<th>Coverage</th>
+<th>Verdict</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>WorldPop</strong></td>
+<td>✅</td>
+<td><code>worldpop.org</code></td>
+<td>Free</td>
+<td><strong>CC BY 4.0</strong></td>
+<td><strong>Global</strong></td>
+<td><strong>CACHED</strong></td>
+<td>Modeled population grids.</td>
+</tr>
+<tr class="even">
+<td><strong>UN OCHA HDX / HAPI</strong></td>
+<td>✅</td>
+<td><code>data.humdata.org</code>, HAPI</td>
+<td>Free</td>
+<td>per-dataset (mostly open)</td>
+<td><strong>Global</strong></td>
+<td><strong>CACHED</strong></td>
+<td>Humanitarian indicators.</td>
+</tr>
+<tr class="odd">
+<td><strong>US Census / ACS</strong></td>
+<td>✅</td>
+<td><code>api.census.gov</code></td>
+<td>Free key</td>
+<td>US public domain</td>
+<td>US</td>
+<td><strong>CACHED</strong></td>
+<td>Demographics; survey lag.</td>
+</tr>
+<tr class="even">
+<td><strong>OpenFEMA</strong></td>
+<td>✅</td>
+<td><code>fema.gov/api/open/{vN}/...</code></td>
+<td>Free</td>
+<td>US public domain</td>
+<td>US</td>
+<td><strong>CACHED</strong></td>
+<td><strong>Per-dataset versioning</strong> (v1/v2/v3 coexist) — only <em>specific</em> dataset v1's reach EOL on dated schedules (e.g. 2025-08-18); there is <strong>no API-wide v1 cutoff</strong>. Declarations/context. (Corrected 2026-06-29.)</td>
+</tr>
+<tr class="odd">
+<td><strong>FEMA National Risk Index</strong></td>
+<td>✅</td>
+<td><code>hazards.fema.gov/nri</code></td>
+<td>Free</td>
+<td>US public domain</td>
+<td>US</td>
+<td><strong>CACHED</strong></td>
+<td>Baseline hazard-vulnerability layer.</td>
+</tr>
+<tr class="even">
+<td><strong>OpenRouteService</strong></td>
+<td>✅</td>
+<td><code>api.heigit.org/openrouteservice</code> (was <code>api.openrouteservice.org</code>; the provider retired that host on 2026-11-24, same key and paths)</td>
+<td>Free key (rate-limited)</td>
+<td>open</td>
+<td><strong>Global</strong></td>
+<td><strong>LIVE</strong></td>
+<td>Hazard-avoidance routing. Self-host <strong>Valhalla/OSRM</strong> removes limits (ladder).</td>
+</tr>
+<tr class="odd">
+<td><strong>Turf.js / PostGIS</strong></td>
+<td>✅</td>
+<td>library / DB</td>
+<td>OSS</td>
+<td>MIT / PostGIS</td>
+<td>n/a</td>
+<td>n/a</td>
+<td><strong>LIVE</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="8-imagerycompute--damage-assessment-vision-layer--stretch">8. Imagery/compute &amp; damage assessment (vision layer — stretch)</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>Live?</th>
+<th>Free/Auth</th>
+<th>License</th>
+<th>Verdict</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>MS Planetary Computer</strong></td>
+<td>⚠</td>
+<td>data catalog + STAC free; <strong>Hub compute retired 2024-06-06</strong>; "Pro" paid</td>
+<td>MIT SDK / open data</td>
+<td><strong>CACHED</strong></td>
+<td>Use catalog/STAC for imagery; no free hosted compute.</td>
+</tr>
+<tr class="even">
+<td><strong>MS building-damage-assessment</strong></td>
+<td>✅</td>
+<td>Free</td>
+<td><strong>MIT</strong>, runs offline</td>
+<td><strong>CACHED/LOCAL</strong></td>
+<td>Great vision-layer model (you supply imagery).</td>
+</tr>
+<tr class="odd">
+<td><strong>Copernicus EMS Rapid Mapping</strong></td>
+<td>✅</td>
+<td>Free</td>
+<td>Copernicus open</td>
+<td><strong>CACHED</strong></td>
+<td>EU service, global activations — <strong>tasked E4·T-187</strong> (EMSR758 = RO demo fixture).</td>
+</tr>
+<tr class="even">
+<td><strong>NASA GIBS/Worldview tiles</strong></td>
+<td>✅</td>
+<td>keyless WMTS/XYZ</td>
+<td>attribution requested</td>
+<td><strong>LIVE-capable</strong></td>
+<td>1000+ layers (fires/flood/aerosol) — consumed directly as MapLibre overlay (E8·T-364c), no E4 adapter needed.</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Adapter-coverage note (D-32): of this section only Sentinel-2 (T-167), CEMS-RM (T-187) and GIBS (E8·T-364c) are v1-tasked; <strong>Vantor/Planet crisis imagery + MS building-damage-assessment are model/eval references with NO v1 adapter</strong> (vision is <code>FEATURE_VISION=off</code> stretch — honest scope).</em></p>
+<h2 id="9-standards-status">9. Standards (status)</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Standard</th>
+<th>Status</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>OASIS CAP v1.2</strong></td>
+<td>✅ current</td>
+<td>Internal event + outbound alert (validated before emit)</td>
+</tr>
+<tr class="even">
+<td><strong>OASIS EDXL-RM 1.0</strong></td>
+<td>✅ OASIS Standard</td>
+<td><strong>Full mutual-aid round-trip</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>OASIS EDXL-SitRep 1.0</strong></td>
+<td>✅ usable — <strong>Committee Specification (CS02, 2016)</strong>, not a ratified OASIS Standard</td>
+<td>Situation reports</td>
+</tr>
+<tr class="even">
+<td><strong>GeoJSON (RFC 7946) / OGC API</strong></td>
+<td>✅ current</td>
+<td>Geospatial interchange</td>
+</tr>
+<tr class="odd">
+<td><strong>GLIDE</strong></td>
+<td>✅ active</td>
+<td>Cross-agency disaster IDs</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="9a-live-camera-sources-e11-live-views-verified-2026-07-17">9a. Live camera sources (E11 "Live Views", verified 2026-07-17)</h2>
+<p>Cameras are surfaced <strong>link-only</strong> — a map pin whose click opens the provider's own live-view page in a new tab. BEACON never embeds/proxies/rehosts the video or imagery (Art. XII; the engine and LLM never read a pixel). Each is a <code>SourceAdapterPort&lt;CameraFeed&gt;</code> on the registry (<a href="../../../repo/docs/architecture/decisions/ADR-027-live-camera-sources.md.html" title="ADR-027 — Live camera sources as SourceAdapterPort&lt;CameraFeed&gt;">ADR-027</a>). <code>viewUrl</code> is always https-host-validated (href-injection guard).</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>Endpoint (egress host)</th>
+<th>Free/Auth</th>
+<th>License / posture</th>
+<th>Coverage</th>
+<th>Verdict</th>
+<th>View-link</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Caltrans District CCTV</strong></td>
+<td><code>cwwp2.dot.ca.gov</code> (district CCTV JSON)</td>
+<td>Free, keyless</td>
+<td>Caltrans open data</td>
+<td>US-CA</td>
+<td><strong>LIVE</strong></td>
+<td>direct <code>streamingVideoURL</code>/<code>currentImageURL</code></td>
+<td>REAL fixture (272-cam D3 payload trimmed to 12 Butte-area, rec 2026-07-17); LIVE keyless default; <code>isLive</code> honest stream-vs-snapshot; out-of-service dropped.</td>
+</tr>
+<tr class="even">
+<td><strong>ALERTWildfire / ALERTCalifornia</strong></td>
+<td><code>services8.arcgis.com</code> — ArcGIS Living Atlas <code>ALERTCalifornia_Camera_Feed</code> FeatureServer (<code>f=geojson</code>, ~1250 cams, <strong>curl-200 verified 2026-07-17</strong>)</td>
+<td>Free, keyless</td>
+<td><strong>CC BY-NC-ND 4.0</strong> (imagery) → <strong>link-only</strong></td>
+<td>US-West</td>
+<td><strong>CACHED</strong> (LIVE-capable)</td>
+<td>per-camera <strong><code>cameraURL</code> attribute</strong> (<code>cameras.alertcalifornia.org/?id=…</code>, curl 200) — surfaced verbatim, never constructed</td>
+<td>⚠ <strong>Planned "ALERTWest OpenAPI" is DEAD (HTTP 404)</strong> — replaced by the keyless ArcGIS FeatureServer (CW1 spike). <code>imageURL</code> <strong>deliberately NOT surfaced</strong> (CC BY-NC-ND forbids rehosting). Mandatory credit <strong>"ALERTCalifornia | UC San Diego"</strong>.</td>
+</tr>
+<tr class="odd">
+<td><strong>Windy Webcams</strong></td>
+<td><code>api.windy.com</code> (Webcams API v3; <code>x-windy-api-key</code>; bbox N,E,S,W)</td>
+<td>Free key (<code>WINDY_WEBCAMS_API_KEY</code>)</td>
+<td>Windy Webcams API ToS — <strong>mandatory attribution</strong>, link-only</td>
+<td>GLOBAL (+RO)</td>
+<td><strong>CACHED</strong></td>
+<td><code>urls.detail</code> else <code>https://www.windy.com/webcams/{id}</code></td>
+<td>v3 corroborated; <strong>mandatory badge "Webcams provided by windy.com"</strong>; inactive kept <code>isLive:false</code>; secondary, never a sole source.</td>
+</tr>
+<tr class="even">
+<td><strong>511 DOT (state traveler info)</strong></td>
+<td>e.g. <code>511ga.org</code> (GA pilot schema; per-state)</td>
+<td>Free per-state key (<code>DOT511_API_KEY</code>)</td>
+<td>State DOT open data</td>
+<td>US (per-state)</td>
+<td><strong>CACHED</strong></td>
+<td>first Enabled <code>Views[].Url</code> dashboard page</td>
+<td>GA keyless probe returned <code>400 Invalid Key</code> (evidenced) → schema-crafted fixture; state-generic via <code>SOURCE_DOT511_URL</code>; fail-fast if LIVE without key.</td>
+</tr>
+<tr class="odd">
+<td><strong>CNADNR / CNAIR Trafic Live</strong></td>
+<td>official CNAIR public pages (hand-curated, geocoded)</td>
+<td>Free, none</td>
+<td>Official public agency pages — link-only</td>
+<td>RO</td>
+<td><strong>MOCK</strong></td>
+<td>official per-camera page</td>
+<td>5 official pages verified 200 (3× Fetești 44.38,27.83 + 2× Giurgiu 43.90,25.97, town-level curated coords) — <strong>those 200s NO LONGER REPRODUCE: re-probed 2026-09-10 (WP A3), <code>cnadnr.ro/ro/trafic-live</code> and <code>…/fetesti-bucuresti-constanta-camera-1</code> both answered <code>403 text/html 373B</code>.</strong> The curated coordinates stand (they were recorded from real pages); the "verified 200" provenance is historical. <strong>MOCK-only, NO server egress</strong> (LIVE→CONFIG error, honest) — a verdict the 403 only reinforces.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Excluded (documented).</strong></p>
+<ul>
+<li><strong>Insecam-class</strong> unsecured / default-password / non-consenting camera aggregators — <strong>PERMANENT constitutional ban</strong> (illegal surveillance; never a link target, regardless of technical feasibility). This is the ONLY permanent exclusion.</li>
+<li><strong>EarthCam &amp; Skyline Webcams</strong> — ToS bar third-party deep-linking/indexing (excluded pending written permission).</li>
+<li><strong>Generic Romanian traffic-cam re-aggregators</strong> — unclear chain-of-rights (excluded pending confirmed rights).</li>
+<li><strong>EO Browser / Copernicus Browser</strong> (external-views, <a href="../../../repo/docs/architecture/decisions/ADR-028-external-view-links.md.html" title="ADR-028 — External view links as a pure deterministic link builder (no adapter)">ADR-028</a>) — EO Browser sunset 2026-03-20; no verified raw-coordinate URL scheme → roadmap.</li>
+</ul>
+<p><strong>Open extensibility (locked, 2026-07-17).</strong> The camera catalog is OPEN by design: ANY additional camera/ view source — including ones not supported or not included today, and even the currently-excluded ones should their rights/permissions later be cleared (e.g. EarthCam/Skyline with written permission, RO aggregators with confirmed chain-of-rights, a paid/commercial directory when a client pays) — can be added with ZERO core change via the same <code>SourceAdapterPort&lt;CameraFeed&gt;</code> + <code>CameraDirectoryPort</code> pattern: one adapter directory (acl + adapter + fixtures + tests) + one <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/adapters.json" title="open on GitHub" rel="noopener">config/adapters.json</a></code> manifest row + one <code>ADAPTER_FACTORIES</code> entry + a <code>SOURCE_&lt;PREFIX&gt;_MODE</code> (+ optional key) env flag. Mode/key gating means a gated/paid source ships MOCK/CACHED and flips LIVE per-deployment when the operator has the rights/key. The ONLY permanent exclusion is the constitutional one: unsecured/non-consenting camera aggregators (Insecam-class) are banned regardless of technical feasibility. (Mirrored from <code><a href="../../../repo/docs/archive/features/LIVE_VIEWS_FEATURE_PLAN.md.html">docs/archive/features/LIVE_VIEWS_FEATURE_PLAN.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/archive/features/LIVE_VIEWS_FEATURE_PLAN.md" title="open on GitHub" rel="noopener">↗</a></code> + SPEC §12.8.)</p>
+<hr />
+<h2 id="10-fallback--corroboration-deep-catalog-added-2026-07-04-d-32">10. Fallback &amp; corroboration deep catalog (added 2026-07-04, D-32)</h2>
+<p><em>Deep sweep so every layer has real fallback depth for <strong>US + Romania + worldwide (any country)</strong>, plus a citizen/"emergence-of-information" corroboration layer. All free/open; tier verdicts follow the same LIVE/CACHED/MOCK rules as §<a href="../../../repo/docs/audit/DATA_SOURCE_VERIFICATION.md.html#1-wildfire">§1</a>–8. New sources wire in as adapters (FR-10, one manifest row each) — the golden path is unchanged; these deepen the ladders.</em></p>
+<h3 id="101-romania--verified-deep-set-endpoints-live-checked-2026-07-02">10.1 Romania — verified deep set (endpoints live-checked 2026-07-02)</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>Endpoint</th>
+<th>Free/Auth</th>
+<th>Data</th>
+<th>Tier</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>ANM warnings JSON</strong> ⭐</td>
+<td><code>meteoromania.ro/wp-json/meteoapi/v2/avertizari-generale</code> (live-verified)</td>
+<td>free, keyless</td>
+<td>color-coded warnings + county <strong>polygons</strong></td>
+<td><strong>CACHED</strong> (LIVE-capable)</td>
+</tr>
+<tr class="even">
+<td><strong>ANM nowcasting XML-GIS</strong> ⭐</td>
+<td><code>meteoromania.ro/avertizari-nowcasting-xml-gis.php</code> (live-verified)</td>
+<td>free, keyless</td>
+<td>minutes-scale severe-weather nowcasts + MULTIPOLYGON</td>
+<td><strong>CACHED</strong> (LIVE-capable)</td>
+</tr>
+<tr class="odd">
+<td>ANM obs/forecast feeds</td>
+<td><code>wp-json/meteoapi/v2/starea-vremii</code>, <code>prognoza-orase-xml.php</code></td>
+<td>free, keyless</td>
+<td>observations, city forecasts</td>
+<td>CACHED</td>
+</tr>
+<tr class="even">
+<td><strong>MeteoAlarm RO Atom→CAP</strong></td>
+<td><code>feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-romania</code> (live-verified; legacy-RSS variant dead since 2026-01; richer <code>api.meteoalarm.org</code>)</td>
+<td>free, CC BY 4.0</td>
+<td>CAP XML per alert, all 42 counties</td>
+<td><strong>CACHED</strong></td>
+</tr>
+<tr class="odd">
+<td>INHGA / hidro.ro</td>
+<td><code>hidro.ro</code> (<code>/avertizari-2/</code>, gauge map ~941 stations)</td>
+<td>free, <strong>no API</strong></td>
+<td>hydro warnings, gauge thresholds</td>
+<td>CACHED (snapshot; honest: HTML/PDF only)</td>
+</tr>
+<tr class="even">
+<td>Apele Române</td>
+<td><code>rowater.ro</code> + basin sites</td>
+<td>free</td>
+<td>flood hazard/risk maps, daily bulletins (.doc/PDF)</td>
+<td>MOCK/CACHED</td>
+</tr>
+<tr class="odd">
+<td><strong>Copernicus EMS Rapid Mapping — EMSR758</strong> ⭐</td>
+<td><code>rapidmapping.emergency.copernicus.eu</code> (Galați+Vaslui floods, Sep 2024 — real activation)</td>
+<td>free</td>
+<td>flood-extent vectors GeoJSON/SHP</td>
+<td><strong>CACHED — the RO demo scenario</strong></td>
+</tr>
+<tr class="even">
+<td>EDO Drought WMS</td>
+<td><code>drought.emergency.copernicus.eu/api/wms</code></td>
+<td>free</td>
+<td>drought/soil-moisture (fire-risk precursor)</td>
+<td>CACHED</td>
+</tr>
+<tr class="odd">
+<td>ERCC/ECHO daily maps</td>
+<td><code>erccportal.jrc.ec.europa.eu</code> (+ download API)</td>
+<td>free</td>
+<td>civil-protection daily context</td>
+<td>CACHED</td>
+</tr>
+<tr class="even">
+<td>ANCPI INSPIRE</td>
+<td><code>geoportal.ancpi.ro/inspireview/rest/services</code> (ArcGIS REST/WFS)</td>
+<td>free, keyless</td>
+<td>admin boundaries, cadastral</td>
+<td>CACHED (base layers)</td>
+</tr>
+<tr class="odd">
+<td>INS TEMPO</td>
+<td><code>statistici.insse.ro</code> REST (JSON)</td>
+<td>free, keyless</td>
+<td>population by county/locality (exposure)</td>
+<td>CACHED</td>
+</tr>
+<tr class="even">
+<td>data.gov.ro hydrography</td>
+<td>CKAN API; basins/rivers/lakes/<strong>dams &amp; dikes</strong> SHP</td>
+<td>free</td>
+<td>river network + water infra</td>
+<td>CACHED</td>
+</tr>
+<tr class="odd">
+<td>RO-ALERT / IGSU / DSU</td>
+<td><strong>no public feed exists</strong> (verified) — cell-broadcast only</td>
+<td>—</td>
+<td>—</td>
+<td><strong>MOCK</strong> (simulate RO-ALERT-style messages)</td>
+</tr>
+<tr class="even">
+<td>INFP earthquakes</td>
+<td><code>infp.ro</code> + FDSN/EIDA node; EMSC <code>seismicportal.eu</code></td>
+<td>free</td>
+<td>real-time seismic (extensibility beyond fire/flood)</td>
+<td>MOCK now, LIVE-capable</td>
+</tr>
+<tr class="odd">
+<td>EFAS real-time</td>
+<td>partner-gated (SMHI agreement); &gt;30-day archive open</td>
+<td>gated</td>
+<td>flood forecasts</td>
+<td>archived-CACHED only</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="102-lineage-reusables-from-mobile-mesh-ews-the-disclosed-prior-work">10.2 Lineage reusables (from <code>mobile-mesh-ews</code>, the disclosed prior work)</h3>
+<ul>
+<li><strong>Google Earth Engine exports (Sentinel-2 <code>COPERNICUS/S2_SR</code>, Landsat-9, MODIS)</strong> — working export code with a <strong>Romania ROI already hard-coded</strong> (23–27°E, 44–47°N). ⚠️ GEE is <strong>noncommercial-only + 2026 quota/annual-reverification</strong> (<a href="../../../repo/docs/audit/DATA_SOURCE_VERIFICATION.md.html#103-worldwide-all-country-verified-feeds-web-verified-2026-07-per-layer-2-free-global-fallbacks">§10.3</a>) → <strong>research/fixture-generation only, never a shipped dependency</strong>; the shipped imagery paths are Copernicus Data Space + Planetary Computer + GIBS. The lineage code is still useful offline to pre-generate the RO cached fixtures.</li>
+<li><strong>Corroboration rulebook</strong> (adopt in <a href="../../../repo/docs/architecture/decisions/ADR-015-confidence-scoring.md.html" title="ADR-015: Deterministic confidence-scoring for public reports">ADR-015</a>/E5): density clustering (N correlated reports within a radius → certainty↑), <strong>Confirm/Deny</strong> user feedback loop (confirmed-by-many → escalate; denied-by-many → false-positive review), edge anonymization (hash+rotate IDs, fuzz GPS unless rescue mode).</li>
+<li><strong>CAP mapping defaults</strong>: urgency from forecast horizon (&lt;1 h Immediate, &lt;6 h Expected); certainty from CI-vs-threshold overlap (Observed/Likely); concrete thresholds (fire idx ≥0.7 + temp &gt;35 °C; precip ≥80 mm/6 h) — starting values for <code>THRESHOLD_RULE</code> seeds.</li>
+<li><strong>Offline SOS relay patterns</strong> (post-v1 extensibility): BLE-Mesh/Wi-Fi-Direct micro-alerts + LoRaWAN store-and-forward; confidence-tagged report JSON schema.</li>
+</ul>
+<h3 id="103-worldwide-all-country-verified-feeds-web-verified-2026-07-per-layer-2-free-global-fallbacks">10.3 Worldwide all-country verified feeds (web-verified 2026-07; per-layer ≥2 free global fallbacks)</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Layer</th>
+<th>Global stack (primary → fallbacks)</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Fire</strong></td>
+<td>FIRMS → <strong>NASA EONET v3</strong> (<code>eonet.gsfc.nasa.gov/api/v3/events</code>, keyless curated events) → <strong>GWIS</strong> (JRC WMS, keyless) → GDACS</td>
+<td>satellite-derived ⇒ <strong>every country, no gaps</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Flood</strong></td>
+<td>GloFAS (EWDS <code>ewds.climate.copernicus.eu</code>, free key) → <strong>NASA LANCE NRT flood</strong> (MCDWD/VCDWD ~250 m observed, Earthdata login; also as GIBS tiles) → GDACS → <strong>Copernicus EMS activations</strong> (public JSON <code>rapidmapping…/public-activations-info/</code>) → IMERG/GSMaP precip</td>
+<td>model + observation + impact ⇒ every country</td>
+</tr>
+<tr class="odd">
+<td><strong>Weather</strong></td>
+<td>Open-Meteo → <strong>met.no Locationforecast 2.0</strong> (<code>api.met.no</code>, free incl. commercial, CC-BY/NLOD, <strong>mandatory contact User-Agent</strong>) → NASA POWER (context) → NOAA GFS open buckets</td>
+<td>global-gridded ⇒ every country</td>
+</tr>
+<tr class="even">
+<td><strong>Official CAP alerts</strong></td>
+<td><strong>WMO Register of Alerting Authorities</strong> (<code>alertingauthority.wmo.int</code> — machine-readable feed <em>discovery</em>, ~500 authorities) → <strong>IFRC Alert Hub</strong> (<code>alerthub.ifrc.org</code>, open-source CAP aggregator) + <strong>WMO SWIC 3.0</strong> (per-source CAP RSS/Atom) → national direct (NWS US, MeteoAlarm EU/RO)</td>
+<td>covers every country <strong>that publishes CAP</strong> (~130–150); elsewhere fall back to GDACS severity — label "official where available" (the one honest global gap)</td>
+</tr>
+<tr class="odd">
+<td><strong>Imagery</strong></td>
+<td><strong>NASA GIBS/Worldview</strong> (WMTS/XYZ, keyless — drop-in MapLibre tile source; 1000+ layers incl. fires/flood/aerosol) → Copernicus Data Space (S1 SAR flood-through-cloud + S2, free OAuth, quotas) → MS Planetary Computer STAC (free, independent Sentinel mirror) → NOAA GOES (US, public buckets)</td>
+<td>3 independent global paths</td>
+</tr>
+<tr class="even">
+<td><strong>Population/impact</strong></td>
+<td>WorldPop → <strong>HDX CKAN API</strong> (global datasets; HAPI beta = only ~25 HRP countries, not US/RO) → <strong>IFRC GO API</strong> (<code>goadmin.ifrc.org/api/v2</code>, field reports) → ReliefWeb (registered appname) → ESA WorldCover (context)</td>
+<td>≥2 everywhere</td>
+</tr>
+<tr class="odd">
+<td><strong>Air/smoke (fire corroboration)</strong></td>
+<td><strong>OpenAQ v3</strong> (<code>api.openaq.org/v3</code>, free key, global incl. US+RO) → Sentinel-5P CO / GIBS aerosol (keyless tiles) → <strong>AirNow</strong> (US official)</td>
+<td>2 global + US extra</td>
+</tr>
+<tr class="even">
+<td><strong>Quakes (extensibility)</strong></td>
+<td>USGS GeoJSON feeds (keyless, ~1-min) → EMSC FDSN + WebSocket</td>
+<td>every country</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>❌ Verified NOT usable (drop/flag):</strong> <strong>PurpleAir</strong> (paid points-based API — replaced by OpenAQ+AirNow) · <strong>Google Earth Engine</strong> (noncommercial-only + 2026 quota/annual-reverification — research-only, never a shipped dependency; use CDSE/Planetary Computer) · <strong>Google Public Alerts</strong> (no open feed; publisher-ingest only) · <strong>WFP ADAM API</strong> (gated) · Google FloodHub (still waitlist-gated — optional enrichment only). <strong>Quiet dependencies:</strong> Earthdata login (LANCE/IMERG), CDSE quotas, met.no User-Agent, ReliefWeb appname.</p>
+<h3 id="104-citizenemergence-of-information-corroboration--verified-news-aggregation-web-verified-2026-07">10.4 Citizen/"emergence-of-information" corroboration + verified news aggregation (web-verified 2026-07)</h3>
+<p><em>All corroboration-tier: AI-summarized, confidence-scored via <code>source_authority</code> (<a href="../../../repo/docs/architecture/decisions/ADR-015-confidence-scoring.md.html" title="ADR-015: Deterministic confidence-scoring for public reports">ADR-015</a>), "Unverified" badged, human-verified before any action — never auto-trusted (Art. XIV).</em></p>
+<p><strong>Citizen-sensor networks (smoke/rain corroboration):</strong> | Source | Access | Verdict | |---|---|---| | <strong>OpenAQ v3</strong> | <code>api.openaq.org/v3</code>, free key, CC-BY, global incl. US+RO | <strong>WIRED 2026-08-08 (S3)</strong> — registered + consulted (<a href="../../../repo/docs/audit/DATA_SOURCE_VERIFICATION.md.html#0-wired-as-adapter-status-phase-d-2026-07-counts-corrected-2026-07-31--e1-s2-expansion-2026-08-08-s3-airquality-trio-2026-08-08">§0</a>); CACHED default, LIVE needs the key | | <strong>Sensor.Community</strong> (Luftdaten) | <code>data.sensor.community</code>, keyless, ODbL — <strong>good RO density</strong> | <strong>WIRED 2026-08-08 (S3)</strong> — registered + consulted (<a href="../../../repo/docs/audit/DATA_SOURCE_VERIFICATION.md.html#0-wired-as-adapter-status-phase-d-2026-07-counts-corrected-2026-07-31--e1-s2-expansion-2026-08-08-s3-airquality-trio-2026-08-08">§0</a>); keyless LIVE | | <strong>AirNow</strong> | US EPA — the KEYLESS Hourly AQ Obs file product (<code>files.airnowtech.org</code>), US official | <strong>WIRED 2026-08-08 (S3)</strong> — registered + consulted (<a href="../../../repo/docs/audit/DATA_SOURCE_VERIFICATION.md.html#0-wired-as-adapter-status-phase-d-2026-07-counts-corrected-2026-07-31--e1-s2-expansion-2026-08-08-s3-airquality-trio-2026-08-08">§0</a>); keyless LIVE, North America only | | PurpleAir | ⚠️ <strong>conflicting verification</strong> (one pass: paid points-API; other: free key w/ attribution + limited redistribution) | default <strong>MOCK</strong>; re-verify ToS at S05 before any use — OpenAQ+Sensor.Community+AirNow cover the need | | Netatmo public PWS | free dev app, rate-limited, stations opt-in | post-v1 catalog (rain corroboration) | | CrowdHydrology / CoCoRaHS (ACIS) / Safecast | free; US-centric / daily / off-hazard | post-v1 catalog |</p>
+<p><strong>Official citizen-report patterns:</strong> USGS <strong>"Did You Feel It?"</strong> (<code>felt</code>/<code>cdi</code> in quake GeoJSON, PD) + <strong>EMSC felt-reports</strong> (strong Europe/RO) = the authoritative model BEACON's SOS clustering emulates (extensibility tier). <strong>mPING</strong> (US precip/flood-type reports) = free research key but <strong>no raw redistribution</strong> → internal-scoring-only if used. Waze/Google-Crisis = partner-gated → EXCLUDED.</p>
+<p><strong>Platforms &amp; meta-signals (post-v1 catalog):</strong> Ushahidi per-deployment API (public posts only) · HOT Tasking-Manager new-project signal · OSM Notes API (bbox) · Zooniverse PRN (episodic damage-tagging).</p>
+<p><strong>Social/public feeds:</strong> | Source | Verdict | |---|---| | <strong>Bluesky Jetstream</strong> (<code>docs.bsky.app</code> — public JSON stream, keyless, no paid tier) | <strong>the flagship free+ToS-clean social source</strong> (tasked T-179, default mock; fulfills Phase-2 RESPONSIBLE_DATA <a href="../../../repo/docs/audit/DATA_SOURCE_VERIFICATION.md.html#2-flood">§2</a>) | | Mastodon public/hashtag timelines | CACHED via curated instance list (post-v1) | | Reddit Data API | free non-commercial but <strong>pre-approval required</strong> → MOCK until approved | | Telegram · X/Twitter · YouTube-ingest · FlightRadar24 · VolcanoDiscovery · PDC API | <strong>EXCLUDED</strong> (scrapy / paid / ToS-incompatible / gated) |</p>
+<p><strong>Mesh/radio emergence (post-v1, unique grid-down signal):</strong> APRS-IS read feed + <code>aprs.fi</code> API (low-rate, no bulk) · <strong>Meshtastic public MQTT</strong> (<code>mqtt.meshtastic.org</code>) — MOCK demo tier, pairs with the mobile-mesh-ews lineage patterns (<a href="../../../repo/docs/audit/DATA_SOURCE_VERIFICATION.md.html#102-lineage-reusables-from-mobile-mesh-ews-the-disclosed-prior-work">§10.2</a>). <strong>OpenSky ADS-B</strong> (free non-commercial) = clever air-tanker- activity fire corroboration (post-v1; flag license before productizing).</p>
+<p><strong>Worldwide verified news-RSS set for NewsIntel aggregation (ranked; each = one agency-RSS config row):</strong></p>
+<ol type="1">
+<li><strong>ReliefWeb</strong> filtered RSS/API (workhorse; registered appname) · 2) <strong>GDACS RSS</strong> · 3) <strong>ECHO/ERCC Daily Flash</strong> (<code>gdacs.org/contentdata/xml/daily_flash.json</code>) · 4) <strong>NASA EONET</strong> · 5) <strong>MeteoAlarm per-country Atom</strong> (CC-BY-4.0-equiv, covers RO/ANM) · 6) <strong>FloodList</strong> (<code>floodlist.com/feed</code>, headline+link+attribution) · 7) EMSC + Smithsonian-WVAR (extensibility) · 8) Wikipedia Current-events (CC BY-SA, community cross-check) · 9) national agency RSS per region. <strong>EXCLUDED:</strong> Reuters/AP/AFP (no free RSS), Google News fixed feeds (ToS).</li>
+</ol>
+<p><strong>Incident-driven news-SEARCH ladder (worldwide, verified-sources-only):</strong> <strong>GDELT DOC 2.0</strong> (<code>api.gdeltproject.org/api/v2/doc/doc</code> — keyless, <code>domainis:</code> verified-outlet allowlist, 65 langs, ~15-min updates; back off on 429) → <strong>ReliefWeb keyword search</strong> → NewsData.io free tier (200 credits/day, commercial-ok) → <strong>CC-NEWS</strong> (daily WARC batch, retrospective only). <strong>EXCLUDED:</strong> Google News RSS search (unofficial + ToS), Bing News API (<strong>retired 2025-08</strong>), NewsAPI/GNews free tiers (dev-only terms). <em>(GDELT search mode folds into the existing GDELT adapter T-157.)</em></p>
+<h3 id="105-alternative-channels--tvbroadcaster-rss-cams-road-outage-proxy-search-final-sweep-verified-2026-07-02">10.5 Alternative channels — TV/broadcaster RSS, cams, road, outage-proxy, search (final sweep, verified 2026-07-02)</h3>
+<p><strong>Top verified additions (each = one <code>AGENCYRSS_FEEDS</code>/manifest config row — zero code change, FR-10):</strong> | Source | Access | Verdict | |---|---|---| | <strong>NIFC WFIGS</strong> ⭐ | <code>data-nifc.opendata.arcgis.com</code> FeatureServer, keyless | <strong>best new US wildfire source</strong> — authoritative interagency incidents + <strong>current perimeters</strong> (supersedes CAL FIRE's bot-blocked API); rides the NIFC adapter T-172 | | <strong>Digi24 RSS</strong> (RO) ⭐ | <code>digi24.ro/rss</code> (live-fetched, minutes-fresh) | LIVE — top RO TV feed → AGENCYRSS row | | <strong>Știrile ProTV RSS</strong> (RO) | <code>stirileprotv.ro/rss</code> (live-fetched, TTL 300 s) | LIVE → AGENCYRSS row | | <strong>HotNews.ro</strong> (RO) | <code>hotnews.ro/feed</code> (live-fetched; legacy host dead) | LIVE → AGENCYRSS row | | <strong>Mediafax</strong> (RO wire) | <code>mediafax.ro/feed</code> (verified; replaces broken Agerpres) | LIVE secondary → AGENCYRSS row | | <strong>Caltrans QuickMap/CWWP</strong> | public data files, 5-min updates, keyless | LIVE — <strong>road-closure input for evac routing</strong> (CA; post-v1 RoutingPort enrichment) | | <strong>ALERTCalifornia wildfire cams</strong> | via <strong>ArcGIS Living Atlas layer</strong> (explicitly licensed for third-party apps) | LIVE — visual corroboration layer (post-v1 VisionPort; use the Living Atlas path, not cam scraping) | | <strong>NASA Disasters Mapping Portal</strong> | <code>maps.disasters.nasa.gov</code> REST/WMS, no login | LIVE — event-activated flood/fire products | | <strong>Cloudflare Radar outages + IODA</strong> | Radar <code>annotations/outages</code> (free token) · IODA <code>api.ioda.inetintel.cc.gatech.edu/v2</code> (keyless) | <strong>REJECTED — licence (2026-08-08).</strong> IODA returns every response under "Copyright © 2021-2025 Georgia Tech Research Corporation. All Rights Reserved." — a public keyless API with <strong>no open-licence grant</strong>, which fails the free/open-data rule (Art. IX). Adapter was written and unit-tested, then <strong>deleted unregistered</strong>; no proxy outage rung ships. Romania's outage layer is derived-only and labels itself so. | | CNN/CBS/ABC · <strong>Al Jazeera</strong> (<code>aljazeera.com/xml/rss/all.xml</code> verified) · DW | section RSS | LIVE → AGENCYRSS world rows | | Google Alerts RSS | operator-pasted alert URLs, low poll | CACHED (keyword tripwire, e.g. "inundații"; grey for heavy automation) | | SearXNG (self-hosted metasearch) | AGPL software, operator-run | optional <strong>opt-in plugin only</strong> (proxies engines whose ToS bar automation — ship disabled + documented caveat) | | 511.org WZDx (Bay Area) · Wikimedia EventStreams (edit-spike signal) · G4Media (UA-blocked, retest) · EUMETSAT Data Store | various | CACHED / experimental post-v1 |</p>
+<p><strong>EXCLUDED (honest reasons):</strong> Brave Search API (free tier abolished 2026-02, metered) · DuckDuckGo search (no official API) · Kagi/SerpAPI (paid) · <strong>Agerpres</strong> (first-party RSS dead) · TVR/Antena3/NHK (no stable feed) · Nixle/CodeRED/Everbridge (per-agency or subscriber-only) · <strong>Broadcastify audio</strong> (ToS bans public redistribution — exactly BEACON's surface) · Watch Duty (no API by design) · Genasys/Zonehaven (partner-only) · Windy Webcams (10-min token expiry, low-res) · USGS volcano cams (off-scope).</p>
+<hr />
+<h2 id="key-findings--changes-since-phase-2">Key findings / changes since Phase 2</h2>
+<ol type="1">
+<li><strong>Confirmed deprecations / changes</strong> (build the adapter spine to survive these): OpenFEMA uses <strong>per-dataset versioning</strong> — specific dataset v1's reach EOL on dated schedules (e.g. 2025-08-18), but <strong>there is no API-wide v1 cutoff</strong> (v1/v2/v3 coexist); <strong>NOAA Billion-Dollar Disasters DB closed 2025-05</strong>; <strong>HIFLD Open portal closed 2025</strong>; ReliefWeb <strong>v1 → v2</strong> (<strong>pre-approved appname</strong> since 2025-11-01); <strong>USGS <code>waterservices</code> legacy decommission = Q1 2027</strong> (degradation ≥ Aug 2026) → new OGC API now; <strong>EFFIS canonical domain moved to <code>forest-fire.emergency.copernicus.eu</code></strong>; <strong>InciWeb → <code>inciweb.wildfire.gov</code></strong>; X/Twitter free tier gone since <strong>Feb 2023</strong> (excluded). MS <strong>Planetary Computer free Hub compute retired 2024-06-06</strong> (data/STAC still free; "Pro" paid).</li>
+<li><strong>License caveats:</strong> <strong>xView2/xBD is CC BY-NC-SA 4.0</strong> → MOCK/eval-only, never bundled in the Apache-2.0 product. OSM is <strong>ODbL</strong> (attribution + share-alike on derived DB) — cache &amp; attribute correctly. WorldPop/Open-Meteo/FloodHub forecasts are <strong>CC BY 4.0</strong> (attribution). <strong>Open-Meteo caveat:</strong> its free hosted API is <strong>non-commercial</strong>; BEACON (Apache-2.0, non-revenue) qualifies, but for any commercial/heavy use <strong>self-host Open-Meteo</strong> (open-source) — a clean fallback consistent with Art. XVI.</li>
+<li><strong>Gated-but-free:</strong> Google FloodHub (waitlist/key/GCP), CAMARA (operator), IPAWS aggregate (FEMA) → <strong>CACHED/MOCK</strong>, never golden-path-critical.</li>
+<li><strong>Strong non-US/global equivalents</strong> secured for the EU-cached region &amp; portability (U4): Copernicus EFFIS/GWIS (fire), GloFAS + Google FloodHub (flood), MeteoAlarm/Open-Meteo (weather), OSM/WorldPop/HDX (infra/pop), ReliefWeb/GDACS/GDELT (intel) — all free-world.</li>
+<li><strong>Golden-path LIVE set (CA flagship) is solid &amp; free:</strong> NASA FIRMS, NWS, OSM Overpass, NOAA NWPS, USGS, GDELT, ReliefWeb v2, OpenRouteService, GDACS, Open-Meteo.</li>
+<li><strong>Every ⚠ source must be live-re-verified at S05</strong> before flipping its <code>SOURCE_*_MODE</code> to <code>live</code>; default to CACHED/MOCK until confirmed. No source lacks a cache/mock fallback (Constitution XVI).</li>
+</ol>
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>

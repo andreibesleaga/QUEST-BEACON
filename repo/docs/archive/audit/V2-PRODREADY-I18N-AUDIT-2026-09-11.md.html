@@ -1,0 +1,928 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>V2 — Production-Readiness &amp; Internationalisation Audit · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../../../../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../../../../index.html">Start</a><a href="../../../../repo/index.html">Documents</a><a href="../../../../pictures.html">Pictures</a><a href="../../../../phase2/index.html">Phase 2</a><a href="../../../../ref/reference.html">How it runs today</a><a href="../../../../ref/reference-2.html">Questions and answers</a><a href="../../../../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta"><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/archive/audit/V2-PRODREADY-I18N-AUDIT-2026-09-11.md" rel="noopener">open on GitHub</a><code>docs/archive/audit/V2-PRODREADY-I18N-AUDIT-2026-09-11.md</code></p><details class="toc" open><summary>On this page (47)</summary><ul><li class="l2"><a href="#a--executive-summary">A · Executive summary</a></li><li class="l2"><a href="#a1--error-handling-on-every-request-path">A1 · Error handling on every request path</a></li><li class="l3"><a href="#-blocking-a-1--the-next-delegators-have-no-error-boundary-handlehttps-failure-contract-starts-one-frame-too-late">🔴 BLOCKING A-1 — The Next delegators have no error boundary; handleHttp&#x27;s failure contract starts one frame too late</a></li><li class="l3"><a href="#-blocking-a-2--a-failed-composition-is-memoised-permanently-the-process-500s-forever-and-never-retries">🔴 BLOCKING A-2 — A failed composition is memoised permanently: the process 500s forever and never retries</a></li><li class="l3"><a href="#-sound--the-dispatchers-own-failure-contract">✅ Sound — the dispatcher&#x27;s own failure contract</a></li><li class="l2"><a href="#a2--timeouts-and-the-railway-60-second-edge-limit">A2 · Timeouts and the Railway 60-second edge limit</a></li><li class="l3"><a href="#-sound--every-outbound-call-is-individually-bounded">✅ Sound — every outbound call is individually bounded</a></li><li class="l3"><a href="#-blocking-a-3--the-live-composition-has-no-overall-deadline-runs-inside-the-first-request-and-its-worst-case-is-far-past-60-s">🔴 BLOCKING A-3 — The live composition has no overall deadline, runs inside the first request, and its worst case is far past 60 s</a></li><li class="l2"><a href="#a3--startup-validation">A3 · Startup validation</a></li><li class="l3"><a href="#-blocking-a-4--nothing-validates-configuration-at-boot-the-app-starts-healthy-and-fails-per-request">🔴 BLOCKING A-4 — Nothing validates configuration at boot; the app starts healthy and fails per-request</a></li><li class="l2"><a href="#a4--observability">A4 · Observability</a></li><li class="l3"><a href="#-blocking-a-5--there-is-no-request-logging-no-error-logging-and-the-internal_error-path-discards-the-exception">🔴 BLOCKING A-5 — There is no request logging, no error logging, and the INTERNAL_ERROR path discards the exception</a></li><li class="l3"><a href="#-should-fix-a-6--all-live-composition-fallback-diagnostics-are-gated-behind-log_leveldebug-which-is-not-the-default">🟠 SHOULD-FIX A-6 — All live-composition fallback diagnostics are gated behind LOG_LEVEL=debug, which is not the default</a></li><li class="l3"><a href="#-should-fix-a-7--fetchslice-swallows-every-adapter-throw-with-no-record">🟠 SHOULD-FIX A-7 — fetchSlice swallows every adapter throw with no record</a></li><li class="l3"><a href="#-should-fix-a-8--the-llm-ladder-cannot-distinguish-provider-is-503ing-from-provider-is-off">🟠 SHOULD-FIX A-8 — The LLM ladder cannot distinguish &quot;provider is 503ing&quot; from &quot;provider is off&quot;</a></li><li class="l3"><a href="#-should-fix-a-9--a-10--two-durable-writes-are-fire-and-forget-and-silent">🟡 SHOULD-FIX A-9 / A-10 — Two durable writes are fire-and-forget and silent</a></li><li class="l2"><a href="#a5--graceful-degradation-under-a-real-outage">A5 · Graceful degradation under a real outage</a></li><li class="l2"><a href="#a6--resource-exhaustion">A6 · Resource exhaustion</a></li><li class="l3"><a href="#-should-fix-a-11--eight-independent-postgres-connection-pools-80-connections-are-opened-at-boot-against-an-explicit-in-repo-warning">🟠 SHOULD-FIX A-11 — Eight independent Postgres connection pools (~80 connections) are opened at boot, against an explicit in-repo warning</a></li><li class="l3"><a href="#-sound--everything-else-i-checked">✅ Sound — everything else I checked</a></li><li class="l3"><a href="#-nit-a-12--schedulerts160-162-live-refreshts72-76-streamts206">🔵 NIT A-12 — scheduler.ts:160-162, live-refresh.ts:72-76, stream.ts:206</a></li><li class="l2"><a href="#b--executive-summary">B · Executive summary</a></li><li class="l2"><a href="#b1--key-parity">B1 · Key parity</a></li><li class="l3"><a href="#-sound--perfect-parity-and-a-strong-test">✅ Sound — perfect parity, and a strong test</a></li><li class="l3"><a href="#-should-fix-b-1--what-the-parity-test-does-not-assert">🟠 SHOULD-FIX B-1 — What the parity test does not assert</a></li><li class="l2"><a href="#b2--untranslated-values">B2 · Untranslated values</a></li><li class="l3"><a href="#-should-fix-b-2--the-entire-anticipatory-namespace-29-keys-is-untranslated-in-all-13-locales">🟠 SHOULD-FIX B-2 — The entire anticipatory.* namespace (29 keys) is untranslated in all 13 locales</a></li><li class="l3"><a href="#-should-fix-b-3--filipino-is-a-materially-weaker-catalogue-than-the-other-twelve">🟠 SHOULD-FIX B-3 — Filipino is a materially weaker catalogue than the other twelve</a></li><li class="l3"><a href="#-nit-b-4--compass-points-3d-and-provenance">🔵 NIT B-4 — Compass points, 3D, and Provenance</a></li><li class="l2"><a href="#b3--hardcoded-user-visible-english-in-components">B3 · Hardcoded user-visible English in components</a></li><li class="l3"><a href="#-first-what-is-not-a-finding--the-fallback-pattern-is-sound">✅ First, what is NOT a finding — the fallback pattern is sound</a></li><li class="l3"><a href="#-blocking-b-5--routing-paneltsx-and-verifier-queuetsx-contain-zero-uset-calls-every-string-including-accessible-names-is-hardcoded-english">🔴 BLOCKING B-5 — routing-panel.tsx and verifier-queue.tsx contain zero useT calls; every string, including accessible names, is hardcoded English</a></li><li class="l3"><a href="#-should-fix-b-6--sos-formtsx-is-partially-internationalised-its-accessible-names-and-placeholders-are-not">🟡 SHOULD-FIX B-6 — sos-form.tsx is partially internationalised; its accessible names and placeholders are not</a></li><li class="l3"><a href="#-nit-b-7--db-admin-linktsx-deliberate-documented">🔵 NIT B-7 — db-admin-link.tsx (deliberate, documented)</a></li><li class="l3"><a href="#-everything-else-in-app-is-clean">✅ Everything else in app/** is clean</a></li><li class="l2"><a href="#b4--icu-correctness">B4 · ICU correctness</a></li><li class="l3"><a href="#-sound--plural-rules-are-genuinely-right">✅ Sound — plural rules are genuinely right</a></li><li class="l3"><a href="#-nit-b-8--esfrpt-br-omit-the-many-category">🔵 NIT B-8 — es/fr/pt-BR omit the many category</a></li><li class="l2"><a href="#b5--rtl-arabic-urdu">B5 · RTL (Arabic, Urdu)</a></li><li class="l3"><a href="#-sound--the-best-handled-area-in-part-b">✅ Sound — the best-handled area in Part B</a></li><li class="l3"><a href="#-nit-b-9--one-physical-direction-class">🔵 NIT B-9 — One physical direction class</a></li><li class="l2"><a href="#b6--locale-sensitive-formatting">B6 · Locale-sensitive formatting</a></li><li class="l3"><a href="#-should-fix-b-10--no-intl-anywhere-one-date-renders-english-month-names-in-all-14-locales">🟠 SHOULD-FIX B-10 — No Intl anywhere; one date renders English month names in all 14 locales</a></li><li class="l2"><a href="#-blocking-5">🔴 Blocking (5)</a></li><li class="l2"><a href="#-should-fix-10">🟠 Should-fix (10)</a></li><li class="l2"><a href="#-nits-7">🔵 Nits (7)</a></li><li class="l2"><a href="#what-i-could-not-check-and-why">What I could not check, and why</a></li></ul></details><h1 id="v2--production-readiness--internationalisation-audit">V2 — Production-Readiness &amp; Internationalisation Audit</h1>
+<blockquote>
+<p><strong>Archived record.</strong> Correct on its own date; not maintained since. The current documents are listed in <a href="../../../../repo/docs/README.md.html"><code>docs/README.md</code></a>; what to read instead of this one is in <a href="../../../../repo/docs/archive/README.md.html"><code>docs/archive/README.md</code></a>.</p>
+</blockquote>
+<p><strong>Date</strong> 2026-09-11 · <strong>Branch</strong> <code>feat/v2-live-production</code> · <strong>Method</strong> read-only, evidence-led (grep/rg sweeps, scripted catalogue analysis, one test run) <strong>Scope</strong> the <em>runtime</em> (Part A) and the <em>14 locale catalogues + the surfaces that render them</em> (Part B). <strong>Out of scope by agreement (sibling audits own these):</strong> <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/infra" title="open on GitHub" rel="noopener">infra/</a>**</code>, Dockerfile, compose, k8s, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/.github/workflows" title="open on GitHub" rel="noopener">.github/workflows/</a>**</code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/next.config.mjs" title="open on GitHub" rel="noopener">next.config.mjs</a></code>, Railway config; security/authz/PII/rate-limiting/dependencies; the <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/app" title="open on GitHub" rel="noopener">app/</a>**</code> accessibility pass (ARIA, focus, keyboard, colour-only, headings, live regions, the map's non-visual equivalent).</p>
+<p>Every finding is marked <strong>PROVEN</strong> (read directly from the cited lines, semantics unambiguous) or <strong>SUSPECTED</strong> (inferred; needs a runtime check to confirm).</p>
+<hr />
+<h1 id="part-a--production-readiness">PART A — PRODUCTION READINESS</h1>
+<h2 id="a--executive-summary">A · Executive summary</h2>
+<p>The <em>internals</em> of this system are unusually well built for production. Every outbound source fetch is funnelled through one client with a bounded timeout (<code>resilient-http.ts</code>), wrapped in a per-source circuit breaker and a last-known-good cache; the redundancy ladder (LIVE → CACHED → MOCK) is real and the degradation is genuinely labelled in provenance rather than hidden; <code>handleHttp</code> itself has a correct, documented, symmetric failure contract in which both the command path and the feature path convert any throw into a typed <code>{code, message}</code> envelope with no internal detail leaked; the SSE channel caps concurrent connections and releases slots exactly once; the in-memory stores have a retention purge; the event bus unsubscribes and garbage-collects empty topics; the re-ingest swap is genuinely atomic and keeps the last good picture on failure. The config schema's cross-field <code>.refine()</code> chain is the best part of the codebase — it encodes exactly the misconfigurations that would otherwise be silent.</p>
+<p>The problems are all at the <strong>edges</strong>, and they are the edges that matter on Railway.</p>
+<p>Three of them compound into one failure mode. (1) The Next delegators — the <em>only</em> way a request reaches this system — have <strong>no error boundary at all</strong>; the hardened contract inside <code>handleHttp</code> begins one stack frame too late, so everything the composition root does happens outside it. (2) The composition root is invoked <strong>lazily, on the first request</strong>, and it performs the <em>entire</em> live assembly — 120 adapter consultations across five regions, sequentially, with no overall deadline — so the first request after a deploy pays a bill that is bounded only by <code>Σ(adapters × timeout × retries)</code>, which is two orders of magnitude past Railway's 60-second edge limit. (3) That composition is memoised with <code>??=</code>, so if it <strong>rejects</strong>, the rejected promise is cached <strong>permanently</strong>: the process serves unshaped 500s forever, and never retries, even after the underlying cause clears.</p>
+<p>Alongside that, the system has <strong>no request logging and no error logging whatsoever</strong>. <code>pino</code> exists, but only inside the AI cost-attribution sink. The two <code>catch</code> blocks that produce <code>INTERNAL_ERROR</code> discard the caught exception without a single log line. If a region went blank in production tonight, the operator would have an opaque 500 and nothing else — and the one subsystem that <em>does</em> explain why a region fell back to the offline seed keeps its entire diagnostic vocabulary behind <code>LOG_LEVEL=debug</code>, which is not the default.</p>
+<p>Graceful degradation, judged on its own terms, largely <strong>holds</strong>: all three outage scenarios degrade rather than dead-end, and two of the three are correctly labelled to the operator. The gap is not the degradation — it is that the operator cannot find out <em>why</em>.</p>
+<p><strong>Counts — Part A:</strong> 4 blocking · 6 should-fix · 4 nits.</p>
+<hr />
+<h2 id="a1--error-handling-on-every-request-path">A1 · Error handling on every request path</h2>
+<h3 id="-blocking-a-1--the-next-delegators-have-no-error-boundary-handlehttps-failure-contract-starts-one-frame-too-late">🔴 BLOCKING A-1 — The Next delegators have no error boundary; <code>handleHttp</code>'s failure contract starts one frame too late</h3>
+<p><strong>PROVEN.</strong></p>
+<p><code>handleHttp</code> is documented and implemented as <em>"Never throws; every failure path is a typed status + {code,message} body"</em> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/channels/http/http-dispatcher.ts#L221" title="open on GitHub" rel="noopener">src/adapters/channels/http/http-dispatcher.ts:221</a></code>), and that is true — <code>dispatchCommand</code> (<code>:168-179</code>) and <code>dispatchFeature</code> (<code>:202-211</code>) each convert any throw into a typed envelope. F-350 closed exactly this asymmetry <em>inside</em> the dispatcher. But the three route files that call it do not extend the same guarantee to their own work:</p>
+<ul>
+<li><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/api/v1/%5B...path%5D/route.ts#L20-L23" title="open on GitHub" rel="noopener">app/api/v1/[...path]/route.ts:20-23</a></code>
+<pre class="ts"><code>async function delegate(req: Request): Promise&lt;Response&gt; {
+  const res = await handleHttp(await toHttpRequest(req), await getHttpDepsAsync());
+  return new Response(JSON.stringify(res.body), { status: res.status, headers: res.headers });
+}</code></pre>
+Three throwable operations sit outside any <code>try</code>: <code>toHttpRequest</code> (<code>await req.text()</code> rejects on an aborted or malformed body), <code>getHttpDepsAsync()</code> (see A-2 below), and <code>JSON.stringify(res.body)</code>.</li>
+<li><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/api/v1/stream/route.ts#L45-L46" title="open on GitHub" rel="noopener">app/api/v1/stream/route.ts:45-46</a></code> — <code>await getHttpDepsAsync()</code> with no guard; an SSE client gets a framework error page instead of a stream or a labelled 503.</li>
+<li><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/.well-known/sustainability/route.ts#L6-L11" title="open on GitHub" rel="noopener">app/.well-known/sustainability/route.ts:6-11</a></code> — identical shape, no guard.</li>
+</ul>
+<p>Anything thrown here surfaces as Next's default 500: no <code>{code, message}</code>, no provenance, and — the reason F-350 was raised in the first place — potentially a stack or an internal message. <code>makeDb</code> throws <code>'DATABASE_URL is required to open the persistence adapter (<a href="../../../../repo/docs/architecture/decisions/ADR-012-config-for-everything.md.html" title="ADR-012: Config-for-Everything — 12-Factor, Env-Driven Models/Providers/Keys/Flags, Fail-Fast Validation">ADR-012</a>)'</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/persistence/client.ts#L16-L18" title="open on GitHub" rel="noopener">src/adapters/persistence/client.ts:16-18</a></code>); <code>loadConfig</code> throws a message containing every failed field (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/config/index.ts#L551" title="open on GitHub" rel="noopener">src/config/index.ts:551</a></code>). Neither should ever be rendered to a caller.</p>
+<p><strong>Remedy.</strong> Give <code>delegate</code> (and the two sibling routes) the same contract the dispatcher already has — a shared helper is better than three copies:</p>
+<pre class="ts"><code>async function delegate(req: Request): Promise&lt;Response&gt; {
+  try {
+    const res = await handleHttp(await toHttpRequest(req), await getHttpDepsAsync());
+    return new Response(JSON.stringify(res.body), { status: res.status, headers: res.headers });
+  } catch (thrown) {
+    logger.error({ err: thrown, path: new URL(req.url).pathname }, &#39;delegator_boundary&#39;);
+    return new Response(
+      JSON.stringify(channelErrorEnvelope(&#39;INTERNAL_ERROR&#39;, &#39;internal error&#39;)),
+      { status: 500, headers: JSON_HEADERS },
+    );
+  }
+}</code></pre>
+<hr />
+<h3 id="-blocking-a-2--a-failed-composition-is-memoised-permanently-the-process-500s-forever-and-never-retries">🔴 BLOCKING A-2 — A failed composition is memoised <strong>permanently</strong>: the process 500s forever and never retries</h3>
+<p><strong>PROVEN.</strong></p>
+<p><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/channels/http/http-dispatcher.ts#L691-L693" title="open on GitHub" rel="noopener">src/adapters/channels/http/http-dispatcher.ts:691-693</a></code>:</p>
+<pre class="ts"><code>export function getHttpDepsAsync(): Promise&lt;HttpDeps&gt; {
+  cachedAsync ??= createHttpDepsLive();
+  return cachedAsync;
+}</code></pre>
+<p><code>??=</code> assigns only when the left side is <code>undefined</code>. A <strong>rejected promise is not <code>undefined</code></strong>. So if <code>createHttpDepsLive()</code> rejects — and it can, from at least four places — <code>cachedAsync</code> holds that rejected promise for the lifetime of the process. Every subsequent request on every route resolves the same rejection. Restarting the container is the only recovery, and on Railway nothing will restart it, because the app is "up".</p>
+<p>Reachable rejection sources inside <code>createHttpDepsLive</code> (<code>:617-676</code>):</p>
+<ol type="1">
+<li><code>loadConfig(rawEnv)</code> (<code>:618</code>) → <code>throw new Error('Invalid BEACON configuration (fail-fast at boot): …')</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/config/index.ts#L546-L551" title="open on GitHub" rel="noopener">src/config/index.ts:546-551</a></code>).</li>
+<li><code>makeReportStore</code> → <code>makeDb(config.DATABASE_URL)</code> (<code>:451</code>) → throws on an empty/absent URL (<code>client.ts:16-18</code>).</li>
+<li><code>await loadCredentials(rawEnv)</code> (<code>:653</code>) → <code>parseCredentials(rawEnv.AUTH_USERS, secret)</code> on a malformed <code>AUTH_USERS</code> string.</li>
+<li><code>startBackgroundJobs(...)</code> (<code>:665</code>) — synchronous, inside the async function.</li>
+</ol>
+<p>Combined with A-1, the observable behaviour of a single typo in <code>AUTH_USERS</code> is: container healthy, every request an unshaped 500, forever, with no log line naming the cause.</p>
+<p><strong>Remedy.</strong> Make the memo self-healing, and separate "boot failed" from "boot not attempted":</p>
+<pre class="ts"><code>export function getHttpDepsAsync(): Promise&lt;HttpDeps&gt; {
+  cachedAsync ??= createHttpDepsLive().catch((e: unknown) =&gt; {
+    cachedAsync = undefined;  // let the next request retry rather than inherit the corpse
+    throw e;
+  });
+  return cachedAsync;
+}</code></pre>
+<p>Pair this with A-3 so a genuinely invalid configuration is caught at boot instead of being retried per-request.</p>
+<hr />
+<h3 id="-sound--the-dispatchers-own-failure-contract">✅ Sound — the dispatcher's own failure contract</h3>
+<p><code>handleHttp</code>'s two dispatch legs both catch, both map <code>DomainError</code> → status, both fall through to an opaque <code>INTERNAL_ERROR</code> that leaks nothing. Route matching is deliberately <em>inside</em> the <code>try</code> (<code>:203-205</code>). Cookie and header parsing are individually guarded (<code>:111-113</code>, <code>:133-135</code>). The F-350 comment block (<code>:185-196</code>) is an exemplary record of why. No change needed here.</p>
+<hr />
+<h2 id="a2--timeouts-and-the-railway-60-second-edge-limit">A2 · Timeouts and the Railway 60-second edge limit</h2>
+<h3 id="-sound--every-outbound-call-is-individually-bounded">✅ Sound — every outbound call is individually bounded</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Path</th>
+<th>Bound</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>All 45 source adapters</td>
+<td><code>AbortSignal.timeout(8000)</code> default, per-source override via <code>SOURCE_&lt;PREFIX&gt;_TIMEOUT_MS</code></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/_shared/resilient-http.ts#L12" title="open on GitHub" rel="noopener">src/adapters/_shared/resilient-http.ts:12</a>,16,20</code>; <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/_shared/source-config.ts#L29" title="open on GitHub" rel="noopener">src/adapters/_shared/source-config.ts:29</a>,64-71</code></td>
+</tr>
+<tr class="even">
+<td>LLM / vision providers</td>
+<td><code>AbortController</code> + <code>setTimeout</code>, 15 s default, <code>LLM_REQUEST_TIMEOUT_SEC</code></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/ai/http-client.ts#L15-L36" title="open on GitHub" rel="noopener">src/adapters/ai/http-client.ts:15-36</a></code></td>
+</tr>
+<tr class="odd">
+<td>ORS routing</td>
+<td>inherits the AI <code>HttpClient</code> (injected JSON-POST client)</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/routing/ors-routing.ts#L33" title="open on GitHub" rel="noopener">src/adapters/routing/ors-routing.ts:33</a></code></td>
+</tr>
+<tr class="even">
+<td>Per-attempt backstop</td>
+<td>cockatiel <code>timeout(…, Aggressive)</code></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/_shared/circuit-breaker.ts#L38" title="open on GitHub" rel="noopener">src/adapters/_shared/circuit-breaker.ts:38</a>,59</code></td>
+</tr>
+<tr class="odd">
+<td>SitRep narration</td>
+<td><code>Promise.race</code> against a 1500 ms deadline, loser's rejection pre-caught</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/sitrep-synthesis/sitrep-synthesis.ts#L149-L163" title="open on GitHub" rel="noopener">src/application/sitrep-synthesis/sitrep-synthesis.ts:149-163</a></code>; <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/build-core.ts#L111-L117" title="open on GitHub" rel="noopener">src/main/build-core.ts:111-117</a></code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The <code>adapter-registry</code>/<code>source-config</code> layering means the ~43 adapters that appear to call bare <code>fetch</code> in fact route through <code>httpGetText</code>; I confirmed this on <code>nws-adapter.ts:106-110</code>. This is genuinely good, and the narration deadline in particular is a well-reasoned piece of engineering.</p>
+<p>The <strong>individual</strong> bounds are not the problem. The <strong>aggregate</strong> is.</p>
+<h3 id="-blocking-a-3--the-live-composition-has-no-overall-deadline-runs-inside-the-first-request-and-its-worst-case-is-far-past-60-s">🔴 BLOCKING A-3 — The live composition has no overall deadline, runs inside the first request, and its worst case is far past 60 s</h3>
+<p><strong>PROVEN</strong> (the structure and the constants; the wall-clock worst case is arithmetic over them).</p>
+<p>The composition is three nested sequential loops, every level of which is sequential <em>on purpose</em>:</p>
+<ol type="1">
+<li><strong>Regions — sequential.</strong> <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/live-composition.ts#L184-L190" title="open on GitHub" rel="noopener">src/main/live-composition.ts:184-190</a></code>:
+<blockquote>
+<p><em>"Sequential per region (NOT <code>Promise.all</code>): that region's core + map assemblies fetch overlapping sources through its ONE <code>RedundancyEngine</code>, so a concurrent run would race the per-source breaker/last-known-good state."</em></p>
+</blockquote></li>
+<li><strong>A second sequential region pass for the map seed</strong> — <code>live-composition.ts:200-204</code>.</li>
+<li><strong>Adapters within a region — sequential.</strong> <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/live-seed.ts#L569-L577" title="open on GitHub" rel="noopener">src/main/live-seed.ts:569-577</a></code>, <code>consult()</code>:
+<blockquote>
+<p><em>"Fetch every planned adapter, IN PRECEDENCE ORDER. Sequential on purpose…"</em></p>
+</blockquote></li>
+</ol>
+<p>Fan-out, from <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/regions.json" title="open on GitHub" rel="noopener">config/regions.json</a></code>: <code>us-ca</code> 31 enabled adapters, <code>ro</code> 25, <code>es</code> 22, <code>gr</code> 22, <code>ph</code> 20 — <strong>120 adapter consultations in the core pass</strong>, plus the map pass.</p>
+<p>Per-adapter worst case: 8 s default timeout × <code>DEFAULT_MAX_RETRIES = 2</code> (<code>circuit-breaker.ts:39</code>) ≈ <strong>16 s</strong>, and <code>DEFAULT_BACKSTOP_TIMEOUT_MS = 60_000</code> (<code>circuit-breaker.ts:38</code>) applies when an adapter sets no <code>timeoutMs</code> — so a <em>single</em> adapter can consume the entire edge budget on its own. The repo already concedes the shape of this: <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.env.example" title="open on GitHub" rel="noopener">.env.example</a>:201</code> documents that OSM Overpass <em>"× breaker retries — 3 mirrors can reach ~24s"</em>, and <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.env.example" title="open on GitHub" rel="noopener">.env.example</a>:279</code> gives <code>SHELTERS_FEMA</code> a 15 s default for three sequential ArcGIS queries.</p>
+<p>Three aggravating facts:</p>
+<ul>
+<li><strong>This runs inside a user request.</strong> <code>getHttpDepsAsync()</code> → <code>createHttpDepsLive()</code> → <code>assembleLiveSeeds()</code> is awaited by every delegator (A-1). The first request after a deploy pays for all of it.</li>
+<li><strong>Breakers start CLOSED on a cold boot.</strong> The per-region <code>RedundancyEngine</code>s are constructed fresh in <code>buildRegionRegistries</code> (<code>live-composition.ts:42-53</code>), so the breaker protection that would cap this cost <em>does not exist yet</em> on the very run that needs it most. It takes 5 consecutive failures (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/adapters.json" title="open on GitHub" rel="noopener">config/adapters.json</a></code>, <code>failureThreshold: 5</code>) per adapter before one opens.</li>
+<li><strong>No route declares <code>maxDuration</code>.</strong> Grep across <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/app" title="open on GitHub" rel="noopener">app/</a>**</code> returns nothing. There is no framework-level cap either.</li>
+</ul>
+<p>The ~17 s figure the project cites (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/live-refresh.ts#L14" title="open on GitHub" rel="noopener">src/main/live-refresh.ts:14</a></code>) is the <strong>happy path with every upstream responsive</strong>. A handful of hung upstreams — the ordinary condition during a real regional emergency, when agency sites are under load — multiplies it without limit.</p>
+<p><strong>Remedy</strong> (two parts, both worth doing):</p>
+<ol type="1">
+<li><strong>Cap the whole assembly.</strong> Wrap <code>assembleLiveSeeds</code> in an overall budget so it can only ever degrade, never hang:
+<pre class="ts"><code>const BUDGET = config.LIVE_COMPOSITION_BUDGET_MS ?? 25_000;
+const seeds = await Promise.race([
+  assembleLiveSeeds(...),
+  new Promise&lt;null&gt;((r) =&gt; setTimeout(() =&gt; r(null), BUDGET).unref?.()),
+]);</code></pre>
+<code>null</code> already means "keep the offline <code>DEFAULT_SEED</code>" (<code>live-composition.ts:139</code>), so the existing fail-open path absorbs this with no new semantics. Add the knob to <code>EnvSchema</code> with a documented floor, and <strong>log</strong> when the budget is hit (see A-5).</li>
+<li><strong>Move the cost off the request path.</strong> Add <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/instrumentation.ts" title="open on GitHub" rel="noopener">instrumentation.ts</a></code> at the repo root:
+<pre class="ts"><code>export async function register(): Promise&lt;void&gt; {
+  if (process.env.NEXT_RUNTIME !== &#39;nodejs&#39;) return;
+  const { getHttpDepsAsync } = await import(&#39;@/adapters/channels/http/http-dispatcher.js&#39;);
+  await getHttpDepsAsync();
+}</code></pre>
+Next calls this once at server start. Boot then absorbs the composition, and no user request ever does. This also fixes A-4.</li>
+</ol>
+<hr />
+<h2 id="a3--startup-validation">A3 · Startup validation</h2>
+<h3 id="-blocking-a-4--nothing-validates-configuration-at-boot-the-app-starts-healthy-and-fails-per-request">🔴 BLOCKING A-4 — Nothing validates configuration at boot; the app starts healthy and fails per-request</h3>
+<p><strong>PROVEN.</strong></p>
+<ul>
+<li>There is <strong>no <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/instrumentation.ts" title="open on GitHub" rel="noopener">instrumentation.ts</a></code></strong> at the repo root, in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/app" title="open on GitHub" rel="noopener">app/</a></code>, or in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src" title="open on GitHub" rel="noopener">src/</a></code>.</li>
+<li><code>loadConfig</code> has exactly one runtime caller on the served path: <code>createHttpDepsLive</code> (<code>http-dispatcher.ts:618</code>) — reached lazily via <code>getHttpDepsAsync</code>. The other callers are <code>build-core.ts:214,232</code> (reached from the same place) and <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/scripts/demo-reset.ts#L12" title="open on GitHub" rel="noopener">scripts/demo-reset.ts:12</a></code> (a script).</li>
+<li>Therefore the excellent fail-fast chain in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/config/index.ts" title="open on GitHub" rel="noopener">src/config/index.ts</a></code> — <code>FEATURE_CACHE=redis</code> without <code>REDIS_URL</code> (<code>:449</code>), <code>FEATURE_QUEUE=bullmq</code> without <code>REDIS_URL</code> (<code>:453</code>), <code>FEATURE_STORE=postgres</code> still on the default URL (<code>:460</code>), <code>FEATURE_ROUTING=ors</code> without <code>ORS_API_KEY</code> (<code>:465</code>), <code>CHANNEL_TELEGRAM_MODE=live</code> without a token (<code>:469</code>), <code>VISION_MODE=local</code> without <code>VISION_API_BASE</code> (<code>:481</code>), the <code>DRILL_MODE</code>/<code>NEXT_PUBLIC_DRILL_MODE</code> mirror check (<code>:488</code>), and the <code>superRefine</code> block (<code>:499</code>) — <strong>never runs until a request arrives.</strong> Its own error string says <em>"fail-fast at boot"</em> (<code>:551</code>); today it is fail-late, per-request.</li>
+<li><code>GET /health</code> returns a <strong>static</strong> <code>json(200, { status: 'ok' })</code> (<code>http-dispatcher.ts:~272</code>) — it never touches Postgres, the composition, or any upstream. Useful as a liveness probe, misleading as anything else.</li>
+</ul>
+<p>Combined with A-2, a misconfigured deploy presents as: build succeeds, container starts, health is green, and every functional request is a permanent unshaped 500 with no log.</p>
+<p><strong>Remedy.</strong> The <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/instrumentation.ts" title="open on GitHub" rel="noopener">instrumentation.ts</a></code> from A-3 covers this: calling <code>getHttpDepsAsync()</code> at boot runs <code>loadConfig</code> at boot, so an invalid configuration crashes the process at start with the schema's own message — which is what Railway's restart/deploy-failure signal is for. Separately, consider splitting <code>/health</code> (liveness, static) from <code>/ready</code> (readiness: composition resolved, and under <code>FEATURE_STORE=postgres</code> a <code>SELECT 1</code>).</p>
+<hr />
+<h2 id="a4--observability">A4 · Observability</h2>
+<h3 id="-blocking-a-5--there-is-no-request-logging-no-error-logging-and-the-internal_error-path-discards-the-exception">🔴 BLOCKING A-5 — There is no request logging, no error logging, and the <code>INTERNAL_ERROR</code> path discards the exception</h3>
+<p><strong>PROVEN.</strong></p>
+<p><code>pino</code> appears in exactly three non-test files, all of them the AI cost-attribution sink: <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/ai/observability.ts#L41" title="open on GitHub" rel="noopener">src/adapters/ai/observability.ts:41</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/build-ai.ts#L60" title="open on GitHub" rel="noopener">src/main/build-ai.ts:60</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/build-vision.ts#L63" title="open on GitHub" rel="noopener">src/main/build-vision.ts:63</a></code>. That sink logs <code>ai_call</code> and <code>ai_decision</code> events only (<code>observability.ts:40-49</code>). Outside it, the entire HTTP channel emits <strong>six <code>console.*</code> calls in the whole of <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src" title="open on GitHub" rel="noopener">src/</a></code></strong>, none of them on a request path.</p>
+<p>The consequence is concentrated in two places:</p>
+<pre class="ts"><code>// http-dispatcher.ts:173-178  (dispatchCommand)
+} catch (thrown) {
+  if (thrown instanceof DomainError) return json(statusForError(thrown.code), apiErrorEnvelope(thrown));
+  return json(500, channelErrorEnvelope(&#39;INTERNAL_ERROR&#39;, &#39;internal error&#39;));
+}
+// http-dispatcher.ts:206-211  (dispatchFeature) — identical</code></pre>
+<p><code>thrown</code> is bound and then <strong>dropped</strong>. Not logged, not counted, not correlated. The caller gets <code>INTERNAL_ERROR</code>; the operator gets nothing. The comment above it correctly explains why the <em>response</em> must not carry the detail — but that is an argument for logging it server-side, not for destroying it. The concrete F-350 example the comment cites (<code>TypeError: Cannot read properties of null (reading 'id')</code> from a malformed provenance row) is exactly the class of bug that is now unreproducible from production evidence.</p>
+<p><strong>Remedy.</strong> Instantiate one process-wide <code>pino</code> at <code>LOG_LEVEL</code> in the composition root, put it on <code>HttpDeps</code>, and log both catch sites at <code>error</code> with the stack plus method/path/role. Mint a correlation id per request, log it, and return it in the envelope (<code>{code, message, correlationId}</code>) — an operator can then join a user's screenshot to a log line. Add one <code>info</code> line per request (method, path, status, duration) so latency regressions and the A-3 budget overruns are visible at all.</p>
+<hr />
+<h3 id="-should-fix-a-6--all-live-composition-fallback-diagnostics-are-gated-behind-log_leveldebug-which-is-not-the-default">🟠 SHOULD-FIX A-6 — All live-composition fallback diagnostics are gated behind <code>LOG_LEVEL=debug</code>, which is not the default</h3>
+<p><strong>PROVEN.</strong> <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/live-composition.ts#L61-L65" title="open on GitHub" rel="noopener">src/main/live-composition.ts:61-65</a></code>:</p>
+<pre class="ts"><code>function makeDebugLive(config: Env, rawEnv) {
+  return config.LOG_LEVEL === &#39;debug&#39; || rawEnv.BEACON_DEBUG_LIVE === &#39;1&#39;
+    ? (msg) =&gt; console.error(`[live-composition] ${msg} → falling back to offline seed`)
+    : (): void =&gt; {};
+}</code></pre>
+<p><code>LOG_LEVEL</code> defaults to <code>'info'</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/config/index.ts#L73" title="open on GitHub" rel="noopener">src/config/index.ts:73</a></code>). So in the default posture, <strong>every one of these is silent</strong>: region registry failed to load (<code>:154</code>), a region's registry build failed (<code>:175</code>), the provenance sink rejected or threw (<code>:89</code>, <code>:91</code>), the incident sink rejected or threw (<code>:109</code>, <code>:111</code>), and the catch-all <code>live assembly threw</code> (<code>:213</code>).</p>
+<p>This is precisely the failure the file's own comment says cost a full debugging session on 2026-08-04 — <em>"a silent one turned a one-row CONFIG error into 'every source is MOCK' with zero diagnostic"</em>. The fix was correct in substance and then set to a level nobody runs in production. <strong>This is the single highest-value one-line change in Part A</strong>: a region going blank is <em>the</em> scenario, and this is the only code that explains it.</p>
+<p><strong>Remedy.</strong> Emit these at <code>warn</code>/<code>error</code> on the shared logger unconditionally. Keep <code>BEACON_DEBUG_LIVE=1</code> for the extra-verbose per-row detail if desired, but the five fallback reasons above must be visible at <code>info</code>.</p>
+<hr />
+<h3 id="-should-fix-a-7--fetchslice-swallows-every-adapter-throw-with-no-record">🟠 SHOULD-FIX A-7 — <code>fetchSlice</code> swallows every adapter throw with no record</h3>
+<p><strong>PROVEN.</strong> <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/live-seed.ts#L104-L116" title="open on GitHub" rel="noopener">src/main/live-seed.ts:104-116</a></code>:</p>
+<pre class="ts"><code>} catch {
+  // Unexpected throw ⇒ treat as covered-but-unserved (primary down) → keep the seeded/cached slice.
+  return { entities: [], covered: true, served: false };
+}</code></pre>
+<p>The degradation behaviour is right (Art. XVI). The information loss is not: a parse failure, a schema drift, a <code>TypeError</code> in a mapper and a genuine upstream outage all collapse to the same silent <code>served: false</code>. This is the inner loop of "a region went blank" — run 120 times per composition — and it is the one place that knows <em>why</em>.</p>
+<p><strong>Remedy.</strong> Take a <code>debugLive</code>-style sink (or the shared logger) as a parameter and log <code>{ adapterId: id, regionId: region.id, err }</code> at <code>warn</code> before returning the degraded slice. The return value need not change.</p>
+<hr />
+<h3 id="-should-fix-a-8--the-llm-ladder-cannot-distinguish-provider-is-503ing-from-provider-is-off">🟠 SHOULD-FIX A-8 — The LLM ladder cannot distinguish "provider is 503ing" from "provider is off"</h3>
+<p><strong>PROVEN.</strong> <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/ai/llm/llm-ladder.ts#L66-L75" title="open on GitHub" rel="noopener">src/adapters/ai/llm/llm-ladder.ts:66-75</a></code> — <code>#tryProvider</code> catches everything and returns <code>null</code>, dropping one rung. The <code>Observability</code> sink is composed in <code>build-ai.ts:60,80</code> but is never called on this path. So a provider that is rate-limited, unreachable, or returning malformed output produces <em>the same</em> observable trace as one that was never configured: none. See A5·Scenario 3 — the <em>user-facing</em> degradation is labelled correctly; it is the operator-facing signal that is missing.</p>
+<p><strong>Remedy.</strong> Call <code>observability.decision('llm_rung', 0, reasonFrom(e))</code> (or add an <code>aiFailure</code> method) in the catch, naming the provider and the error class.</p>
+<hr />
+<h3 id="-should-fix-a-9--a-10--two-durable-writes-are-fire-and-forget-and-silent">🟡 SHOULD-FIX A-9 / A-10 — Two durable writes are fire-and-forget and silent</h3>
+<p><strong>PROVEN.</strong></p>
+<ul>
+<li><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/channels/http/routes/logistics.ts#L191" title="open on GitHub" rel="noopener">src/adapters/channels/http/routes/logistics.ts:191</a></code> — <code>deps.routeStore?.accept(route).catch(() =&gt; undefined);</code> The <strong>evacuation-route audit trail</strong> is written without awaiting and without any failure signal. A route an operator dispatched can be absent from the durable record with nothing anywhere saying so.</li>
+<li><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/interaction/command-router.ts#L668" title="open on GitHub" rel="noopener">src/application/interaction/command-router.ts:668</a></code> — <code>void history.record(report).catch(() =&gt; undefined);</code> SitRep history, same shape.</li>
+</ul>
+<p>In both cases the fail-open <em>policy</em> is defensible (a storage outage must not block the operational action). Discarding the error is not — this is exactly the pattern <code>recordProvenance</code>/<code>recordIncidents</code> (<code>live-composition.ts:78-113</code>) gets right by awaiting and labelling.</p>
+<p><strong>Remedy.</strong> Keep them non-blocking, but <code>.catch((e) =&gt; logger.warn({ err: e, … }, 'route_store_write_failed'))</code>.</p>
+<hr />
+<h2 id="a5--graceful-degradation-under-a-real-outage">A5 · Graceful degradation under a real outage</h2>
+<p>The project's rule — <em>degrade, LABEL the degradation, never dead-end</em> — is genuinely honoured on the data path. Traced end-to-end:</p>
+<p><strong>Scenario 1 — Postgres unreachable (<code>FEATURE_STORE=postgres</code>).</strong> <code>postgres-js</code> connects lazily, so composition succeeds and the app serves. Every panel read is <code>tryResult</code>-wrapped (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/persistence/panel-data.ts#L126-L141" title="open on GitHub" rel="noopener">src/adapters/persistence/panel-data.ts:126-141</a></code>) → typed <code>Result</code> → the panels render their error branch (<code>shelter-status-panel.tsx:86</code>, <code>supplies-panel.tsx:65</code>, <code>verifier-queue.tsx:488-493</code> with <code>role="alert"</code>). The provenance and incident mirrors fail open independently (<code>live-composition.ts:78-113</code>). <strong>Verdict: holds, and is labelled.</strong> Two caveats: the labelling <em>reasons</em> are debug-only (A-6), and — see A-11 — the pool arithmetic means an <em>overloaded</em> Postgres and an <em>unreachable</em> one are reached by the same road.</p>
+<p><strong>Scenario 2 — every upstream source down.</strong> Each adapter descends LIVE → CACHED → MOCK (<code>redundancy.ts:78-99</code>); <code>fetchSlice</code> degrades a hard failure to an unserved slice (<code>live-seed.ts:112-115</code>); <code>collectProvenance</code> (<code>live-seed.ts:120-135</code>) retains the seeded ref with a <strong>degraded mode label</strong>, so <code>/status</code> and the UI's <code>ui.mode.*</code> chips (<code>MOCK</code>/<code>CACHED</code>) show the operator that the picture is not live. If the whole assembly fails, <code>assembleLiveSeeds</code> returns <code>null</code> and the offline <code>DEFAULT_SEED</code> keeps serving (<code>live-composition.ts:139,211-214</code>). A failed <em>re-ingest</em> commits nothing and keeps the last good picture with its own <code>fetched_at</code> — explicitly not re-stamped (<code>live-refresh.ts:21-25</code>). <strong>Verdict: holds, and is labelled.</strong> This is the best-engineered part of the system. The only gap is A-3's timing: with no overall budget, "every upstream down" is also the slowest possible composition.</p>
+<p><strong>Scenario 3 — LLM provider 503ing.</strong> Ladder descends, then <code>deterministicOnly</code> (<code>llm-ladder.ts:64</code>). <code>data.aiMode === 'deterministic-only'</code> drives a visible badge and the AI narration is <em>hidden</em> while the deterministic priorities, trend and per-field citations all still render (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/panels/sitrep-panel.tsx#L27" title="open on GitHub" rel="noopener">app/_components/panels/sitrep-panel.tsx:27</a>,134-172</code>; catalogue key <code>sitrep.deterministicOnly</code>). <strong>Verdict: holds, and is labelled — exemplary.</strong> Only the operator-side signal is missing (A-8).</p>
+<p><strong>Where it does not hold:</strong> the <em>request-boundary</em> scenarios, not the data ones — A-1 (unshaped 500), A-2 (permanent poisoning), A-4 (misconfig fails per-request, not at boot). Those three do dead-end.</p>
+<hr />
+<h2 id="a6--resource-exhaustion">A6 · Resource exhaustion</h2>
+<h3 id="-should-fix-a-11--eight-independent-postgres-connection-pools-80-connections-are-opened-at-boot-against-an-explicit-in-repo-warning">🟠 SHOULD-FIX A-11 — Eight independent Postgres connection pools (~80 connections) are opened at boot, against an explicit in-repo warning</h3>
+<p><strong>PROVEN.</strong> <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/persistence/client.ts#L21-L27" title="open on GitHub" rel="noopener">src/adapters/persistence/client.ts:21-27</a></code> documents the hazard and provides the fix:</p>
+<blockquote>
+<p><em>"<code>makeDb</code> opens a NEW connection pool on every call, and the composition root calls it from several independent seams… Each pool defaults to 10 connections, so a handful of seams can exhaust a free-tier Postgres connection ceiling at boot — a failure that looks like an outage, not a config bug."</em> — and exports <code>sharedDb()</code> / <code>getDb()</code> to memoise by URL.</p>
+</blockquote>
+<p><code>sharedDb</code>/<code>getDb</code> has <strong>one</strong> non-test caller (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/persistence/seed.ts#L99" title="open on GitHub" rel="noopener">src/adapters/persistence/seed.ts:99</a></code>, a script). Every seam in the live composition still calls <code>makeDb</code> directly:</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Call site</th>
+<th>Reached from</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>http-dispatcher.ts:451</code></td>
+<td><code>makeReportStore</code> ← <code>createHttpDepsLive</code></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>build-core.ts:151</code></td>
+<td><code>buildInteraction</code> ← <code>createHttpDepsLive</code></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>build-core.ts:269</code></td>
+<td><code>provenanceSink</code> ← <code>createHttpDepsLive</code></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>build-core.ts:274</code></td>
+<td><code>incidentSink</code> ← <code>createHttpDepsLive</code></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>build-core.ts:287</code></td>
+<td><code>panelDataStore</code> ← <code>operatorPanelStore</code> ← <code>createHttpDepsLive</code></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>feature-seed.ts:394</code></td>
+<td><code>buildFeatureDeps</code> ← <code>featureDepsFor</code> ← <code>createHttpDepsLive</code></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>feature-seed.ts:413</code></td>
+<td><code>makePgEvacRouteStore</code>, same path</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>scheduler.ts:253</code></td>
+<td><code>makePgRetentionStore</code> ← <code>startBackgroundJobs</code> ← <code>createHttpDepsLive</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Under <code>FEATURE_STORE=postgres</code> all eight are on the single composition path, so one process opens up to <strong>80</strong> connections. Railway's smaller Postgres plans and Neon's free tier both sit well below that, and A-3's re-ingest adds two more (<code>provenanceSink</code>/<code>incidentSink</code> are re-invoked per run in <code>liveReingestFor</code>, <code>http-dispatcher.ts:606-607</code>) <strong>on every interval</strong>, which is a slow leak of pools, not just a large constant.</p>
+<p><strong>Remedy.</strong> Mechanical: replace all eight <code>makeDb(</code> with <code>sharedDb(</code> — the signatures are identical and the memo is keyed by URL, so test seams passing an explicit URL stay honest. Then add a lint rule or a <code>dependency-cruiser</code> restriction so <code>makeDb</code> is only importable from <code>client.ts</code> itself. Consider passing <code>postgres(url, { max: … })</code> a deliberate pool size too.</p>
+<h3 id="-sound--everything-else-i-checked">✅ Sound — everything else I checked</h3>
+<ul>
+<li><strong>SSE connections</strong> — capped at <code>DEFAULT_MAX_STREAM_CONNECTIONS = 100</code> per process, operator-tunable via <code>SSE_MAX_CONNECTIONS</code> with a fail-closed parse, with a labelled 503 and a release-exactly-once slot (<code>routes/stream.ts:43,127,173,184</code>; <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/api/v1/stream/route.ts#L29-L38" title="open on GitHub" rel="noopener">app/api/v1/stream/route.ts:29-38</a></code>).</li>
+<li><strong>Event bus</strong> — <code>subscribe</code> returns an <code>Unsubscribe</code> that deletes the handler and garbage-collects the empty topic (<code>in-memory-eventbus.ts:25-34</code>).</li>
+<li><strong>Rate-limit buckets</strong> — <code>Map</code> keyed by <em>resolved role</em> (<code>actorKey(role)</code>), a closed set, so it cannot grow per-caller (<code>rate-limit.ts:25-36</code>; <code>http-dispatcher.ts:230</code>). This is also the right security choice.</li>
+<li><strong>In-memory report store</strong> — has a real retention sweep: <code>dueForPurge</code>/<code>purge</code> actually delete (<code>memory-core.ts:266-295</code>), closing F-25.</li>
+<li><strong>Breaker / last-known-good maps</strong> — keyed by <code>adapterId</code> and <code>adapterId+regionId</code>, both bounded by config.</li>
+<li><strong>Re-ingest stacking</strong> — the scheduler drops a tick arriving while the same job is in flight (<code>live-refresh.ts:13-14</code>), so a slow composition cannot pile up.</li>
+</ul>
+<h3 id="-nit-a-12--schedulerts160-162-live-refreshts72-76-streamts206">🔵 NIT A-12 — <code>scheduler.ts:160-162</code>, <code>live-refresh.ts:72-76</code>, <code>stream.ts:206</code></h3>
+<p>Three <code>catch {}</code> blocks that are <em>correctly</em> silent by design (an audit sink failing must not resurrect the crash it contains; a doorbell failure must not fail a completed refresh; a closed SSE controller). Documented, justified, no change needed — noted only so a future sweep does not "fix" them.</p>
+<hr />
+<h1 id="part-b--internationalisation">PART B — INTERNATIONALISATION</h1>
+<h2 id="b--executive-summary">B · Executive summary</h2>
+<p>The catalogue layer is <strong>excellent</strong> and the component layer has <strong>two holes</strong>.</p>
+<p>Key parity is perfect: 393 leaf keys, 14 catalogues, <strong>zero</strong> missing and <strong>zero</strong> orphaned keys anywhere — verified independently of the test suite by a direct tree diff. <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/tests/i18n/catalog-parity.test.ts" title="open on GitHub" rel="noopener">tests/i18n/catalog-parity.test.ts</a></code> passes 72/72 and enforces five real invariants that most projects do not bother with, including per-locale ICU compilation and argument-name parity. ICU plural correctness is genuinely right: Arabic declares all six CLDR categories, Russian declares <code>one/few/many/other</code>, Romanian <code>one/few/other</code>, Chinese <code>other</code> only — someone actually understood this. RTL is also right: <code>&lt;html lang dir&gt;</code> is server-rendered from the cookie so the first paint is correct with no flash (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/layout.tsx#L44-L49" title="open on GitHub" rel="noopener">app/layout.tsx:44-49</a></code>), logical properties are used essentially throughout, and a <code>cop-rtl.png</code> visual baseline exists. Across the whole of <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/app" title="open on GitHub" rel="noopener">app/</a>**</code> there is exactly <strong>one</strong> physical direction class that would misbehave when mirrored.</p>
+<p>The holes are elsewhere.</p>
+<p><strong>First: two operator panels are not internationalised at all.</strong> <code>routing-panel.tsx</code> and <code>verifier-queue.tsx</code> contain <strong>zero</strong> <code>useT</code> calls. Every string in them is hardcoded English, including accessible names (<code>aria-label="Nearest shelters"</code>, <code>aria-label="Route result"</code>, <code>aria-label="Confidence components"</code>) and <code>Panel title="Verification queue"</code>. These are not incidental surfaces: the verifier queue is where a human decides whether a citizen report becomes a public alert, and the routing panel is where an evacuation route is requested. A Romanian or Filipino EM operator running BEACON in their own locale gets the entire COP translated <em>except</em> the two panels on which they take irreversible action.</p>
+<p><strong>Second: the <code>anticipatory.*</code> namespace — 29 keys of substantive English prose — is byte-identical across all 13 non-English catalogues.</strong> This is not a loanword pattern; it is full sentences ("<em>The engine refused the input rather than showing a partial evaluation</em>", "<em>Suggestions only. Nothing on this panel dispatches a resource or emits a public alert; a named human must approve every early action</em>") that were added to <code>en.json</code>, mirrored structurally to satisfy the parity test, and never translated. The parity test cannot see this, because it has no untranslated-value check — which is its single most important blind spot. Filipino is separately the weakest catalogue at 111/393 (28%) identical to English, roughly double the next worst.</p>
+<p><strong>Third: there is no <code>Intl</code> anywhere.</strong> Zero <code>Intl.*</code>, zero <code>useFormatter</code>, zero <code>toLocaleString</code> in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/app" title="open on GitHub" rel="noopener">app/</a>**</code> or <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src" title="open on GitHub" rel="noopener">src/</a>**</code>. Most formatting rides on ICU <code>{x, number}</code> inside next-intl, which is correct — but 14 numeric placeholders were written as bare <code>{x}</code> while 15 use <code>{x, number}</code>, so a single Arabic or Bengali screen mixes Arabic-Indic and ASCII digits. And <code>routing-panel.tsx:89</code> renders a departure time with <code>new Date(...).toUTCString()</code>, which emits English weekday and month names in every one of the 14 locales.</p>
+<p><strong>Counts — Part B:</strong> 1 blocking · 4 should-fix · 3 nits.</p>
+<hr />
+<h2 id="b1--key-parity">B1 · Key parity</h2>
+<h3 id="-sound--perfect-parity-and-a-strong-test">✅ Sound — perfect parity, and a strong test</h3>
+<p>Independent verification (flatten every catalogue, diff key sets against <code>en.json</code>):</p>
+<pre><code>EN KEYS: 393
+ar bn el es fil fr hi id pt-BR ro ru ur zh-Hans  →  missing = 0, extra = 0  (all 13)</code></pre>
+<p><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/tests/i18n/catalog-parity.test.ts" title="open on GitHub" rel="noopener">tests/i18n/catalog-parity.test.ts</a></code> passes <strong>72/72</strong> (<code>npx vitest run <a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/tests/i18n/catalog-parity.test.ts" title="open on GitHub" rel="noopener">tests/i18n/catalog-parity.test.ts</a></code> — 1.93 s). It asserts: key parity (<code>:103</code>), ICU argument-name parity (<code>:110</code>), per-locale ICU compilation <em>and render</em> via <code>createTranslator</code> (<code>:119</code>), <code>_meta.machineTranslated</code> honesty against <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/locales.json" title="open on GitHub" rel="noopener">config/locales.json</a></code> (<code>:1-10</code>, <code>:73-77</code>), no placeholder/key-shaped copy (<code>:65</code>), no stray catalogue for an unshipped locale (<code>:93</code>), and that <code>en.json</code> has no duplicate key paths (<code>:80</code>). The <code>_meta</code> honesty invariant is a genuinely unusual and correct thing to enforce — <code>ro.json</code> is the one catalogue marked <code>review: "human"</code> and <code>machineTranslated: false</code>, matching its comment naming the reviewer and date.</p>
+<h3 id="-should-fix-b-1--what-the-parity-test-does-not-assert">🟠 SHOULD-FIX B-1 — What the parity test does <em>not</em> assert</h3>
+<p>Four blind spots, in descending order of damage:</p>
+<ol type="1">
+<li><strong>No untranslated-value check.</strong> A value byte-identical to English passes every assertion in the file. This is what lets B-2 (the whole <code>anticipatory.*</code> namespace) and B-3 (Filipino at 28%) sit in the repo with a green suite. <strong>This is the gap to close first.</strong></li>
+<li><strong>No plural-category completeness check.</strong> <code>icuArgs</code> (<code>:44</code>) extracts argument <em>names</em> only. A translator who wrote <code>{count, plural, other {…}}</code> for Russian would pass <code>compiles and renders</code> — <code>createTranslator</code> is happy with <code>other</code> alone — while being grammatically wrong for three of Russian's four categories. Today every catalogue happens to be correct (see B4), but nothing holds them there.</li>
+<li><strong>No catalogue↔︎code coverage check.</strong> Nothing asserts that every <code>t('…')</code> key used in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/app" title="open on GitHub" rel="noopener">app/</a>**</code> exists, or that every catalogue key is used. A key deleted from a component leaves 14 dead entries; a typo'd key silently renders the key path.</li>
+<li><strong>No directionality assertion.</strong> No test pins <code>localeDir('ar') === 'rtl'</code> against the catalogue registry, nor guards against physical CSS.</li>
+</ol>
+<p><strong>Remedy.</strong> Add to the same file:</p>
+<pre class="ts"><code>it(&#39;has no value byte-identical to English outside the allowed loanword list&#39;, () =&gt; {
+  const allow = new Set(readFileSync(&#39;config/i18n-loanwords.txt&#39;,&#39;utf8&#39;).split(&#39;\n&#39;).filter(Boolean));
+  const same = englishKeys.filter((k) =&gt; leafValue(catalog,k) === leafValue(english,k) &amp;&amp; !allow.has(k));
+  expect(same, `${locale}: untranslated`).toEqual([]);
+});
+it(&#39;declares every CLDR plural category this locale requires&#39;, () =&gt; { /* Intl.PluralRules(locale).resolvedOptions().pluralCategories */ });</code></pre>
+<p>The allow-list file is the right shape here: it makes each loanword a deliberate, reviewable decision rather than an accident, and it turns B-2/B-3 from invisible into a failing build.</p>
+<hr />
+<h2 id="b2--untranslated-values">B2 · Untranslated values</h2>
+<p>Measured by byte-identity against <code>en.json</code>, per locale:</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Locale</th>
+<th>identical / 393</th>
+<th>%</th>
+<th>Locale</th>
+<th>identical / 393</th>
+<th>%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>fil</strong></td>
+<td><strong>111</strong></td>
+<td><strong>28.2</strong></td>
+<td>pt-BR</td>
+<td>52</td>
+<td>13.2</td>
+</tr>
+<tr class="even">
+<td>fr</td>
+<td>75</td>
+<td>19.1</td>
+<td>id</td>
+<td>49</td>
+<td>12.5</td>
+</tr>
+<tr class="odd">
+<td>ro</td>
+<td>58</td>
+<td>14.8</td>
+<td>el</td>
+<td>46</td>
+<td>11.7</td>
+</tr>
+<tr class="even">
+<td>es</td>
+<td>52</td>
+<td>13.2</td>
+<td>ru</td>
+<td>46</td>
+<td>11.7</td>
+</tr>
+<tr class="odd">
+<td>ar</td>
+<td>45</td>
+<td>11.5</td>
+<td>hi</td>
+<td>44</td>
+<td>11.2</td>
+</tr>
+<tr class="even">
+<td>ur</td>
+<td>44</td>
+<td>11.2</td>
+<td>bn</td>
+<td>43</td>
+<td>10.9</td>
+</tr>
+<tr class="odd">
+<td>zh-Hans</td>
+<td>43</td>
+<td>10.9</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>42 keys are identical in all 13 locales.</strong> Splitting them by judgement:</p>
+<p><strong>Legitimate (13) — leave as they are.</strong> <code>logistics.transition.{PROPOSED,ASSIGNED,EN_ROUTE,ON_SCENE,CLEARED}</code> (protocol state tokens, and <code>en.json</code>'s own <code>_meta.comment</code> says <em>"Never translate: CAP/EDXL enum tokens, identifiers, units of record"</em>), <code>statusStrip.clock = "UTC"</code>, <code>content.originalLanguage = "EN"</code>, <code>toolbar.{devBadge,devLogin,devLoginUserPlaceholder,liveBadge}</code> (dev-only affordances), <code>warning.headline</code>/<code>warning.impacts</code> (pure <code>{arg}</code> passthrough with no prose).</p>
+<h3 id="-should-fix-b-2--the-entire-anticipatory-namespace-29-keys-is-untranslated-in-all-13-locales">🟠 SHOULD-FIX B-2 — The entire <code>anticipatory.*</code> namespace (29 keys) is untranslated in all 13 locales</h3>
+<p><strong>PROVEN.</strong> Every key under <code>anticipatory.</code> is byte-identical to English in <code>ar bn el es fil fr hi id pt-BR ro ru ur zh-Hans</code>. These are not tokens; a representative sample:</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Value (identical in all 14 files)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>anticipatory.title</code></td>
+<td><code>Anticipatory action</code></td>
+</tr>
+<tr class="even">
+<td><code>anticipatory.noEmission</code></td>
+<td><code>Suggestions only. Nothing on this panel dispatches a resource or emits a public alert; a named human must approve every early action.</code></td>
+</tr>
+<tr class="odd">
+<td><code>anticipatory.engineRefusedBody</code></td>
+<td><code>The engine refused the input rather than showing a partial evaluation.</code></td>
+</tr>
+<tr class="even">
+<td><code>anticipatory.noProtocolBody</code></td>
+<td><code>BEACON ships no early action protocol whose scope names this region, so there is nothing to evaluate. Protocols are configuration (<a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/config/eap" title="open on GitHub" rel="noopener">config/eap/</a>), not code.</code></td>
+</tr>
+<tr class="odd">
+<td><code>anticipatory.stageGate</code></td>
+<td><code>Gate: at least {fraction, number} of forecast members over {threshold, number} {unit}, class {klass} or higher, within {hours, number} h lead time.</code></td>
+</tr>
+<tr class="even">
+<td><code>anticipatory.leadTime</code></td>
+<td><code>{hours, number} h, as stated by the source. BEACON does not model hazard travel time.</code></td>
+</tr>
+<tr class="odd">
+<td><code>anticipatory.stopMechanism</code></td>
+<td><code>Stop mechanism: {role} may stop the activation on a pre-agreed condition, and the engine stops it automatically after {hours, number} h.</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The signature is unmistakable: the namespace was added to <code>en.json</code> and mirrored key-for-key into 13 files to satisfy the parity test, with the values copied verbatim. Note that <code>anticipatory.noEmission</code> and <code>anticipatory.stopMechanism</code> are <strong>safety disclaimers</strong> — the text that tells an operator this panel does not dispatch anything and how an activation can be stopped. They are among the worst strings in the catalogue to leave in English.</p>
+<p><strong>Remedy.</strong> Machine-translate the 29 <code>anticipatory.*</code> keys into all 13 locales through whatever pipeline produced the rest (the <code>_meta</code> blocks already declare <code>review: "machine"</code>, so no honesty flag changes), then land B-1's untranslated-value test so a future namespace cannot repeat this.</p>
+<h3 id="-should-fix-b-3--filipino-is-a-materially-weaker-catalogue-than-the-other-twelve">🟠 SHOULD-FIX B-3 — Filipino is a materially weaker catalogue than the other twelve</h3>
+<p><strong>PROVEN.</strong> <code>fil</code> has 111/393 (28.2%) identical — 69 beyond the 42-key universal set, against 33 for the next worst (<code>fr</code>) and 2–3 for <code>ar</code>/<code>ur</code>. The <code>fil</code> gap is not confined to tokens; it covers core navigation and panel furniture:</p>
+<p><code>app.title</code>, <code>sitrep.title</code> ("Situation Report"), <code>panels.sitrepTitle</code>, <code>panels.logisticsTitle</code>, <code>logistics.title</code>, <code>outlook.title</code>, <code>shell.sitrepDock</code>, <code>shell.logisticsDock</code>, <code>shell.region.ro</code> ("Romania (EU)"), <code>shell.region.us-ca</code> ("California (US)"), <code>tabs.resources</code>, <code>tabs.route</code> ("Evac route"), <code>toolbar.layers</code>, <code>toolbar.legend</code>, <code>toolbar.actingRole</code>, <code>toolbar.loginPasswordLabel</code>, <code>toolbar.loginUserLabel</code>, <code>commandPalette.dialogLabel</code> ("Command palette" — an accessible name), <code>shelterStatusPanel.occupancy</code>, <code>emsOverlayPanel.attribution</code>, <code>map.group.*</code>, <code>map.layer.*</code>, <code>map.detail.*</code>, <code>map.gibs.*</code>, <code>map.list.col*</code>, <code>locale.machineTranslatedShort</code>, <code>statusStrip.*</code>.</p>
+<p>The Philippines is one of the five shipped regions (<code>ph</code>, 20 enabled adapters) and is among the most disaster-exposed countries on earth — this is the locale where a real adopting organisation is most likely to exist.</p>
+<p><strong>Remedy.</strong> Re-run the machine-translation pass for <code>fil</code> specifically and re-check; the other twelve sit in a consistent 10.9–19.1% band that is fully explained by the universal loanword set plus a handful of internationalisms (<code>Provenance</code>, <code>Citations</code>, <code>Satellite</code>, <code>3D</code>, compass points).</p>
+<h3 id="-nit-b-4--compass-points-3d-and-provenance">🔵 NIT B-4 — Compass points, <code>3D</code>, and <code>Provenance</code></h3>
+<p><code>map.compass.{N,NE,E,SE,S,SW,W,NW}</code> stay English in <code>fr</code>, <code>ro</code> and <code>fil</code>; <code>ui.externalViews.kind.3d = "3D"</code> stays in <code>fr</code>, <code>ro</code>, <code>ur</code>, <code>fil</code>; <code>Provenance</code> stays in <code>fr</code> (it is the correct French word). Compass abbreviations genuinely differ in French (<code>N/NE/E/SE/S/SO/O/NO</code>) and Romanian (<code>N/NE/E/SE/S/SV/V/NV</code>) — the <code>W</code>/<code>SW</code> entries are wrong for both, but this is a nit on a map rose. <code>3D</code> is a legitimate internationalism. Put all of these on the B-1 allow-list rather than "fixing" them.</p>
+<hr />
+<h2 id="b3--hardcoded-user-visible-english-in-components">B3 · Hardcoded user-visible English in components</h2>
+<p>Swept all of <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/app" title="open on GitHub" rel="noopener">app/</a>**</code> (147 <code>.ts</code>/<code>.tsx</code> files) three ways: accessible-name attributes, JSX text nodes, and bare capitalised string literals; then cross-checked each hit against its render site to separate genuine hardcoding from the project's deliberate <em>English-fallback</em> pattern.</p>
+<h3 id="-first-what-is-not-a-finding--the-fallback-pattern-is-sound">✅ First, what is NOT a finding — the fallback pattern is sound</h3>
+<p><code>build-layers.ts:108-123</code> (<code>LAYER_META</code>, 14 layer labels + 7 caveats), <code>RegionSelector.tsx:16-25</code> (<code>GIBS_OVERLAYS</code>, <code>GIBS_ATTRIBUTION</code>), <code>external-view-links.tsx:24-34</code> (<code>KIND_LABEL</code>), <code>legend.tsx:25-42</code> (<code>STATUS_ITEMS</code>) all <em>look</em> like hardcoded English but are module-level constants that cannot call a hook, and every render site translates through a catalogue key with the constant as <code>??</code> fallback — <code>MapFeatureList.tsx:140,180,209,225,241,253,273,286</code>, <code>LayerTogglePanel.tsx:48,64,76-78</code>. I verified the corresponding keys exist: <code>map.layer.*</code> (all 14), <code>map.caveat.*</code> (7), <code>map.gibs.*</code> (4), <code>map.group.*</code>, <code>ui.externalViews.kind.*</code>, <code>ui.legend.status.*</code>. This is correct and well-commented. Similarly <code>'HAZARD-AVOIDED'</code>/<code>'DIRECT-PATH'</code> (<code>MapFeatureList.tsx:289</code>) and <code>logistics.transition.*</code> are machine tokens, documented as such.</p>
+<h3 id="-blocking-b-5--routing-paneltsx-and-verifier-queuetsx-contain-zero-uset-calls-every-string-including-accessible-names-is-hardcoded-english">🔴 BLOCKING B-5 — <code>routing-panel.tsx</code> and <code>verifier-queue.tsx</code> contain <strong>zero</strong> <code>useT</code> calls; every string, including accessible names, is hardcoded English</h3>
+<p><strong>PROVEN.</strong> <code>grep -c "useT\|useTranslations\|useFormatter"</code> → <strong>0</strong> for both files. These are the only two components in all of <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/app" title="open on GitHub" rel="noopener">app/</a>**</code> with user-visible copy and no translation hook.</p>
+<p><strong><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/panels/routing-panel.tsx" title="open on GitHub" rel="noopener">app/_components/panels/routing-panel.tsx</a></code></strong> — the evacuation-routing surface:</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Line</th>
+<th>Kind</th>
+<th>String</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>26</td>
+<td><code>EmptyState title=</code></td>
+<td><code>No shelters matched</code></td>
+</tr>
+<tr class="even">
+<td>26</td>
+<td><code>EmptyState description=</code></td>
+<td><code>No shelters in range for this origin.</code></td>
+</tr>
+<tr class="odd">
+<td>29</td>
+<td><strong><code>aria-label=</code></strong></td>
+<td><code>Nearest shelters</code></td>
+</tr>
+<tr class="even">
+<td>74</td>
+<td>body text</td>
+<td><code>Route avoids the incident hazard area.</code></td>
+</tr>
+<tr class="odd">
+<td>75</td>
+<td>body text</td>
+<td><code>Direct path only — the hazard area could not be avoided (heuristic fallback). Treat with caution.</code></td>
+</tr>
+<tr class="even">
+<td>82</td>
+<td>body text</td>
+<td><code>Road routing (OpenRouteService)</code></td>
+</tr>
+<tr class="odd">
+<td>83</td>
+<td>body text</td>
+<td><code>Hazard-avoiding heuristic (offline engine — not road-following)</code></td>
+</tr>
+<tr class="even">
+<td>138</td>
+<td><strong><code>Panel title=</code></strong></td>
+<td><code>Evacuation routing</code></td>
+</tr>
+<tr class="odd">
+<td>139</td>
+<td><strong><code>aria-label=</code></strong></td>
+<td><code>Request an evacuation route</code></td>
+</tr>
+<tr class="even">
+<td>141</td>
+<td>body text</td>
+<td><code>Click the map to set the origin, or type coordinates.</code></td>
+</tr>
+<tr class="odd">
+<td>172</td>
+<td>button label</td>
+<td><code>Routing…</code> / <code>Request route</code></td>
+</tr>
+<tr class="even">
+<td>188</td>
+<td><strong><code>aria-label=</code></strong></td>
+<td><code>Route result</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Line 75 — <em>"Treat with caution"</em> — is a safety caveat on a route that may run through a hazard area.</p>
+<p><strong><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/panels/verifier-queue.tsx" title="open on GitHub" rel="noopener">app/_components/panels/verifier-queue.tsx</a></code></strong> — the report-triage surface where a human decides whether a citizen report becomes a public alert:</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Line</th>
+<th>Kind</th>
+<th>String</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>95</td>
+<td>body text</td>
+<td><code>Live Feed — Unofficial (expired live link)</code></td>
+</tr>
+<tr class="even">
+<td>231</td>
+<td>body text</td>
+<td><code>Confidence</code></td>
+</tr>
+<tr class="odd">
+<td>238</td>
+<td><strong><code>aria-label=</code></strong></td>
+<td><code>Confidence components</code></td>
+</tr>
+<tr class="even">
+<td>288</td>
+<td>body text</td>
+<td><code>No claim recorded (report predates text retention)</code></td>
+</tr>
+<tr class="odd">
+<td>400</td>
+<td><strong><code>title=</code></strong> (tooltip on the reject control)</td>
+<td><code>Reject as false / misinformation — no alert is emitted (Art. XIII/XIV)</code></td>
+</tr>
+<tr class="even">
+<td>487</td>
+<td><strong><code>Panel title=</code></strong></td>
+<td><code>Verification queue</code></td>
+</tr>
+<tr class="odd">
+<td>495</td>
+<td><code>EmptyState title=</code></td>
+<td><code>Queue clear</code></td>
+</tr>
+<tr class="even">
+<td>496</td>
+<td><code>EmptyState description=</code></td>
+<td><code>No unverified reports awaiting triage.</code></td>
+</tr>
+<tr class="odd">
+<td>525</td>
+<td>body text</td>
+<td><code>Alert</code> (capStatus fallback)</td>
+</tr>
+<tr class="even">
+<td>488-493</td>
+<td>error text</td>
+<td>the <code>role="alert"</code> decision-failure message</td>
+</tr>
+</tbody>
+</table></div>
+<p>Plus, rendered <em>from</em> this file: <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_lib/mappers.ts#L46-L49" title="open on GitHub" rel="noopener">app/_lib/mappers.ts:46-49</a></code> — <code>CONFIDENCE_COMPONENT_META</code> supplies <code>'Geocode'</code>, <code>'Source authority'</code>, <code>'Classifier'</code>, <code>'Corroboration'</code>, emitted raw at <code>verifier-queue.tsx:241</code> with no catalogue key anywhere. These are the four sub-scores an operator weighs when deciding whether to trust a report.</p>
+<p><strong>Why this is blocking rather than should-fix.</strong> Eight of these are <strong>accessible names or panel titles</strong> — they are what a screen-reader user hears and what the landmark is announced as, so a non-English screen-reader user gets an untranslatable island. And these two panels are the two irreversible-action surfaces in the product: publish an alert, dispatch an evacuation. An emergency-management organisation evaluating BEACON for adoption in a non-English jurisdiction will find the COP fully localised and the two decision surfaces not. The <code>_meta.comment</code> convention and the parity discipline everywhere else make this read as an oversight rather than a policy.</p>
+<p><strong>Remedy.</strong> Add a <code>routing.*</code> and extend the <code>verifier.*</code> namespace in <code>en.json</code> (≈22 keys), mirror them into the 13 catalogues through the existing machine pipeline, and convert both components to <code>useT</code>. Move <code>CONFIDENCE_COMPONENT_META</code> to the same <code>messageKey</code>-alongside-English-fallback pattern <code>legend.tsx:25-42</code> already uses, so the module-level constant stays legal and the render site translates.</p>
+<h3 id="-should-fix-b-6--sos-formtsx-is-partially-internationalised-its-accessible-names-and-placeholders-are-not">🟡 SHOULD-FIX B-6 — <code>sos-form.tsx</code> is partially internationalised; its accessible names and placeholders are not</h3>
+<p><strong>PROVEN.</strong> The file has 4 <code>t()</code> calls but leaves these hardcoded:</p>
+<p><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/panels/sos-form.tsx" title="open on GitHub" rel="noopener">app/_components/panels/sos-form.tsx</a></code> — <code>:117</code> <code>aria-label="Send an SOS report"</code>, <code>:130</code> <code>placeholder="Describe the emergency and any immediate needs."</code>, <code>:144</code>/<code>:149</code> <code>aria-label</code>+<code>placeholder</code> <code>"Latitude"</code>, <code>:152</code>/<code>:157</code> <code>"Longitude"</code>, <code>:163</code> <code>"Unofficial"</code>, <code>:202</code> <code>"Sending…"</code>/<code>"Send SOS"</code>, <code>:211</code> <code>"Report received"</code>, <code>:215</code> <code>aria-label="Confidence components"</code>.</p>
+<p>This is the <strong>citizen-facing</strong> surface — the one component most likely to be used by someone who does not read English, since the operator at least chose the deployment. A partially-translated form is arguably worse than a wholly untranslated one: the user sees their own language and then hits an English placeholder at the field they must fill in.</p>
+<p><strong>Remedy.</strong> Same as B-5; ≈9 keys.</p>
+<h3 id="-nit-b-7--db-admin-linktsx-deliberate-documented">🔵 NIT B-7 — <code>db-admin-link.tsx</code> (deliberate, documented)</h3>
+<p><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/db-admin-link.tsx#L23" title="open on GitHub" rel="noopener">app/_components/db-admin-link.tsx:23</a></code> — <code>const DB_ADMIN_LABEL = '⛁ DB Admin ↗';</code> The file documents it as a conscious PLAN-DELTA (<em>"Hardcoded English, NOT an i18n key: the V2 catalogs are frozen (plan §0·8)"</em>). It is EM-only, admin-console furniture, one string. Fold it into the B-5 catalogue work when the freeze lifts; it is not worth its own change.</p>
+<h3 id="-everything-else-in-app-is-clean">✅ Everything else in <code>app/**</code> is clean</h3>
+<p>Every other component with user-visible copy uses <code>useT</code>. No other accessible name, panel title, placeholder or body string is hardcoded.</p>
+<hr />
+<h2 id="b4--icu-correctness">B4 · ICU correctness</h2>
+<h3 id="-sound--plural-rules-are-genuinely-right">✅ Sound — plural rules are genuinely right</h3>
+<p><code>en.json</code> contains exactly <strong>one</strong> message with plural syntax: <code>ui.provenance.triggerAria</code> = <code>{label} — {count, plural, one {# source} other {# sources}}</code>. Checked against each locale's CLDR categories:</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Locale</th>
+<th>Required</th>
+<th>Declared</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ar</td>
+<td>zero one two few many other</td>
+<td><code>zero one two few many other</code></td>
+<td>✅ all six, correct forms (<code>مصدران</code> dual, <code>مصادر</code> few)</td>
+</tr>
+<tr class="even">
+<td>ru</td>
+<td>one few many other</td>
+<td><code>one few many other</code></td>
+<td>✅ <code>источник/источника/источников</code></td>
+</tr>
+<tr class="odd">
+<td>ro</td>
+<td>one few other</td>
+<td><code>one few other</code></td>
+<td>✅ <code>sursă/surse/de surse</code> — the <code>de</code> in <code>other</code> is correct Romanian</td>
+</tr>
+<tr class="even">
+<td>hi, bn, ur, el, fil, id</td>
+<td>one other / —</td>
+<td>correct</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>zh-Hans</td>
+<td>other</td>
+<td><code>other</code> only</td>
+<td>✅ correct — <code>{# 个来源}</code> with the measure word</td>
+</tr>
+</tbody>
+</table></div>
+<p>Whoever produced these understood CLDR plural categories, which is rare. <code>ui.relativeTime.*</code> is also properly localised rather than pattern-copied: <code>ar</code> <code>منذ {value} ث</code>, <code>zh-Hans</code> <code>{value} 秒前</code> (suffix position moved), <code>ru</code> <code>{value} с назад</code>, <code>ro</code> <code>acum {value} s</code>.</p>
+<h3 id="-nit-b-8--esfrpt-br-omit-the-many-category">🔵 NIT B-8 — <code>es</code>/<code>fr</code>/<code>pt-BR</code> omit the <code>many</code> category</h3>
+<p>Those three declare <code>one</code>/<code>other</code> only, and CLDR does list <code>many</code> for all three. In practice <code>many</code> in French, Spanish and Portuguese applies <strong>only</strong> to compact/large-number notation (1 000 000, 1c6) and is unreachable for an integer source count, so the rendered output is correct today. Worth adding for completeness if B-1's plural-category test is implemented; not a defect.</p>
+<hr />
+<h2 id="b5--rtl-arabic-urdu">B5 · RTL (Arabic, Urdu)</h2>
+<h3 id="-sound--the-best-handled-area-in-part-b">✅ Sound — the best-handled area in Part B</h3>
+<ul>
+<li><code>&lt;html lang={locale} dir={dir}&gt;</code> is <strong>server-rendered from the cookie</strong> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/layout.tsx#L44-L49" title="open on GitHub" rel="noopener">app/layout.tsx:44-49</a></code>), so the first paint carries the correct direction with no flash and no hydration mismatch — the comment at <code>:47</code> says exactly why, and <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_lib/i18n.tsx#L39" title="open on GitHub" rel="noopener">app/_lib/i18n.tsx:39</a></code> corroborates.</li>
+<li>Direction is data, from the locale registry: <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/locales.json" title="open on GitHub" rel="noopener">config/locales.json</a></code> → <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/config/locales.ts#L33-L34" title="open on GitHub" rel="noopener">src/config/locales.ts:33-34</a>,94</code> (<code>localeDir</code>), with <code>useTextDirection()</code> (<code>i18n.tsx:70-71</code>) for the rare component that must branch.</li>
+<li>Logical properties are used throughout — <code>ms-</code>/<code>me-</code>/<code>ps-</code>/<code>pe-</code>/<code>start-</code>/<code>end-</code>/<code>text-start</code>/<code>text-end</code> appear across 15 component files, led by <code>MapFeatureList.tsx</code> (10 uses).</li>
+<li>An RTL visual baseline exists and is maintained (<code>cop-rtl.png</code>, referenced at <code>sitrep-panel.tsx:100</code>).</li>
+<li>The map canvas deliberately does <strong>not</strong> mirror (<code>locales.ts:33</code>) — correct: geography is not a reading direction.</li>
+</ul>
+<h3 id="-nit-b-9--one-physical-direction-class">🔵 NIT B-9 — One physical direction class</h3>
+<p><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/ui/dialog.tsx#L37" title="open on GitHub" rel="noopener">app/_components/ui/dialog.tsx:37</a></code> — <code>className="absolute right-3 top-3 …"</code> on the dialog close button. In <code>dir="rtl"</code> it stays top-<strong>right</strong> where the convention is top-left. The only other physical hits in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/app" title="open on GitHub" rel="noopener">app/</a>**</code> are <code>left-1/2</code> at <code>dialog.tsx:28</code> and <code>command-palette.tsx:107</code>, both paired with <code>-translate-x-1/2</code> for centring — direction-neutral and correct.</p>
+<p><strong>Remedy.</strong> <code>right-3</code> → <code>end-3</code>. One character-class change; the <code>cop-rtl.png</code> baseline will need a recapture.</p>
+<hr />
+<h2 id="b6--locale-sensitive-formatting">B6 · Locale-sensitive formatting</h2>
+<h3 id="-should-fix-b-10--no-intl-anywhere-one-date-renders-english-month-names-in-all-14-locales">🟠 SHOULD-FIX B-10 — No <code>Intl</code> anywhere; one date renders English month names in all 14 locales</h3>
+<p><strong>PROVEN.</strong> <code>grep -rn "Intl\.\|toLocaleString\|toLocaleDate\|toLocaleTime\|useFormatter"</code> across <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/app" title="open on GitHub" rel="noopener">app/</a>**</code> and <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src" title="open on GitHub" rel="noopener">src/</a>**</code> returns <strong>zero non-comment hits</strong>. (The only mention is <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/coordination/csv.ts#L18" title="open on GitHub" rel="noopener">src/application/coordination/csv.ts:18</a></code> explaining that CSV export deliberately avoids <code>toLocaleString</code> for byte-determinism — correct.)</p>
+<p>Most formatting rides on ICU <code>{x, number}</code> inside next-intl, which uses <code>Intl.NumberFormat</code> internally and is the right approach. Three places bypass it:</p>
+<ol type="1">
+<li><strong><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/panels/routing-panel.tsx#L89" title="open on GitHub" rel="noopener">app/_components/panels/routing-panel.tsx:89</a></code></strong>
+<pre class="tsx"><code>&lt;time dateTime={route.suggestedStart}&gt;{new Date(route.suggestedStart).toUTCString()}&lt;/time&gt;</code></pre>
+<code>toUTCString()</code> is specified to emit <code>"Mon, 11 Sep 2026 14:30:00 GMT"</code> — <strong>fixed English</strong> weekday and month abbreviations, in every locale, with no way to localise. This is the departure time of an evacuation route. (It is also inside the B-5 file, so it is currently English-among-English; it will stand out once that panel is translated.)</li>
+<li><strong><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/panels/logistics-board.tsx#L305" title="open on GitHub" rel="noopener">app/_components/panels/logistics-board.tsx:305</a></code></strong> — <code>(item.distanceMeters / 1000).toFixed(1)</code> renders <code>12.5</code>, with an ASCII decimal point, in <code>ro</code>/<code>fr</code>/<code>es</code>/<code>pt-BR</code>/<code>ru</code>/<code>el</code>/<code>id</code> where the convention is <code>12,5</code>.</li>
+<li><strong>14 numeric placeholders declared without a type</strong>, against 15 that use <code>{x, number}</code>/<code>plural</code>: <code>statusStrip.minutesAgo</code> <code>{minutes} min</code> · <code>statusStrip.liveOfTotal</code> <code>{live}/{total} live</code> · <code>map.outage.withCount</code> <code>{count} customers out — {state}</code> · <code>volunteerTeamsPanel.headcount</code> <code>Headcount {count}</code> · <code>ui.relativeTime.{seconds,minutes,hours,days}</code> <code>{value}s ago</code> … · <code>map.detail.severity</code>/<code>map.detail.stage</code> · <code>warning.headline</code>/<code>warning.what</code> · <code>channels.alert.headline</code>. Under next-intl, <code>{x, number}</code> renders Arabic-Indic digits for <code>ar</code> and Bengali digits for <code>bn</code>; bare <code>{x}</code> renders ASCII. So an Arabic COP shows <code>٣ مصادر</code> from the plural message next to <code>5 د</code> from <code>statusStrip.minutesAgo</code> — <strong>two digit systems on one status strip.</strong></li>
+</ol>
+<p><strong>Remedy.</strong></p>
+<ul>
+<li><code>routing-panel.tsx:89</code> → <code>useFormatter().dateTime(new Date(route.suggestedStart), { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' })</code>, keeping the machine-readable <code>dateTime</code> attribute as-is.</li>
+<li><code>logistics-board.tsx:305</code> → pass the raw number into an ICU message with <code>{km, number, ::.0}</code> rather than pre-formatting with <code>.toFixed</code>.</li>
+<li><strong>Decide the digit policy once and apply it uniformly.</strong> Either add <code>, number</code> to all 14 (locale digits everywhere) or strip it from the 15 (ASCII everywhere). For a crisis screen ASCII-everywhere is a defensible choice — what is not defensible is mixing them. Whichever is chosen, encode it as a test in <code>catalog-parity.test.ts</code> so it cannot drift.</li>
+<li>Note <code>status-strip.tsx:77</code> (<code>now.toISOString().slice(11, 19)</code>) is <strong>correct</strong> and should not be changed: it is a deliberate UTC operational clock, labelled by <code>statusStrip.clock = "UTC"</code>. Coordinate geometry (<code>MapFeatureList.tsx:42</code>, <code>sos-form.tsx:99</code>) is likewise correctly left ASCII.</li>
+</ul>
+<hr />
+<h1 id="combined-prioritised-remediation-backlog">COMBINED PRIORITISED REMEDIATION BACKLOG</h1>
+<h2 id="-blocking-5">🔴 Blocking (5)</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Finding</th>
+<th>Evidence</th>
+<th>Remedy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><strong>Composition rejection is memoised forever</strong> — one bad env var ⇒ permanent unshaped 500s until restart</td>
+<td><code>http-dispatcher.ts:691-693</code> (<code>??=</code> over a rejected promise); throw sources at <code>config/index.ts:551</code>, <code>client.ts:16-18</code>, <code>:653</code>, <code>:665</code></td>
+<td><code>.catch((e) =&gt; { cachedAsync = undefined; throw e; })</code> inside <code>getHttpDepsAsync</code></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><strong>Next delegators have no error boundary</strong> — unshaped 500s outside <code>handleHttp</code>'s contract, possibly leaking a config/DB message</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/api/v1/%5B...path%5D/route.ts#L20-L23" title="open on GitHub" rel="noopener">app/api/v1/[...path]/route.ts:20-23</a></code>; <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/api/v1/stream/route.ts#L45-L46" title="open on GitHub" rel="noopener">app/api/v1/stream/route.ts:45-46</a></code>; <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/.well-known/sustainability/route.ts#L6-L11" title="open on GitHub" rel="noopener">app/.well-known/sustainability/route.ts:6-11</a></code></td>
+<td>Wrap all three in <code>try/catch</code> → <code>channelErrorEnvelope('INTERNAL_ERROR', …)</code> + log</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><strong>Live composition has no overall deadline and runs on the first request</strong> — worst case ≫ Railway's 60 s</td>
+<td><code>live-composition.ts:184-190,200-204</code>; <code>live-seed.ts:569-577</code>; <code>regions.json</code> 31/25/22/22/20; <code>resilient-http.ts:12</code>; <code>circuit-breaker.ts:38-39</code>; <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.env.example" title="open on GitHub" rel="noopener">.env.example</a>:201</code></td>
+<td><code>Promise.race</code> budget (<code>LIVE_COMPOSITION_BUDGET_MS</code>, default ~25 s) → <code>null</code> → offline seed; <strong>and</strong> move composition to <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/instrumentation.ts" title="open on GitHub" rel="noopener">instrumentation.ts</a></code></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><strong>No boot validation + no error logging</strong> — config errors surface per-request, and <code>INTERNAL_ERROR</code> discards the exception</td>
+<td>no <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/instrumentation.ts" title="open on GitHub" rel="noopener">instrumentation.ts</a></code>; <code>loadConfig</code> only at <code>http-dispatcher.ts:618</code>; <code>http-dispatcher.ts:173-178</code>, <code>:206-211</code> drop <code>thrown</code>; pino only at <code>observability.ts:41</code></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/instrumentation.ts" title="open on GitHub" rel="noopener">instrumentation.ts</a></code> → <code>getHttpDepsAsync()</code> at boot; process-wide pino on <code>HttpDeps</code>; log both catch sites with a correlation id returned in the envelope; add a request log line</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><strong>Two operator panels have zero i18n</strong>, including 8 accessible names / panel titles</td>
+<td><code>routing-panel.tsx</code> and <code>verifier-queue.tsx</code> — <code>useT</code> count 0; strings tabulated in B-5; plus <code>mappers.ts:46-49</code> rendered raw at <code>verifier-queue.tsx:241</code></td>
+<td>≈22 new keys × 14 catalogues; convert both to <code>useT</code>; move <code>CONFIDENCE_COMPONENT_META</code> to the <code>legend.tsx:25-42</code> <code>messageKey</code> pattern</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="-should-fix-10">🟠 Should-fix (10)</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Finding</th>
+<th>Evidence</th>
+<th>Remedy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>6</td>
+<td>8 Postgres pools (~80 conns) at boot, against an in-repo warning; 2 more leak per re-ingest</td>
+<td><code>http-dispatcher.ts:451</code>, <code>build-core.ts:151,269,274,287</code>, <code>feature-seed.ts:394,413</code>, <code>scheduler.ts:253</code> vs <code>client.ts:21-37</code></td>
+<td><code>makeDb(</code> → <code>sharedDb(</code> (8 sites); lint-ban <code>makeDb</code> outside <code>client.ts</code>; set an explicit <code>max</code></td>
+</tr>
+<tr class="even">
+<td>7</td>
+<td>All live-composition fallback diagnostics are debug-only — the "region went blank" signal is off by default</td>
+<td><code>live-composition.ts:61-65</code>; <code>LOG_LEVEL</code> default <code>'info'</code> at <code>config/index.ts:73</code></td>
+<td>Emit the 5 fallback reasons at <code>warn</code>/<code>error</code> unconditionally</td>
+</tr>
+<tr class="odd">
+<td>8</td>
+<td><code>fetchSlice</code> swallows every adapter throw — the inner loop of a blank region, run 120× per composition</td>
+<td><code>live-seed.ts:104-116</code></td>
+<td>Log <code>{adapterId, regionId, err}</code> at <code>warn</code> before degrading</td>
+</tr>
+<tr class="even">
+<td>9</td>
+<td>LLM provider failures are invisible to the operator</td>
+<td><code>llm-ladder.ts:66-75</code>; <code>Observability</code> composed at <code>build-ai.ts:60,80</code> but never called here</td>
+<td>Call <code>observability.decision(…)</code> in the catch</td>
+</tr>
+<tr class="odd">
+<td>10</td>
+<td>Two durable writes fire-and-forget, silently</td>
+<td><code>logistics.ts:191</code> (evac-route trail), <code>command-router.ts:668</code> (SitRep history)</td>
+<td>Keep non-blocking, <code>.catch((e) =&gt; logger.warn(…))</code></td>
+</tr>
+<tr class="even">
+<td>11</td>
+<td>Parity test has no untranslated-value or plural-category check</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/tests/i18n/catalog-parity.test.ts#L44" title="open on GitHub" rel="noopener">tests/i18n/catalog-parity.test.ts:44</a>,103,110,119</code></td>
+<td>Add both assertions + a <code>config/i18n-loanwords.txt</code> allow-list</td>
+</tr>
+<tr class="odd">
+<td>12</td>
+<td><code>anticipatory.*</code> (29 keys of prose, incl. two safety disclaimers) untranslated in all 13 locales</td>
+<td>byte-identity across all catalogues; values tabulated in B-2</td>
+<td>Run the machine pipeline over the namespace; land #11 to prevent recurrence</td>
+</tr>
+<tr class="even">
+<td>13</td>
+<td>Filipino catalogue 28.2% untranslated — ~2× the next worst; <code>ph</code> is a shipped region</td>
+<td>111/393; key list in B-3</td>
+<td>Re-run the <code>fil</code> pass</td>
+</tr>
+<tr class="odd">
+<td>14</td>
+<td><code>sos-form.tsx</code> partially internationalised — accessible names + placeholders hardcoded on the citizen surface</td>
+<td><code>sos-form.tsx:117,130,144,149,152,157,163,202,211,215</code></td>
+<td>≈9 keys; convert with #5</td>
+</tr>
+<tr class="even">
+<td>15</td>
+<td>No <code>Intl</code>; <code>toUTCString()</code> emits English months in 14 locales; digit systems mixed on one screen</td>
+<td><code>routing-panel.tsx:89</code>; <code>logistics-board.tsx:305</code>; 14 untyped vs 15 typed numeric placeholders (B-6)</td>
+<td><code>useFormatter().dateTime</code>; move <code>.toFixed</code> into ICU; pick one digit policy and test it</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="-nits-7">🔵 Nits (7)</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Finding</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>16</td>
+<td><code>right-3</code> on the dialog close button won't mirror in RTL</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/ui/dialog.tsx#L37" title="open on GitHub" rel="noopener">app/_components/ui/dialog.tsx:37</a></code> → <code>end-3</code> (recapture <code>cop-rtl.png</code>)</td>
+</tr>
+<tr class="even">
+<td>17</td>
+<td><code>es</code>/<code>fr</code>/<code>pt-BR</code> omit the CLDR <code>many</code> plural category (unreachable for integer counts)</td>
+<td>B-4</td>
+</tr>
+<tr class="odd">
+<td>18</td>
+<td>Compass points left English in <code>fr</code>/<code>ro</code>/<code>fil</code>; <code>W</code>/<code>SW</code> genuinely differ in both languages</td>
+<td><code>map.compass.*</code></td>
+</tr>
+<tr class="even">
+<td>19</td>
+<td><code>db-admin-link.tsx</code> label hardcoded (documented PLAN-DELTA, EM-only)</td>
+<td><code>db-admin-link.tsx:23</code></td>
+</tr>
+<tr class="odd">
+<td>20</td>
+<td>Three deliberate <code>catch {}</code> blocks — correct by design, flagged so a future sweep doesn't "fix" them</td>
+<td><code>scheduler.ts:160</code>, <code>live-refresh.ts:72-76</code>, <code>stream.ts:206</code></td>
+</tr>
+<tr class="even">
+<td>21</td>
+<td><code>GET /health</code> is static and never probes Postgres or the composition</td>
+<td><code>http-dispatcher.ts:~272</code> — consider splitting <code>/health</code> (liveness) from <code>/ready</code></td>
+</tr>
+<tr class="odd">
+<td>22</td>
+<td><code>ro._meta</code> is the one <code>review: "human"</code> catalogue; the honesty invariant is enforced — keep it that way when translations are refreshed</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/messages/ro.json" title="open on GitHub" rel="noopener">messages/ro.json</a></code>, <code>catalog-parity.test.ts:73-77</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="what-i-could-not-check-and-why">What I could not check, and why</h2>
+<ol type="1">
+<li><strong>Actual wall-clock composition time under a degraded network.</strong> The 60 s analysis (A-3) is arithmetic over proven constants and a proven sequential structure, not a measurement — running the live composition would require real network egress to 45 upstreams, which is outside a read-only audit. The <strong>structure</strong> (three nested sequential loops, no overall deadline, invoked on the first request) and the <strong>constants</strong> (8 s × 2 retries, 60 s backstop, 120 adapter slots) are PROVEN; the resulting worst-case total is arithmetic. The <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.env.example" title="open on GitHub" rel="noopener">.env.example</a>:201</code> note about one adapter reaching ~24 s independently corroborates the order of magnitude.</li>
+<li><strong>Whether a rejected <code>cachedAsync</code> is observed as an unhandled rejection.</strong> It is <code>await</code>ed immediately by <code>delegate</code>, so it has a handler and should not crash the process — but if a future caller takes the promise without awaiting, Node's <code>unhandledRejection</code> default (<code>throw</code> since Node 15) would terminate the process. Not exercised today; flagged as SUSPECTED for whoever implements the A-2 fix.</li>
+<li><strong>Translation <em>quality</em></strong> in the twelve machine-translated locales. I checked parity, ICU correctness, plural categories and byte-identity — all mechanical. Whether the Arabic or Bengali reads well to a native speaker is out of reach here, and the catalogues honestly declare <code>review: "machine"</code> and surface that in the UI (<code>locale.machineTranslatedShort</code>), which is the right posture.</li>
+<li><strong>Runtime RTL rendering.</strong> Verified statically (server-rendered <code>dir</code>, logical properties, one physical outlier) and the repo maintains a <code>cop-rtl.png</code> visual baseline, but I did not run Playwright — the visual gates belong to the browser-gate suite.</li>
+<li><strong>Deployment-side timeout and health configuration</strong> (Railway <code>healthcheckPath</code>/<code>healthcheckTimeout</code>, proxy limits, replica count) — out of scope by agreement; the sibling deployment audit owns it. A-3's 60 s conclusion assumes Railway's documented default edge limit.</li>
+<li><strong>Whether <code>GET /reports</code> degrades acceptably <em>in the UI</em> under a Postgres outage.</strong> The store returns a typed <code>Result</code> and the panel has an <code>isError</code> branch with <code>role="alert"</code> (<code>verifier-queue.tsx:488-493</code>) — but that copy is hardcoded English (B-5), and I did not run the scenario end-to-end to see the rendered text.</li>
+</ol>
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>

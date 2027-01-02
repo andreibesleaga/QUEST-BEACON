@@ -1,0 +1,118 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ADR-010: Interop Standards — CAP v1.2 + Full EDXL-RM Round-Trip + EDXL-SitRep + GeoJSON/OGC · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../../../../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../../../../index.html">Start</a><a href="../../../../repo/index.html">Documents</a><a href="../../../../pictures.html">Pictures</a><a href="../../../../phase2/index.html">Phase 2</a><a href="../../../../ref/reference.html">How it runs today</a><a href="../../../../ref/reference-2.html">Questions and answers</a><a href="../../../../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta"><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/decisions/ADR-010-interop-cap-edxl-geojson.md" rel="noopener">open on GitHub</a><code>docs/architecture/decisions/ADR-010-interop-cap-edxl-geojson.md</code></p><details class="toc" open><summary>On this page (10)</summary><ul><li class="l2"><a href="#context">Context</a></li><li class="l2"><a href="#options-considered">Options Considered</a></li><li class="l3"><a href="#option-a--cap-v12--full-edxl-rm-round-trip--edxl-sitrep--geojsonogc--glide-via-an-edxlport-acl-chosen">Option A — CAP v1.2 + full EDXL-RM round-trip + EDXL-SitRep + GeoJSON/OGC (+ GLIDE), via an EdxlPort ACL (CHOSEN)</a></li><li class="l3"><a href="#option-b--cap-only-no-edxl">Option B — CAP-only (no EDXL)</a></li><li class="l3"><a href="#option-c--proprietarycustom-json-interchange-no-formal-standards">Option C — Proprietary/custom JSON interchange (no formal standards)</a></li><li class="l2"><a href="#decision">Decision</a></li><li class="l2"><a href="#consequences">Consequences</a></li><li class="l2"><a href="#y-statement">Y-Statement</a></li><li class="l2"><a href="#links">Links</a></li><li class="l2"><a href="#review">Review</a></li></ul></details><h1 id="adr-010-interop-standards--cap-v12--full-edxl-rm-round-trip--edxl-sitrep--geojsonogc">ADR-010: Interop Standards — CAP v1.2 + Full EDXL-RM Round-Trip + EDXL-SitRep + GeoJSON/OGC</h1>
+<!-- Architecture Decision Record — created by adr-writer.skill -->
+
+<!-- Store in: docs/architecture/decisions/ADR-010-interop-cap-edxl-geojson.md -->
+
+<p><strong>Date:</strong> 2026-06-27 <strong>Status:</strong> Accepted <strong>Deciders:</strong> prod-architect + human (Andrei Besleaga) <strong>Tags:</strong> api | interop | infrastructure</p>
+<hr />
+<h2 id="context">Context</h2>
+<p>BEACON's integrator persona must consume and produce real inter-agency interchange: alerts, mutual-aid resource requests/commits/responses, situation summaries, and geospatial data. The user explicitly upgraded EDXL scope to a full mutual-aid round-trip (CLARIFICATIONS §A U1). The canonical internal entities (<code>RESOURCE</code>/<code>RESOURCE_TASK</code>/<code>SHELTER</code>/<code>ALERT</code>/<code>SITREP</code>) are the source of truth; standards are boundary serializations via an <code>EdxlPort</code>/<code>AlertSink</code> adapter. We decide the standard set now because S03 defines the EDXL-RM message set, JSON-Schemas, and the field mapping (internal entity ↔︎ standard element), and the API surface (PRD §8) exposes the import/export endpoints.</p>
+<p><strong>Current state:</strong> Locked (CLARIFICATIONS §A U1, §B Q2, §C C6 / §D) = CAP v1.2 (produce + validate, no live IPAWS origination) + full EDXL-RM 1.0 mutual-aid round-trip + EDXL-SitRep 1.0; GeoJSON/OGC + GLIDE for geo/incident identity. No code yet. <strong>Constraints:</strong> real inter-agency interoperability (U1); CAP produced + validated, <strong>no</strong> live IPAWS origination (Art. XIII, §C C6); HITL before any outbound alert (Art. XIII); standards at the boundary, canonical model is truth (Art. II/XV); free/open standards.</p>
+<h2 id="options-considered">Options Considered</h2>
+<h3 id="option-a--cap-v12--full-edxl-rm-round-trip--edxl-sitrep--geojsonogc--glide-via-an-edxlport-acl-chosen">Option A — CAP v1.2 + full EDXL-RM round-trip + EDXL-SitRep + GeoJSON/OGC (+ GLIDE), via an EdxlPort ACL (CHOSEN)</h3>
+<p>Produce + validate CAP v1.2 alerts (IPAWS-ready, no live origination); implement the full EDXL-RM 1.0 mutual-aid lifecycle (RequestResource → CommitResource → ResponseToRequestResource, etc.) as real import/export; emit situation summaries as EDXL-SitRep 1.0; use GeoJSON/OGC for all geometry and GLIDE for cross-agency incident identity. All standards are boundary serializations mapped to/from canonical entities by an anti-corruption adapter, with JSON-Schemas (<a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/schemas" title="open on GitHub" rel="noopener">schemas/</a>, S03) gating both directions. <strong>Pros:</strong> genuine inter-agency interoperability — full EDXL-RM round-trip lets BEACON participate in real mutual aid, not just emit one-way alerts (U1, integrator persona, PRD EV10/FR-9); CAP v1.2 is the established public-alert standard, IPAWS-ready and schema-validatable, and producing + validating (not originating) respects the FEMA-authority boundary (Art. XIII, §C C6); standards-at-the-boundary keeps the canonical model clean and the core stable (Art. II/XV), the EdxlPort ACL maps fields both ways with JSON-Schema validation preventing malformed interchange; GeoJSON/OGC + GLIDE give portable geometry and stable cross-agency incident identity (multi-region). <strong>Cons:</strong> full EDXL-RM is a substantial spec surface (message types, lifecycle states, field mapping) — more S03 schema + mapping work than a subset; standards verbosity (XML EDXL) requires careful ACL mapping and round-trip tests. <strong>Source:</strong> CLARIFICATIONS §A U1, §B Q2, §C C6 / §D; OASIS CAP v1.2, EDXL-RM 1.0, EDXL-SitRep 1.0; OGC GeoJSON (RFC 7946); GLIDE (ReliefWeb/GLIDEnumber); Constitution Art. XIII/XV.</p>
+<h3 id="option-b--cap-only-no-edxl">Option B — CAP-only (no EDXL)</h3>
+<p>Produce + validate CAP v1.2 alerts; skip EDXL entirely. <strong>Pros:</strong> much smaller scope, CAP alone covers public alerting, faster to ship; one standard to map and validate. <strong>Cons:</strong> no mutual-aid interchange — the integrator can't exchange resource requests/commits or situation summaries, directly contradicting the user's upgraded U1 decision; misses the responder-logistics interoperability that is a flagship feature (PRD §4.4, FR-9); weaker rubric interoperability/innovation story. <strong>Source:</strong> CLARIFICATIONS §A U1 (explicitly upgraded <em>from</em> a subset to full round-trip).</p>
+<h3 id="option-c--proprietarycustom-json-interchange-no-formal-standards">Option C — Proprietary/custom JSON interchange (no formal standards)</h3>
+<p>Define BEACON's own JSON for alerts, resources, and situations. <strong>Pros:</strong> simplest to design around the canonical model; no spec mapping. <strong>Cons:</strong> not interoperable with any real agency tooling — defeats the integrator persona and the whole point; no IPAWS path, no standards credibility, rubric interoperability near zero; reinvents well-established free standards (CAP/EDXL/GeoJSON). <strong>Source:</strong> team experience; Art. XI/XV (use established open standards); rubric.</p>
+<h2 id="decision">Decision</h2>
+<p><strong>We will use Option A — CAP v1.2 (produce + validate, no live IPAWS origination) + full EDXL-RM 1.0 mutual-aid round-trip + EDXL-SitRep 1.0 + GeoJSON/OGC (+ GLIDE), all as boundary serializations via an EdxlPort/AlertSink anti-corruption adapter with JSON-Schema validation.</strong> Rationale: (1) only the full EDXL-RM round-trip delivers the real inter-agency mutual-aid interoperability the user mandated (U1) and the flagship responder-logistics feature requires (PRD §4.4/EV10/FR-9); (2) CAP v1.2 produce+validate (no origination) gives an IPAWS-ready, schema-checkable alert format while respecting the FEMA-authority boundary and HITL gate (Art. XIII, §C C6); (3) keeping every standard at the boundary (canonical model is truth) preserves core stability and lets each format be added/validated without core change (Art. II/XV) — and GeoJSON/OGC + GLIDE make the data portable and identifiable across regions.</p>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li><strong>+</strong> BEACON can genuinely interoperate: emit CAP, exchange EDXL-RM mutual aid both ways, share EDXL-SitRep.</li>
+<li><strong>+</strong> Schema-validated interchange in both directions; malformed messages rejected at the boundary.</li>
+<li><strong>+</strong> Canonical model stays clean; new standards/versions are adapter work, not core surgery.</li>
+<li><strong>−</strong> Larger S03 schema + field-mapping effort (full EDXL-RM message set + lifecycle).</li>
+<li><strong>−</strong> XML EDXL verbosity demands careful ACL mapping and round-trip fidelity tests.</li>
+<li><strong>~</strong> <code>EDXL_VERSION</code>, <code>CAP_SENDER</code>, <code>CAP_EMIT_MODE</code> (<code>draft</code> default), <code>IPAWS_ENABLED=off</code> are config (CONFIGURATION.md §8).</li>
+<li><strong>risk:</strong> round-trip fidelity loss (internal ↔︎ EDXL) → mitigated by JSON-Schemas + round-trip tests asserting request→commit→response lifecycle integrity (<a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/schemas" title="open on GitHub" rel="noopener">schemas/</a>, S03).</li>
+<li><strong>risk:</strong> accidental live origination / unverified emission → mitigated by <code>CAP_EMIT_MODE=draft</code> default, <code>IPAWS_ENABLED=off</code>, and the HITL gate — no CAP from an UNVERIFIED report (Art. XIII, ST1, UW5).</li>
+<li><strong>risk:</strong> spec drift across agencies → mitigated by validating against the OASIS schemas and documenting the emitted subset/mapping.</li>
+</ul>
+<h2 id="y-statement">Y-Statement</h2>
+<blockquote>
+<p>For integrators and partner agencies needing real inter-agency interoperability — exchanging public alerts, mutual-aid resources, and situation summaries — CAP v1.2 + full EDXL-RM round-trip + EDXL-SitRep + GeoJSON/OGC behind an anti-corruption EdxlPort maps established open standards to/from a clean canonical model with schema-validated round-trips; unlike a CAP-only or proprietary-JSON design, it supports genuine two-way mutual aid while respecting the FEMA-authority boundary (no live IPAWS origination) and the human-verify gate.</p>
+</blockquote>
+<h2 id="links">Links</h2>
+<ul>
+<li><strong>PRD:</strong> §4.4 (EDXL-RM mutual aid + SitRep + CAP), EV5/EV10 (CAP on verify; EDXL import/export), ST1/UW5 (no outbound from unverified), §8 (API: <code>/alerts</code>, EDXL endpoints).</li>
+<li><strong>Constitution:</strong> Art. XIII (HITL, CAP produced/validated, no live IPAWS origination), XV (standards at the boundary via adapters), XI (open standards/data).</li>
+<li><strong>Decision source:</strong> CLARIFICATIONS §A U1, §B Q2, §C C6 / §D.</li>
+<li><strong>Related ADRs:</strong> <a href="../../../../repo/docs/architecture/decisions/ADR-001-hexagonal-ports-and-adapters.md.html" title="ADR-001: Hexagonal Ports-and-Adapters + Anti-Corruption Layer as the Core">ADR-001</a> (EdxlPort/AlertSink in the hexagon), <a href="../../../../repo/docs/architecture/decisions/ADR-011-multi-region-registry.md.html" title="ADR-011: Multi-Region — Region-Registry Model (CA Live + 1 Non-US Cached; Global-Equivalent Adapters)">ADR-011</a> (multi-region identity via GLIDE/GeoJSON), <a href="../../../../repo/docs/architecture/decisions/ADR-012-config-for-everything.md.html" title="ADR-012: Config-for-Everything — 12-Factor, Env-Driven Models/Providers/Keys/Flags, Fail-Fast Validation">ADR-012</a> (interop config), <a href="../../../../repo/docs/architecture/decisions/ADR-009-total-redundancy-offline-first.md.html" title="ADR-009: Total Redundancy &amp; Offline-First — Feature-Flagged Fallback Ladders on Every Layer">ADR-009</a> (interop endpoints behave under degradation).</li>
+<li><strong>Official docs:</strong> OASIS CAP v1.2 (OASIS Standard); OASIS EDXL-RM 1.0 (OASIS Standard); OASIS EDXL-SitRep 1.0 (<strong>OASIS Committee Specification CS02, 2016</strong> — a stable committee deliverable, <em>not</em> a full OASIS Standard); RFC 7946 (GeoJSON); OGC; GLIDEnumber.
+<ul>
+<li><em>Status note (verified 2026-06-29): CAP v1.2 and EDXL-RM 1.0 are ratified OASIS Standards; EDXL-SitRep 1.0 reached Committee Specification (CS02) only. BEACON serializes all three at the boundary regardless of track; the distinction is recorded for standards accuracy.</em></li>
+</ul></li>
+<li><strong>Implementation:</strong> S03 schemas (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/schemas" title="open on GitHub" rel="noopener">schemas/</a></code> CAP, EDXL-RM/SitRep) + S05 EdxlPort adapter — pending S04 gate.</li>
+</ul>
+<h2 id="review">Review</h2>
+<p><strong>Approved by:</strong> prod-architect + human, 2026-06-27 · <strong>Implementation complete:</strong> Yes (Phase-B/C/D) · <strong>Revisit:</strong> S03 (when the EDXL-RM message set + JSON-Schemas + field mapping are finalized).</p>
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>

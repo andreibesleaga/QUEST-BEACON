@@ -1,0 +1,694 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Epic E5 — Application use-cases (deterministic engine + AI orchestration) · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../../../../../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../../../../../index.html">Start</a><a href="../../../../../repo/index.html">Documents</a><a href="../../../../../pictures.html">Pictures</a><a href="../../../../../phase2/index.html">Phase 2</a><a href="../../../../../ref/reference.html">How it runs today</a><a href="../../../../../ref/reference-2.html">Questions and answers</a><a href="../../../../../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta"><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/archive/project/tasks/E5-application-usecases.md" rel="noopener">open on GitHub</a><code>docs/archive/project/tasks/E5-application-usecases.md</code></p><h1 id="epic-e5--application-use-cases-deterministic-engine--ai-orchestration">Epic E5 — Application use-cases (deterministic engine + AI orchestration)</h1>
+<blockquote>
+<p><strong>Archived record.</strong> Correct on its own date; not maintained since. The current documents are listed in <a href="../../../../../repo/docs/README.md.html"><code>docs/README.md</code></a>; what to read instead of this one is in <a href="../../../../../repo/docs/archive/README.md.html"><code>docs/archive/README.md</code></a>.</p>
+</blockquote>
+<blockquote>
+<p>Owner personas: <strong>eng-backend · eng-ml</strong> (tests <strong>eng-qa</strong>) · Waves W2–W3 · IDs <code>E5·T-190…T-249</code> Use-cases import <strong>ports only</strong> (never adapters). Keystone: <strong>deterministic → AI → human</strong>. ALL numbers from deterministic code (<strong>F3</strong>); SitRep fields carry citations[] (<strong>F2</strong>); AI-off degrades to deterministic-only. LLM calls route ONLY through <strong>E6 AICompliancePort</strong>.</p>
+<p><em>Note: E5 IDs T-240…T-249 overlap E6's T-240s numerically — disambiguated by epic. Cross-epic deps use <code>E1:</code>/<code>E3:</code>/<code>E6:</code> labels.</em></p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Task</th>
+<th>Persona</th>
+<th>Deps</th>
+<th>Wave</th>
+<th>Tags</th>
+<th>Trace</th>
+<th>Acceptance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T-190</td>
+<td>Define <code>ExposureQuery</code>/<code>ExposureResult</code> DTOs</td>
+<td>eng-backend</td>
+<td>E1</td>
+<td>W2</td>
+<td>[PARALLEL] {dto-design}</td>
+<td>FR-3/§5.1</td>
+<td>types compile; carry <code>reason</code> enum IN_POLYGON|IN_BUFFER|OUTAGE</td>
+</tr>
+<tr class="even">
+<td>T-191</td>
+<td>Failing unit tests for <code>risk-intersection</code> inside/buffer/outside/empty</td>
+<td>eng-qa</td>
+<td>T-190,E1,E3</td>
+<td>W2</td>
+<td>[PARALLEL] {tdd-cycle}</td>
+<td>FR-3/§5.1</td>
+<td>Red: point-in-polygon, ≤buffer, &gt;buffer, empty-geom fail</td>
+</tr>
+<tr class="odd">
+<td>T-192</td>
+<td>Implement <code>risk-intersection</code> over SpatialPort</td>
+<td>eng-backend</td>
+<td>T-191</td>
+<td>W2</td>
+<td>{tdd-cycle}</td>
+<td>FR-3/§5.1</td>
+<td>all T-191 green; distances from SpatialPort only</td>
+</tr>
+<tr class="even">
+<td>T-193</td>
+<td>Property test: exposure monotonic in buffer size</td>
+<td>eng-qa</td>
+<td>T-192</td>
+<td>W2</td>
+<td>[PARALLEL] {pbt-strategy}</td>
+<td>FR-3/F3/§5.1</td>
+<td>larger buffer never reduces AT_RISK set</td>
+</tr>
+<tr class="odd">
+<td>T-194</td>
+<td>No-adapter-import boundary check for <code>risk-intersection</code></td>
+<td>eng-qa</td>
+<td>T-192</td>
+<td>W2</td>
+<td>[PARALLEL][SEC] {arch-lint}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-001-hexagonal-ports-and-adapters.md.html" title="ADR-001: Hexagonal Ports-and-Adapters + Anti-Corruption Layer as the Core">ADR-001</a>/§4</td>
+<td>zero adapters/infra/framework imports</td>
+</tr>
+<tr class="even">
+<td>T-195</td>
+<td>Define <code>PriorityInput</code>/<code>PriorityScore</code> DTOs</td>
+<td>eng-backend</td>
+<td>E1</td>
+<td>W2</td>
+<td>[PARALLEL] {dto-design}</td>
+<td>FR-13/§5.2</td>
+<td>holds proximity/vulnerability/population + tie-break key</td>
+</tr>
+<tr class="odd">
+<td>T-196</td>
+<td>Failing tests for priority weights 0.45/0.35/0.20</td>
+<td>eng-qa</td>
+<td>T-195</td>
+<td>W2</td>
+<td>[PARALLEL] {tdd-cycle}</td>
+<td>FR-13/§5.2</td>
+<td>Red: known inputs assert exact weighted score</td>
+</tr>
+<tr class="even">
+<td>T-197</td>
+<td>Failing test for inside_hazard⇒proximity=1.0 clamp</td>
+<td>eng-qa</td>
+<td>T-195</td>
+<td>W2</td>
+<td>[PARALLEL] {tdd-cycle}</td>
+<td>FR-13/§5.2</td>
+<td>Red: inside node forces proximity=1.0</td>
+</tr>
+<tr class="odd">
+<td>T-198</td>
+<td>Failing test for deterministic tie-break ordering</td>
+<td>eng-qa</td>
+<td>T-195</td>
+<td>W2</td>
+<td>[PARALLEL] {tdd-cycle}</td>
+<td>FR-13/F3/§5.2</td>
+<td>Red: equal-score nodes sort by stable key</td>
+</tr>
+<tr class="even">
+<td>T-199</td>
+<td>Implement <code>priority-ranking</code> pure function (weights from config)</td>
+<td>eng-backend</td>
+<td>T-196,T-197,T-198</td>
+<td>W2</td>
+<td>{tdd-cycle}</td>
+<td>FR-13/§5.2</td>
+<td>tests green; weights injected, not hardcoded</td>
+</tr>
+<tr class="odd">
+<td>T-200</td>
+<td>Property test: priority score ∈ [0,1], weight-sum invariant</td>
+<td>eng-qa</td>
+<td>T-199</td>
+<td>W2</td>
+<td>[PARALLEL] {pbt-strategy}</td>
+<td>FR-13/F3/§5.2</td>
+<td>score bounded; permuting inputs never crashes</td>
+</tr>
+<tr class="even">
+<td>T-201</td>
+<td>No-adapter-import check for <code>priority-ranking</code></td>
+<td>eng-qa</td>
+<td>T-199</td>
+<td>W2</td>
+<td>[PARALLEL][SEC] {arch-lint}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-001-hexagonal-ports-and-adapters.md.html" title="ADR-001: Hexagonal Ports-and-Adapters + Anti-Corruption Layer as the Core">ADR-001</a>/§4</td>
+<td>zero adapter/framework imports</td>
+</tr>
+<tr class="odd">
+<td>T-202</td>
+<td>Define <code>ThresholdRule</code>/<code>RuleEvalContext</code> DTOs</td>
+<td>eng-backend</td>
+<td>E1</td>
+<td>W2</td>
+<td>[PARALLEL] {dto-design}</td>
+<td>FR-11/<a href="../../../../../repo/docs/architecture/decisions/ADR-014-threshold-rule-engine.md.html" title="ADR-014: Declarative JSON threshold-rule engine (early-warning)">ADR-014</a></td>
+<td>matches schema target/operator/value/scope/hysteresis/cooldown</td>
+</tr>
+<tr class="even">
+<td>T-203</td>
+<td>Failing edge-trigger tests (crosses vs holds)</td>
+<td>eng-qa</td>
+<td>T-202</td>
+<td>W2</td>
+<td>[PARALLEL] {tdd-cycle}</td>
+<td>FR-11/<a href="../../../../../repo/docs/architecture/decisions/ADR-014-threshold-rule-engine.md.html" title="ADR-014: Declarative JSON threshold-rule engine (early-warning)">ADR-014</a>/§5.3</td>
+<td>Red: fires on transition, not each cycle held</td>
+</tr>
+<tr class="odd">
+<td>T-204</td>
+<td>Failing hysteresis dwell + exactly-on-dead-band tests</td>
+<td>eng-qa</td>
+<td>T-202</td>
+<td>W2</td>
+<td>[PARALLEL] {tdd-cycle}</td>
+<td>FR-11/<a href="../../../../../repo/docs/architecture/decisions/ADR-014-threshold-rule-engine.md.html" title="ADR-014: Declarative JSON threshold-rule engine (early-warning)">ADR-014</a>/§5.3</td>
+<td>Red: sub-dwell no-fire; boundary value pinned</td>
+</tr>
+<tr class="even">
+<td>T-205</td>
+<td>Failing cooldown de-dup test</td>
+<td>eng-qa</td>
+<td>T-202</td>
+<td>W2</td>
+<td>[PARALLEL] {tdd-cycle}</td>
+<td>FR-11/<a href="../../../../../repo/docs/architecture/decisions/ADR-014-threshold-rule-engine.md.html" title="ADR-014: Declarative JSON threshold-rule engine (early-warning)">ADR-014</a>/§5.3</td>
+<td>Red: repeat fire within cooldown suppressed</td>
+</tr>
+<tr class="odd">
+<td>T-206</td>
+<td>Implement <code>threshold-eval</code> pure evaluator (edge+hysteresis+cooldown)</td>
+<td>eng-backend</td>
+<td>T-203,T-204,T-205</td>
+<td>W2</td>
+<td>{tdd-cycle}</td>
+<td>FR-11/<a href="../../../../../repo/docs/architecture/decisions/ADR-014-threshold-rule-engine.md.html" title="ADR-014: Declarative JSON threshold-rule engine (early-warning)">ADR-014</a>/§5.3</td>
+<td>all green; emits intent to DRAFT only</td>
+</tr>
+<tr class="even">
+<td>T-207</td>
+<td>Implement DRAFT-ALERT construction with provenance→SOURCE_RECORD</td>
+<td>eng-backend</td>
+<td>T-206,E1</td>
+<td>W2</td>
+<td>[SEC] {tdd-cycle}</td>
+<td>FR-11/F8/§5.3</td>
+<td>fire yields cap_status=DRAFT + citation; never ACTUAL</td>
+</tr>
+<tr class="odd">
+<td>T-208</td>
+<td>Property test: threshold evaluator flap-free under noise</td>
+<td>eng-qa</td>
+<td>T-206</td>
+<td>W2</td>
+<td>[PARALLEL] {pbt-strategy}</td>
+<td>FR-11/<a href="../../../../../repo/docs/architecture/decisions/ADR-014-threshold-rule-engine.md.html" title="ADR-014: Declarative JSON threshold-rule engine (early-warning)">ADR-014</a></td>
+<td>noisy signal within dead-band never fires</td>
+</tr>
+<tr class="even">
+<td>T-209</td>
+<td>No-adapter-import check for <code>threshold-eval</code></td>
+<td>eng-qa</td>
+<td>T-206</td>
+<td>W2</td>
+<td>[PARALLEL][SEC] {arch-lint}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-001-hexagonal-ports-and-adapters.md.html" title="ADR-001: Hexagonal Ports-and-Adapters + Anti-Corruption Layer as the Core">ADR-001</a>/§4</td>
+<td>zero adapter/framework imports</td>
+</tr>
+<tr class="odd">
+<td>T-210</td>
+<td>Define <code>PredictionInput</code>/<code>Prediction</code> DTO (method/inputs/uncertainty/horizon)</td>
+<td>eng-ml</td>
+<td>E1</td>
+<td>W2</td>
+<td>[PARALLEL] {dto-design}</td>
+<td>FR-12/§5.6</td>
+<td>type carries first-order label fields</td>
+</tr>
+<tr class="even">
+<td>T-211</td>
+<td>Failing tests for wind-buffer fire cone geometry</td>
+<td>eng-qa</td>
+<td>T-210,E3</td>
+<td>W2</td>
+<td>[PARALLEL] {tdd-cycle}</td>
+<td>FR-12/§5.6</td>
+<td>Red: bearing=wind dir, length∝speed×horizon</td>
+</tr>
+<tr class="odd">
+<td>T-212</td>
+<td>Failing empty-geometry / zero-wind edge tests</td>
+<td>eng-qa</td>
+<td>T-210</td>
+<td>W2</td>
+<td>[PARALLEL] {tdd-cycle}</td>
+<td>FR-12/§5.6</td>
+<td>Red: no hotspots / zero wind returns labeled null</td>
+</tr>
+<tr class="even">
+<td>T-213</td>
+<td>Implement <code>prediction-projection</code> fire cone (Turf directional buffer)</td>
+<td>eng-ml</td>
+<td>T-211,T-212</td>
+<td>W2</td>
+<td>{tdd-cycle}</td>
+<td>FR-12/§5.6</td>
+<td>cone labeled "first-order projection"</td>
+</tr>
+<tr class="odd">
+<td>T-214</td>
+<td>Failing tests for crest ∩ NFHL flood inundation</td>
+<td>eng-qa</td>
+<td>T-210,E3</td>
+<td>W2</td>
+<td>[PARALLEL] {tdd-cycle}</td>
+<td>FR-12/§5.6</td>
+<td>Red: NWPS-crest × FEMA-NFHL intersection + caveat</td>
+</tr>
+<tr class="even">
+<td>T-215</td>
+<td>Implement flood-inundation projection (crest × NFHL)</td>
+<td>eng-ml</td>
+<td>T-214</td>
+<td>W2</td>
+<td>{tdd-cycle}</td>
+<td>FR-12/§5.6</td>
+<td>carries lead-time + NFHL-effective caveat</td>
+</tr>
+<tr class="odd">
+<td>T-216</td>
+<td>No-adapter-import check for <code>prediction-projection</code></td>
+<td>eng-qa</td>
+<td>T-213,T-215</td>
+<td>W2</td>
+<td>[PARALLEL][SEC] {arch-lint}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-001-hexagonal-ports-and-adapters.md.html" title="ADR-001: Hexagonal Ports-and-Adapters + Anti-Corruption Layer as the Core">ADR-001</a>/§4</td>
+<td>zero adapter/framework imports</td>
+</tr>
+<tr class="even">
+<td>T-217</td>
+<td>Define <code>TrendSignal</code>/<code>TrendResult</code> DTOs</td>
+<td>eng-ml</td>
+<td>E1</td>
+<td>W2</td>
+<td>[PARALLEL] {dto-design}</td>
+<td>FR-4/§5.7</td>
+<td>holds window/slope/samples/deadband</td>
+</tr>
+<tr class="odd">
+<td>T-218</td>
+<td>Failing tests: too-few-samples ⇒ STEADY</td>
+<td>eng-qa</td>
+<td>T-217</td>
+<td>W2</td>
+<td>[PARALLEL] {tdd-cycle}</td>
+<td>FR-4/§5.7</td>
+<td>Red: &lt;TREND_MIN_SAMPLES returns STEADY</td>
+</tr>
+<tr class="even">
+<td>T-219</td>
+<td>Failing tests: monotonic-vs-noisy + exactly-on-dead-band</td>
+<td>eng-qa</td>
+<td>T-217</td>
+<td>W2</td>
+<td>[PARALLEL] {tdd-cycle}</td>
+<td>FR-4/§5.7</td>
+<td>Red: slope on/at ±deadband boundary pinned</td>
+</tr>
+<tr class="odd">
+<td>T-220</td>
+<td>Implement <code>escalation-trend</code> least-squares slope classifier</td>
+<td>eng-ml</td>
+<td>T-218,T-219</td>
+<td>W2</td>
+<td>{tdd-cycle}</td>
+<td>FR-4/§5.7</td>
+<td>ESCALATING/STEADY/DEESCALATING per dead-band</td>
+</tr>
+<tr class="even">
+<td>T-221</td>
+<td>Property test: trend classifier sign-stable under scaling</td>
+<td>eng-qa</td>
+<td>T-220</td>
+<td>W2</td>
+<td>[PARALLEL] {pbt-strategy}</td>
+<td>FR-4/F3/§5.7</td>
+<td>positive-slope series never DEESCALATING</td>
+</tr>
+<tr class="odd">
+<td>T-222</td>
+<td>No-adapter-import check for <code>escalation-trend</code></td>
+<td>eng-qa</td>
+<td>T-220</td>
+<td>W2</td>
+<td>[PARALLEL][SEC] {arch-lint}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-001-hexagonal-ports-and-adapters.md.html" title="ADR-001: Hexagonal Ports-and-Adapters + Anti-Corruption Layer as the Core">ADR-001</a>/§4</td>
+<td>zero adapter/framework imports</td>
+</tr>
+<tr class="even">
+<td>T-223</td>
+<td>Define <code>RouteRequest</code>/<code>EvacRoute</code> DTOs</td>
+<td>eng-backend</td>
+<td>E1</td>
+<td>W2</td>
+<td>[PARALLEL] {dto-design}</td>
+<td>FR-7/§5.5</td>
+<td>carries avoids_hazard + quality/freshness label</td>
+</tr>
+<tr class="odd">
+<td>T-224</td>
+<td>Failing tests for hazard-polygon avoidance constraint</td>
+<td>eng-qa</td>
+<td>T-223,E3</td>
+<td>W2</td>
+<td>[PARALLEL] {tdd-cycle}</td>
+<td>FR-7/<a href="../../../../../repo/docs/architecture/decisions/ADR-016-routing-ladder.md.html" title="ADR-016: Hazard-avoidance routing ladder (RoutingPort)">ADR-016</a>/§5.5</td>
+<td>Red: route excludes hazard polygon</td>
+</tr>
+<tr class="even">
+<td>T-225</td>
+<td>Failing ladder-fallback test (ORS→heuristic, no dead-end)</td>
+<td>eng-qa</td>
+<td>T-223</td>
+<td>W2</td>
+<td>[PARALLEL] {tdd-cycle}</td>
+<td>FR-7/<a href="../../../../../repo/docs/architecture/decisions/ADR-016-routing-ladder.md.html" title="ADR-016: Hazard-avoidance routing ladder (RoutingPort)">ADR-016</a>/§5.5</td>
+<td>Red: RoutingPort fail ⇒ heuristic avoids_hazard=false labeled</td>
+</tr>
+<tr class="odd">
+<td>T-226</td>
+<td>Implement <code>evac-routing</code> over RoutingPort ladder</td>
+<td>eng-backend</td>
+<td>T-224,T-225</td>
+<td>W3</td>
+<td>{tdd-cycle}</td>
+<td>FR-7/<a href="../../../../../repo/docs/architecture/decisions/ADR-016-routing-ladder.md.html" title="ADR-016: Hazard-avoidance routing ladder (RoutingPort)">ADR-016</a>/§5.5</td>
+<td>sets avoids_hazard; never dead-ends</td>
+</tr>
+<tr class="even">
+<td>T-227</td>
+<td>Implement <code>suggested_start</code> deterministic computation</td>
+<td>eng-backend</td>
+<td>T-226,T-213</td>
+<td>W3</td>
+<td>{tdd-cycle}</td>
+<td>FR-7/§5.7</td>
+<td>arrival−clearance−margin; null when arrival unknown</td>
+</tr>
+<tr class="odd">
+<td>T-228</td>
+<td>No-adapter-import check for <code>evac-routing</code></td>
+<td>eng-qa</td>
+<td>T-226</td>
+<td>W3</td>
+<td>[PARALLEL][SEC] {arch-lint}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-001-hexagonal-ports-and-adapters.md.html" title="ADR-001: Hexagonal Ports-and-Adapters + Anti-Corruption Layer as the Core">ADR-001</a>/§4</td>
+<td>only RoutingPort imported, no adapters</td>
+</tr>
+<tr class="even">
+<td>T-229</td>
+<td>Define <code>CapacityDemand</code>/<code>ShelterMatch</code> DTOs</td>
+<td>eng-backend</td>
+<td>E1</td>
+<td>W2</td>
+<td>[PARALLEL] {dto-design}</td>
+<td>FR-8/§5.5</td>
+<td>holds capacity−occupancy + status OPEN</td>
+</tr>
+<tr class="odd">
+<td>T-230</td>
+<td>Failing tests: capacity=demand boundary + all-full</td>
+<td>eng-qa</td>
+<td>T-229</td>
+<td>W2</td>
+<td>[PARALLEL] {tdd-cycle}</td>
+<td>FR-8/§5.5</td>
+<td>Red: zero-availability shelter excluded; tie-break</td>
+</tr>
+<tr class="even">
+<td>T-231</td>
+<td>Implement <code>capacity-match</code> shelter ranking (distance×availability)</td>
+<td>eng-backend</td>
+<td>T-230,E3</td>
+<td>W3</td>
+<td>{tdd-cycle}</td>
+<td>FR-8/§5.5</td>
+<td>ranks OPEN shelters deterministically</td>
+</tr>
+<tr class="odd">
+<td>T-232</td>
+<td>No-adapter-import check for <code>capacity-match</code></td>
+<td>eng-qa</td>
+<td>T-231</td>
+<td>W3</td>
+<td>[PARALLEL][SEC] {arch-lint}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-001-hexagonal-ports-and-adapters.md.html" title="ADR-001: Hexagonal Ports-and-Adapters + Anti-Corruption Layer as the Core">ADR-001</a>/§4</td>
+<td>zero adapter/framework imports</td>
+</tr>
+<tr class="even">
+<td>T-233</td>
+<td>Define <code>ReportTriageInput</code>/<code>ConfidenceComponents</code> DTOs</td>
+<td>eng-backend</td>
+<td>E1</td>
+<td>W2</td>
+<td>[PARALLEL] {dto-design}</td>
+<td>FR-5/<a href="../../../../../repo/docs/architecture/decisions/ADR-015-confidence-scoring.md.html" title="ADR-015: Deterministic confidence-scoring for public reports">ADR-015</a></td>
+<td>four component fields + blended score</td>
+</tr>
+<tr class="odd">
+<td>T-234</td>
+<td>Failing tests for confidence weights 0.40/0.30/0.20/0.10</td>
+<td>eng-qa</td>
+<td>T-233</td>
+<td>W2</td>
+<td>[PARALLEL] {tdd-cycle}</td>
+<td>FR-5/<a href="../../../../../repo/docs/architecture/decisions/ADR-015-confidence-scoring.md.html" title="ADR-015: Deterministic confidence-scoring for public reports">ADR-015</a>/§5.4</td>
+<td>Red: known components assert exact blend ∈[0,1]</td>
+</tr>
+<tr class="even">
+<td>T-235</td>
+<td>Failing test: LLM geocode/classifier are inputs only</td>
+<td>eng-qa</td>
+<td>T-233</td>
+<td>W2</td>
+<td>[PARALLEL][SEC] {tdd-cycle}</td>
+<td>FR-5/F3/<a href="../../../../../repo/docs/architecture/decisions/ADR-015-confidence-scoring.md.html" title="ADR-015: Deterministic confidence-scoring for public reports">ADR-015</a></td>
+<td>Red: blend computed in code, LLM never sets number</td>
+</tr>
+<tr class="odd">
+<td>T-236</td>
+<td>Implement <code>confidence-blend</code> pure function + component surfacing</td>
+<td>eng-backend</td>
+<td>T-234,T-235</td>
+<td>W3</td>
+<td>{tdd-cycle}</td>
+<td>FR-5/<a href="../../../../../repo/docs/architecture/decisions/ADR-015-confidence-scoring.md.html" title="ADR-015: Deterministic confidence-scoring for public reports">ADR-015</a>/§5.4</td>
+<td>returns components, not just number</td>
+</tr>
+<tr class="even">
+<td>T-237</td>
+<td>Implement <code>report-triage</code> use-case (UNVERIFIED + confidence)</td>
+<td>eng-backend</td>
+<td>T-236,E1</td>
+<td>W3</td>
+<td>[SEC] {tdd-cycle}</td>
+<td>FR-5/F8/§5.4</td>
+<td>new report starts UNVERIFIED; no auto-verify</td>
+</tr>
+<tr class="odd">
+<td>T-238</td>
+<td>No-adapter-import check for <code>report-triage</code>/<code>confidence-blend</code></td>
+<td>eng-qa</td>
+<td>T-236,T-237</td>
+<td>W3</td>
+<td>[PARALLEL][SEC] {arch-lint}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-001-hexagonal-ports-and-adapters.md.html" title="ADR-001: Hexagonal Ports-and-Adapters + Anti-Corruption Layer as the Core">ADR-001</a>/F3/§4</td>
+<td>zero adapter/framework imports</td>
+</tr>
+<tr class="even">
+<td>T-239</td>
+<td>Define <code>SitRepFacts</code>/<code>SitRepDraft</code> DTO (fields + citations[])</td>
+<td>eng-backend</td>
+<td>E1</td>
+<td>W3</td>
+<td>[PARALLEL] {dto-design}</td>
+<td>FR-4/F2/§2.4</td>
+<td>each field slot carries citations[]→sourceId</td>
+</tr>
+<tr class="odd">
+<td>T-240</td>
+<td>Failing test: assemble deterministic facts + citations coverage</td>
+<td>eng-qa</td>
+<td>T-239,T-192,T-199</td>
+<td>W3</td>
+<td>[PARALLEL] {tdd-cycle}</td>
+<td>FR-4/F2/§2.4</td>
+<td>Red: 100% field-citation coverage required</td>
+</tr>
+<tr class="even">
+<td>T-241</td>
+<td>Failing test: AI-off degrades to deterministic-only</td>
+<td>eng-qa</td>
+<td>T-239</td>
+<td>W3</td>
+<td>[PARALLEL] {tdd-cycle}</td>
+<td>FR-4/F4/§6.4</td>
+<td>Red: ai_mode="deterministic-only", priorities retained</td>
+</tr>
+<tr class="odd">
+<td>T-242</td>
+<td>Failing test: numbers come from data, not LLM narration</td>
+<td>eng-qa</td>
+<td>T-239</td>
+<td>W3</td>
+<td>[PARALLEL][SEC] {tdd-cycle}</td>
+<td>FR-4/F3/§2.4</td>
+<td>Red: engine figures win; LLM text never mutates numbers</td>
+</tr>
+<tr class="even">
+<td>T-243</td>
+<td>Implement <code>sitrep-synthesis</code> fact-assembly (deterministic, pre-LLM)</td>
+<td>eng-backend</td>
+<td>T-240,T-241</td>
+<td>W3</td>
+<td>{tdd-cycle}</td>
+<td>FR-4/F2/§2.4</td>
+<td>builds cited fact bundle offline</td>
+</tr>
+<tr class="odd">
+<td>T-244</td>
+<td>Wire LLM narration via <strong>E6 AICompliancePort</strong> only (not adapter)</td>
+<td>eng-ml</td>
+<td>T-243,E6</td>
+<td>W3</td>
+<td>[SEC] {ai-orchestration}</td>
+<td>FR-4/§6.3/§6.5</td>
+<td>narration routes through AICompliancePort; schema-validated</td>
+</tr>
+<tr class="even">
+<td>T-245</td>
+<td>Implement citation-enforcement + reject→deterministic fallback</td>
+<td>eng-ml</td>
+<td>T-244</td>
+<td>W3</td>
+<td>[SEC] {ai-orchestration}</td>
+<td>FR-4/F4/§6.3</td>
+<td>missing citation ⇒ reject, deterministic-only</td>
+</tr>
+<tr class="odd">
+<td>T-246</td>
+<td>No-adapter-import check for <code>sitrep-synthesis</code> (port-only)</td>
+<td>eng-qa</td>
+<td>T-243,T-244</td>
+<td>W3</td>
+<td>[PARALLEL][SEC] {arch-lint}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-001-hexagonal-ports-and-adapters.md.html" title="ADR-001: Hexagonal Ports-and-Adapters + Anti-Corruption Layer as the Core">ADR-001</a>/F3/§4</td>
+<td>imports AICompliancePort only; no LLM adapter</td>
+</tr>
+<tr class="even">
+<td>T-247</td>
+<td>Define <code>DecisionSupport</code> DTO (numbers + narration + HITL gate)</td>
+<td>eng-backend</td>
+<td>E1</td>
+<td>W3</td>
+<td>[PARALLEL] {dto-design}</td>
+<td>FR-13/F8/§5</td>
+<td>carries deterministic figures + approval state</td>
+</tr>
+<tr class="odd">
+<td>T-248</td>
+<td>Failing test: decision-support blocks public action pre-HITL</td>
+<td>eng-qa</td>
+<td>T-247</td>
+<td>W3</td>
+<td>[PARALLEL][SEC] {tdd-cycle}</td>
+<td>FR-13/F8/§5</td>
+<td>Red: unapproved ⇒ no public/task action</td>
+</tr>
+<tr class="even">
+<td>T-249</td>
+<td>Implement <code>decision-support</code> handshake (engine+narration+HITL)</td>
+<td>eng-backend</td>
+<td>T-248,T-243</td>
+<td>W3</td>
+<td>[SEC] {tdd-cycle}</td>
+<td>FR-13/F3/F8/§5</td>
+<td>numbers deterministic; HITL gate enforced</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Cross-epic / blast-radius:</strong> T-244/T-245 (SitRep narration) and T-249 (decision narration) touch the LLM ONLY through <strong>E6 AICompliancePort</strong> — dep on E6, <strong>not</strong> [PARALLEL] with the proxy. Fact-assembly (T-243) is deterministic and precedes E6. <strong>F3 enforcement points:</strong> T-193/T-200/T-221 (property bounds), T-235 (confidence in code), T-242 (SitRep numbers from data), T-249 (decision numbers deterministic). <strong>🟡 Open items — formulas to confirm with prod-architect (S05):</strong> priority <code>vulnerability</code> boost factor + normalization ceiling; <code>population</code> normalization basis; <code>capacity-match</code> composite direction (minimize distance / maximize availability); <code>TREND_DEADBAND</code> boundary semantics (<code>slope==+deadband</code> → STEADY per strict <code>&gt;</code>). All weights/buffers/margins are config-injected, never hardcoded.</p>
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>

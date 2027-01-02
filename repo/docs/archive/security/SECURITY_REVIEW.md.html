@@ -1,0 +1,237 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BEACON — Security Review (S07) · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../../../../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../../../../index.html">Start</a><a href="../../../../repo/index.html">Documents</a><a href="../../../../pictures.html">Pictures</a><a href="../../../../phase2/index.html">Phase 2</a><a href="../../../../ref/reference.html">How it runs today</a><a href="../../../../ref/reference-2.html">Questions and answers</a><a href="../../../../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta"><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/archive/security/SECURITY_REVIEW.md" rel="noopener">open on GitHub</a><code>docs/archive/security/SECURITY_REVIEW.md</code></p><details class="toc" open><summary>On this page (9)</summary><ul><li class="l2"><a href="#verdict-pass--no-highcritical-open-findings">Verdict: PASS — no HIGH/critical open findings.</a></li><li class="l2"><a href="#1-owasp-top-10-2021--web-application">1. OWASP Top 10 (2021) — web application</a></li><li class="l2"><a href="#2-owasp-llm-top-10-2025--ai-safety">2. OWASP LLM Top 10 (2025) + AI safety</a></li><li class="l2"><a href="#3-threat-model-mitigations-threat_modelmd--verified-implemented">3. Threat-model mitigations (THREAT_MODEL.md) — verified implemented</a></li><li class="l2"><a href="#4-dependency-audit-npm-audit--triage">4. Dependency audit (npm audit) — triage</a></li><li class="l2"><a href="#5-code-audit-findings-s05-2026-07-07--all-resolved">5. Code-audit findings (S05, 2026-07-07) — all resolved</a></li><li class="l2"><a href="#6-residual--deferred-documented-non-blocking">6. Residual / deferred (documented, non-blocking)</a></li><li class="l2"><a href="#7-addendum-2026-07-08--get-regionsidmap-surface-reviewed-post-s07">7. Addendum (2026-07-08) — GET /regions/:id/map surface reviewed post-S07</a></li><li class="l2"><a href="#security_checklist-s07-gate">SECURITY_CHECKLIST (S07 gate)</a></li></ul></details><h1 id="beacon--security-review-s07">BEACON — Security Review (S07)</h1>
+<blockquote>
+<p><strong>Archived record.</strong> Correct on its own date; not maintained since. The current documents are listed in <a href="../../../../repo/docs/README.md.html"><code>docs/README.md</code></a>; what to read instead of this one is in <a href="../../../../repo/docs/archive/README.md.html"><code>docs/archive/README.md</code></a>.</p>
+</blockquote>
+<p><em>IEEE Response Quest 2026 · Phase 3 · SDLC phase <strong>S07 (Security Review)</strong> · dated 2026-07-07.</em> <em>Personas: ops-security (adversarial) + eng-qa (verification). Companion to <code><a href="../../../../repo/docs/architecture/THREAT_MODEL.md.html">docs/architecture/THREAT_MODEL.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/THREAT_MODEL.md" title="open on GitHub" rel="noopener">↗</a></code>, <code><a href="../../../../repo/docs/architecture/COMPLIANCE_MATRIX.md.html">docs/architecture/COMPLIANCE_MATRIX.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/COMPLIANCE_MATRIX.md" title="open on GitHub" rel="noopener">↗</a></code>, and the S05 code audit (<code>agents/memory/AUDIT_LOG.md</code>, 2026-07-07).</em></p>
+<h2 id="verdict-pass--no-highcritical-open-findings">Verdict: <strong>PASS — no HIGH/critical open findings.</strong></h2>
+<p>All HIGH-severity items (from the dependency audit and the adversarial code review) are resolved. The 6 remaining dependency findings are MODERATE, dev/build-time only, not in the production runtime attack surface, and are documented accepted risks below. This satisfies the S07 gate (no HIGH open; every MEDIUM has a documented mitigation or accepted risk).</p>
+<hr />
+<h2 id="1-owasp-top-10-2021--web-application">1. OWASP Top 10 (2021) — web application</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Category</th>
+<th>BEACON control</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A01</td>
+<td>Broken Access Control</td>
+<td>RBAC enforced once in the channel-agnostic <code>command-router</code> by role rank (Art. XIII), on <strong>every</strong> channel (HTTP/CLI/messaging). HTTP auth is <strong>fail-closed</strong>: a bearer JWT is verified (<code>resolveRoleJwt</code>, HS256, explicit alg allow-list — rejects <code>alg=none</code>/confusion, verifies <code>exp</code>); with no <code>AUTH_SECRET</code> the <code>x-beacon-role</code> header is honoured ONLY under the explicit demo flag <code>AUTH_DEV_TRUST_HEADER=on</code>, else every caller is PUBLIC. Precise PII/geometry gated to responder role (Art. XIV).</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td>A02</td>
+<td>Cryptographic Failures</td>
+<td>Secrets only in env (never committed; <code>.env</code> gitignored, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.env.example" title="open on GitHub" rel="noopener">.env.example</a></code> documents keys). JWT via <code>jose</code> (Web-Crypto). Messaging webhook auth = HMAC-SHA256, timing-safe compare. No secrets in logs/errors/bundle.</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>A03</td>
+<td>Injection</td>
+<td>Parameterized persistence via Drizzle (no string-built SQL; no user-controlled SQL identifiers — verified). Inbound free-text firewalled (<code>scanInjection</code>) before the core on HTTP + messaging. XML parsed with a hardened <code>XMLParser</code> config (no entity expansion). React default-escapes all rendered text; no <code>dangerouslySetInnerHTML</code>.</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td>A04</td>
+<td>Insecure Design</td>
+<td>Hexagonal ports-and-adapters; deterministic→AI→human keystone (LLM never computes a number, Art. XII); HITL before any public action (no CAP/EDXL emit from an UNVERIFIED report; DRAFT→ACTUAL requires an authenticated approver, enforced at the type level via <code>EmittableAlert</code>). Total-redundancy ladder (never a dead-end).</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>A05</td>
+<td>Security Misconfiguration</td>
+<td>12-factor config validated fail-fast at boot (Zod). <code>poweredByHeader:false</code>. Rate-limit keyed on the trusted resolved role (not a spoofable client header). Errors never leak stacks — only <code>{code,message}</code> in the SPEC §196 public vocabulary.</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td>A06</td>
+<td>Vulnerable Components</td>
+<td><code>npm audit</code>: <strong>0 high/critical</strong> (see <a href="../../../../repo/docs/archive/security/SECURITY_REVIEW.md.html#4-dependency-audit-npm-audit--triage">§4</a>). Dependencies pinned; free/OSS only.</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>A07</td>
+<td>Identification &amp; Auth Failures</td>
+<td>JWT verification fail-closed; unknown/expired/forged token ⇒ PUBLIC. Messaging: signature → allow-list (deny-by-default) → replay guard (freshness window) → rate-limit → firewall, in that order.</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td>A08</td>
+<td>Software &amp; Data Integrity</td>
+<td>Hash-chained append-only audit log (compliance <code>AuditChain</code>) for AI calls + alert emissions + report triage. CAP/EDXL validated against JSON-Schema before emit.</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>A09</td>
+<td>Logging &amp; Monitoring</td>
+<td>Structured logging (pino), OTel GenAI spans + per-step cost attribution (<a href="../../../../repo/docs/architecture/decisions/ADR-022-observability-cost-attribution.md.html" title="ADR-022: Observability + cost attribution — OTel GenAI span hierarchy, per-step token/cost, verifier-agent, privacy sampling">ADR-022</a>); content redacted from spans by default. Every state-changing action recorded (triage <code>TriageAuditRecord</code> with actor).</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td>A10</td>
+<td>SSRF</td>
+<td>No user-controlled outbound URLs; adapters call fixed, vetted endpoints only; live messaging/IPAWS transports are documented MOCK stubs (no arbitrary egress).</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-owasp-llm-top-10-2025--ai-safety">2. OWASP LLM Top 10 (2025) + AI safety</h2>
+<p>Every model call routes through the mandatory <strong>AICompliancePort</strong> gateway (<a href="../../../../repo/docs/architecture/decisions/ADR-017-ai-compliance-proxy.md.html" title="ADR-017: AICompliancePort — mandatory reverse-proxy compliance gateway in front of every LLM + Vision call">ADR-017</a>), fail-closed: role scope → circuit-breaker → <strong>semantic firewall</strong> (prompt-injection / destructive / secret-access) → policy-as-code (<code>policies.yml</code>) → <strong>PII detect/redact</strong> → cost guardrails → hash-chained audit → upstream.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Risk</th>
+<th>Control</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>LLM01 Prompt Injection</td>
+<td>Input firewall on all untrusted channel text before the model; the SitRep narrator receives ONLY pre-computed <code>GroundedFacts</code> (it cannot be steered to invent figures).</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td>LLM02 Insecure Output</td>
+<td>Output firewall on channel replies + notifications; narration must be <em>grounded</em> (every cited source ∈ supplied set) or it degrades to deterministic-only.</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>LLM05/06 Sensitive-info disclosure</td>
+<td>PII redaction in the gateway and in the outbound <code>NotificationPort</code> (email/phone/precise-coordinate pairs stripped) — cited engine figures preserved (Art. XII).</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td>LLM08 Excessive Agency</td>
+<td>LLM is narrate-only (no tool/number/emit capability by design); HITL gates every public action.</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>LLM10 Unbounded Consumption</td>
+<td>Cost guardrails (consumption/temporal/loop/delegation/idempotency) + per-incident/region budget caps; soft within budget, HITL above threshold.</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-threat-model-mitigations-threat_modelmd--verified-implemented">3. Threat-model mitigations (THREAT_MODEL.md) — verified implemented</h2>
+<ul>
+<li>Deterministic source of truth (F3) — the LLM path is unreachable for numeric output; verified by the <code>sitrep-synthesis</code> tests + the redundancy AI-off acceptance suite.</li>
+<li>HITL before public action (F8, Art. XIII) — no channel verb reaches <code>AlertSinkPort.emit</code>; approval is a separate authenticated VERIFIER+ step; verified by CLI/HTTP/alerting tests.</li>
+<li>Provenance + citations structural (F1/F2) — the envelope contract (non-empty <code>provenance[]</code>, per-field <code>citations[]</code>) is enforced in the router (<code>ensureProvenance</code>) and the FE fetch wrapper rejects an ungrounded response.</li>
+<li>Responsible data (Art. XIV) — consent is a compile-time precondition on report intake; precise geometry is responder-gated on the API and the map.</li>
+</ul>
+<h2 id="4-dependency-audit-npm-audit--triage">4. Dependency audit (<code>npm audit</code>) — triage</h2>
+<p><strong>Resolved this pass:</strong></p>
+<ul>
+<li>🔴 <strong>HIGH — drizzle-orm SQL-identifier escaping</strong> (GHSA advisory): upgraded <code>drizzle-orm 0.38 → 0.45.2</code> (+ <code>drizzle-kit 0.31.10</code>). Note: BEACON never passes user input as a SQL identifier (static schema constants only — grep-verified), so it was not exploitable here; upgraded regardless. Persistence tests green.</li>
+<li>🟡 <strong>fast-xml-parser XMLBuilder injection</strong>: upgraded <code>4.5 → 5.x</code>. BEACON only uses <code>XMLParser</code> (inbound parsing), never the vulnerable <code>XMLBuilder</code>, so it never applied; cleared anyway. XML tests green.</li>
+</ul>
+<p><strong>Remaining — 6 MODERATE, all dev/build-time, ACCEPTED (tracked):</strong></p>
+<ul>
+<li><code>esbuild</code> (dev-server request SSRF) reachable only via <strong><code>drizzle-kit</code></strong> — a local migration/dev tool, never shipped or exposed in the production runtime. npm's suggested "fix" (<code>drizzle-kit@0.18.1</code>) is a major <strong>downgrade</strong> that would break migrations; rejected.</li>
+<li><code>postcss</code> (CSS-stringify XSS) via <strong>Next's build pipeline</strong> — a build-time transform, not a runtime code path; npm's suggested "fix" (<code>next@9.3.3</code>) is a false major downgrade of the framework; rejected. Next 15.5's bundled toolchain is current.</li>
+<li><strong>Accepted-risk rationale:</strong> none affect the deployed application's attack surface (all are dev/build tooling); the advised remediations are incorrect downgrades. Re-evaluate on the next Next.js / drizzle-kit minor that resolves the transitive pin. <code>npm audit</code> production floor: <strong>0 high, 0 critical.</strong></li>
+</ul>
+<h2 id="5-code-audit-findings-s05-2026-07-07--all-resolved">5. Code-audit findings (S05, 2026-07-07) — all resolved</h2>
+<p>The adversarial 3-reviewer code audit's 14 findings were fixed and re-greened (see <code>AUDIT_LOG.md</code>): RBAC (<code>alert:draft</code>→VERIFIER), fail-closed auth header, F1 provenance guarantee, 422/CONSENT_REQUIRED, report <code>geomPrecise</code>, triage NOT_FOUND + actor audit, NotificationPort PII redaction, HTTP input firewall, role-keyed rate-limit, messaging replay freshness window, webhook-secret documentation.</p>
+<h2 id="6-residual--deferred-documented-non-blocking">6. Residual / deferred (documented, non-blocking)</h2>
+<ul>
+<li>Per-<strong>user</strong> identity (beyond role) arrives with full JWT claims — currently actor = <code>user-&lt;role&gt;</code> (stub, documented in code); the RBAC gate itself is real.</li>
+<li>Live messaging/IPAWS transports are MOCK by design in the demo (no external origination).</li>
+<li>SW cache deny-list for auth/precise-PII responses lands with the PWA offline work.</li>
+</ul>
+<h2 id="7-addendum-2026-07-08--get-regionsidmap-surface-reviewed-post-s07">7. Addendum (2026-07-08) — <code>GET /regions/:id/map</code> surface reviewed post-S07</h2>
+<p>The new PUBLIC-readable map-projection route (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/channels/http/routes/map.ts" title="open on GitHub" rel="noopener">src/adapters/channels/http/routes/map.ts</a></code>) was reviewed and cleared:</p>
+<ul>
+<li><strong>Read-only, no injection surface.</strong> GET-only; the sole input is the path <code>regionId</code> (used as a read-model key, never interpolated into SQL/HTML). Unknown region → 404. No body, no query mutation.</li>
+<li><strong>Precise geometry RESPONDER-gated (Art. XIV).</strong> The projection withholds <code>precisePosition</code> from PUBLIC and reveals it only to RESPONDER+ — the gate is server-side in the pure use-case, keyed on the resolved role (<code>projectMap</code> → <code>isResponder(input.role)</code> in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/map-projection/map-projection.ts" title="open on GitHub" rel="noopener">src/application/map-projection/map-projection.ts</a></code>), so a client cannot request it. Regression-locked by <code>routes/map.test.ts</code> (asserts PUBLIC omits it and RESPONDER sees the exact seeded coordinate).</li>
+<li><strong>Envelope contract enforced.</strong> Responds with the canonical <code>{ data, provenance[], freshness }</code> envelope; provenance is non-empty on success (F1 / U1). No secret or internal detail on any path.</li>
+<li><strong>Net assessment:</strong> no new attack surface; consistent with the existing PUBLIC read endpoints (<code>/status</code>, <code>/incidents</code>). Now documented in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/api/openapi.yaml" title="open on GitHub" rel="noopener">docs/api/openapi.yaml</a></code> (path + <code>MapProjection</code> schema).</li>
+</ul>
+<h2 id="security_checklist-s07-gate">SECURITY_CHECKLIST (S07 gate)</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" checked="" />Authentication verified fail-closed (JWT alg-allowlist; PUBLIC default)</label></li>
+<li><label><input type="checkbox" checked="" />Authorization (RBAC) enforced server-side on every channel</label></li>
+<li><label><input type="checkbox" checked="" />Secrets only in env; none committed / logged / in bundle</label></li>
+<li><label><input type="checkbox" checked="" />Injection defenses (SQL parameterized, input firewall, XML hardened, output escaped)</label></li>
+<li><label><input type="checkbox" checked="" />HITL before every public action (Art. XIII) — type-level enforced</label></li>
+<li><label><input type="checkbox" checked="" />PII handling (consent gate, responder-gated precise geometry, redaction on egress — Art. XIV)</label></li>
+<li><label><input type="checkbox" checked="" />Audit trail (hash-chained) on AI calls, emissions, triage</label></li>
+<li><label><input type="checkbox" checked="" />Error hygiene (no stack/secret leakage; SPEC §196 public codes)</label></li>
+<li><label><input type="checkbox" checked="" />Dependency audit: <strong>0 high/critical</strong>; moderates documented + accepted</label></li>
+<li><label><input type="checkbox" checked="" />AI compliance gateway fail-closed on every model call (OWASP LLM Top-10)</label></li>
+<li><label><input type="checkbox" /><em>(deferred to next session)</em> automated axe WCAG 2.2 scan + Playwright security e2e (XSS-inert render)</label></li>
+</ul>
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>

@@ -1,0 +1,127 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Security Policy — BEACON · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../index.html">Start</a><a href="../repo/index.html">Documents</a><a href="../pictures.html">Pictures</a><a href="../phase2/index.html">Phase 2</a><a href="../ref/reference.html">How it runs today</a><a href="../ref/reference-2.html">Questions and answers</a><a href="../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta"><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/SECURITY.md" rel="noopener">open on GitHub</a><code>SECURITY.md</code></p><details class="toc" open><summary>On this page (4)</summary><ul><li class="l2"><a href="#reporting-a-vulnerability">Reporting a vulnerability</a></li><li class="l2"><a href="#scope">Scope</a></li><li class="l2"><a href="#security-posture-summary">Security posture (summary)</a></li><li class="l2"><a href="#what-ci-actually-runs--and-what-it-does-not">What CI actually runs — and what it does not</a></li></ul></details><h1 id="security-policy--beacon">Security Policy — BEACON</h1>
+<h2 id="reporting-a-vulnerability">Reporting a vulnerability</h2>
+<p>Please report suspected vulnerabilities <strong>privately</strong> — do not open a public issue.</p>
+<ul>
+<li><strong>Contact:</strong> open a GitHub <strong>private security advisory</strong> on this repository (<em>Security → Report a vulnerability</em>), or email the maintainer listed in the repo profile.</li>
+<li>You will receive an acknowledgment within <strong>72 hours</strong> and a triage verdict within <strong>7 days</strong>.</li>
+<li>Please include: affected file/endpoint, reproduction steps, impact assessment, and any suggested fix.</li>
+<li>Coordinated disclosure: we ask for a reasonable embargo until a fix ships; credit is given unless you prefer otherwise.</li>
+</ul>
+<h2 id="scope">Scope</h2>
+<p>BEACON is a <strong>pre-release contest entry</strong> (IEEE Response Quest 2026, Phase 3) — the implementation is complete and gated, but it has not been operated in a real deployment and carries no production warranty. In scope: the web app and API routes (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/app" title="open on GitHub" rel="noopener">app/</a>**</code>), the domain/application core and adapters (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src" title="open on GitHub" rel="noopener">src/</a>**</code>), the AI-compliance gateway, and the interop surfaces (CAP v1.2 / EDXL-RM). Out of scope: third-party data providers' own services (report those upstream), and the gitignored governance/memory tooling (<code>agents/</code>, <code>.gabbe/</code>), which ships in no artifact.</p>
+<h2 id="security-posture-summary">Security posture (summary)</h2>
+<p>Secrets only via environment, never committed (<code>.gitignore:11-14</code> ignores every <code>.env*</code> except the example, plus <code>*.pem</code> / <code>*.key</code>) · RBAC + org-ownership before protected routes · per-user HS256 bearer JWT, fail-closed to <code>PUBLIC</code> on any verification failure · fail-closed AI-compliance gateway on every model call (prompt-injection / PII / policy screens) · hash-chained append-only audit log · XXE-hardened XML · <code>AlertSinkPort.emit</code> accepts only an approved ACTUAL alert <strong>at the type level</strong>, so no code path can emit a public alert from an unverified report · SSE connection cap + rate limiting as availability guards. Details: <code><a href="../repo/docs/architecture/THREAT_MODEL.md.html">docs/architecture/THREAT_MODEL.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/THREAT_MODEL.md" title="open on GitHub" rel="noopener">↗</a></code> + <code><a href="../repo/docs/architecture/COMPLIANCE_MATRIX.md.html">docs/architecture/COMPLIANCE_MATRIX.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/COMPLIANCE_MATRIX.md" title="open on GitHub" rel="noopener">↗</a></code>.</p>
+<h2 id="what-ci-actually-runs--and-what-it-does-not">What CI actually runs — and what it does not</h2>
+<p>Stated precisely, because an over-claimed control is worse than a missing one.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Control</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>npm audit --audit-level=high</code> (SCA)</td>
+<td>✅ wired — <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.github/workflows/ci.yml" title="open on GitHub" rel="noopener">.github/workflows/ci.yml</a></code> <code>security</code> job, as <code>npm audit --omit=dev --audit-level=high</code> (runtime dependencies only)</td>
+</tr>
+<tr class="even">
+<td><strong>gitleaks</strong> (secret scan, full history)</td>
+<td>✅ wired — same job, <code>fetch-depth: 0</code></td>
+</tr>
+<tr class="odd">
+<td><strong>OSV-Scanner</strong> (lockfile CVEs)</td>
+<td>✅ wired — same job</td>
+</tr>
+<tr class="even">
+<td><strong>CycloneDX SBOM</strong> + SHA-256 digests</td>
+<td>✅ wired — <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.github/workflows/release.yml" title="open on GitHub" rel="noopener">.github/workflows/release.yml</a></code>. ⚠️ State on 2026-10-29: that workflow has failed at its SBOM step in all 6 runs so far (5 tags) and is disabled on GitHub, so no release carries an SBOM</td>
+</tr>
+<tr class="odd">
+<td><strong>cosign keyless signing</strong> + SLSA-3 provenance</td>
+<td>✅ wired — <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.github/workflows/release.yml" title="open on GitHub" rel="noopener">.github/workflows/release.yml</a></code>. ⚠️ Never reached: both jobs run after the SBOM step above, so no release is signed or carries provenance</td>
+</tr>
+<tr class="even">
+<td><strong>SAST (CodeQL / Semgrep)</strong></td>
+<td>⛔ <strong>NOT wired.</strong> Planned only — see <code><a href="../repo/.github/PINNING_CHECKLIST.md.html">.github/PINNING_CHECKLIST.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.github/PINNING_CHECKLIST.md" title="open on GitHub" rel="noopener">↗</a></code> and the header note in <code>ci.yml</code>. Do not read "SAST" into the security job; it is SCA + secrets, not static analysis.</td>
+</tr>
+<tr class="odd">
+<td><strong>Container scanning (Trivy)</strong></td>
+<td>⛔ <strong>NOT wired.</strong> Planned; <code><a href="../repo/.github/PINNING_CHECKLIST.md.html">.github/PINNING_CHECKLIST.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.github/PINNING_CHECKLIST.md" title="open on GitHub" rel="noopener">↗</a></code>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>⚠️ The <code>security</code> job is <strong>non-blocking</strong> today (<code>continue-on-error: true</code>, <code>ci.yml:184</code>) — a deliberate "earn the right to block" posture so a scanner quirk or rate-limit cannot red the first CI runs. It graduates to blocking once calibrated on real runs (<code><a href="../repo/docs/CI_CD.md.html">docs/CI_CD.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/CI_CD.md" title="open on GitHub" rel="noopener">↗</a></code> <a href="../repo/docs/CI_CD.md.html#3-pr-blocking-workflow-skeleton">§3</a>). Until then a finding in that job <strong>will not fail a build</strong>, and reviewers must read the job output rather than trust the ✅.</p>
+<p>Dependency state (<code>npm audit</code>, re-run 2026-08-02): <strong>0 high, 0 critical</strong>; 4 moderate, all dev-only and transitive under <code>drizzle-kit</code>.</p>
+<p>Re-run 2026-10-29: <code>npm audit --audit-level=high</code> reports <strong>2 critical, 2 high, 6 moderate</strong>. Only one is in a runtime dependency: <code>zod</code> &lt; 4.6.6 (high), which is also what the CI step above reports. The rest are dev-only (<code>tinypool</code>, <code>@vitest/mocker</code> and the <code>vitest</code> packages that depend on them, <code>happy-dom</code>, and <code>esbuild</code> under <code>drizzle-kit</code>).</p>
+<p>Re-run 2026-11-21, after the dependency update: <code>npm audit --omit=dev --audit-level=high</code> exits <strong>0</strong> — no high or critical advisory in a runtime dependency (<code>zod</code> is now 4.6.7). The full tree reports <strong>2 critical, 1 high, 22 moderate</strong>, all in development tools: <code>tinypool</code> under Vitest 3 (critical), <code>happy-dom</code> (high) and moderates under the Vitest, coverage and <code>drizzle-kit</code> toolchains. Vitest 5 and happy-dom 21 were both tried that day and are held for measured reasons (coverage remapping below three enforced floors; unhandled animation rejections); each advisory is listed in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/osv-scanner.toml" title="open on GitHub" rel="noopener">osv-scanner.toml</a></code> with its reason and an expiry of 2027-02-01, and OSV-Scanner over the lockfile reports nothing unrecorded.</p>
+<p>Re-run 2026-11-28: OSV-Scanner showed one advisory without an entry — GHSA-5fpq-26gf-qwcr, <code>happy-dom</code> cookie-scope forgery (Medium, test tooling only, fixed in 20.14.6). It is now listed with its reason; the entry for the withdrawn <code>braces</code> advisory was removed the same day. Ten accepted advisories remain, all in development tools.</p>
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>

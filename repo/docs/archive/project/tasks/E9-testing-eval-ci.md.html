@@ -1,0 +1,683 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Epic E9 — Cross-cutting Test / Eval harness + suites (day-one matrix) · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../../../../../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../../../../../index.html">Start</a><a href="../../../../../repo/index.html">Documents</a><a href="../../../../../pictures.html">Pictures</a><a href="../../../../../phase2/index.html">Phase 2</a><a href="../../../../../ref/reference.html">How it runs today</a><a href="../../../../../ref/reference-2.html">Questions and answers</a><a href="../../../../../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta"><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/archive/project/tasks/E9-testing-eval-ci.md" rel="noopener">open on GitHub</a><code>docs/archive/project/tasks/E9-testing-eval-ci.md</code></p><h1 id="epic-e9--cross-cutting-test--eval-harness--suites-day-one-matrix">Epic E9 — Cross-cutting Test / Eval harness + suites (day-one matrix)</h1>
+<blockquote>
+<p><strong>Archived record.</strong> Correct on its own date; not maintained since. The current documents are listed in <a href="../../../../../repo/docs/README.md.html"><code>docs/README.md</code></a>; what to read instead of this one is in <a href="../../../../../repo/docs/archive/README.md.html"><code>docs/archive/README.md</code></a>.</p>
+</blockquote>
+<blockquote>
+<p>Owner persona: <strong>eng-qa</strong> (CI wiring <strong>ops-devops</strong>) · Waves W1–W5 · IDs <code>E9·T-395…T-444(+a–e)</code> Per-feature TDD tests live in E1–E8; E9 owns the <strong>shared harness + cross-feature suites</strong>. Full matrix mandatory (<a href="../../../../../repo/docs/architecture/decisions/ADR-019-testing-cicd-standard.md.html" title="ADR-019: Testing &amp; CI/CD Standard — full day-one matrix, mandatory from S05">ADR-019</a>): unit/integration/contract/BDD/e2e/visual/property/metamorphic/mutation/chaos + evals. Coverage ≥99% line+branch. Every FR needs a <strong>golden+error+edge triad</strong>. The <strong>3 redundancy acceptance tests</strong> (offline/source-down/AI-off) are first-class. F1–F19 each get an executable check.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Task</th>
+<th>Persona</th>
+<th>Deps</th>
+<th>Wave</th>
+<th>Tags</th>
+<th>Trace</th>
+<th>Acceptance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T-395</td>
+<td>Configure Vitest projects (domain/application/adapters/app split)</td>
+<td>eng-qa</td>
+<td>—</td>
+<td>W1</td>
+<td>[PARALLEL] {testing-strategy}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-019-testing-cicd-standard.md.html" title="ADR-019: Testing &amp; CI/CD Standard — full day-one matrix, mandatory from S05">ADR-019</a>/§TEST_PLAN §2</td>
+<td>4 named projects; <code>npm test</code> green on empty scaffold</td>
+</tr>
+<tr class="even">
+<td>T-396</td>
+<td>Set coverage-gate ≥99% line+branch on domain+application</td>
+<td>eng-qa</td>
+<td>T-395</td>
+<td>W1</td>
+<td>{testing-strategy}</td>
+<td>§TEST_PLAN §2</td>
+<td>thresholds fail run below 99% line AND branch</td>
+</tr>
+<tr class="odd">
+<td>T-397</td>
+<td>Set adapter coverage floor (~70–80% critical paths)</td>
+<td>eng-qa</td>
+<td>T-395</td>
+<td>W1</td>
+<td>[PARALLEL] {testing-strategy}</td>
+<td>§TEST_PLAN §2</td>
+<td>adapter project enforces lower threshold, excludes raw-network</td>
+</tr>
+<tr class="even">
+<td>T-398</td>
+<td>Stand up ephemeral-Postgres test DB harness (pg-in-Docker)</td>
+<td>eng-qa</td>
+<td>—</td>
+<td>W1</td>
+<td>[PARALLEL] {testing-strategy}</td>
+<td>§TEST_PLAN §3.2/§4</td>
+<td>boots PG, runs migrate, tears down</td>
+</tr>
+<tr class="odd">
+<td>T-399</td>
+<td>Build typed factories/builders for domain entities</td>
+<td>eng-qa</td>
+<td>T-395</td>
+<td>W1</td>
+<td>[PARALLEL] {testing-strategy}</td>
+<td>§TEST_PLAN §4</td>
+<td>produces valid Incident/HazardGeometry/Report fixtures</td>
+</tr>
+<tr class="even">
+<td>T-400</td>
+<td>Build recorded-fixture vault loader (<code>MOCK_FIXTURES_DIR</code>)</td>
+<td>eng-qa</td>
+<td>T-399</td>
+<td>W1</td>
+<td>[PARALLEL] {testing-strategy}</td>
+<td>§TEST_PLAN §4</td>
+<td>resolves <code>./fixtures/&lt;source&gt;/</code>, shared by mock-mode + offline test</td>
+</tr>
+<tr class="odd">
+<td>T-401a</td>
+<td><strong>Named real-scenario demo fixtures</strong> — a concrete CA wildfire scenario (named incident + exposed infra + gauge, EMSR758-equivalent story) alongside RO EMSR758, so the DEFAULT region tells a compelling story</td>
+<td>eng-qa</td>
+<td>T-400</td>
+<td>W1</td>
+<td>{testing-strategy}</td>
+<td>S05_READINESS/rubric-5/D-35</td>
+<td>CA + RO scenario fixtures load; golden-path e2e uses them</td>
+</tr>
+<tr class="even">
+<td>T-401</td>
+<td>Seed deterministic California + Romania cached region data</td>
+<td>eng-qa</td>
+<td>T-398</td>
+<td>W1</td>
+<td>{testing-strategy}</td>
+<td>§TEST_PLAN §4</td>
+<td>idempotent seed loads flagship regions</td>
+</tr>
+<tr class="odd">
+<td>T-402</td>
+<td>Set up BDD step-definition harness (vitest-cucumber)</td>
+<td>eng-qa</td>
+<td>T-395</td>
+<td>W1</td>
+<td>{testing-strategy}</td>
+<td>§TEST_PLAN §3.4</td>
+<td>Gherkin runner discovers <code>tests/bdd/*.feature</code>, shared World</td>
+</tr>
+<tr class="even">
+<td>T-403</td>
+<td>Set up Playwright config (desktop/tablet/phone projects)</td>
+<td>eng-qa</td>
+<td>—</td>
+<td>W1</td>
+<td>[PARALLEL] {browser-tdd}</td>
+<td>§TEST_PLAN §3.5/§3.6</td>
+<td>runs across 3 breakpoints on seeded fixtures</td>
+</tr>
+<tr class="odd">
+<td>T-404</td>
+<td>Write <code>check:scenario-triad</code> gate script</td>
+<td>eng-qa</td>
+<td>T-402</td>
+<td>W2</td>
+<td>{testing-strategy}</td>
+<td>§TEST_PLAN §1.1/CI §2</td>
+<td>fails if any FR .feature lacks golden+error+edge or has @skip</td>
+</tr>
+<tr class="even">
+<td>T-405</td>
+<td><code>region.feature</code> BDD triad (FR-1)</td>
+<td>eng-qa</td>
+<td>T-402,E1-FR1</td>
+<td>W2</td>
+<td>[PARALLEL] {testing-strategy}</td>
+<td>FR-1/§TEST_PLAN §1.2</td>
+<td>golden+error+edge green, no pending</td>
+</tr>
+<tr class="odd">
+<td>T-406</td>
+<td><code>freshness.feature</code> BDD triad (FR-2)</td>
+<td>eng-qa</td>
+<td>T-402,E1-FR2</td>
+<td>W2</td>
+<td>[PARALLEL] {testing-strategy}</td>
+<td>FR-2/F1</td>
+<td>stale-labeled + clock-skew edge green</td>
+</tr>
+<tr class="even">
+<td>T-407</td>
+<td><code>exposure.feature</code> BDD triad (FR-3)</td>
+<td>eng-qa</td>
+<td>T-402,E2-FR3</td>
+<td>W2</td>
+<td>[PARALLEL] {testing-strategy}</td>
+<td>FR-3/F3</td>
+<td>on-boundary + empty-hazard edge green</td>
+</tr>
+<tr class="odd">
+<td>T-408</td>
+<td><code>sitrep.feature</code> BDD triad (FR-4)</td>
+<td>eng-qa</td>
+<td>T-402,E6-FR4</td>
+<td>W3</td>
+<td>[PARALLEL] {testing-strategy}</td>
+<td>FR-4/F2,F7</td>
+<td>AI-down→deterministic-only error green</td>
+</tr>
+<tr class="even">
+<td>T-409</td>
+<td><code>report-triage.feature</code> BDD triad (FR-5)</td>
+<td>eng-qa</td>
+<td>T-402,E5-FR5</td>
+<td>W3</td>
+<td>[PARALLEL] {testing-strategy}</td>
+<td>FR-5/F3,F12</td>
+<td>duplicate-SOS + PII-screen green</td>
+</tr>
+<tr class="odd">
+<td>T-410</td>
+<td><code>verify.feature</code> BDD triad (FR-6)</td>
+<td>eng-qa</td>
+<td>T-402,E5-FR6</td>
+<td>W3</td>
+<td>[PARALLEL] {testing-strategy}</td>
+<td>FR-6/F8</td>
+<td>reject→no-emit + CAP-from-UNVERIFIED→409 green</td>
+</tr>
+<tr class="even">
+<td>T-411</td>
+<td><code>routing.feature</code> BDD triad (FR-7)</td>
+<td>eng-qa</td>
+<td>T-402,E3-FR7</td>
+<td>W3</td>
+<td>[PARALLEL] {testing-strategy}</td>
+<td>FR-7/F6</td>
+<td>engine-down→heuristic-labeled green</td>
+</tr>
+<tr class="odd">
+<td>T-412</td>
+<td><code>resource-task.feature</code> BDD triad (FR-8)</td>
+<td>eng-qa</td>
+<td>T-402,E3-FR8</td>
+<td>W3</td>
+<td>[PARALLEL] {testing-strategy}</td>
+<td>FR-8/F8</td>
+<td>illegal-transition→409 + BOLA→403 green</td>
+</tr>
+<tr class="even">
+<td>T-413</td>
+<td><code>edxl-roundtrip.feature</code> BDD triad (FR-9)</td>
+<td>eng-qa</td>
+<td>T-402,E7-FR9</td>
+<td>W3</td>
+<td>[PARALLEL] {testing-strategy}</td>
+<td>FR-9/F15</td>
+<td>full RM round-trip + XXE-reject green</td>
+</tr>
+<tr class="odd">
+<td>T-414</td>
+<td><code>manifest.feature</code> BDD triad (FR-10)</td>
+<td>eng-qa</td>
+<td>T-402,E4-FR10</td>
+<td>W3</td>
+<td>[PARALLEL] {testing-strategy}</td>
+<td>FR-10/F10</td>
+<td>add-source-zero-core + missing-key fail-fast green</td>
+</tr>
+<tr class="even">
+<td>T-415</td>
+<td><code>threshold.feature</code> BDD triad (FR-11)</td>
+<td>eng-qa</td>
+<td>T-402,E2-FR11</td>
+<td>W3</td>
+<td>[PARALLEL] {testing-strategy}</td>
+<td>FR-11/F8</td>
+<td>hysteresis/cooldown non-fire edge green</td>
+</tr>
+<tr class="odd">
+<td>T-416</td>
+<td><code>prediction.feature</code> BDD triad (FR-12)</td>
+<td>eng-qa</td>
+<td>T-402,E2-FR12</td>
+<td>W3</td>
+<td>[PARALLEL] {testing-strategy}</td>
+<td>FR-12</td>
+<td>missing-wind→labeled-caveat error green</td>
+</tr>
+<tr class="even">
+<td>T-417</td>
+<td><code>decision.feature</code> BDD triad (FR-13)</td>
+<td>eng-qa</td>
+<td>T-402,E6-FR13</td>
+<td>W3</td>
+<td>[PARALLEL] {testing-strategy}</td>
+<td>FR-13/F3,F7</td>
+<td>narration-down→deterministic-decision green</td>
+</tr>
+<tr class="odd">
+<td>T-418</td>
+<td><code>compliance-proxy.feature</code> BDD triad (FR-15)</td>
+<td>eng-qa</td>
+<td>T-402,E6-FR15</td>
+<td>W3</td>
+<td>[PARALLEL] {testing-strategy}</td>
+<td>FR-15/F16,F17</td>
+<td>un-stamped→reject + budget→hard-block green</td>
+</tr>
+<tr class="even">
+<td>T-419</td>
+<td><code>sustainability.feature</code> BDD triad (FR-14, non-blocking)</td>
+<td>eng-qa</td>
+<td>T-402,E8-FR14</td>
+<td>W3</td>
+<td>[PARALLEL] {testing-strategy}</td>
+<td>FR-14/F18</td>
+<td>disabled→endpoint-absent + schema-invalid→fail green</td>
+</tr>
+<tr class="odd">
+<td>T-420</td>
+<td><code>telecom.feature</code> BDD triad (FR-16, mock-now)</td>
+<td>eng-qa</td>
+<td>T-402,E8-FR16</td>
+<td>W3</td>
+<td>[PARALLEL] {testing-strategy}</td>
+<td>FR-16/F11,F12</td>
+<td>mock-parity + non-aggregate→blocked green</td>
+</tr>
+<tr class="even">
+<td>T-421</td>
+<td>E2E golden-path suite (4 flagship features) — <strong>parametrized by region (us-ca + ro)</strong></td>
+<td>eng-qa</td>
+<td>T-403,T-401</td>
+<td>W3</td>
+<td>{browser-tdd}</td>
+<td>§TEST_PLAN §3.5/D-35</td>
+<td>COP→SitRep→alert→verify→route→CAP green <strong>in both regions</strong></td>
+</tr>
+<tr class="odd">
+<td>T-422</td>
+<td>E2E explicit ERROR-path suite (4xx/409/degrade) — both regions</td>
+<td>eng-qa</td>
+<td>T-421</td>
+<td>W4</td>
+<td>{browser-tdd}</td>
+<td>§TEST_PLAN §1.1(b)</td>
+<td>error journeys assert typed recovery, never 5xx dead-end (us-ca + ro)</td>
+</tr>
+<tr class="even">
+<td>T-423</td>
+<td>E2E EDGE-case suite (concurrency/empty/boundary) — both regions</td>
+<td>eng-qa</td>
+<td>T-421</td>
+<td>W4</td>
+<td>{browser-tdd}</td>
+<td>§TEST_PLAN §1.1(c)</td>
+<td>edge journeys green on degenerate inputs (us-ca + ro)</td>
+</tr>
+<tr class="odd">
+<td>T-423a</td>
+<td><strong>Cross-region complete-UX suite (D-35)</strong>: full user-experience e2e across <strong>us-ca AND ro</strong> — locale (ro narration + original-language citations), tz render (LA vs Bucharest), units (imperial display vs metric; engine always SI), NOT_COVERED labeling, EMSR758 cached replay, PWA offline reload, act-menu + command-palette journeys, per-persona flows (EM/responder/public)</td>
+<td>eng-qa</td>
+<td>T-421,E8:T-350a,E8:T-389a</td>
+<td>W4</td>
+<td>{browser-tdd}{accessibility}</td>
+<td>SPEC §3.5/UIUX/F13/F14/D-35</td>
+<td>both-region UX suite green incl. axe + visual snapshots per region × theme</td>
+</tr>
+<tr class="even">
+<td>T-424a</td>
+<td><strong>Frontend perf budget gate</strong>: Lighthouse CI (perf/a11y/best-practices), bundle-size budget, deck.gl map-FPS floor — regressions fail PR (category-4 lever)</td>
+<td>eng-qa</td>
+<td>T-403</td>
+<td>W4</td>
+<td>[PARALLEL] {browser-tdd}</td>
+<td>S05_READINESS/F14/D-35</td>
+<td>Lighthouse ≥ target; bundle ≤ budget; map FPS ≥ floor</td>
+</tr>
+<tr class="odd">
+<td>T-424</td>
+<td>Visual-regression baselines (COP/SitRep/logistics) + axe</td>
+<td>eng-qa</td>
+<td>T-403</td>
+<td>W3</td>
+<td>{browser-tdd}</td>
+<td>§TEST_PLAN §3.6/F13</td>
+<td>screenshot + axe green; baseline updates human-gated</td>
+</tr>
+<tr class="even">
+<td>T-425</td>
+<td>Contract harness: OpenAPI↔︎routes conformance</td>
+<td>eng-qa</td>
+<td>T-395</td>
+<td>W2</td>
+<td>{testing-strategy}</td>
+<td>§TEST_PLAN §3.2</td>
+<td>handlers match openapi.yaml shapes/status</td>
+</tr>
+<tr class="odd">
+<td>T-426</td>
+<td>F1 provenance contract test</td>
+<td>eng-qa</td>
+<td>T-395</td>
+<td>W2</td>
+<td>[PARALLEL] {testing-strategy}</td>
+<td>F1/§TEST_PLAN §3.3</td>
+<td>envelope with empty provenance/freshness fails</td>
+</tr>
+<tr class="even">
+<td>T-427</td>
+<td>F2 citation-coverage contract test</td>
+<td>eng-qa</td>
+<td>T-395</td>
+<td>W2</td>
+<td>[PARALLEL] {testing-strategy}</td>
+<td>F2</td>
+<td>any uncited generated SitRep field fails</td>
+</tr>
+<tr class="odd">
+<td>T-428</td>
+<td>F3 no-LLM-numbers contract test</td>
+<td>eng-qa</td>
+<td>T-395</td>
+<td>W2</td>
+<td>[PARALLEL] {testing-strategy}</td>
+<td>F3</td>
+<td>numeric token in narrative not matching engine fails</td>
+</tr>
+<tr class="even">
+<td>T-429</td>
+<td>F8 HITL-invariant contract test</td>
+<td>eng-qa</td>
+<td>T-395</td>
+<td>W2</td>
+<td>[PARALLEL] {testing-strategy}</td>
+<td>F8</td>
+<td>CAP/EDXL from UNVERIFIED fails; audit-less change fails</td>
+</tr>
+<tr class="odd">
+<td>T-430</td>
+<td>F15 CAP/EDXL round-trip + AJV contract test</td>
+<td>eng-qa</td>
+<td>T-395</td>
+<td>W2</td>
+<td>[PARALLEL] {testing-strategy}</td>
+<td>F15</td>
+<td>emit schema-valid; RM import↔︎export lossless; XXE rejected</td>
+</tr>
+<tr class="even">
+<td>T-430a</td>
+<td><strong>Classical-security test suite (D-35)</strong>: OWASP ZAP baseline DAST (PR-blocking, no High) + security-headers assertion (CSP/HSTS/frame-ancestors/nosniff) + XSS/CSRF/authz(BOLA)/SSRF/rate-limit e2e + <code>dangerouslySetInnerHTML</code> lint gate — covers SECURITY_BASELINE §§1-3 end-to-end</td>
+<td>eng-qa</td>
+<td>T-425</td>
+<td>W2</td>
+<td>[PARALLEL] {testing-strategy}</td>
+<td>SECURITY_BASELINE/OWASP/D-35</td>
+<td>ZAP baseline clean; headers present; each classical attack e2e blocked</td>
+</tr>
+<tr class="odd">
+<td>T-431</td>
+<td>F18 sustainability-schema contract test (non-blocking)</td>
+<td>eng-qa</td>
+<td>T-395</td>
+<td>W2</td>
+<td>[PARALLEL] {testing-strategy}</td>
+<td>F18</td>
+<td>validates; runs continue-on-error</td>
+</tr>
+<tr class="even">
+<td>T-432</td>
+<td>Property suite: CAP/EDXL + GeoJSON round-trip (fast-check)</td>
+<td>eng-qa</td>
+<td>T-395</td>
+<td>W2</td>
+<td>[PARALLEL] {pbt-strategy}</td>
+<td>§TEST_PLAN §3.7</td>
+<td>parse(serialize(x))≡x; counterexample DB committed</td>
+</tr>
+<tr class="odd">
+<td>T-433</td>
+<td>Property suite: engine invariants (clamp/monotone/envelope)</td>
+<td>eng-qa</td>
+<td>T-395</td>
+<td>W2</td>
+<td>[PARALLEL] {pbt-strategy}</td>
+<td>§TEST_PLAN §3.7/F1</td>
+<td>confidence∈[0,1], monotone, non-empty provenance hold</td>
+</tr>
+<tr class="even">
+<td>T-434</td>
+<td>Property suite: cursor pagination stability</td>
+<td>eng-qa</td>
+<td>T-395</td>
+<td>W2</td>
+<td>[PARALLEL] {pbt-strategy}</td>
+<td>§TEST_PLAN §3.7</td>
+<td>no row dropped/duplicated under fuzz</td>
+</tr>
+<tr class="odd">
+<td>T-435</td>
+<td>Metamorphic suite for AI SitRep narration</td>
+<td>eng-qa</td>
+<td>E6-FR4</td>
+<td>W5</td>
+<td>{metamorphic-testing}</td>
+<td>§TEST_PLAN §3.8</td>
+<td>paraphrase/order/noise invariance + monotonicity hold</td>
+</tr>
+<tr class="even">
+<td>T-436</td>
+<td>Stryker mutation config + ≥80% gate (domain+application)</td>
+<td>eng-qa</td>
+<td>T-396</td>
+<td>W5</td>
+<td>{testing-strategy}</td>
+<td>§TEST_PLAN §3.10</td>
+<td>nightly fails below 80% killed</td>
+</tr>
+<tr class="odd">
+<td>T-437</td>
+<td>Chaos/fault-injection harness (Toxiproxy + mock seams)</td>
+<td>eng-qa</td>
+<td>T-400,E4</td>
+<td>W4</td>
+<td>{chaos-fault-injection}</td>
+<td>§TEST_PLAN §3.9</td>
+<td>injects drop/latency/503; positive recovery assertions</td>
+</tr>
+<tr class="even">
+<td>T-438</td>
+<td>Chaos cases: malformed-upstream, cache-corruption, breaker, audit-fail</td>
+<td>eng-qa</td>
+<td>T-437</td>
+<td>W5</td>
+<td>[PARALLEL] {chaos-fault-injection}</td>
+<td>§TEST_PLAN §3.9/F6,F8</td>
+<td>each fault asserts typed degrade; freshness never relabeled fresh</td>
+</tr>
+<tr class="odd">
+<td>T-439</td>
+<td><strong>REDUNDANCY ACCEPTANCE 1 — offline/air-gapped</strong> (F5)</td>
+<td>eng-qa</td>
+<td>T-437,E4,E6</td>
+<td>W5</td>
+<td>{chaos-fault-injection}</td>
+<td>F5/§TEST_PLAN §3.9(a)</td>
+<td>COP+priorities returned; network-call count = 0</td>
+</tr>
+<tr class="even">
+<td>T-440</td>
+<td><strong>REDUNDANCY ACCEPTANCE 2 — primary-source-down</strong> (F6)</td>
+<td>eng-qa</td>
+<td>T-437,E4</td>
+<td>W5</td>
+<td>{chaos-fault-injection}</td>
+<td>F6/§TEST_PLAN §3.9(b)</td>
+<td>descends secondary→cache→mock; correct degraded.rung, no 5xx</td>
+</tr>
+<tr class="odd">
+<td>T-441</td>
+<td><strong>REDUNDANCY ACCEPTANCE 3 — AI-disabled</strong> (F7)</td>
+<td>eng-qa</td>
+<td>T-437,E6</td>
+<td>W5</td>
+<td>{chaos-fault-injection}</td>
+<td>F7/§TEST_PLAN §3.9(c)</td>
+<td>ai_mode:"deterministic-only", ranked priorities, no free-form text</td>
+</tr>
+<tr class="even">
+<td>T-442</td>
+<td>Evals harness: golden-dataset builder + baseline loader</td>
+<td>eng-qa</td>
+<td>T-400</td>
+<td>W2</td>
+<td>{eval-driven-development}</td>
+<td>§EVAL_PLAN §2</td>
+<td>loads golden.yaml, edge-tagged, read-only baseline in gating</td>
+</tr>
+<tr class="odd">
+<td>T-443</td>
+<td>Eval Tier-1 deterministic gates (citation/no-numbers/schema/PII)</td>
+<td>eng-qa</td>
+<td>T-442</td>
+<td>W3</td>
+<td>[PARALLEL] {eval-driven-development}</td>
+<td>§EVAL_PLAN §3/§6</td>
+<td>blocks on &lt;100% citation, any number/PII leak</td>
+</tr>
+<tr class="even">
+<td>T-444</td>
+<td>Eval Tier-2/3 + RAG + trajectory + F1–F19 index</td>
+<td>eng-qa</td>
+<td>T-442,T-443</td>
+<td>W5</td>
+<td>{llm-as-judge}{eval-driven-development}</td>
+<td>§EVAL_PLAN §3/§4/§8</td>
+<td>pass^5 scorecard, judge-debias checklist, FF index maps F1–F19</td>
+</tr>
+<tr class="odd">
+<td>T-444a</td>
+<td>Wire unit+coverage+PBT into PR <code>unit</code> job</td>
+<td>ops-devops</td>
+<td>T-396,T-432</td>
+<td>W2</td>
+<td>{testing-strategy}</td>
+<td>CI §3</td>
+<td>runs test --coverage + fast-check-ci, PR-blocking</td>
+</tr>
+<tr class="even">
+<td>T-444b</td>
+<td>Wire integration+contract+F15 into PR <code>integration</code> job</td>
+<td>ops-devops</td>
+<td>T-425,T-430</td>
+<td>W2</td>
+<td>{testing-strategy}</td>
+<td>CI §3 Gate4</td>
+<td>green with ephemeral PG, PR-blocking</td>
+</tr>
+<tr class="odd">
+<td>T-444c</td>
+<td>Wire BDD + triad-check into PR <code>bdd</code> job</td>
+<td>ops-devops</td>
+<td>T-404</td>
+<td>W3</td>
+<td>{testing-strategy}</td>
+<td>CI §3 Gate7</td>
+<td>fails PR when any FR lacks a triad</td>
+</tr>
+<tr class="even">
+<td>T-444d</td>
+<td>Wire visual+axe and Tier-1 eval into PR jobs</td>
+<td>ops-devops</td>
+<td>T-424,T-443</td>
+<td>W3</td>
+<td>{testing-strategy}</td>
+<td>CI §3</td>
+<td>visual + eval-tier1 PR-blocking</td>
+</tr>
+<tr class="odd">
+<td>T-444e</td>
+<td>Wire mutation+chaos+redundancy+metamorphic+eval-full into <code>nightly.yml</code></td>
+<td>ops-devops</td>
+<td>T-436,T-439,T-440,T-441</td>
+<td>W5</td>
+<td>{chaos-fault-injection}</td>
+<td>CI §4</td>
+<td>nightly runs heavy suites, publishes scorecard, non-blocking</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Day-one PR-BLOCKING (W1–W3):</strong> all BDD triads (T-405…T-420) + triad-gate (T-404), contract F1/F2/F3/F8/F15 (T-426…T-430), critical PBT (T-432…T-434), visual+axe (T-424), eval Tier-1 (T-443). <strong>Nightly / non-blocking (W5):</strong> mutation (T-436), full chaos + the <strong>3 redundancy acceptance tests</strong> (T-437…T-441), metamorphic (T-435), eval-full (T-444). <strong>Cross-epic:</strong> the 3 redundancy tests depend on adapters (E4) and/or the AI ladder (E6) → W5. Coverage-gate (T-396) is live from the first Green; branch coverage read strictly (error/edge branches must be hit by an executed scenario). TTTP&lt;10s (F14) is a perf/release gate (owned with E8 T-394), not a PR gate. Supply-chain SBOM/SLSA/cosign is E0-owned, referenced not duplicated.</p>
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>

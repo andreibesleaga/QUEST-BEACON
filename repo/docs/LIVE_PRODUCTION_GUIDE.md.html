@@ -1,0 +1,480 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BEACON — Full-Live Production Guide · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../../index.html">Start</a><a href="../../repo/index.html">Documents</a><a href="../../pictures.html">Pictures</a><a href="../../phase2/index.html">Phase 2</a><a href="../../ref/reference.html">How it runs today</a><a href="../../ref/reference-2.html">Questions and answers</a><a href="../../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta"><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/LIVE_PRODUCTION_GUIDE.md" rel="noopener">open on GitHub</a><code>docs/LIVE_PRODUCTION_GUIDE.md</code></p><details class="toc" open><summary>On this page (18)</summary><ul><li class="l3"><a href="#-judges--first-time-readers--start-here-judge_matrixmd">🔎 Judges &amp; first-time readers — start here: JUDGE_MATRIX.md</a></li><li class="l2"><a href="#1-the-honest-ceiling--what-all-live-actually-means">1. The honest ceiling — what &quot;all live&quot; actually means</a></li><li class="l3"><a href="#a--live-now-keyless-26--28-as-of-2026-09-10-wp-a3">A — LIVE now, keyless (26 → 28 as of 2026-09-10, WP A3)</a></li><li class="l3"><a href="#b--live-with-a-free-credential-9">B — LIVE with a free credential (9)</a></li><li class="l3"><a href="#c--live-with-an-operator-supplied-endpoint-2--1-as-of-2026-09-10-wp-a3">C — LIVE with an operator-supplied endpoint (2 → 1 as of 2026-09-10, WP A3)</a></li><li class="l3"><a href="#d--cannot-serve-live-today-5--4-as-of-2026-09-10-wp-a3--with-the-evidence">D — Cannot serve live today (5 → 4 as of 2026-09-10, WP A3) — with the evidence</a></li><li class="l3"><a href="#e--mock-only-by-design-2">E — MOCK-only by design (2)</a></li><li class="l2"><a href="#2-step-1--obtain-the-free-credentials">2. Step 1 — obtain the free credentials</a></li><li class="l2"><a href="#3-step-2--the-all-live-source-profile">3. Step 2 — the all-live source profile</a></li><li class="l2"><a href="#4-step-3--a-real-database-durable-logistics-reports-alerts-audit">4. Step 3 — a real database (durable logistics, reports, alerts, audit)</a></li><li class="l2"><a href="#5-step-4--real-ai-synthesis">5. Step 4 — real AI synthesis</a></li><li class="l2"><a href="#6-step-5--real-alert-delivery">6. Step 5 — real alert delivery</a></li><li class="l2"><a href="#7-step-6--real-road-routing">7. Step 6 — real road routing</a></li><li class="l2"><a href="#8-step-7--worldwide-coverage">8. Step 7 — worldwide coverage</a></li><li class="l2"><a href="#9-step-8--start-it-then-prove-nothing-is-mocked">9. Step 8 — start it, then prove nothing is mocked</a></li><li class="l2"><a href="#10-operating-notes">10. Operating notes</a></li><li class="l2"><a href="#11-what-stays-true-at-full-live">11. What stays true at full live</a></li><li class="l2"><a href="#always-on-front-for-the-public-address-homepage-offline">Always-on front for the public address (homepage-offline/)</a></li></ul></details><h1 id="beacon--full-live-production-guide">BEACON — Full-Live Production Guide</h1>
+<blockquote>
+<h3 id="-judges--first-time-readers--start-here-judge_matrixmd">🔎 Judges &amp; first-time readers — start here: <strong><a href="../../repo/JUDGE_MATRIX.md.html">JUDGE_MATRIX.md</a></strong></h3>
+<p>One page, built for a fast scan: what was promised vs what shipped, the five judging criteria with evidence, production readiness, what's genuinely new, and the honest limitations. Everything below and throughout <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/docs" title="open on GitHub" rel="noopener">docs/</a></code> is the supporting detail behind it.</p>
+</blockquote>
+<blockquote>
+<p><strong>What this is.</strong> How to run BEACON as a <strong>real early-warning and response system</strong> — every source that <em>can</em> serve live serving live, a <strong>real PostgreSQL database</strong> holding logistics, tasking, reports, alerts and the audit chain, real AI synthesis, real alert delivery, and real road routing, anywhere in the world.</p>
+<p>This is the <strong>opposite posture from the demo</strong>. The public demo deliberately runs a mixed ladder (some sources CACHED or MOCK) so that it is reproducible offline, costs nothing, and cannot be broken by an upstream outage during judging. This guide turns that ladder all the way up.</p>
+<p><strong>One promise this guide will not make:</strong> that all 45 adapters can be LIVE. <strong>38 of 45 can</strong> on free credentials — 29 with no key at all, 9 with a free credential. Seven cannot on free public routes: four for upstream reasons, two operator-gated by design, one needing an endpoint your agency is entitled to; <a href="../../repo/docs/LIVE_PRODUCTION_GUIDE.md.html#1-the-honest-ceiling--what-all-live-actually-means">§1</a> names every one with its evidence (the class table below is the 2026-08 baseline, the 2026-09-10 note corrects it, and <code>shelters-fema</code> joined class A on 2026-09-11). Everything else here is reproducible with free accounts. Degradation is always labelled, never hidden (Art. XVI) — that rule holds in production exactly as it holds in the demo.</p>
+</blockquote>
+<hr />
+<h2 id="1-the-honest-ceiling--what-all-live-actually-means">1. The honest ceiling — what "all live" actually means</h2>
+<blockquote>
+<p><strong>Current ceiling (2026-09-16, the figure to quote): 45 registered · A 29 keyless · B 9 free credential · C 1 entitled endpoint · D 4 upstream-blocked · E 2 operator-gated — i.e. 38 of 45 live on free credentials alone, 39 with an entitled EAGLE-I endpoint.</strong> The class table and the paragraph immediately below are the <strong>2026-08 baseline, preserved as the pre-verification record</strong>; the 2026-09-10 note and footnote ⁸ are the corrections that produced the figure above. Read them as history, not as the current count.</p>
+</blockquote>
+<p>45 adapters are registered. Their live-capability, verified against each adapter's own source and the per-row verdicts in <a href="../../repo/docs/audit/DATA_SOURCE_VERIFICATION.md.html"><code>docs/audit/DATA_SOURCE_VERIFICATION.md</code></a>:</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Class</th>
+<th>Count</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>A — LIVE now, keyless</strong></td>
+<td>26</td>
+<td>Flip one env var. No account, no key, no cost.</td>
+</tr>
+<tr class="even">
+<td><strong>B — LIVE with a free credential</strong></td>
+<td>9</td>
+<td>Register a free key/appname/app-password (<a href="../../repo/docs/LIVE_PRODUCTION_GUIDE.md.html#2-step-1--obtain-the-free-credentials">§2</a>).</td>
+</tr>
+<tr class="odd">
+<td><strong>C — LIVE with an operator-supplied endpoint</strong></td>
+<td>2</td>
+<td>The adapter is live-ready; <em>you</em> must supply the URL your organisation is entitled to.</td>
+</tr>
+<tr class="even">
+<td><strong>D — Cannot serve live today</strong></td>
+<td>5</td>
+<td>Upstream reality. Each reason is recorded below.</td>
+</tr>
+<tr class="odd">
+<td><strong>E — MOCK-only by design</strong></td>
+<td>2</td>
+<td>Operator-gated data with no public route.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>So the real ceiling is 35 of 44 live on free credentials alone, 37 with an entitled endpoint.</strong> <em>(2026-08 baseline — superseded twice; the current figure is the box at the top of this section.)</em> That kind of number is what to state — out loud, on camera, in front of judges. It is a far stronger claim than "all of them", because every row of it survives being checked.</p>
+<blockquote>
+<p><strong>Re-verified 2026-09-10 (WP A3) — the ceiling moved up. The table and the paragraph above are kept verbatim as the pre-verification baseline; this note is the correction.</strong> Every non-live row was re-probed today and two of them recovered, so the honest counts are now <strong>A 28 · B 9 · C 1 · D 4 · E 2</strong>, i.e. <strong>37 of 44 live on free credentials alone, 38 with an entitled endpoint</strong> — up from 35/37. What moved: <code>glofas</code> and <code>anm</code> join <strong>A</strong> (both keyless, both proven with a recorded 200 carrying real data today); <code>effis</code> leaves <strong>C</strong> for <strong>D</strong> because its blocker is no longer a missing URL — a free unauthenticated endpoint now demonstrably exists, and what stops us is our own anti-corruption layer. Every probe, with its status line, is in <a href="../../repo/docs/archive/audit/V2-A3-SOURCE-VERIFICATION-2026-09-10.md.html"><code>docs/archive/audit/V2-A3-SOURCE-VERIFICATION-2026-09-10.md</code></a>.</p>
+</blockquote>
+<h3 id="a--live-now-keyless-26--28-as-of-2026-09-10-wp-a3">A — LIVE now, keyless (26 → <strong>28</strong> as of 2026-09-10, WP A3)</h3>
+<p><code>nws</code>¹ · <code>nwps</code> · <code>open-meteo</code> · <code>gdacs</code> · <code>gdelt</code> · <code>agency-rss</code> · <code>eonet</code> · <code>openfema</code> · <code>nifc</code> · <code>nfhl</code> · <code>osm-overpass</code>² · <code>meteoalarm-ro</code> · <code>meteoalarm-gr</code> · <code>meteoalarm-es</code> · <code>wmo-swic</code> · <code>sensorcommunity</code> · <code>airnow</code>³ · <code>mastodon</code> · <code>caltrans-cctv</code> · <code>alertwildfire</code> · <code>metno</code>¹ · <code>cemsrm</code> · <code>hdxpop</code> · <code>caphub</code>⁴ · <code>nri</code> · <code>worldpop</code>⁵ · <code>glofas</code>⁶ · <code>anm</code>⁷ · <code>shelters-fema</code>⁸</p>
+<p>⁶⁷ <strong>added 2026-09-10 (WP A3)</strong> — see the two footnotes below; both were re-classified on a recorded 200. ⁸ <code>shelters-fema</code> <strong>added 2026-09-11</strong>: the keyless FEMA ESF#6 open-shelters directory (US public domain); consumed by <code>us-ca</code> as the shelter directory. With it class A is <strong>29</strong> and the ceiling is <strong>38 of 45</strong> on free credentials (39 with an entitled EAGLE-I endpoint).</p>
+<p>¹ <code>nws</code> and <code>metno</code> require a <strong>real contact User-Agent</strong> (<code>NWS_USER_AGENT</code>, <code>METNO_USER_AGENT</code>) — their terms of service, not ours. met.no returns 403 without it; the adapter fails fast rather than pretend. ² <code>osm-overpass</code> is rate-limited by a shared community endpoint — the cadence is the global <code>LIVE_REINGEST_INTERVAL_SEC</code> (a per-source <code>SOURCE_&lt;PREFIX&gt;_INTERVAL_SEC</code> is parsed but not yet consumed — <code><a href="../../repo/docs/audit/UNIMPLEMENTED_REGISTER.md.html">docs/audit/UNIMPLEMENTED_REGISTER.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/audit/UNIMPLEMENTED_REGISTER.md" title="open on GitHub" rel="noopener">↗</a></code>); set <code>SOURCE_OSM_OVERPASS_MIRRORS</code> + a <code>SOURCE_OSM_OVERPASS_USER_AGENT</code>, and consider your own Overpass instance for sustained production use. ³ <code>airnow</code> uses the keyless EPA file product and is <strong>NOT_COVERED outside North America</strong> by design. ⁴ <code>caphub</code> (IFRC Alert Hub) is keyless and live-capable, but ships CACHED as a <strong>licensing</strong> decision: the aggregate carries no single licence grant, so each relayed alert cites its own issuing authority. Flipping it to LIVE is an operator decision you make with your legal posture in mind. ⁵ <code>worldpop</code> is verified live for small AOIs; <strong>region-scale polygons return an async task handle</strong>, so CACHED remains correct for whole-region queries until the async task-poll rung is built (roadmap). <strong>Re-verified 2026-09-10:</strong> still async — <code>api.worldpop.org/v1/services/stats</code> answered <code>200 application/json 152B</code> with <code>{"status":"created","taskid":"…"}</code>. CACHED remains correct. ⁶ <code>glofas</code> (added 2026-09-10, WP A11 + A3) speaks the real OGC WMS 1.3.0 service at <code>ows.globalfloods.eu/glofas-ows/ows.py</code> — <strong>keyless; <code>GLOFAS_CDS_KEY</code> is not read and not sent</strong>. Re-verified independently on 2026-09-10: <code>GetCapabilities</code> → <code>200 text/xml 147665B</code>; <code>GetFeatureInfo</code> at the Romanian Siret/Lungoci point → <code>200 text/html 26315B</code> carrying Point ID <code>SI001084</code> and forecast date <code>2026-09-10</code>. <strong>The honest limit:</strong> WMS <code>GetFeatureInfo</code> is a <em>click</em> protocol, not an enumeration protocol, so LIVE coverage is exactly the reporting points you configure in <code>SOURCE_GLOFAS_POINTS</code> — and they must be <strong>real reporting-point coordinates</strong>: a coordinate merely inside the region returns <code>200</code> with an empty body (measured). With no points configured the LIVE rung has nothing to ask for and degrades to cache/mock. ⁷ <code>anm</code> (added 2026-09-10, WP A3) is keyless and was <strong>environment-blocked, not upstream-blocked</strong> — the earlier TLS-handshake refusal <strong>did not reproduce today</strong>: the exact path the adapter calls, <code>meteoromania.ro/wp-json/meteoapi/v2/starea-vremii</code>, answered <code>200 application/json 65582B</code> in 1.14 s with a real <code>FeatureCollection</code> stamped <code>2026-09-10T20:00:00+03:00</code>. Because the block was environmental, re-check from <em>your</em> network before relying on it; the fixture rung remains behind it either way.</p>
+<h3 id="b--live-with-a-free-credential-9">B — LIVE with a free credential (9)</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Adapter</th>
+<th>Credential</th>
+<th>Where to get it (free)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>firms</code></td>
+<td><code>FIRMS_MAP_KEY</code></td>
+<td><a href="https://firms.modaps.eosdis.nasa.gov/api/map_key/" rel="noopener">https://firms.modaps.eosdis.nasa.gov/api/map_key/</a></td>
+</tr>
+<tr class="even">
+<td><code>census</code></td>
+<td><code>CENSUS_API_KEY</code></td>
+<td><a href="https://api.census.gov/data/key_signup.html" rel="noopener">https://api.census.gov/data/key_signup.html</a></td>
+</tr>
+<tr class="odd">
+<td><code>reliefweb</code></td>
+<td><code>RELIEFWEB_APPNAME</code></td>
+<td><a href="https://apidoc.reliefweb.int/#appname" rel="noopener">https://apidoc.reliefweb.int/#appname</a> — <strong>must be registered/approved</strong>; unregistered names get 403</td>
+</tr>
+<tr class="even">
+<td><code>opencellid</code></td>
+<td><code>OPENCELLID_API_KEY</code></td>
+<td><a href="https://opencellid.org/register" rel="noopener">https://opencellid.org/register</a></td>
+</tr>
+<tr class="odd">
+<td><code>openaq</code></td>
+<td><code>OPENAQ_API_KEY</code></td>
+<td><a href="https://explore.openaq.org/register" rel="noopener">https://explore.openaq.org/register</a> (v3, sent as <code>X-API-Key</code>)</td>
+</tr>
+<tr class="even">
+<td><code>windy-webcams</code></td>
+<td><code>WINDY_WEBCAMS_API_KEY</code></td>
+<td><a href="https://api.windy.com/webcams" rel="noopener">https://api.windy.com/webcams</a> — attribution badge is mandatory</td>
+</tr>
+<tr class="odd">
+<td><code>dot511</code></td>
+<td><code>DOT511_API_KEY</code></td>
+<td>per-state 511 developer portal (one key per state). The default host is <strong>Georgia's</strong> (<code>SOURCE_DOT511_URL</code>) and the adapter declares that host's state as its coverage, so it is not enabled for <code>us-ca</code> (California's cameras come from <code>caltrans-cctv</code> + <code>alertwildfire</code>) — set a same-shape California host before re-enabling it in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/regions.json" title="open on GitHub" rel="noopener">config/regions.json</a></code></td>
+</tr>
+<tr class="even">
+<td><code>lanceflood</code></td>
+<td><code>EARTHDATA_TOKEN</code></td>
+<td><a href="https://urs.earthdata.nasa.gov/" rel="noopener">https://urs.earthdata.nasa.gov/</a> (free Earthdata login)</td>
+</tr>
+<tr class="odd">
+<td><code>bluesky</code></td>
+<td><code>BLUESKY_IDENTIFIER</code> + <code>BLUESKY_APP_PASSWORD</code></td>
+<td>app password in Bluesky settings — <strong>required since ~2026</strong>: the keyless public AppView began 403-ing <code>searchPosts</code> from datacenter IPs</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every one of these <strong>fails fast at boot</strong> if its mode is <code>live</code> and the credential is missing. That is deliberate: a silently-degraded "live" source is a lie, and this system does not tell it.</p>
+<h3 id="c--live-with-an-operator-supplied-endpoint-2--1-as-of-2026-09-10-wp-a3">C — LIVE with an operator-supplied endpoint (2 → <strong>1</strong> as of 2026-09-10, WP A3)</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Adapter</th>
+<th>Set</th>
+<th>Why it is on you</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>eagle-i</code></td>
+<td><code>SOURCE_EAGLE_I_URL</code></td>
+<td>DOE/ORNL EAGLE-I's public dataset is <strong>historical browse only</strong>. Live outage feeds are supplied to entitled agencies. With no URL the adapter serves the recorded fixture and the outage layer stays "ASSUMED offline" — an inference, honestly labelled.</td>
+</tr>
+<tr class="even">
+<td><code>effis</code></td>
+<td><code>SOURCE_EFFIS_URL</code></td>
+<td>The adapter's default Copernicus EFFIS/GWIS query URL is a <strong>best-effort construction that has not been confirmed</strong>. Raw burned-area extracts are account-gated. <strong>Confirm the URL before flipping to LIVE</strong> — do not ship an unverified endpoint into production. — <strong>2026-09-10 (WP A3): this row is now class D, not C, and both halves of the reason above are retired.</strong> A <strong>free, unauthenticated</strong> EFFIS endpoint <em>does</em> exist and was proven today: <code>https://api.effis.emergency.copernicus.eu/rest/2/burntareas/current/</code> → <code>200 application/json 509469B</code>, <code>count=127594</code> real burnt-area <code>MultiPolygon</code>s, newest <code>lastupdate 2026-09-10T14:58</code> (it is the endpoint the official EFFIS V2 viewer itself calls). Nothing is account-gated and no URL is owed by your agency. <strong><code>effis</code> still stays CACHED</strong> for one honest reason: the v2 API returns a Django-REST envelope <code>{count,next,previous,results[]}</code> with geometry at <code>shape</code>, while our ACL parses a GeoJSON <code>FeatureCollection</code> (<code>effis-acl.ts:57-61</code>) — pointed at it today the adapter would read <strong>zero</strong> features. The fix is an ACL port, not an env var; it is written up as PLAN-DELTA §5.1 of the A3 evidence doc. Also recorded there: region filtering must use <code>country=</code> (<strong>Greece is <code>EL</code></strong>), <code>bbox=</code> is silently ignored, and <code>US</code>/<code>PH</code> return <code>count=0</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="d--cannot-serve-live-today-5--4-as-of-2026-09-10-wp-a3--with-the-evidence">D — Cannot serve live today (5 → <strong>4</strong> as of 2026-09-10, WP A3) — with the evidence</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Adapter</th>
+<th>Why not</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>glofas</code></td>
+<td><del>Copernicus <strong>decommissioned the keyless JSON facade (2026-08)</strong>; it now 301s into a SPA. <code>GLOFAS_CDS_KEY</code> exists for the OGC route but the live path is unproven since the change.</del> <strong>SUPERSEDED 2026-09-10 (WP A11 + A3).</strong> The JSON facade is indeed gone — that half was and remains true — but the adapter now speaks the real OGC <strong>WMS 1.3.0</strong> service at <code>ows.globalfloods.eu/glofas-ows/ows.py</code>, <strong>keyless</strong>: <code>GetCapabilities</code> <code>200 text/xml 147665B</code> and a <code>GetFeatureInfo</code> on the Romanian Siret point <code>200 text/html 26315B</code> (Point ID <code>SI001084</code>, forecast date <code>2026-09-10</code>), both re-verified independently today with no credential sent.</td>
+<td><strong>Moved to class A</strong> (see footnote 6) — LIVE coverage = the configured <code>SOURCE_GLOFAS_POINTS</code> list</td>
+</tr>
+<tr class="even">
+<td><code>usgs-water</code></td>
+<td>The IV host is <strong>decommissioning (Q1 2027)</strong>; the OGC-API replacement is wired for host but the <strong>query-param and response mapping are only partially migrated</strong>. — <strong>Re-verified 2026-09-10: still true, and the blocker is ours, not theirs.</strong> <code>api.waterdata.usgs.gov/ogcapi/v0/collections</code> answered <code>200 application/json 199377B</code> with 37 collections including <code>latest-continuous</code>; <code>buildUrl</code> (<code>usgs-water-adapter.ts:132-134</code>) still appends the legacy IV query <code>?format=json&amp;bBox=…&amp;parameterCd=…</code> to that OGC host.</td>
+<td>Documented-partial — MOCK is the honest default</td>
+</tr>
+<tr class="odd">
+<td><code>anm</code></td>
+<td><del>Romania ANM <strong>refused the TLS handshake</strong> from this environment.</del> The fixture is a recorded <em>real</em> response. <strong>SUPERSEDED 2026-09-10 (WP A3): the refusal did not reproduce.</strong> The exact path the adapter calls, <code>meteoromania.ro/wp-json/meteoapi/v2/starea-vremii</code>, answered <code>200 application/json 65582B</code> in 1.14 s with a live <code>FeatureCollection</code> dated <code>2026-09-10T20:00:00+03:00</code> (the warnings feed <code>…/avertizari-generale</code> likewise <code>200</code>, 88174B, warning issued <code>2026-09-10T10:00</code>). Because the original block was <strong>environmental</strong>, re-check from your own network.</td>
+<td><strong>Moved to class A</strong> (see footnote 7)</td>
+</tr>
+<tr class="even">
+<td><code>cnadnr-ro</code></td>
+<td><strong>No machine-readable live feed exists</strong> — CNAIR publishes link-only pages. The CACHED catalog is hand-curated and verified. — <strong>Re-verified 2026-09-10: the structural reason stands and is now stronger.</strong> The curated pages no longer even return 200 to a server-side request: <code>cnadnr.ro/ro/trafic-live</code> and <code>…/fetesti-bucuresti-constanta-camera-1</code> both answered <strong><code>403 text/html 373B</code></strong>. The catalogue's "verified 200" provenance is historical, not current; MOCK-only with no server egress remains the only honest posture.</td>
+<td>Structural — <strong>and now 403-gated</strong></td>
+</tr>
+<tr class="odd">
+<td><code>hifld</code></td>
+<td>The HIFLD Open portal was <strong>discontinued</strong>; what remains is a <strong>static 2019 package</strong>. It is held out of every region because it displaces the seeded infrastructure slice and silently breaks derived outage marking. — <strong>Re-verified 2026-09-10: "static 2019" is no longer an inference, it is the service's own timestamp.</strong> The surviving ArcGIS FeatureServer answered <code>200 application/json 5875B</code>, and its <em>Electric Power Generation Plants</em> layer reports <code>editingInfo.dataLastEditDate = 1560435855899</code> = <strong>2019-06-13</strong>.</td>
+<td>Held by design — needs merge-not-replace</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="e--mock-only-by-design-2">E — MOCK-only by design (2)</h3>
+<p><code>itu</code> (gated connectivity data, no keyless route) and <code>camara-gsma</code> (operator-gated Open Gateway, no reachable public sandbox). Both are real, working adapters kept as <strong>plugin proof</strong>: the day you have an operator contract, they serve without a core change. That is the portability argument, demonstrated.</p>
+<p><strong>Re-verified 2026-09-10 (WP A3) — both reasons still hold.</strong> ITU: <code>itu.int/itu-d/sites/dcm/</code> → <code>404</code>, <code>datahub.itu.int/api/</code> → <code>403</code>; no keyless route to Disaster Connectivity Maps. CAMARA: the Telefónica sandbox landing page answers <code>200 text/html 2015B</code> and the GSMA API-descriptions page <code>403</code> — reaching a developer <em>portal</em> is not reaching an <em>API</em>, and every Open Gateway call still requires operator onboarding.</p>
+<hr />
+<h2 id="2-step-1--obtain-the-free-credentials">2. Step 1 — obtain the free credentials</h2>
+<p>Register the nine in class B above, plus these operational ones:</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Purpose</th>
+<th>Variable</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Real road routing</td>
+<td><code>ORS_API_KEY</code></td>
+<td><a href="https://account.heigit.org/signup" rel="noopener">https://account.heigit.org/signup</a> (free tier)</td>
+</tr>
+<tr class="even">
+<td>AI synthesis (pick ≥1)</td>
+<td><code>GROQ_API_KEY</code> / <code>OPENROUTER_API_KEY</code> / <code>ANTHROPIC_API_KEY</code></td>
+<td>provider console</td>
+</tr>
+<tr class="odd">
+<td>Alert broadcast</td>
+<td><code>TELEGRAM_BOT_TOKEN</code>, <code>TELEGRAM_ALERT_CHAT_IDS</code></td>
+<td>@BotFather</td>
+</tr>
+<tr class="even">
+<td>Required contact strings</td>
+<td><code>NWS_USER_AGENT</code>, <code>METNO_USER_AGENT</code></td>
+<td>your own contact e-mail — <strong>not a placeholder</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Secrets live <strong>only</strong> in <code>.env</code> (gitignored) or your platform's secret store. Never in a tracked file.</p>
+<h2 id="3-step-2--the-all-live-source-profile">3. Step 2 — the all-live source profile</h2>
+<p>Append to <code>.env</code> (or set as platform variables). This is class A + class B at full live:</p>
+<blockquote>
+<p><strong>Set <code>live</code>, never <code>cached</code>, on a cloud platform (learned 2026-09-12).</strong> <code>cached</code> contacts no upstream — by design, that is the air-gapped guarantee — and the last-known-good cache is written ONLY by a live fetch. A <code>cached</code> source therefore never warms its own cache, and on a platform whose cache is in-memory and whose container restarts on every deploy it serves the recorded fixture, labelled MOCK, for the life of the deployment. 21 sources on the reference deployment sat in exactly that state. <code>live</code> degrades live → cache → mock and is the only mode that ever produces real data. Pinned by three tests in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/_shared/redundancy.test.ts" title="open on GitHub" rel="noopener">src/adapters/_shared/redundancy.test.ts</a></code>; full reasoning in <code>architecture/CONFIGURATION.md</code> <a href="../../repo/docs/LIVE_PRODUCTION_GUIDE.md.html#6-step-5--real-alert-delivery">§6</a>.</p>
+</blockquote>
+<pre class="bash"><code># ── posture ───────────────────────────────────────────────────────────────
+DEPLOY_MODE=cloud
+DATA_SOURCE_COMPOSITION=adapters      # the opt-in live path
+
+# ── class A: keyless live ────────────────────────────────────────────────
+SOURCE_NWS_MODE=live
+SOURCE_NWPS_MODE=live
+SOURCE_OPEN_METEO_MODE=live
+SOURCE_GDACS_MODE=live
+SOURCE_GDELT_MODE=live
+SOURCE_AGENCYRSS_MODE=live
+SOURCE_EONET_MODE=live
+SOURCE_OPENFEMA_MODE=live
+SOURCE_NIFC_MODE=live
+SOURCE_NFHL_MODE=live
+SOURCE_OSM_OVERPASS_MODE=live
+SOURCE_METEOALARM_RO_MODE=live
+SOURCE_METEOALARM_GR_MODE=live
+SOURCE_METEOALARM_ES_MODE=live
+SOURCE_WMO_SWIC_MODE=live
+SOURCE_SENSORCOMMUNITY_MODE=live
+SOURCE_AIRNOW_MODE=live
+SOURCE_MASTODON_MODE=live
+SOURCE_CALTRANS_CCTV_MODE=live
+SOURCE_ALERTWILDFIRE_MODE=live
+SOURCE_METNO_MODE=live
+SOURCE_CEMSRM_MODE=live
+SOURCE_HDXPOP_MODE=live
+SOURCE_NRI_MODE=live
+SOURCE_CAPHUB_MODE=live               # licensing decision — see §1 note 4
+NWS_USER_AGENT=BEACON (contact: ops@your-agency.example)
+METNO_USER_AGENT=BEACON (contact: ops@your-agency.example)
+
+# ── class B: live with a free credential ─────────────────────────────────
+SOURCE_FIRMS_MODE=live
+FIRMS_MAP_KEY=...
+SOURCE_CENSUS_MODE=live
+CENSUS_API_KEY=...
+SOURCE_RELIEFWEB_MODE=live
+RELIEFWEB_APPNAME=...                 # must be REGISTERED, else 403
+SOURCE_OPENCELLID_MODE=live
+OPENCELLID_API_KEY=...
+SOURCE_OPENAQ_MODE=live
+OPENAQ_API_KEY=...
+SOURCE_WINDY_WEBCAMS_MODE=live
+WINDY_WEBCAMS_API_KEY=...
+SOURCE_DOT511_MODE=live
+DOT511_API_KEY=...
+SOURCE_LANCEFLOOD_MODE=live
+EARTHDATA_TOKEN=...
+SOURCE_BLUESKY_MODE=live
+BLUESKY_IDENTIFIER=you.bsky.social
+BLUESKY_APP_PASSWORD=...
+
+# ── class C: only if you have the entitled endpoint ──────────────────────
+# SOURCE_EAGLE_I_MODE=live
+# SOURCE_EAGLE_I_URL=https://...
+# SOURCE_EFFIS_MODE=live
+# SOURCE_EFFIS_URL=https://...        # CONFIRM before enabling
+
+# ── class D/E stay honest ────────────────────────────────────────────────
+# 2026-09-10 (WP A3): glofas and anm moved to class A — the two lines below are the
+# CONSERVATIVE posture, not a limit. To run them live instead, see §1 footnotes 6 and 7:
+#   SOURCE_GLOFAS_MODE=live
+#   SOURCE_GLOFAS_POINTS=27.525,45.575     # real reporting points only (RO: Siret at Lungoci, SI001084)
+#   SOURCE_ANM_MODE=live                    # re-check reachability from YOUR network first
+SOURCE_GLOFAS_MODE=cached
+SOURCE_USGS_WATER_MODE=mock
+SOURCE_ANM_MODE=cached
+SOURCE_CNADNR_RO_MODE=cached
+SOURCE_HIFLD_MODE=cached
+SOURCE_ITU_MODE=mock
+SOURCE_CAMARA_GSMA_MODE=mock
+SOURCE_WORLDPOP_MODE=cached           # region-scale AOIs are async — see §1 note 5
+
+# ── ingest cadence ───────────────────────────────────────────────────────
+LIVE_REINGEST_INTERVAL_SEC=300   # THE live cadence: one re-ingest pass over every region
+INGEST_DEFAULT_INTERVAL_SEC=300  # scheduler-level default for the background jobs
+# NOTE: a per-source SOURCE_&lt;PREFIX&gt;_INTERVAL_SEC is parsed but consumed by nothing today — it does NOT
+# change polling (docs/audit/UNIMPLEMENTED_REGISTER.md). To poll a shared service less often, raise
+# LIVE_REINGEST_INTERVAL_SEC or set that source&#39;s mode to `cached`.</code></pre>
+<p><strong>Poll responsibly.</strong> These are free public services run by agencies and volunteers. Fast polling of Overpass, GDELT or Mastodon will get you rate-limited or blocked, and a blocked source helps nobody in an emergency. Today the only cadence control is the global <code>LIVE_REINGEST_INTERVAL_SEC</code> (plus a source's mode): raise it rather than hammering a volunteer endpoint, and run your own Overpass instance for sustained production use. Per-source cadence is on the roadmap.</p>
+<h2 id="4-step-3--a-real-database-durable-logistics-reports-alerts-audit">4. Step 3 — a real database (durable logistics, reports, alerts, audit)</h2>
+<p>The demo runs <code>FEATURE_STORE=memory</code>: everything is lost on restart. Production must not.</p>
+<pre class="bash"><code>FEATURE_STORE=postgres
+DATABASE_URL=postgres://beacon:CHANGE_ME@your-db-host:5432/beacon
+FEATURE_REALTIME=sse
+# Leave FEATURE_CACHE, FEATURE_QUEUE and FEATURE_EVENTBUS at their defaults (memory / cron / memory).
+# The Redis and BullMQ rungs are NOT built in this release — see &quot;Scale&quot; in §10 and docs/DEPLOYMENT.md §4.</code></pre>
+<p>Provision and migrate:</p>
+<pre class="bash"><code>docker compose -f infra/docker-compose.yml up -d db     # or point at your managed Postgres
+npm run migrate                                          # drizzle-kit migrate — creates every table (23)
+npx tsx scripts/pg-probe.ts                              # verifies connectivity + schema</code></pre>
+<p><strong>What becomes durable:</strong> resources and the full task lifecycle, shelters and capacity, public reports and their verification state, damage reports, volunteer teams, supply lots, alerts and their approval chain, and the <strong>hash-chained audit log</strong> — the accountability record that survives restart.</p>
+<p><strong>Two honest gaps that persist even with Postgres</strong> (recorded in <a href="../../repo/docs/audit/UNIMPLEMENTED_REGISTER.md.html"><code>docs/audit/UNIMPLEMENTED_REGISTER.md</code></a>, on the roadmap):</p>
+<ul>
+<li><del><strong>Evacuation routes are not persisted.</strong> Routes are computed on request and returned; the <code>evac_route</code> store exists but nothing calls it.</del> <strong>Superseded (2026-09-14):</strong> under <code>FEATURE_STORE=postgres</code> the route trail store is composed (<code>evacRouteTrail</code>, feature-seed) and every served route is recorded.</li>
+<li><del><strong>SitRep/citation persistence is built but not wired.</strong></del> <strong>Superseded (2026-09-14):</strong> SitReps are still derived live on every read (which is why they are always fresh), and under Postgres each read is ALSO recorded with its citations (<code>makePgSitRepHistoryStore</code>, build-core; <a href="../../repo/docs/architecture/decisions/ADR-039-live-provenance-persistence.md.html" title="ADR-039 — The database fills itself from the live world: provenance, incidents and the two FK defects">ADR-039</a> resolves the two FK ids through the natural keys).</li>
+</ul>
+<p>Neither affects live operation; both affect after-action reconstruction. Say so rather than discovering it in an audit.</p>
+<p><code>FEATURE_SPATIAL=postgis</code> exists as an alternative to the default in-process Turf engine — note that the shipped compose file uses stock <code>postgres:16-alpine</code>, so you must supply a <strong>PostGIS-enabled image</strong> before enabling it. Turf is the tested default and is correct at region scale.</p>
+<h2 id="5-step-4--real-ai-synthesis">5. Step 4 — real AI synthesis</h2>
+<pre class="bash"><code>AI_MODE=cloud                         # cloud | local | off
+# A rung is built from exactly three variables: MODEL, BASE and KEY. A tier with no MODEL or no BASE is
+# skipped; a tier with a wrong KEY is tried, refused by the provider and stepped over.
+LLM_TIER_DEFAULT_MODEL=openai/gpt-oss-120b
+LLM_TIER_DEFAULT_BASE=https://api.groq.com/openai/v1
+LLM_TIER_DEFAULT_KEY=...              # the Groq key
+LLM_TIER_FALLBACK_MODEL=anthropic/claude-haiku-4-5
+LLM_TIER_FALLBACK_BASE=https://openrouter.ai/api/v1
+LLM_TIER_FALLBACK_KEY=...             # the OpenRouter key
+BUDGET_PER_INCIDENT_USD=5.00
+BUDGET_PER_REGION_USD=50.00</code></pre>
+<p><code>LLM_TIER_*_PROVIDER</code>, <code>GROQ_API_KEY</code> and <code>OPENROUTER_API_KEY</code> are labels for people (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.env.example" title="open on GitHub" rel="noopener">.env.example</a></code> keeps them for readability); the narration ladder does not read them. Corrected 2026-11-21: this block used to list only those labels, and a deployment configured from it narrated nothing.</p>
+<p>For a fully self-hosted deployment with <strong>no external AI dependency</strong>, use <code>AI_MODE=local</code> with Ollama (<code>OLLAMA_BASE_URL</code>, <code>LLM_TIER_LOCAL_MODEL</code>). For an air-gapped deployment, <code>AI_MODE=off</code> — and the COP, rankings, thresholds, routing and logistics all still work, because <strong>every number is deterministic</strong>. The LLM narrates; it never computes. Verify that claim yourself: flip <code>AI_MODE=off</code> and confirm the figures are unchanged.</p>
+<p>Check your AI path before you rely on it: <code>npx tsx <a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/scripts/ai-probe.ts" title="open on GitHub" rel="noopener">scripts/ai-probe.ts</a></code>.</p>
+<p><strong>If reports show no prose, read the deploy log.</strong> A model rung that steps aside writes one line saying which and why — <code>[beacon] narration degraded: &lt;model&gt; -&gt; next rung — provider &lt;model&gt; returned 401</code> for a refused key, or <code>… narration rejected by the output validator</code> for text that carried a figure. The report itself is then the engine's own sentences with every figure, labelled <code>deterministic-only</code>.</p>
+<h2 id="6-step-5--real-alert-delivery">6. Step 5 — real alert delivery</h2>
+<pre class="bash"><code>CHANNEL_TELEGRAM_MODE=live
+TELEGRAM_BOT_TOKEN=...
+TELEGRAM_ALERT_CHAT_IDS=-1001234567890
+TELEGRAM_WEBHOOK_SECRET=...           # required for webhook mode</code></pre>
+<p>Delivery happens <strong>only after a human approves a DRAFT alert into ACTUAL</strong> — never automatically. The broadcast is PII-redacted and audited, and a broadcast failure is audited, not fatal (a failed Telegram send must never take down the COP).</p>
+<h2 id="7-step-6--real-road-routing">7. Step 6 — real road routing</h2>
+<pre class="bash"><code>FEATURE_ROUTING=ors
+ORS_API_KEY=...</code></pre>
+<p>This gives true road routing with <strong>avoid-polygons built from the live hazard footprint</strong>. Without it, the hazard-avoiding heuristic serves through the same port — and the UI names which engine produced the route, so an operator always knows what they are looking at.</p>
+<p>Three limits of the public openrouteservice API decide when the heuristic answers even with a valid key (measured 2026-11-21):</p>
+<ul>
+<li><strong>Avoid area: 20 km across and 200 km² per polygon</strong> (error code 2003). BEACON sends a larger footprint as a grid of rectangles of at most 10 km a side over its bounding rectangle — the limit is per polygon, so the grid is accepted — and does not ask at all for a footprint over about 100 km × 100 km.</li>
+<li><strong>Route length with an avoid area: about 150 km</strong> (code 2004). BEACON then asks for the plain road route and accepts it only if no segment of it touches the bounding rectangle of the hazard footprint; otherwise the labelled heuristic answers.</li>
+<li><strong>A road within 350 m of each end</strong> (code 2010) — the centre of a wildland fire often has none, so pick an origin on a road.</li>
+</ul>
+<p>Each is named in the deploy log (<code>[beacon] routing degraded: ors -&gt; heuristic — … (ORS code 2004: …)</code>). A self-hosted openrouteservice has none of them.</p>
+<h2 id="8-step-7--worldwide-coverage">8. Step 7 — worldwide coverage</h2>
+<p>Five regions ship configured: <code>us-ca</code>, <code>ro</code>, <code>es</code>, <code>gr</code>, <code>ph</code>. Each is a <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/regions.json" title="open on GitHub" rel="noopener">config/regions.json</a></code> entry — a bbox plus an <strong>ordered</strong> <code>enabled_adapters</code> list, where order <em>is</em> precedence: the first adapter that serves a slot wins it, and every consulted adapter is cited in that order.</p>
+<p>To cover a new area anywhere in the world, add a region:</p>
+<pre class="jsonc"><code>{
+  &quot;id&quot;: &quot;au-nsw&quot;,
+  &quot;name&quot;: &quot;New South Wales&quot;,
+  &quot;scope&quot;: &quot;STATE&quot;,
+  &quot;iso&quot;: &quot;AU&quot;,
+  &quot;bbox&quot;: [140.99, -37.51, 153.64, -28.16],
+  &quot;enabled_adapters&quot;: [&quot;firms&quot;, &quot;gdacs&quot;, &quot;open-meteo&quot;, &quot;metno&quot;, &quot;osm-overpass&quot;,
+                       &quot;gdelt&quot;, &quot;agency-rss&quot;, &quot;mastodon&quot;, &quot;eonet&quot;, &quot;caphub&quot;,
+                       &quot;openaq&quot;, &quot;sensorcommunity&quot;, &quot;hdxpop&quot;, &quot;worldpop&quot;],
+  &quot;source_mode_overrides&quot;: {}
+}</code></pre>
+<p>Set <code>DEFAULT_REGION_ID</code> to open there by default. <strong>No code change is required</strong> — this is the adapter/plugin architecture doing the job it was designed for.</p>
+<p>Build the list from <strong>globally-scoped</strong> adapters (FIRMS, GDACS, EONET, GDELT, Open-Meteo, met.no, Overpass, OpenAQ, Sensor.Community, CAP Hub, HDX, WorldPop, Mastodon). US-only adapters (NWS, NWPS, NIFC, NFHL, AirNow, Census, OpenFEMA, EAGLE-I, NRI, Caltrans, DOT511) will honestly report <code>NOT_COVERED</code> outside their coverage rather than fabricate — which is why a non-US region still yields a complete COP, just from different rungs.</p>
+<h2 id="9-step-8--start-it-then-prove-nothing-is-mocked">9. Step 8 — start it, then prove nothing is mocked</h2>
+<pre class="bash"><code>npm run build &amp;&amp; npm start
+npm run live:probe                 # probes every configured live source over real egress</code></pre>
+<p>Then assert it from the outside — this is the check to run on camera, and the one a judge can repeat:</p>
+<pre class="bash"><code># every source and its EFFECTIVE mode, per region
+curl -s &quot;http://localhost:3000/api/v1/sources?regionId=us-ca&quot; | jq &#39;.sources[] | {sourceId, mode, fetchedAt}&#39;
+
+# fail loudly if anything is still MOCK
+curl -s &quot;http://localhost:3000/api/v1/sources?regionId=us-ca&quot; \
+  | jq -e &#39;[.sources[] | select(.mode==&quot;MOCK&quot;)] | length == 0&#39; \
+  &amp;&amp; echo &quot;ALL LIVE ✅&quot; || echo &quot;still mocked ⚠ — see the list above&quot;</code></pre>
+<p><code>mode</code> is the <strong>effective</strong> mode the adapter actually served with — not what you asked for in <code>.env</code>. If a live source fails, the ladder degrades to CACHED and the badge says CACHED, in the API and on every map layer. That is the system working correctly, and it is what makes the freshness badges trustworthy.</p>
+<p><strong>Two checks that did not exist before 2026-09-12, and would have saved a day:</strong></p>
+<pre class="bash"><code>node scripts/check-live.mjs --base https://&lt;host&gt;          # one command, eight checks, exit code</code></pre>
+<p>It prints a <code>live posture</code> line BEFORE the per-source list — <code>DATA_SOURCE_COMPOSITION</code> gates the whole adapter path and defaults to <code>seed</code>, under which every source reports MOCK whatever its own mode says, so the posture has to be read first or 38 correct modes look like 38 broken upstreams. And when a source does fall back, the runtime log now says why:</p>
+<pre><code>[beacon] source degraded: gdacs LIVE-&gt;MOCK — UPSTREAM_UNAVAILABLE: https://www.gdacs.org/&lt;redacted&gt; 503</code></pre>
+<p>One line per fetch that stepped down a rung, never on a healthy one, never for a source configured MOCK, and never carrying a credential (everything after the host is redacted, because FIRMS keeps its key in the path). Before this the classified reason was computed on every failure and discarded.</p>
+<p><strong>Warm the caches before any demo or drill:</strong> the first request per region performs real upstream fetches and can take ~30 s. Every request after it is sub-second.</p>
+<h2 id="10-operating-notes">10. Operating notes</h2>
+<ul>
+<li><strong>Retention.</strong> <code>RETENTION_SWEEP_ENABLED=on</code> with <code>RETENTION_SWEEP_INTERVAL_SEC=3600</code> runs the scheduled purge. Production handling of public reports depends on it.</li>
+<li><strong>Security posture.</strong> Set <code>NEXT_PUBLIC_DEPLOY_POSTURE=live</code> (removes the dev role-switcher) and leave <code>AUTH_DEV_TRUST_HEADER</code> and <code>AUTH_DEV_LOGIN</code> <strong>unset</strong>. The dev role header is spoofable by design — trusting it on a public deployment hands Emergency Manager rights to any visitor. Configure real accounts via <code>AUTH_USERS</code> with a strong <code>AUTH_SECRET</code> (passwords are never stored — scrypt-derived under a per-user salt, compared in constant time).</li>
+<li><strong>Budgets.</strong> <code>BUDGET_PER_INCIDENT_USD</code> / <code>BUDGET_PER_REGION_USD</code> are hard caps on AI spend, with a soft escalation threshold that triggers human review. An emergency system must not be able to surprise its agency with a bill.</li>
+<li><strong>Scale.</strong> One instance today. The shared-state rungs are not built: <code>FEATURE_QUEUE=bullmq</code> and <code>FEATURE_EVENTBUS=redis</code> have no adapter and <code>FEATURE_CACHE=redis</code> selects a stub, so each replica runs its own ingest loop, keeps its own in-memory picture and pushes live updates only to its own browsers. With <code>FEATURE_STORE=postgres</code> the durable records (reports, audit, logistics, panels) are shared. <code><a href="../../repo/docs/DEPLOYMENT.md.html">docs/DEPLOYMENT.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/DEPLOYMENT.md" title="open on GitHub" rel="noopener">↗</a></code> <a href="../../repo/docs/DEPLOYMENT.md.html#4-kubernetes--infrak8s-kustomize">§4</a> states the same and is the reference (corrected here 2026-11-21: this guide used to describe the Redis rungs as if they existed).</li>
+<li><strong>Attribution is not optional.</strong> Sensor.Community (ODbL share-alike), OSM (ODbL), Windy, ALERTWildfire (CC BY-NC-ND), Open-Meteo (CC BY 4.0) and others require visible credit. It ships in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/NOTICE" title="open on GitHub" rel="noopener">NOTICE</a></code> and in the in-app attribution badges — keep both.</li>
+</ul>
+<h2 id="11-what-stays-true-at-full-live">11. What stays true at full live</h2>
+<p>Turning everything up does <strong>not</strong> change the system's contracts, and this is the part worth saying to an emergency manager:</p>
+<ul>
+<li>Every figure is still <strong>deterministic</strong> — the LLM narrates and never computes a number.</li>
+<li>Every claim still <strong>cites</strong> the record that produced it; an uncited field renders as an error.</li>
+<li>Crowdsourced and social input is still <strong>corroboration-only</strong>, badged Unverified, and still requires a <strong>human</strong> to verify before it can influence action.</li>
+<li>Alerts are still <strong>DRAFT until a human approves them</strong>.</li>
+<li>A source outage still <strong>degrades to a labelled rung</strong> instead of dead-ending the picture.</li>
+<li>The seven adapters that cannot serve live still say so, on screen, rather than pretending.</li>
+</ul>
+<p>Running live raises the freshness of the inputs. It does not lower the standard of proof — that is the whole design.</p>
+<hr />
+<p><em>See also: <a href="../../repo/docs/OPERATOR_GUIDE.md.html"><code>docs/OPERATOR_GUIDE.md</code></a> (using the three core workflows), <a href="../../repo/docs/CLOUD_DEPLOY_RAILWAY.md.html"><code>docs/CLOUD_DEPLOY_RAILWAY.md</code></a> (one-platform deploy), <a href="../../repo/docs/audit/DATA_SOURCE_VERIFICATION.md.html"><code>docs/audit/DATA_SOURCE_VERIFICATION.md</code></a> (per-source verdicts and evidence), <a href="../../repo/docs/SPEC.md.html"><code>docs/SPEC.md</code></a> <a href="../../repo/docs/SPEC.md.html#13-known-limitations-consolidated--nfr-f10-added-mw-ee1-2026-07-31">§13</a> and <a href="../../repo/docs/audit/UNIMPLEMENTED_REGISTER.md.html"><code>docs/audit/UNIMPLEMENTED_REGISTER.md</code></a> (the honest-limitations ledgers).</em></p>
+<h2 id="always-on-front-for-the-public-address-homepage-offline">Always-on front for the public address (<code>homepage-offline/</code>)</h2>
+<p>The public address <a href="https://quest-beacon.up.railway.app" rel="noopener">https://quest-beacon.up.railway.app</a> is owned by a separate, very small Railway service built from <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/homepage-offline" title="open on GitHub" rel="noopener">homepage-offline/</a></code> (Node core only, no dependencies, no build step). When the deployment is running it passes every request through unchanged; when the deployment is switched off it serves one page that explains the project, the contest status and how to request access, and answers API paths with a JSON <code>503</code>. It decides by probing <code>GET /api/v1/health</code> on the deployment's own address (<code>UPSTREAM_URL</code>) every few seconds. Nothing is switched by hand: start or stop the deployment's services and the address follows. Setup, settings and the two modes are in <code><a href="../../repo/homepage-offline/README.md.html">homepage-offline/README.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/homepage-offline/README.md" title="open on GitHub" rel="noopener">↗</a></code>.</p>
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>

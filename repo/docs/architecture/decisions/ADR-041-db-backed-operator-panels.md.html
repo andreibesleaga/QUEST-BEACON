@@ -1,0 +1,153 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ADR-041 — Operator-maintained panels: reading the five dock panels from the database, and the provenance word for data nobody publishes · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../../../../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../../../../index.html">Start</a><a href="../../../../repo/index.html">Documents</a><a href="../../../../pictures.html">Pictures</a><a href="../../../../phase2/index.html">Phase 2</a><a href="../../../../ref/reference.html">How it runs today</a><a href="../../../../ref/reference-2.html">Questions and answers</a><a href="../../../../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta"><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/decisions/ADR-041-db-backed-operator-panels.md" rel="noopener">open on GitHub</a><code>docs/architecture/decisions/ADR-041-db-backed-operator-panels.md</code></p><details class="toc" open><summary>On this page (8)</summary><ul><li class="l2"><a href="#context">Context</a></li><li class="l2"><a href="#decision">Decision</a></li><li class="l3"><a href="#1-a-panel-repository-port-injected--not-a-database-import-in-a-route">1. A panel repository port, injected — not a database import in a route</a></li><li class="l3"><a href="#2-a-database-read-failure-degrades-to-the-fixtures--it-never-empties-the-panel">2. A database read failure degrades to the fixtures — it never empties the panel</a></li><li class="l3"><a href="#3-db-becomes-a-fourth-served-provenance-mode--and-deliberately-not-a-fourth-ladder-rung">3. DB becomes a fourth served-provenance mode — and deliberately NOT a fourth ladder rung</a></li><li class="l3"><a href="#4-directus-is-the-editing-surface-and-the-panel-is-the-proof">4. Directus is the editing surface, and the panel is the proof</a></li><li class="l2"><a href="#consequences">Consequences</a></li><li class="l2"><a href="#what-the-plan-said-in-one-line-and-what-it-actually-costs--plan-delta">What the plan said in one line, and what it actually costs — PLAN-DELTA</a></li></ul></details><h1 id="adr-041--operator-maintained-panels-reading-the-five-dock-panels-from-the-database-and-the-provenance-word-for-data-nobody-publishes">ADR-041 — Operator-maintained panels: reading the five dock panels from the database, and the provenance word for data nobody publishes</h1>
+<ul>
+<li><strong>Status:</strong> Accepted (2026-09-10) — decided in V2 work package A12. <strong>Carries one PLAN-DELTA the owner should read (§ "What the plan said in one line, and what it actually costs").</strong></li>
+<li><strong>Deciders:</strong> Entrant (V2 plan <a href="../../../../repo/docs/architecture/decisions/ADR-041-db-backed-operator-panels.md.html#2-a-database-read-failure-degrades-to-the-fixtures--it-never-empties-the-panel">§2</a>·A12) + prod-architect</li>
+<li><strong>Relates to:</strong> <a href="../../../../repo/docs/architecture/decisions/ADR-013-orm-prisma-vs-drizzle.md.html" title="ADR-013: ORM — Drizzle over Prisma (Postgres, TypeScript)">ADR-013</a> (Drizzle behind RepositoryPort), <a href="../../../../repo/docs/architecture/decisions/ADR-035-predicted-impact-methods.md.html" title="ADR-035 — Predicted-impact methods: four reproducible quantifications + the D6 basic-aggregate tier">ADR-035</a> <a href="../../../../repo/docs/architecture/decisions/ADR-035-predicted-impact-methods.md.html#4-the-d6-basic-aggregate-tier-five-thin-extensions--one-hard-boundary">§4</a> / <a href="../../../../repo/docs/architecture/decisions/ADR-036-response-coordination-tier.md.html" title="docs/architecture/decisions/ADR-036-response-coordination-tier.md">ADR-036</a> §7 (the D4/D6 dock tier), <a href="../../../../repo/docs/architecture/decisions/ADR-039-live-provenance-persistence.md.html" title="ADR-039 — The database fills itself from the live world: provenance, incidents and the two FK defects">ADR-039</a> (the natural-key ↔︎ surrogate-uuid translation this reuses), CONSTITUTION Art. XI (provenance is structural), Art. XVI (degrade, label, never dead-end)</li>
+<li><strong>Supersedes nothing.</strong> Extends the served-provenance vocabulary defined in SPEC §2.1.</li>
+</ul>
+<h2 id="context">Context</h2>
+<p>Five dock panels are served by <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/channels/http/routes/panels.ts" title="open on GitHub" rel="noopener">src/adapters/channels/http/routes/panels.ts</a></code>:</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Route</th>
+<th>Application module</th>
+<th>Flag</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>GET /supplies</code></td>
+<td><code>aggregate/supplies.ts</code></td>
+<td><code>FEATURE_D6_SUPPLIES</code></td>
+</tr>
+<tr class="even">
+<td><code>GET /volunteer-teams</code></td>
+<td><code>aggregate/volunteer-team.ts</code></td>
+<td><code>FEATURE_D6_VOLUNTEER_TEAMS</code></td>
+</tr>
+<tr class="odd">
+<td><code>GET /shelter-status</code></td>
+<td><code>coordination/shelter-status.ts</code></td>
+<td><code>FEATURE_D4_SHELTER_STATUS</code></td>
+</tr>
+<tr class="even">
+<td><code>GET /damage-reports</code></td>
+<td><code>coordination/damage-assessment.ts</code></td>
+<td><code>FEATURE_D4_DAMAGE_REPORTS</code></td>
+</tr>
+<tr class="odd">
+<td><code>GET /ems-overlay</code></td>
+<td><code>coordination/ems-overlay.ts</code></td>
+<td><code>FEATURE_D4_EMS_OVERLAY</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Every one of them is <strong>fixture-fed at module load</strong>: a top-level <code>readFileSync</code> of a <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/fixtures/coordination" title="open on GitHub" rel="noopener">fixtures/coordination/</a>*.json</code> document, mapped through the real domain factory (<code>panels.ts:82-84</code>, and the five <code>const</code> blocks at <code>:107</code>, <code>:147</code>, <code>:174</code>, <code>:213</code>, <code>:252</code>). The rows are frozen into the process at import time. An emergency manager cannot change a shelter's occupancy, book in a delivered supply lot, or stand a volunteer team down. The panels render, and they are inert.</p>
+<p>That is the honest description of the defect, and it is worth being precise about what is <em>not</em> wrong: the modules behind them are real, tested, and correct — they were simply never given a writable source of data. Every response already carries <code>mode: 'MOCK'</code> provenance (<code>panels.ts:70-72</code>), so nothing today overstates. The problem is not a lie; it is a product that cannot be operated.</p>
+<h2 id="decision">Decision</h2>
+<h3 id="1-a-panel-repository-port-injected--not-a-database-import-in-a-route">1. A panel repository port, injected — not a database import in a route</h3>
+<p>The five handlers gain their rows from a <code>PanelDataPort</code> supplied through the existing <code>PanelDeps</code>, in exactly the shape <code>FEATURE_STORE</code> already uses for the durable stores (<code>build-core.ts:146</code> <code>resolveStore</code>). Postgres-backed under <code>FEATURE_STORE=postgres</code>; <strong>the fixture readers stay as the memory-posture default</strong>, so the offline, air-gapped and Playwright profiles behave byte-identically to today. This is Art. XVI applied literally: the database is a rung, not a requirement.</p>
+<p>The handlers become <code>async</code>. This costs almost nothing at the transport boundary because <code>dockPanelRoute</code> (<code>feature-router.ts:691</code>) <em>already</em> returns <code>Promise&lt;HttpResponse&gt;</code> and wraps the pure call in <code>Promise.resolve</code> — the route table's <code>handle</code> signature widens to <code>PanelHttpResult | Promise&lt;PanelHttpResult&gt;</code> and the wrapper awaits it.</p>
+<p>Rows go through <strong>the same domain factories</strong> the fixtures go through today (<code>makeSupplyFields</code>, <code>makeVolunteerTeamFields</code>, <code>makeShelter</code>, <code>makeDamageAssessmentEntry</code>, <code>makeDamageOverlayProduct</code>). A row an EM types into Directus is therefore held to every invariant a fixture row is held to — integer quantities, quantity-requires-unit, occupancy ≤ capacity, closed enums. <strong>A malformed row must fail loudly at the boundary rather than render as a plausible-looking number</strong>, because the entire claim of this product is that a figure on the screen is one you can walk back to something real.</p>
+<h3 id="2-a-database-read-failure-degrades-to-the-fixtures--it-never-empties-the-panel">2. A database read failure degrades to the fixtures — it never empties the panel</h3>
+<p>If the store is configured but unreachable, the panel falls back to the fixture rung and says so in its provenance, rather than returning an empty board. An empty shelter board and a shelter board with no shelters in it look identical on a screen and mean opposite things; one of them tells an operator there is nowhere to send people. The ladder is: <strong>DB → fixture</strong>, labelled at every rung (Art. XVI).</p>
+<h3 id="3-db-becomes-a-fourth-served-provenance-mode--and-deliberately-not-a-fourth-ladder-rung">3. <code>DB</code> becomes a fourth <em>served-provenance</em> mode — and deliberately NOT a fourth ladder rung</h3>
+<p>This is the substantive decision, and it needs stating carefully.</p>
+<p><code>LIVE | CACHED | MOCK</code> is used for <strong>two different things</strong> that have so far been able to share one spelling:</p>
+<ul>
+<li><strong>the adapter ladder rung</strong> — a per-source <em>configuration</em> (<code>SOURCE_&lt;NAME&gt;_MODE</code>, the adapter manifest, the per-region override map). It answers: <em>how should this adapter try to get its data?</em></li>
+<li><strong>the served-provenance mode</strong> — <code>SourceRef.mode</code> on a response. It answers: <em>where did the datum I am showing you actually come from?</em></li>
+</ul>
+<p>Operator-maintained data has no place on the first axis and needs a word on the second. So:</p>
+<ul>
+<li><strong><code>SourceRef.mode</code> gains <code>DB</code></strong> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/ports/interaction.ts#L32" title="open on GitHub" rel="noopener">src/ports/interaction.ts:32</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/ports/infra.ts#L24" title="open on GitHub" rel="noopener">src/ports/infra.ts:24</a></code>, <code>command-router.ts:94</code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/schemas/source-ref.schema.json" title="open on GitHub" rel="noopener">schemas/source-ref.schema.json</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/schemas/d5-shelter-status.schema.json" title="open on GitHub" rel="noopener">schemas/d5-shelter-status.schema.json</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/schemas/d6-incident-summary.schema.json" title="open on GitHub" rel="noopener">schemas/d6-incident-summary.schema.json</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/api/openapi.yaml" title="open on GitHub" rel="noopener">docs/api/openapi.yaml</a></code>, SPEC §2.1).</li>
+<li><strong><code>adapter-manifest.schema.json</code> and <code>regions.schema.json</code> keep exactly three values.</strong> No adapter can ever be configured to <code>DB</code>, because no adapter fetches it. Widening those would invite a config that cannot mean anything.</li>
+</ul>
+<p><strong>What <code>DB</code> asserts:</strong> <em>an operator-maintained record held in BEACON's own store.</em> It explicitly does not imply upstream freshness, and it is not a claim about the outside world — it is a claim about who typed it and when. <code>fetchedAt</code> for a <code>DB</code> row is its last edit, and the panel labels it as such.</p>
+<p><strong>Why not just keep <code>MOCK</code>.</strong> Because it would be the mirror image of the dishonesty this codebase is built to prevent. <code>MOCK</code> means <em>recorded fixture</em> — invented data standing in for real data. A shelter occupancy an EM entered an hour ago is real operational fact. Labelling it <code>MOCK</code> understates, and understating is usually the safe direction — but here it teaches an operator to discount the one number on the screen that came from their own organisation. Consistently mislabelling true data as fake erodes the label's meaning just as surely as the reverse.</p>
+<p><strong>Why not <code>CACHED</code>.</strong> <code>CACHED</code> is defined as a last-known-good copy <em>of an upstream response</em> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/schemas/source-ref.schema.json#L11" title="open on GitHub" rel="noopener">schemas/source-ref.schema.json:11</a></code>). There is no upstream. It would be a straightforwardly false statement about provenance, which is the one category of statement this system exists to make impossible.</p>
+<p><strong>The ordering hazard, and how it is closed.</strong> <code>news-grounding.ts:157-161</code> reduces a set of ambient modes to the <em>weakest</em>, over the three-value ordering. <code>DB</code> has no defensible position in that ordering — it is not a degraded form of <code>LIVE</code>; it is a different axis. <code>DB</code> never appears in news grounding (news is adapter-fetched, never operator-entered), so the fix is to make that structural rather than incidental: the reduce is narrowed to an explicit <code>AdapterServedMode</code> (the three ladder values) so that a <code>DB</code> value arriving there is a <strong>compile error, not a silent mis-rank</strong>. This is the same "a re-declared contract drifts, a derived one cannot" discipline <code>config/index.ts:14-27</code> and <code>d6-flags.ts</code> already apply.</p>
+<h3 id="4-directus-is-the-editing-surface-and-the-panel-is-the-proof">4. Directus is the editing surface, and the panel is the proof</h3>
+<p>The new tables are registered in <code>directus_collections</code> (the INSERT pattern in <code><a href="../../../../repo/docs/DEMO_INFRA_RAILWAY.md.html">docs/DEMO_INFRA_RAILWAY.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/DEMO_INFRA_RAILWAY.md" title="open on GitHub" rel="noopener">↗</a></code>), so an EM edits a row in the admin UI and the panel reflects it on the next read. That round trip — <em>edit a row, watch the operational picture change</em> — is the acceptance test, and it is also the demonstration: it is what turns five rendered fixtures into an operated system.</p>
+<h2 id="consequences">Consequences</h2>
+<p><strong>Good.</strong> The dock stops being a display case. Panels survive restart, the data is per-region and editable by the people who own it, and the provenance word finally distinguishes <em>nobody published this, we made it up</em> from <em>our duty officer maintains this</em>. Five entries leave the unimplemented register.</p>
+<p><strong>Costs, stated plainly.</strong></p>
+<ul>
+<li>The served-mode enum widening touches ports, two schemas plus the SourceRef schema, the OpenAPI document and SPEC §2.1. Contract tests will catch an incomplete pass; that is what they are for.</li>
+<li>Every panel handler becomes async, so their unit tests gain an <code>await</code>.</li>
+<li>Seeded rows are <strong>operator data with no external authority</strong>. They must be labelled <code>DB</code> and <em>also</em> carry the honesty note the shelter board already carries (<code>panels.ts:174-190</code>) — the plan's A4 requires illustrative rows to say they are illustrative. <code>DB</code> describes <em>where the row lives</em>, never <em>whether the organisation named in it has actually committed the resource</em>. Those are two different claims and A4 must keep making the second one explicitly.</li>
+</ul>
+<p><strong>Rubric traceability.</strong> Comprehensiveness (the logistics tier becomes operable, not merely rendered); Technical excellence (one port, two adapters, no core rewrite); Responsible data (a provenance vocabulary that can express operator-maintained fact without either inflating or discounting it).</p>
+<h2 id="what-the-plan-said-in-one-line-and-what-it-actually-costs--plan-delta">What the plan said in one line, and what it actually costs — PLAN-DELTA</h2>
+<p>Plan <a href="../../../../repo/docs/architecture/decisions/ADR-041-db-backed-operator-panels.md.html#2-a-database-read-failure-degrades-to-the-fixtures--it-never-empties-the-panel">§2</a>·A12 says: <em>"Provenance labels change from MOCK to <strong>DB</strong>."</em> That is one clause, and it is the right call, but it is <strong>not a one-line edit</strong>: <code>LIVE|CACHED|MOCK</code> is written into <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/ports/interaction.ts" title="open on GitHub" rel="noopener">src/ports/interaction.ts</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/ports/infra.ts" title="open on GitHub" rel="noopener">src/ports/infra.ts</a></code>, <code>command-router.ts</code>, <code>natural-keys.ts</code>, <code>news-grounding.ts</code>, five JSON schemas, the OpenAPI document and SPEC.md. Plan §0 also freezes API shapes.</p>
+<p>The reading taken here is that <a href="../../../../repo/docs/architecture/decisions/ADR-041-db-backed-operator-panels.md.html#2-a-database-read-failure-degrades-to-the-fixtures--it-never-empties-the-panel">§2</a>·A12 <strong>is</strong> the owner's authorisation for this specific widening, since the plan states the label change as a deliverable. It is implemented as an <strong>additive</strong> enum widening on the response side only — no field is removed, renamed or retyped, and no existing value changes meaning — which is why it does not read as a breaking change to the freeze. Recorded here so the owner can overrule it in one place if they disagree; the fallback, if so, is to keep <code>MOCK</code> on the wire and carry the operator-maintained truth in the panel's existing <code>sourceLabel</code> prose instead.</p>
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>

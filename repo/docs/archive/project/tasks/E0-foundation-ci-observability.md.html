@@ -1,0 +1,504 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Epic E0 — Project Scaffold · Config · CI/CD · Governance · Observability bootstrap · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../../../../../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../../../../../index.html">Start</a><a href="../../../../../repo/index.html">Documents</a><a href="../../../../../pictures.html">Pictures</a><a href="../../../../../phase2/index.html">Phase 2</a><a href="../../../../../ref/reference.html">How it runs today</a><a href="../../../../../ref/reference-2.html">Questions and answers</a><a href="../../../../../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta"><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/archive/project/tasks/E0-foundation-ci-observability.md" rel="noopener">open on GitHub</a><code>docs/archive/project/tasks/E0-foundation-ci-observability.md</code></p><h1 id="epic-e0--project-scaffold--config--cicd--governance--observability-bootstrap">Epic E0 — Project Scaffold · Config · CI/CD · Governance · Observability bootstrap</h1>
+<blockquote>
+<p><strong>Archived record.</strong> Correct on its own date; not maintained since. The current documents are listed in <a href="../../../../../repo/docs/README.md.html"><code>docs/README.md</code></a>; what to read instead of this one is in <a href="../../../../../repo/docs/archive/README.md.html"><code>docs/archive/README.md</code></a>.</p>
+</blockquote>
+<blockquote>
+<p>Owner personas: <strong>eng-infra · ops-devops · ops-release</strong> · Waves W0–W3 · IDs <code>E0·T-001…T-039</code> Change rule: every task carries a <strong>Trace</strong> key (ADR/§doc/Fnn/command) — edit a task freely; keep its Trace pointing at the governing artifact so a spec/arch change propagates here (and vice-versa). See master <code>project/TASKS.md</code> for the DAG, waves, and change-management model.</p>
+</blockquote>
+<p>Status legend: TODO · IN_PROGRESS · DONE · BLOCKED (all tasks start TODO).</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Task</th>
+<th>Persona</th>
+<th>Deps</th>
+<th>Wave</th>
+<th>Tags</th>
+<th>Trace</th>
+<th>Acceptance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T-001 ✅</td>
+<td>Create <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.nvmrc" title="open on GitHub" rel="noopener">.nvmrc</a></code> pinning the exact latest Node LTS version</td>
+<td>eng-infra</td>
+<td>—</td>
+<td>W0</td>
+<td>[PARALLEL][SEC] {toolchain-pinning}</td>
+<td>AGENTS§2/<a href="../../../../../repo/docs/architecture/decisions/ADR-019-testing-cicd-standard.md.html" title="ADR-019: Testing &amp; CI/CD Standard — full day-one matrix, mandatory from S05">ADR-019</a></td>
+<td><code>node -v</code> matches <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.nvmrc" title="open on GitHub" rel="noopener">.nvmrc</a></code>; <code>setup-node</code> uses <code>node-version-file</code></td>
+</tr>
+<tr class="even">
+<td>T-002 ✅</td>
+<td>Write <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/package.json" title="open on GitHub" rel="noopener">package.json</a></code> (name, type:module, engines, scripts dev/build/test/typecheck/lint/format)</td>
+<td>eng-infra</td>
+<td>T-001</td>
+<td>W0</td>
+<td>{toolchain-pinning}</td>
+<td>AGENTS§2</td>
+<td><code>npm ci</code> resolves; every §2 command has a script entry</td>
+</tr>
+<tr class="odd">
+<td>T-003 ✅</td>
+<td>Write <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/tsconfig.json" title="open on GitHub" rel="noopener">tsconfig.json</a></code> (TS5 strict, <code>@/*</code>→src, moduleResolution bundler)</td>
+<td>eng-infra</td>
+<td>T-002</td>
+<td>W0</td>
+<td>[PARALLEL] {typescript-config}</td>
+<td>AGENTS§4</td>
+<td><code>npx tsc --noEmit</code> runs; <code>@/</code> resolves in a probe import</td>
+</tr>
+<tr class="even">
+<td>T-004 ✅</td>
+<td>Write <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/eslint.config.js" title="open on GitHub" rel="noopener">eslint.config.js</a></code> (flat, TS + complexity&lt;10, no-framework-in-domain rule)</td>
+<td>eng-infra</td>
+<td>T-002</td>
+<td>W0</td>
+<td>[PARALLEL] {lint-config}</td>
+<td>CI_CD§2 Gate1/6</td>
+<td><code>npx eslint .</code> exits 0 on skeleton with complexity rule active</td>
+</tr>
+<tr class="odd">
+<td>T-005 ✅</td>
+<td>Write <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.prettierrc" title="open on GitHub" rel="noopener">.prettierrc</a></code> + <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.prettierignore" title="open on GitHub" rel="noopener">.prettierignore</a></code></td>
+<td>eng-infra</td>
+<td>T-002</td>
+<td>W0</td>
+<td>[PARALLEL] {lint-config}</td>
+<td>CI_CD§2 Gate1</td>
+<td><code>npx prettier --check .</code> exits 0</td>
+</tr>
+<tr class="even">
+<td>T-006 ✅</td>
+<td>Write <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/vitest.config.ts" title="open on GitHub" rel="noopener">vitest.config.ts</a></code> with coverage provider + ≥99% line+branch thresholds</td>
+<td>eng-infra</td>
+<td>T-002,T-003</td>
+<td>W0</td>
+<td>[PARALLEL] {test-config}</td>
+<td>CI_CD§2 Gate3</td>
+<td><code>npm test -- --coverage</code> fails if coverage &lt;99%</td>
+</tr>
+<tr class="odd">
+<td>T-007 ✅</td>
+<td>Write <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/next.config.mjs" title="open on GitHub" rel="noopener">next.config.mjs</a></code> (App Router, minimal)</td>
+<td>eng-infra</td>
+<td>T-002</td>
+<td>W0</td>
+<td>[PARALLEL] {nextjs-scaffold}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-003-backend-nextjs-api-routes.md.html" title="ADR-003: Backend — Next.js API Routes + TypeScript (supersedes the stray &quot;NestJS&quot; mention)">ADR-003</a></td>
+<td><code>npm run build</code> recognizes config</td>
+</tr>
+<tr class="even">
+<td>T-008 ✅</td>
+<td>Create App-Router skeleton <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/layout.tsx" title="open on GitHub" rel="noopener">app/layout.tsx</a></code> + <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/page.tsx" title="open on GitHub" rel="noopener">app/page.tsx</a></code></td>
+<td>eng-infra</td>
+<td>T-007</td>
+<td>W1</td>
+<td>[PARALLEL] {nextjs-scaffold}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-003-backend-nextjs-api-routes.md.html" title="ADR-003: Backend — Next.js API Routes + TypeScript (supersedes the stray &quot;NestJS&quot; mention)">ADR-003</a></td>
+<td>dev server renders <code>/</code> without error</td>
+</tr>
+<tr class="odd">
+<td>T-009 ✅</td>
+<td>Create layered dir skeleton (<a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/domain" title="open on GitHub" rel="noopener">src/domain</a>, application, ports, adapters, main; <a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/tests" title="open on GitHub" rel="noopener">tests/</a>) with barrels</td>
+<td>eng-infra</td>
+<td>T-003</td>
+<td>W0</td>
+<td>[PARALLEL] {hexagonal-scaffold}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-001-hexagonal-ports-and-adapters.md.html" title="ADR-001: Hexagonal Ports-and-Adapters + Anti-Corruption Layer as the Core">ADR-001</a>/AGENTS§3</td>
+<td>all five layer dirs exist with placeholder exports</td>
+</tr>
+<tr class="even">
+<td>T-010 ✅</td>
+<td>Write <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.dependency-cruiser.cjs" title="open on GitHub" rel="noopener">.dependency-cruiser.cjs</a></code> boundary rules (domain imports nothing framework, no cycles)</td>
+<td>eng-infra</td>
+<td>T-009</td>
+<td>W1</td>
+<td>[SEC] {boundary-enforcement}</td>
+<td>CI_CD§3/AGENTS§3 F9</td>
+<td><code>npx depcruise src</code> flags a planted domain→adapter import</td>
+</tr>
+<tr class="odd">
+<td>T-011 ✅</td>
+<td>Add <code>madge</code> circular-dependency check script</td>
+<td>eng-infra</td>
+<td>T-009</td>
+<td>W1</td>
+<td>[PARALLEL] {boundary-enforcement}</td>
+<td>AGENTS§3</td>
+<td><code>npx madge --circular src</code> exits 0 clean</td>
+</tr>
+<tr class="even">
+<td>T-012 ✅</td>
+<td>Write config schema module (typed env: NODE_ENV/DEPLOY_MODE/APP_PORT/DATABASE_URL/flags)</td>
+<td>eng-infra</td>
+<td>T-003</td>
+<td>W1</td>
+<td>[SEC] {configuration-management}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-012-config-for-everything.md.html" title="ADR-012: Config-for-Everything — 12-Factor, Env-Driven Models/Providers/Keys/Flags, Fail-Fast Validation">ADR-012</a>/CONFIG§1</td>
+<td>schema parses valid env; rejects unknown mode value</td>
+</tr>
+<tr class="odd">
+<td>T-013 ✅</td>
+<td>Add fail-fast boot validator (mode-needs-its-key: <code>FEATURE_CACHE=redis</code>⇒<code>REDIS_URL</code>)</td>
+<td>eng-infra</td>
+<td>T-012</td>
+<td>W2</td>
+<td>[SEC] {configuration-management}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-012-config-for-everything.md.html" title="ADR-012: Config-for-Everything — 12-Factor, Env-Driven Models/Providers/Keys/Flags, Fail-Fast Validation">ADR-012</a>/CONFIG-S06</td>
+<td>boot throws clear error when redis mode set without <code>REDIS_URL</code></td>
+</tr>
+<tr class="even">
+<td>T-014</td>
+<td>Write <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.env.example" title="open on GitHub" rel="noopener">.env.example</a></code> (secret-free, every required var documented)</td>
+<td>ops-devops</td>
+<td>T-012</td>
+<td>W2</td>
+<td>[SEC] {configuration-management}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-012-config-for-everything.md.html" title="ADR-012: Config-for-Everything — 12-Factor, Env-Driven Models/Providers/Keys/Flags, Fail-Fast Validation">ADR-012</a>/AGENTS§6</td>
+<td>contains no secret values; covers all schema-required keys</td>
+</tr>
+<tr class="odd">
+<td>T-015</td>
+<td>Add <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.gitignore" title="open on GitHub" rel="noopener">.gitignore</a></code> (<code>.env</code>, node_modules, dist, coverage excluded)</td>
+<td>ops-devops</td>
+<td>—</td>
+<td>W0</td>
+<td>[PARALLEL][SEC] {secrets-hygiene}</td>
+<td>AGENTS§6</td>
+<td><code>.env</code> matched by ignore rules</td>
+</tr>
+<tr class="even">
+<td>T-016</td>
+<td>CI check that <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.env.example" title="open on GitHub" rel="noopener">.env.example</a></code> covers all schema-required vars (drift guard)</td>
+<td>eng-infra</td>
+<td>T-014</td>
+<td>W2</td>
+<td>[SEC] {configuration-management}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-012-config-for-everything.md.html" title="ADR-012: Config-for-Everything — 12-Factor, Env-Driven Models/Providers/Keys/Flags, Fail-Fast Validation">ADR-012</a> config-drift</td>
+<td>fails when a required schema var missing from <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.env.example" title="open on GitHub" rel="noopener">.env.example</a></code></td>
+</tr>
+<tr class="odd">
+<td>T-017 ✅</td>
+<td>Write <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/drizzle.config.ts" title="open on GitHub" rel="noopener">drizzle.config.ts</a></code> (dialect postgres, schema+out paths, <code>DATABASE_URL</code>)</td>
+<td>eng-infra</td>
+<td>T-012</td>
+<td>W2</td>
+<td>[PARALLEL] {drizzle-setup}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-013-orm-prisma-vs-drizzle.md.html" title="ADR-013: ORM — Drizzle over Prisma (Postgres, TypeScript)">ADR-013</a>/AGENTS§2</td>
+<td><code>npx drizzle-kit</code> reads config without error</td>
+</tr>
+<tr class="even">
+<td>T-018 ✅</td>
+<td>Write <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/infra/docker-compose.yml" title="open on GitHub" rel="noopener">infra/docker-compose.yml</a></code> (postgres:16 + app, ~$0 parity, <strong>app <code>healthcheck</code> on /ready</strong>)</td>
+<td>ops-devops</td>
+<td>T-002</td>
+<td>W1</td>
+<td>[PARALLEL] {containerization}</td>
+<td>AGENTS§1/deploy</td>
+<td><code>docker compose config</code> validates; postgres + app healthchecks present</td>
+</tr>
+<tr class="odd">
+<td>T-018a</td>
+<td><strong><code>npm run demo:reset</code></strong> — one command to restore clean demo state (drop→migrate→seed scenario fixtures) for flawless multi-take recording</td>
+<td>ops-devops</td>
+<td>T-017</td>
+<td>W2</td>
+<td>[PARALLEL] {containerization}</td>
+<td>S05_READINESS/D-35</td>
+<td>reset reproduces the exact demo state idempotently</td>
+</tr>
+<tr class="even">
+<td>T-019 ✅</td>
+<td>Write <code>Dockerfile</code> (multi-stage, node LTS, lean image, <strong><code>USER</code> non-root + read-only rootfs + no build secrets</strong>)</td>
+<td>ops-devops</td>
+<td>T-002</td>
+<td>W1</td>
+<td>[PARALLEL][SEC] {containerization}</td>
+<td>AGENTS§1/SECURITY_BASELINE §5</td>
+<td>image builds; runs as non-root; rootfs read-only</td>
+</tr>
+<tr class="odd">
+<td>T-024a</td>
+<td><strong>Container image scan</strong> (Trivy/grype) in CI — no High/Critical in the built image</td>
+<td>ops-devops</td>
+<td>T-019</td>
+<td>W2</td>
+<td>[SEC] {dependency-security}</td>
+<td>SECURITY_BASELINE §5/D-35</td>
+<td>image scan gate fails on High+</td>
+</tr>
+<tr class="even">
+<td>T-020</td>
+<td>Author <code>ci.yml</code> static job (checkout, setup-node, tsc, eslint, prettier, depcruise)</td>
+<td>ops-devops</td>
+<td>T-004,T-005,T-010</td>
+<td>W2</td>
+<td>[SEC] {ci-pipeline}</td>
+<td>CI_CD§3 static</td>
+<td>job green on skeleton; actions SHA-pinned</td>
+</tr>
+<tr class="odd">
+<td>T-021</td>
+<td>Author <code>ci.yml</code> unit job (coverage-gate + fast-check hook)</td>
+<td>ops-devops</td>
+<td>T-006</td>
+<td>W2</td>
+<td>[PARALLEL] {ci-pipeline}</td>
+<td>CI_CD§3 unit Gate3</td>
+<td>job fails when coverage &lt;99%</td>
+</tr>
+<tr class="even">
+<td>T-022</td>
+<td>Author <code>ci.yml</code> integration job (pg service, drizzle migrate, ajv, redocly)</td>
+<td>ops-devops</td>
+<td>T-017</td>
+<td>W3</td>
+<td>[SEC] {ci-pipeline}</td>
+<td>CI_CD§3 integ Gate4</td>
+<td>pg service boots; migrate step runs in job</td>
+</tr>
+<tr class="odd">
+<td>T-023</td>
+<td>Author <code>ci.yml</code> secrets job (gitleaks SHA-pinned, fetch-depth 0)</td>
+<td>ops-devops</td>
+<td>—</td>
+<td>W1</td>
+<td>[SEC] {dependency-security}</td>
+<td>CI_CD§3 secrets</td>
+<td>planted fake secret fails the job</td>
+</tr>
+<tr class="even">
+<td>T-024</td>
+<td>Author <code>ci.yml</code> sca job (OSV-Scanner + <code>npm audit --audit-level=high</code>)</td>
+<td>ops-devops</td>
+<td>T-002</td>
+<td>W2</td>
+<td>[SEC] {dependency-security}</td>
+<td>CI_CD§3 sca Gate5</td>
+<td>HIGH+ CVE fails the job</td>
+</tr>
+<tr class="odd">
+<td>T-025</td>
+<td>Author <code>ci.yml</code> sast job (CodeQL + Semgrep, least-priv perms)</td>
+<td>ops-devops</td>
+<td>—</td>
+<td>W2</td>
+<td>[PARALLEL][SEC] {static-analysis}</td>
+<td>CI_CD§3 sast</td>
+<td>security-events:write scoped; runs on TS</td>
+</tr>
+<tr class="even">
+<td>T-026</td>
+<td>Author <code>ci.yml</code> api-surface job (api-extractor + <code>git diff --exit-code</code>)</td>
+<td>ops-devops</td>
+<td>T-009</td>
+<td>W3</td>
+<td>[PARALLEL] {api-surface}</td>
+<td>CI_CD§3 api-surface</td>
+<td>unreviewed export drift fails the job</td>
+</tr>
+<tr class="odd">
+<td>T-027</td>
+<td>Author <code>ci.yml</code> benchmark job (<code>bench:ci</code>, ±5% non-regression)</td>
+<td>ops-devops</td>
+<td>T-006</td>
+<td>W3</td>
+<td>[PARALLEL] {perf-benchmark}</td>
+<td>CI_CD§3 benchmark</td>
+<td>runs vitest bench against baseline</td>
+</tr>
+<tr class="even">
+<td>T-028</td>
+<td>Add <code>ci.yml</code> <code>permissions: contents:read</code> + concurrency-cancel</td>
+<td>ops-devops</td>
+<td>T-020</td>
+<td>W3</td>
+<td>[SEC] {ci-pipeline}</td>
+<td>CI_CD§1</td>
+<td>least-priv default set; stale runs cancel</td>
+</tr>
+<tr class="odd">
+<td>T-029</td>
+<td>Author <code>nightly.yml</code> skeleton (mutation, chaos, edge-heavy, e2e-real, load)</td>
+<td>ops-devops</td>
+<td>T-021</td>
+<td>W3</td>
+<td>[PARALLEL] {ci-pipeline}</td>
+<td>CI_CD§4</td>
+<td>scheduled + workflow_dispatch triggers present</td>
+</tr>
+<tr class="even">
+<td>T-030</td>
+<td>Author <code>release.yml</code> (CycloneDX SBOM + SLSA L2 provenance + cosign keyless + gh-release)</td>
+<td>ops-release</td>
+<td>T-002</td>
+<td>W3</td>
+<td>[SEC] {supply-chain}</td>
+<td>CI_CD§5</td>
+<td>tag-triggered; id-token:write; actions SHA-pinned</td>
+</tr>
+<tr class="odd">
+<td>T-031</td>
+<td>Author <code>scorecard.yml</code> (weekly OpenSSF Scorecard + badge)</td>
+<td>ops-release</td>
+<td>—</td>
+<td>W2</td>
+<td>[PARALLEL][SEC] {supply-chain}</td>
+<td>CI_CD§6</td>
+<td>weekly cron; Scorecard action SHA-pinned</td>
+</tr>
+<tr class="even">
+<td>T-032</td>
+<td>Write <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.github/dependabot.yml" title="open on GitHub" rel="noopener">.github/dependabot.yml</a></code> (npm + github-actions, weekly, grouped)</td>
+<td>ops-devops</td>
+<td>—</td>
+<td>W1</td>
+<td>[PARALLEL][SEC] {dependency-security}</td>
+<td>CI_CD§6</td>
+<td>both ecosystems + grouped minor-and-patch</td>
+</tr>
+<tr class="odd">
+<td>T-033</td>
+<td>Configure husky + lint-staged + <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.husky/pre-commit" title="open on GitHub" rel="noopener">.husky/pre-commit</a></code> (lint-staged, tsc, gitleaks protect)</td>
+<td>eng-infra</td>
+<td>T-004,T-005</td>
+<td>W2</td>
+<td>[SEC] {pre-commit-hooks}</td>
+<td>CI_CD§7</td>
+<td>staged commit runs lint-staged + gitleaks protect</td>
+</tr>
+<tr class="even">
+<td>T-034</td>
+<td>Add <code>.husky/commit-msg</code> commitlint (Conventional Commits) + config</td>
+<td>eng-infra</td>
+<td>T-033</td>
+<td>W3</td>
+<td>[PARALLEL] {commit-lint}</td>
+<td>CI_CD§7/AGENTS§6</td>
+<td>non-conventional message rejected</td>
+</tr>
+<tr class="odd">
+<td>T-035</td>
+<td>Add governance files: <a href="../../../../../repo/SECURITY.md.html">SECURITY.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/SECURITY.md" title="open on GitHub" rel="noopener">↗</a>, <a href="../../../../../repo/CODE_OF_CONDUCT.md.html">CODE_OF_CONDUCT.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/CODE_OF_CONDUCT.md" title="open on GitHub" rel="noopener">↗</a>, <a href="../../../../../repo/CHANGELOG.md.html">CHANGELOG.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/CHANGELOG.md" title="open on GitHub" rel="noopener">↗</a>, <a href="../../../../../repo/CONTRIBUTING.md.html">CONTRIBUTING.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/CONTRIBUTING.md" title="open on GitHub" rel="noopener">↗</a></td>
+<td>ops-release</td>
+<td>—</td>
+<td>W1</td>
+<td>[PARALLEL] {governance-docs}</td>
+<td>CI_CD§6</td>
+<td>all four present; CHANGELOG has Unreleased section</td>
+</tr>
+<tr class="even">
+<td>T-036</td>
+<td>Write OTel GenAI bootstrap skeleton (span-tree L0→L4 helper, gen_ai.usage.*, exporter env-gated)</td>
+<td>eng-infra</td>
+<td>T-012</td>
+<td>W2</td>
+<td>[PARALLEL] {observability}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-022-observability-cost-attribution.md.html" title="ADR-022: Observability + cost attribution — OTel GenAI span hierarchy, per-step token/cost, verifier-agent, privacy sampling">ADR-022</a></td>
+<td>tracer no-ops when <code>OTEL_EXPORTER_OTLP_ENDPOINT</code> empty</td>
+</tr>
+<tr class="odd">
+<td>T-037</td>
+<td>Add privacy-sampling guard (content capture off unless dev opt-in flag)</td>
+<td>eng-infra</td>
+<td>T-036</td>
+<td>W3</td>
+<td>[SEC] {observability}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-022-observability-cost-attribution.md.html" title="ADR-022: Observability + cost attribution — OTel GenAI span hierarchy, per-step token/cost, verifier-agent, privacy sampling">ADR-022</a>/CONFIG-C27</td>
+<td>message-content NOT captured with default env</td>
+</tr>
+<tr class="even">
+<td>T-038</td>
+<td>Wire agentic-linter config stub (boundary + forbidden-pattern checks)</td>
+<td>eng-infra</td>
+<td>T-010</td>
+<td>W3</td>
+<td>[PARALLEL] {boundary-enforcement}</td>
+<td>AGENTS§3</td>
+<td>linter config references depcruise + complexity rules</td>
+</tr>
+<tr class="odd">
+<td>T-039</td>
+<td>Add <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/LICENSE" title="open on GitHub" rel="noopener">LICENSE</a></code> (Apache-2.0) + <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/NOTICE" title="open on GitHub" rel="noopener">NOTICE</a></code> (per-source attribution skeleton)</td>
+<td>ops-release</td>
+<td>—</td>
+<td>W0</td>
+<td>[PARALLEL] {governance-docs}</td>
+<td>CI_CD§6/AGENTS§14</td>
+<td>Apache-2.0 SPDX header present; NOTICE attribution table stub</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Cross-epic:</strong> Every epic depends on the W0 scaffold (T-002/T-003/T-006/T-009). E3/E4 need T-012/T-017/T-018; all epics inherit CI gates T-020…T-028; AI epics (E6) attach to the OTel skeleton T-036. <strong>W0 critical path:</strong> T-001→T-002→T-003→(T-006,T-009); config path T-012→T-013→T-014/T-016. <strong>Research flag (S05):</strong> confirm current action SHAs for T-025/T-030 and exact latest Node LTS for T-001 at scaffold time (do not float <code>@v*</code> tags).</p>
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>

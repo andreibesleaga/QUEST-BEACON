@@ -1,0 +1,545 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BEACON — End-to-End Testing Playbook · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../../index.html">Start</a><a href="../../repo/index.html">Documents</a><a href="../../pictures.html">Pictures</a><a href="../../phase2/index.html">Phase 2</a><a href="../../ref/reference.html">How it runs today</a><a href="../../ref/reference-2.html">Questions and answers</a><a href="../../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta"><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/E2E_TESTING_PLAYBOOK.md" rel="noopener">open on GitHub</a><code>docs/E2E_TESTING_PLAYBOOK.md</code></p><details class="toc" open><summary>On this page (8)</summary><ul><li class="l2"><a href="#0-tldr--three-commands">0. TL;DR — three commands</a></li><li class="l2"><a href="#1-api-keys--the-complete-table">1. API keys — the complete table</a></li><li class="l2"><a href="#2-run-matrix--every-scenario">2. Run matrix — every scenario</a></li><li class="l2"><a href="#3-visual-workflow-monitor--assess--decide--act">3. Visual workflow (monitor → assess → decide → act)</a></li><li class="l2"><a href="#4-real-example-outputs-captured">4. Real example outputs (captured)</a></li><li class="l2"><a href="#5-rubric-map-what-to-film--show">5. Rubric map (what to film / show)</a></li><li class="l2"><a href="#6-what-is-mockcached-vs-live-honesty--45-adapters-registered-41-consumed">6. What is mock/cached vs live (honesty) — 45 adapters registered, 41 consumed</a></li><li class="l2"><a href="#7-telegram-bot-setup-real-broadcast--botfather--token--chat-id--poll-or-webhook">7. Telegram bot setup (real broadcast — BotFather → token → chat id → poll-or-webhook)</a></li></ul></details><h1 id="beacon--end-to-end-testing-playbook">BEACON — End-to-End Testing Playbook</h1>
+<p><em>IEEE Response Quest 2026 · Phase 3. A single, self-contained runbook to exercise <strong>everything live</strong> — US (California wildfire) + Romania (flood), every system and API, offline → fully-live. Every example output below is <strong>real, captured</strong> from the running system (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/scripts/capture-playbook.ts" title="open on GitHub" rel="noopener">scripts/capture-playbook.ts</a></code>, <code>npm run live:probe</code>, <code>npm run ai:probe</code>). Screenshots in <a href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/docs/screenshots"><code>docs/screenshots/</code></a> are real golden-path captures.</em></p>
+<blockquote>
+<p><strong>Honest scope up front — recounted by machine 2026-08-10 (live-demo delivery S1–S3).</strong> BEACON wires <strong>45 registered source adapters</strong> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/adapters.json" title="open on GitHub" rel="noopener">config/adapters.json</a> → adapters.length</code> = 45 = the <code>ADAPTER_FACTORIES</code> entry count; equality asserted by <code>adapter-registry.test.ts</code>) — <strong>41 consumed</strong> (the union of <code>enabled_adapters</code> across the five shipped zones in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/regions.json" title="open on GitHub" rel="noopener">config/regions.json</a></code>, which is the list <code>buildAdapterRegistry</code> actually filters on). <strong>Exactly three</strong> are registered and not consumed by any zone: <code>itu</code> + <code>camara-gsma</code> (operator-gated MOCK-only plugins, by design) and <code>hifld</code> (<strong>held</strong> out of every allowlist — its static-2019 snapshot displaces the seeded infrastructure the derived-outage marking depends on; merge-not-replace slot design is an open register item).</p>
+<p><em>The 2026-08-02 recount below is preserved; its <code>30 / 28 / 2</code> figures predate the S2/S3 adapter increment (metno, anm, mastodon, openfema, caphub, lanceflood, eonet, cemsrm, nri, hdxpop, hifld + the openaq/airnow/sensorcommunity air-quality trio).</em></p>
+<p><strong>(2026-08-02, preserved)</strong> BEACON wires <strong>30 registered source adapters</strong> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/adapters.json" title="open on GitHub" rel="noopener">config/adapters.json</a> → adapters.length</code> = 30 = the <code>ADAPTER_FACTORIES</code> entry count at <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/adapter-registry.ts#L56-L94" title="open on GitHub" rel="noopener">src/main/adapter-registry.ts:56-94</a></code>; equality asserted by <code>adapter-registry.test.ts:54</code>) — <strong>28 consumed</strong> (the union of <code>enabled_adapters</code> across the five shipped zones in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/regions.json" title="open on GitHub" rel="noopener">config/regions.json</a></code>, which is the list <code>buildAdapterRegistry</code> actually filters on). <strong>Exactly two</strong> are registered and not consumed by any zone: <code>itu</code> + <code>camara-gsma</code> (operator-gated MOCK-only plugins, by design).</p>
+<p><em>The paragraph below is the Phase-D + E11 authoring-date text, preserved. Its figures — <code>27 registered / 24 consumed</code>, and <code>usgs-water</code> among the not-consumed — are stale: the three B3 aggregators (<code>meteoalarm-es</code>, <code>meteoalarm-gr</code>, <code>wmo-swic</code>) landed after it, and <code>usgs-water</code> is now in <code>us-ca</code>'s allowlist.</em></p>
+<p>BEACON now wires <strong>27 registered source adapters</strong> (registered in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/adapter-registry.ts" title="open on GitHub" rel="noopener">src/main/adapter-registry.ts</a></code> + <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/adapters.json" title="open on GitHub" rel="noopener">config/adapters.json</a></code>) — <strong>24 consumed by the live composition</strong>: 19 of the 22 portal-named data sources on the COP/status pipeline (via the live-seed derivation bridge — including the previously built-not-consumed <strong>nws + gdacs</strong>) + 5 Live-Views camera sources on the E11 <code>cameras</code> map layer. 3 remain registered but not consumed: <code>usgs-water</code> (a gauge-redundancy alternative, not threaded into the default composition) and <code>itu</code> + <code>camara-gsma</code> (operator-gated MOCK-only plugins by design). Delivered end-to-end since the S09 snapshot: <strong>news/social → SitRep fusion</strong> (deterministic news-grounding + misinformation flag-not-merge), the <strong>outage / cell / weather / flood-zone COP layers</strong> with per-layer freshness, <strong>NFHL∩crest prediction</strong>, <strong>real ORS road routing</strong> (<code>FEATURE_ROUTING=ors</code>), a <strong>real Telegram broadcast</strong> of approved alerts, advisory <strong>vision assist</strong>, and <strong>pre-positioning-from-predictions</strong>. The deterministic→AI→human spine, HITL, provenance/citations, CAP/EDXL, JWT, durable Postgres, and cloud-AI narration remain <strong>live and verified</strong>. <strong>Honest tiers kept:</strong> ITU + CAMARA/GSMA are <strong>MOCK-only</strong> (operator/data-gated), EFFIS is <strong>CACHED-only</strong> (endpoint unconfirmed), Bluesky is MOCK-by-default (LIVE-capable, corroboration-only), and Telegram/vision default to mock/off until their env is set — each with a documented flag-to-live path.</p>
+</blockquote>
+<hr />
+<h2 id="0-tldr--three-commands">0. TL;DR — three commands</h2>
+<pre class="bash"><code>cd IEEE/Quest/Phase3 &amp;&amp; source ~/.nvm/nvm.sh &amp;&amp; nvm use &amp;&amp; rm -rf .next
+# (a) OFFLINE (zero setup, deterministic, air-gapped):
+AUTH_DEV_TRUST_HEADER=on npm run dev -- --port 3100          # → http://localhost:3100
+# (b) FULL DOCKER STACK (Postgres + migrate + app, durable):
+docker compose -f infra/docker-compose.yml up -d --build     # → http://localhost:3000
+# (c) IN-PROCESS CAPTURE of every envelope + CAP + EDXL + RBAC (no server needed):
+npm run capture:playbook        # (tsx scripts/capture-playbook.ts)</code></pre>
+<hr />
+<h2 id="1-api-keys--the-complete-table">1. API keys — the complete table</h2>
+<p>Every key is <strong>free</strong> unless noted. The default offline + keyless-live paths need <strong>none</strong>. Copy <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.env.example" title="open on GitHub" rel="noopener">.env.example</a></code> → <code>.env</code> (gitignored) and fill only what a scenario needs.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Env var</th>
+<th>Free?</th>
+<th>Unlocks</th>
+<th>Where to get it</th>
+<th>Needed for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><em>(none)</em></td>
+<td>—</td>
+<td>Offline deterministic demo + keyless-live sources</td>
+<td>—</td>
+<td>Scenarios A, B</td>
+</tr>
+<tr class="even">
+<td><code>NWS_USER_AGENT</code></td>
+<td>free (no signup)</td>
+<td>NWS live (a contact string is mandatory, not a key)</td>
+<td>set <code>"BEACON (contact: you@example.org)"</code></td>
+<td>CA-live</td>
+</tr>
+<tr class="odd">
+<td><code>FIRMS_MAP_KEY</code></td>
+<td>free</td>
+<td>Live NASA FIRMS wildfire hotspots</td>
+<td><a href="https://firms.modaps.eosdis.nasa.gov/api/map_key/" rel="noopener">https://firms.modaps.eosdis.nasa.gov/api/map_key/</a></td>
+<td>CA-live + FIRMS</td>
+</tr>
+<tr class="even">
+<td><code>SOURCE_GLOFAS_POINTS</code></td>
+<td>none (keyless WMS; <code>GLOFAS_CDS_KEY</code> is not read)</td>
+<td>Live Copernicus GloFAS flood gauges</td>
+<td>GloFAS reporting-point catalogue (<code>lon,lat;…</code>)</td>
+<td>RO-live GloFAS</td>
+</tr>
+<tr class="odd">
+<td><code>AUTH_SECRET</code></td>
+<td>self-gen</td>
+<td>Real per-user JWT verification + <code>/auth/dev-login</code></td>
+<td><code>openssl rand -hex 32</code></td>
+<td>Real-auth / JWT demo</td>
+</tr>
+<tr class="even">
+<td><code>OPENROUTER_API_KEY</code></td>
+<td>paid credits</td>
+<td>Cloud AI narration (recommended)</td>
+<td><a href="https://openrouter.ai/keys" rel="noopener">https://openrouter.ai/keys</a></td>
+<td>Cloud-AI</td>
+</tr>
+<tr class="odd">
+<td><code>GROQ_API_KEY</code></td>
+<td>free tier</td>
+<td>Cloud AI narration (Groq fast tier)</td>
+<td><a href="https://console.groq.com/keys" rel="noopener">https://console.groq.com/keys</a></td>
+<td>Cloud-AI (alt)</td>
+</tr>
+<tr class="even">
+<td><code>ANTHROPIC_API_KEY</code></td>
+<td>paid</td>
+<td>Cloud AI (direct Anthropic)</td>
+<td><a href="https://console.anthropic.com" rel="noopener">https://console.anthropic.com</a></td>
+<td>Cloud-AI (alt)</td>
+</tr>
+<tr class="odd">
+<td><code>LLM_TIER_DEFAULT_MODEL/_BASE/_KEY</code></td>
+<td>—</td>
+<td>The actual ladder tier the proxy calls (maps a provider)</td>
+<td>see <a href="../../repo/docs/E2E_TESTING_PLAYBOOK.md.html#2-run-matrix--every-scenario">§2</a> Cloud-AI</td>
+<td>Cloud-AI</td>
+</tr>
+<tr class="even">
+<td><code>RELIEFWEB_APPNAME</code></td>
+<td>free</td>
+<td>ReliefWeb news adapter LIVE (<code>SOURCE_RELIEFWEB_MODE=live</code>) — feeds news fusion</td>
+<td>any registered/approved string</td>
+<td>News fusion (LIVE)</td>
+</tr>
+<tr class="odd">
+<td><code>ORS_API_KEY</code></td>
+<td>free</td>
+<td>Real OpenRouteService road routing (<code>FEATURE_ROUTING=ors</code>)</td>
+<td><a href="https://account.heigit.org/signup" rel="noopener">https://account.heigit.org/signup</a></td>
+<td>ORS live route</td>
+</tr>
+<tr class="even">
+<td><code>OPENCELLID_API_KEY</code></td>
+<td>free</td>
+<td>Cell-coverage layer LIVE (<code>SOURCE_OPENCELLID_MODE=live</code>)</td>
+<td><a href="https://opencellid.org" rel="noopener">https://opencellid.org</a></td>
+<td>Cell layer (LIVE)</td>
+</tr>
+<tr class="odd">
+<td><code>CENSUS_API_KEY</code></td>
+<td>free</td>
+<td>US Census/ACS population LIVE (<code>SOURCE_CENSUS_MODE=live</code>)</td>
+<td><a href="https://api.census.gov/data/key_signup.html" rel="noopener">https://api.census.gov/data/key_signup.html</a></td>
+<td>Population (LIVE)</td>
+</tr>
+<tr class="even">
+<td><code>WINDY_WEBCAMS_API_KEY</code></td>
+<td>free</td>
+<td>Windy Webcams live camera pins (<code>SOURCE_WINDY_WEBCAMS_MODE=live</code>) — mandatory "provided by windy.com" badge</td>
+<td><a href="https://api.windy.com" rel="noopener">https://api.windy.com</a> (Windy API portal → Webcams API)</td>
+<td>Live cameras (Windy)</td>
+</tr>
+<tr class="odd">
+<td><code>DOT511_API_KEY</code></td>
+<td>free</td>
+<td>State 511 DOT CCTV pins (<code>SOURCE_DOT511_MODE=live</code>)</td>
+<td>per-state 511 developer portal (e.g. 511ga.org developer signup)</td>
+<td>Live cameras (511 DOT)</td>
+</tr>
+<tr class="even">
+<td><code>TELEGRAM_BOT_TOKEN</code></td>
+<td>free</td>
+<td>Real Telegram broadcast transport (with <code>CHANNEL_TELEGRAM_MODE=live</code>)</td>
+<td>@BotFather → <code>/newbot</code> (see <a href="../../repo/docs/E2E_TESTING_PLAYBOOK.md.html#7-telegram-bot-setup-real-broadcast--botfather--token--chat-id--poll-or-webhook">§7</a>)</td>
+<td>Telegram live send</td>
+</tr>
+<tr class="odd">
+<td><code>TELEGRAM_ALERT_CHAT_IDS</code></td>
+<td>free</td>
+<td>Comma-separated subscriber chat id(s) that receive approved-alert broadcasts</td>
+<td>@userinfobot / <code>getUpdates</code> (see <a href="../../repo/docs/E2E_TESTING_PLAYBOOK.md.html#7-telegram-bot-setup-real-broadcast--botfather--token--chat-id--poll-or-webhook">§7</a>)</td>
+<td>Telegram live send</td>
+</tr>
+<tr class="even">
+<td><code>TELEGRAM_WEBHOOK_SECRET</code></td>
+<td>self-gen</td>
+<td>Verifies Telegram's <code>X-Telegram-Bot-Api-Secret-Token</code> on the inbound webhook</td>
+<td><code>openssl rand -hex 32</code></td>
+<td>Telegram webhook mode</td>
+</tr>
+<tr class="odd">
+<td><code>EARTHDATA_TOKEN</code></td>
+<td>free</td>
+<td>NASA LANCE NRT flood (planned)</td>
+<td><a href="https://urs.earthdata.nasa.gov" rel="noopener">https://urs.earthdata.nasa.gov</a></td>
+<td>roadmap</td>
+</tr>
+<tr class="even">
+<td><code>OPENAQ_API_KEY</code> / <code>AIRNOW_API_KEY</code></td>
+<td>free</td>
+<td>Air-quality/smoke corroboration (planned)</td>
+<td><a href="https://openaq.org" rel="noopener">https://openaq.org</a> / <a href="https://docs.airnowapi.org" rel="noopener">https://docs.airnowapi.org</a></td>
+<td>roadmap</td>
+</tr>
+<tr class="odd">
+<td><del><code>CLOUDFLARE_RADAR_TOKEN</code></del></td>
+<td>—</td>
+<td><strong>Do not obtain — no longer used.</strong> The internet-outage proxy it belonged to was dropped 2026-08-08: its other half (Georgia Tech IODA) is "All Rights Reserved" with no open-licence grant, failing Art. IX. The adapter was deleted and the env row removed.</td>
+<td>—</td>
+<td><strong>removed</strong></td>
+</tr>
+<tr class="even">
+<td><code>GOOGLE_API_KEY</code></td>
+<td>paid</td>
+<td>Gemma vision profile (advisory, off by default)</td>
+<td><a href="https://aistudio.google.com" rel="noopener">https://aistudio.google.com</a></td>
+<td>roadmap</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>AI ladder wiring (important):</strong> the compliance proxy reads the tier from <code>LLM_TIER_DEFAULT_{MODEL,BASE,KEY}</code> — <strong>not</strong> <code>OPENROUTER_API_KEY</code> directly. For OpenRouter set:</p>
+<pre class="bash"><code>AI_MODE=cloud
+LLM_TIER_DEFAULT_MODEL=anthropic/claude-haiku-4-5
+LLM_TIER_DEFAULT_BASE=https://openrouter.ai/api/v1
+LLM_TIER_DEFAULT_KEY=&lt;your OpenRouter key&gt;</code></pre>
+<p>With no key the ladder falls back to the offline mock → deterministic-only (never dead-ends).</p>
+<hr />
+<h2 id="2-run-matrix--every-scenario">2. Run matrix — every scenario</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Scenario</th>
+<th>Command (prefix <code>source ~/.nvm/nvm.sh &amp;&amp; nvm use &amp;&amp; rm -rf .next</code>)</th>
+<th>Keys</th>
+<th>What you get</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td><strong>Offline</strong> (default)</td>
+<td><code>AUTH_DEV_TRUST_HEADER=on npm run dev -- --port 3100</code></td>
+<td>none</td>
+<td>Deterministic seed, AI off, in-memory. Full COP US+RO.</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td><strong>CA keyless-live</strong></td>
+<td><code>DATA_SOURCE_COMPOSITION=adapters SOURCE_NWS_MODE=live SOURCE_NWPS_MODE=live SOURCE_OPEN_METEO_MODE=live SOURCE_GDACS_MODE=live NWS_USER_AGENT="BEACON (contact: you@example.org)" AUTH_DEV_TRUST_HEADER=on npm run dev -- --port 3100</code></td>
+<td>none</td>
+<td>Real nwps + open-meteo gauge/weather in the CA COP (provenance <code>mode:LIVE</code>).</td>
+</tr>
+<tr class="odd">
+<td>B′</td>
+<td><strong>Verify keyless-live headless</strong></td>
+<td><code>npm run live:probe</code></td>
+<td>none</td>
+<td>Prints provenance modes: nwps <code>LIVE</code>, open-meteo <code>LIVE</code>.</td>
+</tr>
+<tr class="even">
+<td>C</td>
+<td><strong>CA + live FIRMS</strong></td>
+<td>add <code>SOURCE_FIRMS_MODE=live FIRMS_MAP_KEY=&lt;key&gt;</code> to B</td>
+<td>FIRMS</td>
+<td>Live wildfire hotspots too.</td>
+</tr>
+<tr class="odd">
+<td>D</td>
+<td><strong>RO cached</strong></td>
+<td><code>DATA_SOURCE_COMPOSITION=adapters ... npm run dev</code> (switch region to <code>ro</code>)</td>
+<td>none</td>
+<td>GloFAS + MeteoAlarm-RO cached; RO flood COP.</td>
+</tr>
+<tr class="even">
+<td>E</td>
+<td><strong>Durable Postgres</strong></td>
+<td><code>docker compose -f <a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/infra/docker-compose.yml" title="open on GitHub" rel="noopener">infra/docker-compose.yml</a> up -d --build</code> (app sets <code>FEATURE_STORE=postgres</code>)</td>
+<td>none</td>
+<td>Reports + hash-chained triage audit persist across restarts.</td>
+</tr>
+<tr class="odd">
+<td>E′</td>
+<td><strong>Verify Postgres headless</strong></td>
+<td><code>docker compose … up -d db</code> then <code>DATABASE_URL_TEST=postgres://beacon:beacon@127.0.0.1:5432/beacon npm run pg:probe</code></td>
+<td>none</td>
+<td>Intake→triage→list round-trip + continuous audit hash chain.</td>
+</tr>
+<tr class="even">
+<td>F</td>
+<td><strong>Cloud AI narration</strong></td>
+<td><code>.env</code> has the cloud profile (<a href="../../repo/docs/E2E_TESTING_PLAYBOOK.md.html#1-api-keys--the-complete-table">§1</a>) → <code>AUTH_DEV_TRUST_HEADER=on npm run dev -- --port 3100</code>; SitRep as VERIFIER/EM shows LLM prose</td>
+<td>OpenRouter</td>
+<td>Real cited narration through the proxy.</td>
+</tr>
+<tr class="odd">
+<td>F′</td>
+<td><strong>Verify cloud AI headless</strong></td>
+<td><code>PROBE_ROLE=EM AUTH_DEV_TRUST_HEADER=on npm run ai:probe</code> (with the LLM_TIER_* env)</td>
+<td>OpenRouter</td>
+<td><code>aiMode: cloud</code>, real prose, <code>F3: PASS</code>.</td>
+</tr>
+<tr class="even">
+<td>G</td>
+<td><strong>Full docker stack</strong></td>
+<td><code>docker compose -f <a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/infra/docker-compose.yml" title="open on GitHub" rel="noopener">infra/docker-compose.yml</a> up -d --build &amp;&amp; docker compose … ps</code></td>
+<td>none</td>
+<td>db healthy · migrate exit0 · app healthy · 19 tables.</td>
+</tr>
+<tr class="odd">
+<td>H</td>
+<td><strong>News/social fusion demo</strong></td>
+<td><code>DATA_SOURCE_COMPOSITION=adapters SOURCE_GDELT_MODE=live AUTH_DEV_TRUST_HEADER=on npm run dev -- --port 3100</code> (SitRep as VERIFIER/EM)</td>
+<td>none (GDELT keyless)</td>
+<td>SitRep shows a <strong>news-derived cited field</strong> ("N authoritative sources report …"); misinformation-flagged social visible in the verifier queue confidence components. Deterministic — same field AI-off.</td>
+</tr>
+<tr class="even">
+<td>I</td>
+<td><strong>Telegram live broadcast</strong></td>
+<td>set <code>.env</code>: <code>CHANNEL_TELEGRAM_MODE=live TELEGRAM_BOT_TOKEN=… TELEGRAM_ALERT_CHAT_IDS=…</code> → run app → approve a DRAFT alert as VERIFIER/EM (see <a href="../../repo/docs/E2E_TESTING_PLAYBOOK.md.html#7-telegram-bot-setup-real-broadcast--botfather--token--chat-id--poll-or-webhook">§7</a>)</td>
+<td>Telegram bot (free)</td>
+<td>A <strong>real <code>sendMessage</code></strong> lands in the subscriber chat, strictly after the approved DRAFT→ACTUAL emit (HITL); PII-redacted + audited; broadcast failure audited-not-fatal.</td>
+</tr>
+<tr class="odd">
+<td>J</td>
+<td><strong>ORS live road route</strong></td>
+<td><code>FEATURE_ROUTING=ors ORS_API_KEY=… AUTH_DEV_TRUST_HEADER=on npm run dev -- --port 3100</code> → request an evac route</td>
+<td>ORS key (free)</td>
+<td>Route from ORS <code>POST /v2/directions</code> with <code>avoid_polygons</code> from the hazard footprint; ORS-down → hazard-avoiding heuristic (same port, no dead-end).</td>
+</tr>
+<tr class="even">
+<td>K</td>
+<td><strong>Advisory vision</strong></td>
+<td><code>FEATURE_VISION=on AUTH_DEV_TRUST_HEADER=on npm run dev -- --port 3100</code> → verify a report whose PATCH carries <code>visionAssist</code></td>
+<td>none (MockVision default)</td>
+<td>An advisory, confidence-scored <code>VisionFinding</code> chip surfaces in the verify flow; report state unaffected; never auto-alerts.</td>
+</tr>
+<tr class="odd">
+<td>L</td>
+<td><strong>Pre-positioning</strong></td>
+<td><code>AUTH_DEV_TRUST_HEADER=on npm run dev -- --port 3100</code> → logistics board (RESPONDER+) with an incident that has a projected extent</td>
+<td>none</td>
+<td><code>GET /pre-positioning</code> returns advisory resource/shelter suggestions ranked near the projected hazard extent (engine suggests, human decides — Art. XII).</td>
+</tr>
+<tr class="even">
+<td>M</td>
+<td><strong>Live cameras &amp; external views</strong> (E11)</td>
+<td><code>DATA_SOURCE_COMPOSITION=adapters AUTH_DEV_TRUST_HEADER=on npm run dev -- --port 3100</code> — cameras seed offline; <code>SOURCE_CALTRANS_CCTV_MODE=live</code> (already the default) for real CA egress; add <code>FEATURE_CITIZEN_STREAM=on</code> for the citizen-stream demo</td>
+<td>none (caltrans keyless; Windy/511 optional keys above)</td>
+<td>Toggle the <strong>"Live cameras"</strong> layer ON → violet pins (CA + RO, incl. seeded REAL fixture URLs offline) → click a pin ⇒ source live-view page opens in a new tab; ALERT credit + "provided by windy.com" badge in the legend attribution. SitRep panel shows the <strong>External views</strong> section (Google Earth 3D etc.). With <code>FEATURE_CITIZEN_STREAM=on</code>, an SOS may carry a <code>liveViewUrl</code> (allow-listed) → verifier queue shows the warn-styled "Live Feed — Unofficial ↗" chip; with the flag OFF the field is rejected 400 (honest).</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Automated gates (headless, no keys):</strong></p>
+<pre class="bash"><code>./node_modules/.bin/tsc --noEmit &amp;&amp; ./node_modules/.bin/eslint . &amp;&amp; ./node_modules/.bin/vitest run \
+  &amp;&amp; ./node_modules/.bin/depcruise src --config .dependency-cruiser.cjs &amp;&amp; ./node_modules/.bin/next build
+rm -rf .next &amp;&amp; ./node_modules/.bin/playwright test    # golden path US+RO, axe WCAG 2.2 AA, TTTP, visual</code></pre>
+<hr />
+<h2 id="3-visual-workflow-monitor--assess--decide--act">3. Visual workflow (monitor → assess → decide → act)</h2>
+<p>Real screenshots in <a href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/docs/screenshots"><code>docs/screenshots/</code></a> — desktop (dark + light) and phone, for <strong>US-CA</strong> and <strong>RO</strong>, 6 states each (36 total). Walk the golden path; each step maps to the rubric category it proves.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Screenshot (US-CA / RO)</th>
+<th>Do this</th>
+<th>Proves (rubric)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 · MONITOR</td>
+<td><code>*-01-cop.png</code></td>
+<td>Region selector (California default). Map + accessible feature list: fire perimeter, hotspots, infra (substation AT_RISK), exposure, shelter, prediction cone, evac route. Each layer a <strong>freshness badge</strong> (never a bare timestamp).</td>
+<td>Timeliness, Comprehensiveness</td>
+</tr>
+<tr class="even">
+<td>2 · ASSESS</td>
+<td><code>*-02-sitrep.png</code></td>
+<td>Open SitRep. <strong>Every field has a citation chip</strong> (holds even AI-off). Trend (ESCALATING) + priorities (OFFLINE substation top). Reload → figures unchanged (deterministic).</td>
+<td>Integration/Responsible-data</td>
+</tr>
+<tr class="odd">
+<td>3 · DECIDE</td>
+<td><code>*-03-decision.png</code></td>
+<td>Decision-support echoes the engine figures beside citations (numbers = SitRep verbatim; nothing computed in the browser, Art. XII).</td>
+<td>Integration</td>
+</tr>
+<tr class="even">
+<td>4 · ACT (SOS)</td>
+<td><code>*-04-sos.png</code></td>
+<td>As PUBLIC, SOS form has a <strong>consent</strong> control (can't submit without it) → report created <strong>UNVERIFIED</strong>.</td>
+<td>Usability, Responsible-data</td>
+</tr>
+<tr class="odd">
+<td>5 · ACT (verify)</td>
+<td><code>*-05-verifier-queue.png</code></td>
+<td>Switch role → VERIFIER. Verifier queue lists reports (PUBLIC can't see it). Approve → VERIFIED. No <code>actorId</code> sent by the UI; server records the actor.</td>
+<td>Integration, Usability</td>
+</tr>
+<tr class="even">
+<td>6 · ACT (alert)</td>
+<td><code>*-06-draft-alerts.png</code></td>
+<td>Draft-alert review: a DRAFT alert (CA threshold fired). Approve → <strong>DRAFT→ACTUAL</strong> (HITL, Art. XIII) → CAP emitted. PUBLIC cannot approve.</td>
+<td>Scenario-fit, Responsible-data</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Accessibility:</em> ⌘K/Ctrl-K palette; theme toggle (both screenshotted); phone breakpoint (no horizontal scroll); axe WCAG 2.2 AA = 0 serious/critical (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/e2e/a11y.spec.ts" title="open on GitHub" rel="noopener">e2e/a11y.spec.ts</a></code>).</p>
+<hr />
+<h2 id="4-real-example-outputs-captured">4. Real example outputs (captured)</h2>
+<p>All below are <strong>actual</strong> responses (<code>npm run capture:playbook</code>; full log reproducible any time).</p>
+<p><strong><code>GET /api/v1/status</code></strong> — universal envelope (<code>data</code> + <code>provenance[]</code> + <code>freshness</code>, F1):</p>
+<pre class="json"><code>{ &quot;data&quot;: { &quot;regionId&quot;: &quot;us-ca&quot;, &quot;incidentCount&quot;: 1,
+    &quot;incidents&quot;: [{ &quot;id&quot;: &quot;us-ca-wildfire-demo&quot;, &quot;type&quot;: &quot;WILDFIRE&quot;, &quot;status&quot;: &quot;ACTIVE&quot;,
+                    &quot;headline&quot;: &quot;Bear Ridge Fire — active wildfire, Butte County&quot; }] },
+  &quot;provenance&quot;: [{ &quot;sourceId&quot;: &quot;firms&quot;, &quot;mode&quot;: &quot;MOCK&quot;, &quot;fetchedAt&quot;: &quot;…&quot; }, …],
+  &quot;freshness&quot;: &quot;…&quot; }</code></pre>
+<p><em>(Keyless-live, <code>npm run live:probe</code>): the same provenance shows <code>open-meteo</code> <code>LIVE</code> + <code>nwps</code> <code>LIVE</code> with real timestamps.)</em></p>
+<p><strong>SitRep — deterministic-only</strong> (AI off): every field cited, no LLM prose. <strong>Cloud AI on</strong> (OpenRouter, <code>anthropic/claude-haiku-4-5</code>, real capture):</p>
+<pre><code>aiMode: cloud
+summary: &quot;Two electrical substations fall within the current hazard footprint out of two assessed
+          facilities. The highest-priority asset is ca-substation-south, which carries a blended risk
+          score of 0.86. Surface winds are measured at 25 km/h from the NE, with conditions favouring
+          south-westward spread of the hazard.&quot;
+F3 (no invented number): PASS   — every number (0.86, 25) is present in the cited deterministic facts.</code></pre>
+<p><strong>CAP v1.2 alert</strong> — <code>POST /api/v1/alerts/ca-alert-draft-1/approve</code> (VERIFIER, HITL) → <strong>201</strong>. The alert flips DRAFT→ACTUAL and emits a canonical CAP document (fields map 1:1 to CAP XML elements):</p>
+<pre class="json"><code>{ &quot;data&quot;: {
+    &quot;alert&quot;: { &quot;id&quot;: &quot;ca-alert-draft-1&quot;, &quot;capStatus&quot;: &quot;ACTUAL&quot;, &quot;category&quot;: &quot;Fire&quot;,
+               &quot;severity&quot;: &quot;SEVERE&quot;, &quot;edxlKind&quot;: &quot;CAP&quot;, &quot;approvedBy&quot;: &quot;role:VERIFIER&quot; },
+    &quot;cap&quot;: { &quot;identifier&quot;: &quot;ca-alert-draft-1&quot;, &quot;sender&quot;: &quot;beacon@beacon.local&quot;, &quot;sent&quot;: &quot;…&quot;,
+             &quot;status&quot;: &quot;Actual&quot;, &quot;msgType&quot;: &quot;Alert&quot;, &quot;scope&quot;: &quot;Public&quot;,
+             &quot;info&quot;: [{ &quot;category&quot;: [&quot;Fire&quot;], &quot;event&quot;: &quot;Fire hazard alert&quot;,
+                        &quot;urgency&quot;: &quot;Expected&quot;, &quot;severity&quot;: &quot;Severe&quot;, &quot;certainty&quot;: &quot;Likely&quot; }] } },
+  &quot;meta&quot;: { &quot;emitted&quot;: true, &quot;sink&quot;: &quot;MOCK&quot;, &quot;auditHash&quot;: &quot;20a73982&quot; } }</code></pre>
+<p><em>(<code>&lt;alert xmlns="urn:oasis:names:tc:emergency:cap:1.2"&gt;&lt;identifier&gt;…&lt;/identifier&gt;&lt;info&gt;&lt;category&gt;Fire&lt;/category&gt;…</code> is the equivalent XML serialization of the same document.)</em></p>
+<p><strong>EDXL-RM round-trip</strong> — <code>POST /api/v1/edxl/rm</code> (RESPONDER) imports an EDXL Resource Message → canonical <code>ResourceTask</code>; <code>GET /api/v1/edxl/rm/urn:beacon:rm:corr-42</code> exports it back as EDXL-RM (exact round-trip). <strong>EDXL-SitRep</strong> — <code>POST /api/v1/edxl/sitrep</code> (VERIFIER) emits an EDXL-SitRep with the citations preserved.</p>
+<p><strong>RBAC + anti-forgery</strong> (all real):</p>
+<pre><code>GET /reports  PUBLIC   → 403        GET /reports VERIFIER → 200
+PATCH /reports {actorId:&quot;…&quot;} VERIFIER → 400  {&quot;code&quot;:&quot;VALIDATION_ERROR&quot;,
+   &quot;message&quot;:&quot;actorId is derived server-side from the authenticated principal; do not send it&quot;}
+POST /alerts/:id/approve PUBLIC → 403  {&quot;code&quot;:&quot;FORBIDDEN&quot;,&quot;message&quot;:&quot;requires VERIFIER, actor is PUBLIC&quot;}</code></pre>
+<p><strong>Sustainability</strong> — <code>GET /.well-known/sustainability</code> → schema-valid modeled report (<code>measurement-method: third-party-modeled</code>, energy/carbon, methodology URI).</p>
+<hr />
+<h2 id="5-rubric-map-what-to-film--show">5. Rubric map (what to film / show)</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>IEEE category</th>
+<th>On-screen evidence</th>
+<th>Command / screenshot</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Timeliness/Reliability</strong></td>
+<td>Keyless-live fetch (nwps/open-meteo LIVE); SSE push; source-kill → degrade-not-dead-end; TTTP&lt;10s</td>
+<td>Scenario B, <code>live:probe</code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/e2e/perf.spec.ts" title="open on GitHub" rel="noopener">e2e/perf.spec.ts</a></code></td>
+</tr>
+<tr class="even">
+<td><strong>Comprehensiveness</strong></td>
+<td><strong>30 registered adapters, 28 consumed</strong> (recounted 2026-08-02; was <code>27/24</code>, which predated the three B3 aggregators + reflected a stale consumed-set — see <a href="../../repo/docs/E2E_TESTING_PLAYBOOK.md.html#6-what-is-mockcached-vs-live-honesty--45-adapters-registered-41-consumed">§6</a>), news/social fusion, outage/cell/weather/flood-zone COP layers, NFHL∩crest prediction, US+RO</td>
+<td>Scenarios B/D/H, <code>*-01-cop.png</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Integration/Responsible-data</strong></td>
+<td>Cited AI SitRep (F3), HITL DRAFT→ACTUAL, CAP/EDXL, consent+verify, no-PII (responder-gated), JWT</td>
+<td><a href="../../repo/docs/E2E_TESTING_PLAYBOOK.md.html#4-real-example-outputs-captured">§4</a> outputs, Scenario F</td>
+</tr>
+<tr class="even">
+<td><strong>Usability/Readiness</strong></td>
+<td>Untrained monitor→assess→decide→act; WCAG 2.2 AA; phone + EOC; <code>docker compose up</code> reproducible</td>
+<td><a href="../../repo/docs/E2E_TESTING_PLAYBOOK.md.html#3-visual-workflow-monitor--assess--decide--act">§3</a> workflow, Scenario E/G</td>
+</tr>
+<tr class="odd">
+<td><strong>Scenario-fit/Innovation</strong></td>
+<td>Deterministic-AI-human + offline-first + logistics + free-data ≈ $0; compliance proxy; sustainability; EDXL round-trip</td>
+<td><a href="../../repo/docs/E2E_TESTING_PLAYBOOK.md.html#4-real-example-outputs-captured">§4</a>, <code><a href="../../repo/docs/archive/audit/FINAL_LIVE_AUDIT-2026-08.md.html">docs/archive/audit/FINAL_LIVE_AUDIT-2026-08.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/archive/audit/FINAL_LIVE_AUDIT-2026-08.md" title="open on GitHub" rel="noopener">↗</a></code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="6-what-is-mockcached-vs-live-honesty--45-adapters-registered-41-consumed">6. What is mock/cached vs live (honesty) — 45 adapters registered, 41 consumed</h2>
+<blockquote>
+<p><strong>Recount 2026-09-16 (final audit):</strong> 45 registered / <strong>41 consumed</strong> / 4 not — <code>itu</code>, <code>camara-gsma</code> (MOCK-only by design), <code>hifld</code> (held) and <code>dot511</code> (covers Georgia only). The heading previously said "42 consumed". The block below is the 2026-08-10 record, preserved.</p>
+<p><strong>Recounted 2026-08-10 (S1–S3 increment); this heading said <code>30 registered, 28 consumed</code>.</strong> Current: <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/adapters.json" title="open on GitHub" rel="noopener">config/adapters.json</a></code> → <code>adapters.length</code> = <strong>45</strong> = the <code>ADAPTER_FACTORIES</code> entry count; <strong>consumed = 41</strong> = the union of <code>enabled_adapters</code> over the five zones (<code>us-ca</code> 31 · <code>ro</code> 25 · <code>es</code> 22 · <code>gr</code> 22 · <code>ph</code> 20). Not consumed: <code>itu</code> + <code>camara-gsma</code> (MOCK-only by design) and <code>hifld</code> (held — slot-design open item). The S2/S3 additions: metno + anm weather rungs, mastodon/caphub/lanceflood/openfema news-batch rungs, eonet/cemsrm EVENT hazard feeds (cited, never drawn), nri/hdxpop population rungs, and the openaq/airnow/sensorcommunity air-quality trio feeding the SitRep's air-quality fact.</p>
+<p><strong>(2026-08-02, preserved)</strong> Recounted (lens-7, F-411 class); this heading said <code>27 registered, 24 consumed</code>. Derivation: <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/adapters.json" title="open on GitHub" rel="noopener">config/adapters.json</a></code> → <code>adapters.length</code> = <strong>30</strong>, and <code>ADAPTER_FACTORIES</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/adapter-registry.ts#L56-L94" title="open on GitHub" rel="noopener">src/main/adapter-registry.ts:56-94</a></code>) has the same 30 ids (equality asserted by <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/adapter-registry.test.ts#L54" title="open on GitHub" rel="noopener">src/main/adapter-registry.test.ts:54</a></code>). <strong>Consumed = 28</strong> = the union of <code>enabled_adapters</code> across the five shipped zones in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/regions.json" title="open on GitHub" rel="noopener">config/regions.json</a></code> (<code>us-ca</code> 21 · <code>ro</code> 14 · <code>es</code> 14 · <code>gr</code> 14 · <code>ph</code> 12, union 28); that allowlist is what <code>buildAdapterRegistry</code> actually filters on (<code>adapter-registry.ts:151-155,182</code>). The <strong>two</strong> not consumed by any zone are <code>itu</code> and <code>camara-gsma</code>. Note <code>usgs-water</code> is now IN the <code>us-ca</code> allowlist, so the older "not consumed: usgs-water" wording below is itself stale.</p>
+</blockquote>
+<p>Ship-default <code>SOURCE_*_MODE</code> per <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/adapters.json" title="open on GitHub" rel="noopener">config/adapters.json</a></code> (each has a documented flag-to-live path):</p>
+<ul>
+<li><strong>LIVE by default (keyless):</strong> NWS, NWPS, Open-Meteo, GDACS, GDELT, agency-RSS. <strong>LIVE with a free key:</strong> FIRMS (<code>FIRMS_MAP_KEY</code>).</li>
+<li><strong>CACHED by default</strong> (real recorded fixtures; <code>mode:CACHED</code>, or <code>MOCK</code> when the last-known-good cache is cold — honest degradation): GloFAS, MeteoAlarm-RO, ReliefWeb (LIVE-capable with <code>RELIEFWEB_APPNAME</code>), NIFC, <strong>EFFIS (CACHED-only — endpoint confirmed dead upstream 2026-08; re-point pending)</strong>, OSM-Overpass, WorldPop, Census (LIVE-capable with <code>CENSUS_API_KEY</code>), NFHL, EAGLE-I (outage layer shows <strong>"ASSUMED offline"</strong> — hazard∩infra inference), OpenCelliD (LIVE-capable with <code>OPENCELLID_API_KEY</code>).</li>
+<li><strong>MOCK by default:</strong> USGS-Water, <strong>Bluesky</strong> (LIVE-capable, vetted-social corroboration-only, never auto-trusted), <strong>ITU + CAMARA/GSMA (MOCK-only by design — operator/data-gated)</strong>; IPAWS origination, the Telegram transport (until <code>CHANNEL_TELEGRAM_MODE=live</code>), and vision (until <code>FEATURE_VISION=on</code>).</li>
+<li><strong>Consumed by the derivation bridge:</strong> the news set (GDELT/ReliefWeb/agency-RSS/Bluesky + MeteoAlarm-RO) feeds the deterministic news-grounding → SitRep fusion; NWS + GDACS are now consumed (closing the old built-not-consumed gap); the outage/cell/weather/flood-zone slices render as COP layers with per-layer freshness; NFHL∩crest feeds the flood-impact prediction.</li>
+</ul>
+<h2 id="7-telegram-bot-setup-real-broadcast--botfather--token--chat-id--poll-or-webhook">7. Telegram bot setup (real broadcast — BotFather → token → chat id → poll-or-webhook)</h2>
+<p>The Telegram channel is <strong>mock by default</strong>; these steps flip it to a real broadcast of approved-ACTUAL alerts (HITL side-effect only — never an alternate emit path). All keys are free.</p>
+<ol type="1">
+<li><strong>Create the bot.</strong> In Telegram, message <strong>@BotFather</strong> → <code>/newbot</code> → follow prompts → copy the <strong><code>TELEGRAM_BOT_TOKEN</code></strong> it returns.</li>
+<li><strong>Find the target chat id(s).</strong> Message your new bot (or add it to a group), then either message <strong>@userinfobot</strong>, or call <code>https://api.telegram.org/bot&lt;token&gt;/getUpdates</code> and read <code>message.chat.id</code>. Set <strong><code>TELEGRAM_ALERT_CHAT_IDS</code></strong> = comma-separated id(s) of the subscribers who should receive alerts.</li>
+<li><strong>Enable live transport.</strong> In <code>.env</code>: <code>CHANNEL_TELEGRAM_MODE=live</code> + <code>TELEGRAM_BOT_TOKEN</code> + <code>TELEGRAM_ALERT_CHAT_IDS</code>. Approve a DRAFT→ACTUAL alert as VERIFIER/EM → a real <code>sendMessage</code> lands in each subscriber chat <strong>after</strong> the approved emit (PII-redacted + hash-chained audit; a broadcast failure is audited, not fatal — it never 5xx's the approval).</li>
+<li><strong>Inbound — choose EXACTLY ONE (Telegram Bot API: polling and webhook are mutually exclusive):</strong>
+<ul>
+<li><strong>Poller (localhost demos):</strong> <code>npm run telegram:poll</code> — a <code>getUpdates</code> long-poll dev runner; never in the request path. Do <strong>not</strong> also register a webhook.</li>
+<li><strong>Webhook (public HTTPS):</strong> set <strong><code>TELEGRAM_WEBHOOK_SECRET</code></strong> (<code>openssl rand -hex 32</code>), register it with <code>setWebhook</code> (url + <code>secret_token</code>); the route <code>POST /api/v1/channels/telegram/webhook</code> verifies the <code>X-Telegram-Bot-Api-Secret-Token</code> header before processing, and returns 200 on a verified-but-unparseable update (Telegram retry semantics). Delete any webhook before switching back to the poller.</li>
+</ul></li>
+</ol>
+<p>Companion docs: <a href="../../repo/docs/audit/LIVE_VERIFICATION.md.html"><code>docs/audit/LIVE_VERIFICATION.md</code></a> (captured live evidence), <a href="../../repo/docs/archive/audit/FINAL_LIVE_AUDIT-2026-08.md.html"><code>docs/archive/audit/FINAL_LIVE_AUDIT-2026-08.md</code></a> (S00→S09 audit).</p>
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>

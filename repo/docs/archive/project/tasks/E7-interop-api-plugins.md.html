@@ -1,0 +1,789 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Epic E7 — Interop (CAP/EDXL) · API layer (22 operations / 21 paths) · out-of-core plugins · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../../../../../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../../../../../index.html">Start</a><a href="../../../../../repo/index.html">Documents</a><a href="../../../../../pictures.html">Pictures</a><a href="../../../../../phase2/index.html">Phase 2</a><a href="../../../../../ref/reference.html">How it runs today</a><a href="../../../../../ref/reference-2.html">Questions and answers</a><a href="../../../../../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta"><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/archive/project/tasks/E7-interop-api-plugins.md" rel="noopener">open on GitHub</a><code>docs/archive/project/tasks/E7-interop-api-plugins.md</code></p><h1 id="epic-e7--interop-capedxl--api-layer-22-operations--21-paths--out-of-core-plugins">Epic E7 — Interop (CAP/EDXL) · API layer (22 operations / 21 paths) · out-of-core plugins</h1>
+<blockquote>
+<p><strong>Archived record.</strong> Correct on its own date; not maintained since. The current documents are listed in <a href="../../../../../repo/docs/README.md.html"><code>docs/README.md</code></a>; what to read instead of this one is in <a href="../../../../../repo/docs/archive/README.md.html"><code>docs/archive/README.md</code></a>.</p>
+</blockquote>
+<blockquote>
+<p>Owner personas: <strong>eng-api · eng-backend</strong> (tests <strong>eng-qa</strong>) · Waves W2–W3 · IDs <code>E7·T-290…T-344</code> API routes are THIN (validate → delegate to E5 use-cases → envelope). Envelope <code>{data, provenance[], freshness, meta?, errors?}</code> mandatory (<strong>F1</strong>); SitRep adds citations[] (<strong>F2</strong>). Interop via EdxlPort ACL: CAP v1.2, full EDXL-RM round-trip, EDXL-SitRep (CS02), GeoJSON (<strong>F15</strong>). HITL before public action (<strong>F8</strong>). Plugins (sustainability, CAMARA-mock) are non-blocking.</p>
+<p><strong>Auth blast-radius:</strong> T-320→T-325 (JWT+RBAC+org-guard) MUST precede protected routes (T-335…T-341), <strong>not [PARALLEL]</strong> with them. <em>Note: E7 IDs T-290…T-292 overlap E6 numerically — disambiguated by epic.</em></p>
+</blockquote>
+<h3 id="interop--cap--edxl-edxlport-acl">Interop — CAP + EDXL (EdxlPort ACL)</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Task</th>
+<th>Persona</th>
+<th>Deps</th>
+<th>Wave</th>
+<th>Tags</th>
+<th>Trace</th>
+<th>Acceptance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T-290</td>
+<td>Contract test: CAP v1.2 builder validates vs <code>cap-v1.2.schema.json</code> (Draft default)</td>
+<td>eng-qa</td>
+<td>—</td>
+<td>W2</td>
+<td>[PARALLEL] {contract-testing}</td>
+<td>FR-9/<a href="../../../../../repo/docs/architecture/decisions/ADR-010-interop-cap-edxl-geojson.md.html" title="ADR-010: Interop Standards — CAP v1.2 + Full EDXL-RM Round-Trip + EDXL-SitRep + GeoJSON/OGC">ADR-010</a>/§7.1</td>
+<td>Red; schema-valid Draft alert</td>
+</tr>
+<tr class="even">
+<td>T-291</td>
+<td>Implement CAP v1.2 builder: Alert → CAP alert/info/area (generalized, no PII)</td>
+<td>eng-backend</td>
+<td>T-290</td>
+<td>W2</td>
+<td>{api-design}</td>
+<td>FR-9/<a href="../../../../../repo/docs/architecture/decisions/ADR-010-interop-cap-edxl-geojson.md.html" title="ADR-010: Interop Standards — CAP v1.2 + Full EDXL-RM Round-Trip + EDXL-SitRep + GeoJSON/OGC">ADR-010</a>/§7.1</td>
+<td>PII fields absent from output</td>
+</tr>
+<tr class="odd">
+<td>T-292</td>
+<td>Test: CAP validator rejects Actual without approvedBy (→409)</td>
+<td>eng-qa</td>
+<td>T-291</td>
+<td>W2</td>
+<td>[SEC] {contract-testing}</td>
+<td>F8/<a href="../../../../../repo/docs/architecture/decisions/ADR-010-interop-cap-edxl-geojson.md.html" title="ADR-010: Interop Standards — CAP v1.2 + Full EDXL-RM Round-Trip + EDXL-SitRep + GeoJSON/OGC">ADR-010</a>/§7.1</td>
+<td>Red; Actual-without-approver not yet rejected</td>
+</tr>
+<tr class="even">
+<td>T-293</td>
+<td>Implement CAP validate-before-emit gate (reject Actual w/o approver)</td>
+<td>eng-backend</td>
+<td>T-292</td>
+<td>W2</td>
+<td>[SEC] {api-design}</td>
+<td>F8/<a href="../../../../../repo/docs/architecture/decisions/ADR-010-interop-cap-edxl-geojson.md.html" title="ADR-010: Interop Standards — CAP v1.2 + Full EDXL-RM Round-Trip + EDXL-SitRep + GeoJSON/OGC">ADR-010</a>/§7.1</td>
+<td>only approved alerts serialize as Actual</td>
+</tr>
+<tr class="odd">
+<td>T-294</td>
+<td>Test: <code>deploymentStatus</code>→RESOURCE_TASK.status map (9→5, informational cases)</td>
+<td>eng-qa</td>
+<td>—</td>
+<td>W2</td>
+<td>[PARALLEL] {contract-testing}</td>
+<td>F15/§7.2.1</td>
+<td>Red; table-driven map incl. Available/Unavailable=no-op</td>
+</tr>
+<tr class="even">
+<td>T-295</td>
+<td>Implement deploymentStatus↔︎task-status mapping table (deterministic)</td>
+<td>eng-backend</td>
+<td>T-294</td>
+<td>W2</td>
+<td>{api-design}</td>
+<td>F15/§7.2.1</td>
+<td>informational values do not transition task</td>
+</tr>
+<tr class="odd">
+<td>T-296</td>
+<td>Test: EDXL-RM inbound parse validates vs <code>edxl-rm.schema.json</code> (RequestResource)</td>
+<td>eng-qa</td>
+<td>—</td>
+<td>W2</td>
+<td>[PARALLEL] {contract-testing}</td>
+<td>F15/<a href="../../../../../repo/docs/architecture/decisions/ADR-010-interop-cap-edxl-geojson.md.html" title="ADR-010: Interop Standards — CAP v1.2 + Full EDXL-RM Round-Trip + EDXL-SitRep + GeoJSON/OGC">ADR-010</a>/§7.2</td>
+<td>Red; rejects malformed, accepts valid</td>
+</tr>
+<tr class="even">
+<td>T-297</td>
+<td>Implement EDXL-RM request-mapping: RequestResource → RESOURCE_TASK(PROPOSED) + edxlRmRef</td>
+<td>eng-backend</td>
+<td>T-296,T-295</td>
+<td>W3</td>
+<td>{api-design}</td>
+<td>F15/§7.2</td>
+<td>task created with round-trip ref</td>
+</tr>
+<tr class="odd">
+<td>T-298</td>
+<td>Test: commit-mapping CommitResource → TASKED, locks resource to org</td>
+<td>eng-qa</td>
+<td>T-297</td>
+<td>W3</td>
+<td>[SEC] {contract-testing}</td>
+<td>F15/§7.2</td>
+<td>Red; commit transition + org-lock</td>
+</tr>
+<tr class="even">
+<td>T-299</td>
+<td>Implement EDXL-RM commit-mapping (Commit/Ack→TASKED; Release/RequestReturn→CLEARED)</td>
+<td>eng-backend</td>
+<td>T-298</td>
+<td>W3</td>
+<td>{api-design}</td>
+<td>F15/§7.2</td>
+<td>lifecycle transitions match table</td>
+</tr>
+<tr class="odd">
+<td>T-300</td>
+<td>Test: response-mapping ResponseToRequest/OfferUnsolicited → match, PROPOSED→TASKED</td>
+<td>eng-qa</td>
+<td>T-299</td>
+<td>W3</td>
+<td>{contract-testing}</td>
+<td>F15/§7.2</td>
+<td>Red; response/offer path</td>
+</tr>
+<tr class="even">
+<td>T-301</td>
+<td>Implement response/offer mapping + messageId/originatingMessageID correlation</td>
+<td>eng-backend</td>
+<td>T-300</td>
+<td>W3</td>
+<td>{api-design}</td>
+<td>F15/§7.2</td>
+<td>round-trip correlation id assigned</td>
+</tr>
+<tr class="odd">
+<td>T-302</td>
+<td>Round-trip conformance test: import→canonical→re-export request→commit→response</td>
+<td>eng-qa</td>
+<td>T-301</td>
+<td>W3</td>
+<td>[PARALLEL] {contract-testing}</td>
+<td>F15/<a href="../../../../../repo/docs/architecture/decisions/ADR-010-interop-cap-edxl-geojson.md.html" title="ADR-010: Interop Standards — CAP v1.2 + Full EDXL-RM Round-Trip + EDXL-SitRep + GeoJSON/OGC">ADR-010</a>/§7.2</td>
+<td><code>edxl-roundtrip.feature</code> red</td>
+</tr>
+<tr class="even">
+<td>T-303</td>
+<td>Implement EDXL-RM re-serializer (canonical → EDXL-RM), validate vs schema</td>
+<td>eng-backend</td>
+<td>T-302</td>
+<td>W3</td>
+<td>{api-design}</td>
+<td>F15/§7.2</td>
+<td>re-export schema-valid, chain preserved</td>
+</tr>
+<tr class="odd">
+<td>T-304</td>
+<td>Test: XML EDXL serializer has XXE/entity-expansion disabled</td>
+<td>eng-qa</td>
+<td>—</td>
+<td>W2</td>
+<td>[SEC][PARALLEL] {contract-testing}</td>
+<td>T2.4/§7</td>
+<td>Red; XXE payload rejected/inert</td>
+</tr>
+<tr class="even">
+<td>T-305</td>
+<td>Implement XML EDXL serializer with XXE+DTD+entity-expansion hardening</td>
+<td>eng-backend</td>
+<td>T-304</td>
+<td>W2</td>
+<td>[SEC] {api-design}</td>
+<td>T2.4/§7</td>
+<td>external entities disabled</td>
+</tr>
+<tr class="odd">
+<td>T-306</td>
+<td>Test: EDXL-SitRep serializer validates vs <code>edxl-sitrep.schema.json</code></td>
+<td>eng-qa</td>
+<td>—</td>
+<td>W2</td>
+<td>[PARALLEL] {contract-testing}</td>
+<td>F15/<a href="../../../../../repo/docs/architecture/decisions/ADR-010-interop-cap-edxl-geojson.md.html" title="ADR-010: Interop Standards — CAP v1.2 + Full EDXL-RM Round-Trip + EDXL-SitRep + GeoJSON/OGC">ADR-010</a>/§7.3</td>
+<td>Red; serializer missing</td>
+</tr>
+<tr class="even">
+<td>T-307</td>
+<td>Implement EDXL-SitRep serializer: SitRep+exposure → EDXL-SitRep 1.0 (CS02 subset)</td>
+<td>eng-backend</td>
+<td>T-306</td>
+<td>W2</td>
+<td>{api-design}</td>
+<td>F15/§7.3</td>
+<td>schema-valid SitRep produced</td>
+</tr>
+<tr class="odd">
+<td>T-308</td>
+<td>Test: EDXL-SitRep PII-screen strips precise location/contact</td>
+<td>eng-qa</td>
+<td>T-307</td>
+<td>W2</td>
+<td>[SEC] {contract-testing}</td>
+<td>T2.6/§7.3</td>
+<td>Red; PII absent from SitRep</td>
+</tr>
+<tr class="even">
+<td>T-309</td>
+<td>Implement EDXL-SitRep PII-screen pass (reject/strip precise geom + contact)</td>
+<td>eng-backend</td>
+<td>T-308</td>
+<td>W2</td>
+<td>[SEC] {api-design}</td>
+<td>T2.6/§7.3</td>
+<td>no PII in serialized output</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="api-envelope-errors-realtime-auth">API envelope, errors, realtime, auth</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Task</th>
+<th>Persona</th>
+<th>Deps</th>
+<th>Wave</th>
+<th>Tags</th>
+<th>Trace</th>
+<th>Acceptance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T-310</td>
+<td>Test: envelope serializer wraps data with non-empty provenance[] + freshness</td>
+<td>eng-qa</td>
+<td>—</td>
+<td>W2</td>
+<td>[PARALLEL] {contract-testing}</td>
+<td>F1/§2.1</td>
+<td>Red; wrapper does not exist</td>
+</tr>
+<tr class="even">
+<td>T-311</td>
+<td>Implement <code>ResponseEnvelope</code> serializer (mode UPPERCASE mapping)</td>
+<td>eng-backend</td>
+<td>T-310</td>
+<td>W2</td>
+<td>{api-design}</td>
+<td>F1/§2.1</td>
+<td>every wrapped response carries provenance+freshness</td>
+</tr>
+<tr class="odd">
+<td>T-312</td>
+<td>Test: SitRep envelope adds citations[] (100% field coverage)</td>
+<td>eng-qa</td>
+<td>T-311</td>
+<td>W2</td>
+<td>{contract-testing}</td>
+<td>F2/§2.4</td>
+<td>Red; citations[] not enforced</td>
+</tr>
+<tr class="even">
+<td>T-313</td>
+<td>Implement <code>SitrepEnvelope</code> serializer (mandatory citations[])</td>
+<td>eng-backend</td>
+<td>T-312</td>
+<td>W2</td>
+<td>{api-design}</td>
+<td>F2/§2.4</td>
+<td>each SitRep field grounded by ≥1 citation</td>
+</tr>
+<tr class="odd">
+<td>T-314</td>
+<td>Test: typed error envelope maps domain errors → stable codes</td>
+<td>eng-qa</td>
+<td>—</td>
+<td>W2</td>
+<td>[PARALLEL] {contract-testing}</td>
+<td>§2.6</td>
+<td>Red; error-code mapping absent</td>
+</tr>
+<tr class="even">
+<td>T-315</td>
+<td>Implement typed <code>ErrorEnvelope</code> serializer (stable code map + field details)</td>
+<td>eng-backend</td>
+<td>T-314</td>
+<td>W2</td>
+<td>{api-design}</td>
+<td>§2.6</td>
+<td>each domain error → correct code+status</td>
+</tr>
+<tr class="odd">
+<td>T-316</td>
+<td>Test: circuit-breaker degraded path → 200 + meta.status=degraded + SOURCE_DEGRADED</td>
+<td>eng-qa</td>
+<td>T-315</td>
+<td>W3</td>
+<td>{contract-testing}</td>
+<td>UW2/§2.3/<a href="../../../../../repo/docs/architecture/decisions/ADR-006-realtime-sse.md.html" title="ADR-006: Realtime — SSE (Delta + Heartbeat + Last-Event-ID Backfill) with Polling Fallback">ADR-006</a></td>
+<td>Red; degraded-200 envelope</td>
+</tr>
+<tr class="even">
+<td>T-317</td>
+<td>Implement degraded-envelope helper (200 LKG) + 503-only-on-total-outage</td>
+<td>eng-backend</td>
+<td>T-316</td>
+<td>W3</td>
+<td>{api-design}</td>
+<td>UW2/§2.3</td>
+<td>cache/mock → 200 degraded; no-fallback → 503</td>
+</tr>
+<tr class="odd">
+<td>T-318</td>
+<td>Test: cursor pagination meta.page {nextCursor,hasMore,limit}</td>
+<td>eng-qa</td>
+<td>T-311</td>
+<td>W2</td>
+<td>{contract-testing}</td>
+<td>§2.6/GET incidents</td>
+<td>Red; pagination missing</td>
+</tr>
+<tr class="even">
+<td>T-319</td>
+<td>Implement cursor pagination serializer (limit 50/max 200, sort updated_at desc,id)</td>
+<td>eng-backend</td>
+<td>T-318</td>
+<td>W2</td>
+<td>{api-design}</td>
+<td>§2.6/GET resources</td>
+<td>nextCursor round-trips stably</td>
+</tr>
+<tr class="odd">
+<td>T-320</td>
+<td>Test: JWT verify middleware rejects missing/invalid bearer → 401</td>
+<td>eng-qa</td>
+<td>—</td>
+<td>W3</td>
+<td>[SEC] {auth}</td>
+<td>§10.2/all-protected</td>
+<td>Red; invalid token must 401</td>
+</tr>
+<tr class="even">
+<td>T-321</td>
+<td>Implement JWT auth middleware (verify AUTH_SECRET, extract role+org; <strong>pin <code>alg</code> allowlist</strong> — reject <code>alg=none</code>/alg-confusion)</td>
+<td>eng-backend</td>
+<td>T-320</td>
+<td>W3</td>
+<td>[SEC] {auth}</td>
+<td>§10.2/all-protected/SECURITY_BASELINE §2</td>
+<td>valid → user ctx; invalid/<code>alg=none</code>/wrong-alg → 401</td>
+</tr>
+<tr class="odd">
+<td>T-320a</td>
+<td><strong>CSRF protection</strong>: <code>SameSite=Strict</code> + <code>Secure</code> + <code>HttpOnly</code> session cookies; Origin/double-submit check on all state-changing routes; JWT-in-Authorization for API (no ambient-cookie auth)</td>
+<td>eng-backend</td>
+<td>T-321</td>
+<td>W3</td>
+<td>[SEC] {auth}</td>
+<td>SECURITY_BASELINE §1/API/D-35</td>
+<td>cross-origin state-change → 403; cookie flags asserted</td>
+</tr>
+<tr class="even">
+<td>T-320b</td>
+<td><strong>Security-headers + CSP middleware</strong>: strict CSP (nonce, <code>default-src 'self'</code>, <code>frame-ancestors 'none'</code>, no unsafe-inline/eval), HSTS, X-Content-Type-Options, Referrer-Policy, Permissions-Policy(geo self), COOP/CORP</td>
+<td>eng-backend</td>
+<td>—</td>
+<td>W3</td>
+<td>[SEC] {auth}</td>
+<td>SECURITY_BASELINE §1/D-35</td>
+<td>headers present on every response; CSP has no unsafe-*; clickjacking blocked</td>
+</tr>
+<tr class="odd">
+<td>T-320c</td>
+<td><strong>Global rate-limit + DoS guards</strong>: per-IP + per-route sliding-window (rate-limiter-flexible), request body-size caps, SSE connection cap, per-request timeouts</td>
+<td>eng-backend</td>
+<td>T-321</td>
+<td>W3</td>
+<td>[SEC] {auth}</td>
+<td>SECURITY_BASELINE §2/API4/D-35</td>
+<td>over-limit → 429; oversized body → 413; SSE cap enforced</td>
+</tr>
+<tr class="even">
+<td>T-320d</td>
+<td><strong>CORS allowlist</strong> (deny-by-default; only configured origins; no <code>*</code> with credentials)</td>
+<td>eng-backend</td>
+<td>T-321</td>
+<td>W3</td>
+<td>[SEC] {auth}</td>
+<td>SECURITY_BASELINE §1/D-35</td>
+<td>foreign origin blocked</td>
+</tr>
+<tr class="odd">
+<td>T-320e</td>
+<td><strong>SSRF fetch-layer egress guard</strong> (defense-in-depth beyond the host allowlist): a shared HTTP client that <strong>resolves-then-blocks</strong> link-local/metadata/private ranges (169.254/::1/127/10/172.16/192.168) to defeat DNS-rebinding; all adapter + news-search fetches go through it</td>
+<td>eng-backend</td>
+<td>E4:T-142</td>
+<td>W3</td>
+<td>[SEC] {auth}</td>
+<td>SECURITY_BASELINE §2/A10-API7/D-35</td>
+<td>fetch to a host that resolves to 169.254.169.254 / a private IP is blocked (e2e in E9·T-430a)</td>
+</tr>
+<tr class="even">
+<td>T-322</td>
+<td>Test: RBAC role-gate enforces min role (PUBLIC&lt;RESPONDER&lt;VERIFIER&lt;EM) → 403</td>
+<td>eng-qa</td>
+<td>T-321</td>
+<td>W3</td>
+<td>[SEC] {auth}</td>
+<td>§B.Q6/all-protected</td>
+<td>Red; under-privileged → 403</td>
+</tr>
+<tr class="odd">
+<td>T-323</td>
+<td>Implement RBAC role-gate middleware — <strong>precedes protected routes (NOT [PARALLEL])</strong></td>
+<td>eng-backend</td>
+<td>T-322</td>
+<td>W3</td>
+<td>[SEC] {auth}</td>
+<td>§B.Q6/all-protected</td>
+<td>role below threshold → 403</td>
+</tr>
+<tr class="even">
+<td>T-324</td>
+<td>Test: org-ownership (BOLA/BFLA) guard on resource/EDXL writes → 403 cross-org</td>
+<td>eng-qa</td>
+<td>T-323</td>
+<td>W3</td>
+<td>[SEC] {auth}</td>
+<td>T2.8/POST edxl,resources</td>
+<td>Red; cross-org write → 403</td>
+</tr>
+<tr class="odd">
+<td>T-325</td>
+<td>Implement org-ownership guard (RESPONDER own-org, EM any)</td>
+<td>eng-backend</td>
+<td>T-324</td>
+<td>W3</td>
+<td>[SEC] {auth}</td>
+<td>T2.8/POST edxl,resources</td>
+<td>own-org allowed, foreign blocked</td>
+</tr>
+<tr class="even">
+<td>T-326</td>
+<td>Test: SSE frame format id:/event:/data: + heartbeat</td>
+<td>eng-qa</td>
+<td>—</td>
+<td>W3</td>
+<td>[PARALLEL] {realtime}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-006-realtime-sse.md.html" title="ADR-006: Realtime — SSE (Delta + Heartbeat + Last-Event-ID Backfill) with Polling Fallback">ADR-006</a>/GET stream/§2.5</td>
+<td>Red; no framer/heartbeat</td>
+</tr>
+<tr class="odd">
+<td>T-327</td>
+<td>Implement SSE stream framer (text/event-stream, monotonic id, heartbeat, region-keyed)</td>
+<td>eng-backend</td>
+<td>T-326,T-311</td>
+<td>W3</td>
+<td>{realtime}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-006-realtime-sse.md.html" title="ADR-006: Realtime — SSE (Delta + Heartbeat + Last-Event-ID Backfill) with Polling Fallback">ADR-006</a>/GET stream/§2.5</td>
+<td>frames well-formed; heartbeat emitted</td>
+</tr>
+<tr class="even">
+<td>T-328</td>
+<td>Test: per-region delta coalescing debounces within window</td>
+<td>eng-qa</td>
+<td>T-327</td>
+<td>W3</td>
+<td>{realtime}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-006-realtime-sse.md.html" title="ADR-006: Realtime — SSE (Delta + Heartbeat + Last-Event-ID Backfill) with Polling Fallback">ADR-006</a>/§2.5</td>
+<td>Red; bursts not coalesced</td>
+</tr>
+<tr class="odd">
+<td>T-329</td>
+<td>Implement delta coalescing/debounce per region (default 1500ms)</td>
+<td>eng-backend</td>
+<td>T-328</td>
+<td>W3</td>
+<td>{realtime}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-006-realtime-sse.md.html" title="ADR-006: Realtime — SSE (Delta + Heartbeat + Last-Event-ID Backfill) with Polling Fallback">ADR-006</a>/§2.5</td>
+<td>N deltas in window → 1 frame</td>
+</tr>
+<tr class="even">
+<td>T-330</td>
+<td>Test: Last-Event-ID reconnect backfills missed deltas in order</td>
+<td>eng-qa</td>
+<td>T-329</td>
+<td>W3</td>
+<td>{realtime}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-006-realtime-sse.md.html" title="ADR-006: Realtime — SSE (Delta + Heartbeat + Last-Event-ID Backfill) with Polling Fallback">ADR-006</a>/§2.5</td>
+<td>Red; backfill not implemented</td>
+</tr>
+<tr class="odd">
+<td>T-331</td>
+<td>Implement Last-Event-ID backfill buffer + replay on reconnect</td>
+<td>eng-backend</td>
+<td>T-330</td>
+<td>W3</td>
+<td>{realtime}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-006-realtime-sse.md.html" title="ADR-006: Realtime — SSE (Delta + Heartbeat + Last-Event-ID Backfill) with Polling Fallback">ADR-006</a>/§2.5</td>
+<td>missed deltas replayed once</td>
+</tr>
+<tr class="even">
+<td>T-332</td>
+<td>Test: polling fallback returns same delta contract since Last-Event-ID</td>
+<td>eng-qa</td>
+<td>T-331</td>
+<td>W3</td>
+<td>{realtime}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-006-realtime-sse.md.html" title="ADR-006: Realtime — SSE (Delta + Heartbeat + Last-Event-ID Backfill) with Polling Fallback">ADR-006</a>/OP2</td>
+<td>Red; polling path absent</td>
+</tr>
+<tr class="odd">
+<td>T-333</td>
+<td>Implement polling-fallback branch (StreamEvent[] since cursor)</td>
+<td>eng-backend</td>
+<td>T-332</td>
+<td>W3</td>
+<td>{realtime}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-006-realtime-sse.md.html" title="ADR-006: Realtime — SSE (Delta + Heartbeat + Last-Event-ID Backfill) with Polling Fallback">ADR-006</a>/OP2</td>
+<td>polling yields identical deltas</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="routes-thin--plugins">Routes (thin) + plugins</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Task</th>
+<th>Persona</th>
+<th>Deps</th>
+<th>Wave</th>
+<th>Tags</th>
+<th>Trace</th>
+<th>Acceptance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T-334</td>
+<td>Thin GET route group (regions, regions/:id/incidents, incidents/:id, exposure, sources) → use-cases</td>
+<td>eng-api</td>
+<td>T-311,T-317,T-323</td>
+<td>W3</td>
+<td>{api-design}</td>
+<td>FR-1/§2.2</td>
+<td>validate→delegate→envelope; no domain logic in route</td>
+</tr>
+<tr class="even">
+<td>T-334b</td>
+<td><code>GET /health</code> (liveness) + <code>GET /ready</code> (DB reachable + migrations applied) routes; wired to docker-compose app <code>healthcheck</code> (prod-grade boot)</td>
+<td>eng-api</td>
+<td>T-315</td>
+<td>W3</td>
+<td>[PARALLEL] {api-design}</td>
+<td>SECURITY_BASELINE/S05_READINESS/D-35</td>
+<td>/health 200 always-up; /ready 503 until DB+migrations ready</td>
+</tr>
+<tr class="odd">
+<td>T-311a</td>
+<td><strong>Structured logging + request-id middleware</strong> (pino; per-request correlation id propagated to logs + OTel span + error envelope; PII-redacted)</td>
+<td>eng-backend</td>
+<td>T-315</td>
+<td>W3</td>
+<td>{api-design}{observability}</td>
+<td>SECURITY_BASELINE §3/<a href="../../../../../repo/docs/architecture/decisions/ADR-022-observability-cost-attribution.md.html" title="ADR-022: Observability + cost attribution — OTel GenAI span hierarchy, per-step token/cost, verifier-agent, privacy sampling">ADR-022</a>/D-35</td>
+<td>every request logs a correlation id; no PII in logs</td>
+</tr>
+<tr class="even">
+<td>T-333b</td>
+<td><strong>Graceful shutdown</strong> in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/main" title="open on GitHub" rel="noopener">src/main</a></code> bootstrap: SIGTERM → drain SSE, close PG pool, stop CRON, flush audit; exit clean</td>
+<td>eng-backend</td>
+<td>T-327</td>
+<td>W3</td>
+<td>{api-design}</td>
+<td>S05_READINESS/D-35</td>
+<td>SIGTERM drains connections; <code>docker compose down</code> exits clean</td>
+</tr>
+<tr class="odd">
+<td>T-334a</td>
+<td><code>GET /health/adapters</code> route → E4 registry health aggregation; returns <code>AdaptersHealthReport</code> (operational, non-envelope, always 200 while up)</td>
+<td>eng-api</td>
+<td>E4:T-145,T-315</td>
+<td>W3</td>
+<td>[PARALLEL] {api-design}</td>
+<td>FR-2/UW2/<a href="../../../../../repo/docs/architecture/decisions/ADR-009-total-redundancy-offline-first.md.html" title="ADR-009: Total Redundancy &amp; Offline-First — Feature-Flagged Fallback Ladders on Every Layer">ADR-009</a>/§2.2</td>
+<td>schema-valid report; per-adapter breaker state/mode/freshness</td>
+</tr>
+<tr class="even">
+<td>T-335</td>
+<td>Auth test + thin GET group (resources, threshold-rules, audit-events, me) w/ role gate</td>
+<td>eng-api</td>
+<td>T-323,T-334</td>
+<td>W3</td>
+<td>[SEC] {api-design}</td>
+<td>§B.Q6/§2.2</td>
+<td>under-role → 403; correct role → enveloped data</td>
+</tr>
+<tr class="odd">
+<td>T-336a</td>
+<td><strong>Anti-automation on public SOS</strong> (API6): lightweight proof-of-work OR hCaptcha-free honeypot + stricter per-IP rate-limit on <code>POST /reports</code>; no cognitive puzzle (WCAG 2.2 §3.3.8)</td>
+<td>eng-backend</td>
+<td>T-320c</td>
+<td>W3</td>
+<td>[SEC] {auth}</td>
+<td>SECURITY_BASELINE §2/API6/D-35</td>
+<td>scripted flood throttled; accessible (no CAPTCHA puzzle)</td>
+</tr>
+<tr class="even">
+<td>T-336</td>
+<td>HITL test + <code>POST /reports</code> (consent-gate 422, UNVERIFIED, PII responder-only)</td>
+<td>eng-api</td>
+<td>T-311,T-315</td>
+<td>W3</td>
+<td>[SEC] {api-design}</td>
+<td>F8/§2.2</td>
+<td>missing consent → 422; public omits precise geom</td>
+</tr>
+<tr class="odd">
+<td>T-337</td>
+<td>HITL test + <code>PATCH /reports/:id</code> (VERIFIER, emitCap→meta.emittedAlert, no CAP from UNVERIFIED)</td>
+<td>eng-api</td>
+<td>T-323,T-293</td>
+<td>W3</td>
+<td>[SEC] {api-design}</td>
+<td>F8/§2.2</td>
+<td>UNVERIFIED→CAP blocked; VERIFIED+emitCap → DRAFT</td>
+</tr>
+<tr class="even">
+<td>T-338</td>
+<td>Auth test + <code>POST /alerts</code> (VERIFIER, CAP validate, Actual-w/o-approver→409)</td>
+<td>eng-api</td>
+<td>T-293,T-323</td>
+<td>W3</td>
+<td>[SEC] {api-design}</td>
+<td>F8/§2.2</td>
+<td>Actual w/o approver → 409; Draft → 201</td>
+</tr>
+<tr class="odd">
+<td>T-339</td>
+<td>Auth test + <code>POST /edxl/rm</code> + <code>GET /edxl/rm/:id</code> (RESPONDER/EM, org-checked, round-trip)</td>
+<td>eng-api</td>
+<td>T-303,T-325</td>
+<td>W3</td>
+<td>[SEC] {api-design}</td>
+<td>F15/§2.2</td>
+<td>cross-org → 403; round-trip chain on GET</td>
+</tr>
+<tr class="even">
+<td>T-340</td>
+<td>Auth test + <code>POST /edxl/sitrep</code> (EM, PII-screened, AUDIT_EVENT)</td>
+<td>eng-api</td>
+<td>T-309,T-323</td>
+<td>W3</td>
+<td>[SEC] {api-design}</td>
+<td>F15/§2.2</td>
+<td>non-EM → 403; PII-free; audit written</td>
+</tr>
+<tr class="odd">
+<td>T-341</td>
+<td>Test + <code>POST /routes</code> + <code>POST /resources</code> + <code>POST /resource-tasks</code> (ST1: task only from VERIFIED)</td>
+<td>eng-api</td>
+<td>T-311,T-325</td>
+<td>W3</td>
+<td>[SEC] {api-design}</td>
+<td>F8/§2.2</td>
+<td>task from non-VERIFIED → 409; valid → 201</td>
+</tr>
+<tr class="even">
+<td>T-342</td>
+<td>Test + <code>GET /.well-known/sustainability</code> (origin-root, schema-valid, Cache-Control/ETag) — plugin</td>
+<td>eng-api</td>
+<td>T-315</td>
+<td>W3</td>
+<td>[PARALLEL] {api-design}</td>
+<td>FR-14/<a href="../../../../../repo/docs/architecture/decisions/ADR-020-sustainability-reporting.md.html" title="ADR-020: Sustainability Reporting — GET /.well-known/sustainability (Out-of-Band, Modeled/Estimated)">ADR-020</a>/F18</td>
+<td>non-blocking; validates vs schema, cached headers</td>
+</tr>
+<tr class="odd">
+<td>T-343</td>
+<td>Mock test + <code>camara-gsma</code> MOCK TelecomPort adapter + manifest entry — plugin</td>
+<td>eng-backend</td>
+<td>—</td>
+<td>W3</td>
+<td>[PARALLEL] {api-design}</td>
+<td>FR-16/<a href="../../../../../repo/docs/architecture/decisions/ADR-021-camara-telecom-adapter.md.html" title="ADR-021: CAMARA / GSMA Open Gateway as a Future TelecomPort (P13) Plugin — Mock in Demo">ADR-021</a></td>
+<td>aggregate-only TelecomSignal from fixture; manifest mode=MOCK</td>
+</tr>
+<tr class="even">
+<td>T-343a</td>
+<td><strong>Mass-assignment / BOPLA contract test</strong>: extra/unknown body fields are ignored (DTO allowlist, never spread into entities); non-responder response omits PII/precise-geom fields (API3)</td>
+<td>eng-qa</td>
+<td>T-334,T-336</td>
+<td>W3</td>
+<td>[SEC] {contract-testing}</td>
+<td>SECURITY_BASELINE §2/API3/D-35</td>
+<td>injected <code>role</code>/<code>id</code>/extra fields ignored; PII absent for PUBLIC</td>
+</tr>
+<tr class="odd">
+<td>T-344</td>
+<td>OpenAPI↔︎routes conformance test (<code>redocly lint</code> + response-shape parity, all 22 operations / 21 paths)</td>
+<td>eng-qa</td>
+<td>T-334,T-334a,T-342</td>
+<td>W3</td>
+<td>[PARALLEL] {contract-testing}</td>
+<td>§2.2/openapi.yaml</td>
+<td>redocly passes; each route matches its schema</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Cross-epic / proxy routing:</strong> Only LLM-path endpoints route through <strong>E6 AICompliancePort</strong> — <code>GET /incidents/:id/sitrep</code> (narration) and indirectly <code>POST /edxl/sitrep</code>. The other 20 endpoints are deterministic and must NOT touch the proxy (tests assert zero model calls in CAP/EDXL-RM/exposure/route paths). <strong>✅ RESOLVED (D-27):</strong> <code>GET /health/adapters</code> <strong>added</strong> to <code>openapi.yaml</code> (path + <code>AdapterHealth</code>/<code>AdaptersHealthReport</code> schemas + <code>System</code> tag) and SPEC §2.2 — role PUBLIC, operational (non-envelope) <code>AdaptersHealthReport</code>, always 200 while up; backs E4's health/"stale" badge (E4:T-145) via new route task T-334a. API surface is now <strong>22 operations across 21 paths</strong> (OpenAPI machine-counted). <strong>🟡 Minor reconciliations:</strong> <code>POST /alerts</code> role (OpenAPI VERIFIER vs desc "VERIFIER or EM" → treated min-role VERIFIER); <code>POST /edxl/sitrep</code> role (OpenAPI EM vs SPEC "VERIFIER/EM" → EM canonical). EDXL-RM maps only the ~6 task-transition messageTypes; the other 8 are accepted+audited but informational.</p>
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>

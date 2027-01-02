@@ -1,0 +1,54 @@
+BEACON — Browser-based Emergency Awareness & Coordination Open Network
+Copyright 2026 BEACON Project Contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+BEACON is a concept that consumes only free / open data and open-source software.
+It does not redistribute third-party data; it accesses each source live, under that
+source's own terms, and attributes it. Below are the data sources and standards the
+concept builds on, with their attribution/usage terms. (Phase-3 implementation must
+re-verify each source's current terms before relying on it.)
+
+────────────────────────────────────────────────────────────────────────────────
+DATA SOURCES (free / open; accessed live, not redistributed)
+────────────────────────────────────────────────────────────────────────────────
+- NASA FIRMS (active fire) — NASA, public domain; attribution requested.
+- NIFC / IRWIN, InciWeb, CAL FIRE — US government, public domain.
+- Copernicus EFFIS / GWIS / GloFAS / Sentinel-2 — Copernicus / EU, free & open
+  (Copernicus data licence); attribution required.
+- NOAA NWPS, NWS api.weather.gov (CAP), USGS Water Data — US government, public domain.
+- FEMA NFHL, OpenFEMA — US government (FEMA), public domain.
+- Open-Meteo — open data (CC BY 4.0); attribution required.
+- MeteoAlarm — EUMETNET; per-provider terms.
+- OpenStreetMap / Overpass — © OpenStreetMap contributors, Open Database License
+  (ODbL 1.0); attribution required ("© OpenStreetMap contributors").
+- HIFLD Open (archived) / HIFLD Next, Data Rescue Project — public domain / as-archived.
+- OpenCelliD — crowdsourced, CC BY-SA 4.0; attribution + share-alike.
+- ITU Disaster Connectivity Maps — ITU; per-ITU terms.
+- DOE / ORNL EAGLE-I — US government open dataset; attribution requested.
+- CAMARA (Linux Foundation) / GSMA Open Gateway — operator-gated APIs; per-operator terms.
+- UN OCHA ReliefWeb (API v2, free appname) and HDX / HDX HAPI — UN OCHA; per-dataset
+  licences (often CC BY / CC BY-IGO); attribution required.
+- GDACS — European Commission / UN; attribution requested.
+- GDELT Project — open; attribution requested.
+- Bluesky / Jetstream — public firehose; per-Bluesky terms; used as signal only.
+- WorldPop — University of Southampton, CC BY 4.0; attribution required.
+- US Census / ACS — US government, public domain.
+- OpenRouteService (HeiGIT) — free tier, attribution required; Valhalla — open source.
+
+────────────────────────────────────────────────────────────────────────────────
+STANDARDS & PROTOCOLS
+────────────────────────────────────────────────────────────────────────────────
+- OASIS Common Alerting Protocol (CAP) v1.2; OASIS EDXL (RM, SitRep) — OASIS standards.
+- GeoJSON (IETF RFC 7946); OGC standards; GLIDE disaster identifiers; WCAG 2.1 (W3C).
+
+────────────────────────────────────────────────────────────────────────────────
+CORE OPEN-SOURCE COMPONENTS (illustrative — swappable)
+────────────────────────────────────────────────────────────────────────────────
+Next.js, MapLibre GL JS, deck.gl (MIT/BSD-style) · Turf.js (MIT) · PostgreSQL +
+PostGIS (PostgreSQL/GPL-2.0) · Redis (RSALv2/SSPL or compatible) · BullMQ (MIT) ·
+LiteLLM (MIT) · Ollama (MIT) · Llama 3 (Meta community licence). Each component is
+used under its own licence; this NOTICE does not relicense any of them.
+
+No third-party trademarks are claimed. Source/agency names are used only to identify
+their data and to attribute it as required.

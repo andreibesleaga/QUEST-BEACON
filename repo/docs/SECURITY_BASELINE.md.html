@@ -1,0 +1,245 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BEACON — Classical Security Baseline (end-to-end, all planes, input + output) · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../../index.html">Start</a><a href="../../repo/index.html">Documents</a><a href="../../pictures.html">Pictures</a><a href="../../phase2/index.html">Phase 2</a><a href="../../ref/reference.html">How it runs today</a><a href="../../ref/reference-2.html">Questions and answers</a><a href="../../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta"><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/SECURITY_BASELINE.md" rel="noopener">open on GitHub</a><code>docs/SECURITY_BASELINE.md</code></p><details class="toc" open><summary>On this page (7)</summary><ul><li class="l2"><a href="#cross-cutting-principles">Cross-cutting principles</a></li><li class="l2"><a href="#1-web--frontend-plane-browser-facing">1. Web / frontend plane (browser-facing)</a></li><li class="l2"><a href="#2-api--backend-plane-next-api-routes">2. API / backend plane (Next API routes)</a></li><li class="l2"><a href="#3-data-plane-postgres-cache-fixtures">3. Data plane (Postgres, cache, fixtures)</a></li><li class="l2"><a href="#4-ai-plane-governed-separately--pointer">4. AI plane (governed separately — pointer)</a></li><li class="l2"><a href="#5-network--infra--supply-chain-plane">5. Network / infra / supply-chain plane</a></li><li class="l2"><a href="#6-verification-all-in-ci">6. Verification (all in CI)</a></li></ul></details><h1 id="beacon--classical-security-baseline-end-to-end-all-planes-input--output">BEACON — Classical Security Baseline (end-to-end, all planes, input + output)</h1>
+<blockquote>
+<p>Consolidated <strong>classical computer/network/web AppSec</strong> across backend · frontend · data · AI planes, mapped to OWASP <strong>Web Top-10 (2021)</strong> + OWASP <strong>API Security Top-10 (2023)</strong> + OWASP <strong>LLM Top-10 (2025)</strong></p>
+<ul>
+<li>CWE Top-25, each with a control and an owning task. Complements the AI-plane governance (<code><a href="../../repo/docs/architecture/decisions/ADR-017-ai-compliance-proxy.md.html" title="ADR-017: AICompliancePort — mandatory reverse-proxy compliance gateway in front of every LLM + Vision call">ADR-017</a></code>/<code>COMPLIANCE_MATRIX.md</code>) and the STRIDE threat model (<code>THREAT_MODEL.md</code>). Every control is defense-in-depth (input <strong>and</strong> output), fail-closed where safety-critical. Adopted 2026-07-04 (D-35).</li>
+</ul>
+</blockquote>
+<h2 id="cross-cutting-principles">Cross-cutting principles</h2>
+<p>Validate all input at the boundary (Zod DTOs) · encode/escape all output for its sink · least privilege · deny-by-default · secrets only in env (never client-exposed) · fail-closed on security-control error · everything scanned in CI (SAST/SCA/secrets/DAST) · no security control removable without an ADR.</p>
+<h2 id="1-web--frontend-plane-browser-facing">1. Web / frontend plane (browser-facing)</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Threat (OWASP)</th>
+<th>Control</th>
+<th>Owner task</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>XSS</strong> (A03 Injection)</td>
+<td>React auto-escaping; <strong>ban <code>dangerouslySetInnerHTML</code></strong> on untrusted; sanitize any rich text (DOMPurify); strict <strong>CSP</strong> (nonce/hash, <code>default-src 'self'</code>, no <code>unsafe-inline</code>/<code>unsafe-eval</code>)</td>
+<td><strong>E8·T-394a</strong>, E7·T-320b</td>
+</tr>
+<tr class="even">
+<td><strong>CSP as shipped</strong> (2026-09-14, PR-G)</td>
+<td><code>default-src 'self'</code>; basemap tile hosts allow-listed for <code>connect-src</code>/<code>img-src</code> (tested against the map's ladder); <code>worker-src blob:</code> for MapLibre; <code>frame-ancestors 'none'</code>; <code>object-src 'none'</code>. <strong>Accepted residual:</strong> <code>script-src</code>/<code>style-src</code> carry <code>'unsafe-inline'</code> — Next's hydration runtime is inline and a nonce needs a middleware; no <code>'unsafe-eval'</code>. HSTS <code>max-age=31536000; includeSubDomains</code>. <code>next dev</code> sends no CSP (HMR).</td>
+<td><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/next.config.mjs" title="open on GitHub" rel="noopener">next.config.mjs</a></td>
+</tr>
+<tr class="odd">
+<td><strong>Service worker cache (<a href="../../repo/docs/architecture/decisions/ADR-047-installable-offline-cop.md.html" title="ADR-047 — An installable, offline-capable COP behind a default-off flag">ADR-047</a>, 2026-09-15)</strong></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/public/sw.js" title="open on GitHub" rel="noopener">public/sw.js</a></code> is opt-in (<code>NEXT_PUBLIC_PWA=on</code>), same-origin only, and stores <strong>only anonymous answers to PUBLIC GET routes</strong> (asserted against <code>openapi.yaml</code> by <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_lib/pwa/sw-policy.test.ts" title="open on GitHub" rel="noopener">app/_lib/pwa/sw-policy.test.ts</a></code>); never writes, <code>/auth/*</code>, <code>/me</code>, the SSE stream, role-gated reads, or any response to a request carrying a bearer/elevated role. A served copy is labelled with its saved time. Off builds unregister the worker and purge <code>beacon-sw-*</code> caches</td>
+<td><a href="../../repo/docs/architecture/decisions/ADR-047-installable-offline-cop.md.html" title="ADR-047 — An installable, offline-capable COP behind a default-off flag">ADR-047</a></td>
+</tr>
+<tr class="even">
+<td><strong>Clickjacking</strong></td>
+<td><code>Content-Security-Policy: frame-ancestors 'none'</code> + <code>X-Frame-Options: DENY</code></td>
+<td>E7·T-320b</td>
+</tr>
+<tr class="odd">
+<td><strong>CSRF</strong></td>
+<td><code>SameSite=Strict</code> cookies + double-submit/Origin check on state-changing routes; JWT in <code>Authorization</code> (not ambient cookie) for API</td>
+<td>E7·T-320a</td>
+</tr>
+<tr class="even">
+<td><strong>Security headers</strong></td>
+<td>HSTS, <code>X-Content-Type-Options: nosniff</code>, <code>Referrer-Policy: no-referrer</code>, <code>Permissions-Policy</code> (geolocation self only), COOP/CORP</td>
+<td>E7·T-320b</td>
+</tr>
+<tr class="odd">
+<td><strong>Sensitive data in client</strong></td>
+<td>no secrets/PII in bundle or localStorage; precise geo only in responder view (ST3); SW cache excludes auth responses</td>
+<td>E8·T-350a, E8·T-370</td>
+</tr>
+<tr class="even">
+<td><strong>Supply-chain (client deps)</strong></td>
+<td>SBOM + SCA (OSV) + SRI for any external asset (there are none — all self-hosted, offline-identical)</td>
+<td>E0·T-024/T-030</td>
+</tr>
+<tr class="odd">
+<td><strong>Tabnabbing / open-redirect</strong></td>
+<td><code>rel="noopener noreferrer"</code> on external links; allowlist redirects</td>
+<td>E8·T-394a</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-api--backend-plane-next-api-routes">2. API / backend plane (Next API routes)</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Threat (OWASP API)</th>
+<th>Control</th>
+<th>Owner task</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Broken auth (API2)</strong></td>
+<td>JWT verify (jose) + short expiry; reject missing/invalid → 401</td>
+<td>E7·T-320/321</td>
+</tr>
+<tr class="even">
+<td><strong>BOLA/BFLA (API1/API5)</strong></td>
+<td>RBAC role-gate + org-ownership before every protected route</td>
+<td>E7·T-322…325</td>
+</tr>
+<tr class="odd">
+<td><strong>SSRF (API7)</strong></td>
+<td>adapter egress <strong>allowlist</strong> (only known source hosts); block link-local/metadata (169.254/::1/10.x); no user-controlled URLs to <code>fetch</code></td>
+<td>E4·T-142/143, E6·T-266</td>
+</tr>
+<tr class="even">
+<td><strong>Injection (A03)</strong></td>
+<td>Zod-validated DTOs on every input; <strong>parameterized queries only (Drizzle)</strong> — no string SQL; typed path/query params</td>
+<td>E1·T-088, E3 repo tasks, E7 route tasks</td>
+</tr>
+<tr class="odd">
+<td><strong>Mass assignment</strong></td>
+<td>explicit DTO allowlists (never spread request body into entities)</td>
+<td>E7 route tasks</td>
+</tr>
+<tr class="even">
+<td><strong>Rate limiting / DoS (API4)</strong></td>
+<td>per-IP + per-route sliding-window limiter; body-size caps; SSE connection cap; request timeouts</td>
+<td>E7·T-320c, E6·T-262</td>
+</tr>
+<tr class="odd">
+<td><strong>Improper inventory (API9)</strong></td>
+<td>OpenAPI is the single contract; conformance test (T-344); no undocumented routes</td>
+<td>E7·T-344</td>
+</tr>
+<tr class="even">
+<td><strong>Error handling / info leak</strong></td>
+<td>typed <code>ErrorEnvelope</code> with stable codes; never leak stack/SQL/internal paths</td>
+<td>E7·T-314/315</td>
+</tr>
+<tr class="odd">
+<td><strong>XXE / XML bombs</strong></td>
+<td>fast-xml-parser with external-entities+DTD disabled (EDXL)</td>
+<td>E7·T-304/305</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-data-plane-postgres-cache-fixtures">3. Data plane (Postgres, cache, fixtures)</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Threat</th>
+<th>Control</th>
+<th>Owner task</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>SQLi</strong></td>
+<td>Drizzle parameterization; DB user least-privilege; no dynamic SQL</td>
+<td>E3 repo tasks</td>
+</tr>
+<tr class="even">
+<td><strong>PII at rest / retention</strong></td>
+<td>no PII retention past <code>purgeAfter</code>; precise geom responder-gated; purge cron</td>
+<td>E3·T-129a, E1·T-061</td>
+</tr>
+<tr class="odd">
+<td><strong>Tamper / repudiation</strong></td>
+<td>hash-chained append-only <code>audit_event</code> (<code>prev_hash/hash</code>)</td>
+<td>E1·T-082/083, E3·T-104</td>
+</tr>
+<tr class="even">
+<td><strong>Secrets</strong></td>
+<td>env only; <code>.env</code> gitignored; gitleaks in CI + pre-commit; <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.env.example" title="open on GitHub" rel="noopener">.env.example</a></code> secret-free</td>
+<td>E0·T-014/015/023/033</td>
+</tr>
+<tr class="odd">
+<td><strong>Transport</strong></td>
+<td>TLS 1.3 in cloud (<code>TLS=on</code>); local air-gapped needs none</td>
+<td>CONFIGURATION §10</td>
+</tr>
+<tr class="even">
+<td><strong>At-rest encryption</strong></td>
+<td>AES-256 volume/DB encryption — <strong>delegated to the managed platform</strong> (Neon/host); documented accepted assumption for the demo, <code>PGSSLMODE=require</code> in cloud</td>
+<td>accepted-assumption (D-35)</td>
+</tr>
+<tr class="odd">
+<td><strong>Backup/DR</strong></td>
+<td>pg_dump snapshot + restore verification (demo-day)</td>
+<td>E3·T-129b (new)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-ai-plane-governed-separately--pointer">4. AI plane (governed separately — pointer)</h2>
+<p>Prompt-injection (direct + indirect), PII egress, jailbreak, model-DoS, insecure output handling, excessive agency, supply-chain of models → the <strong>bidirectional fail-closed compliance proxy</strong> (<a href="../../repo/docs/architecture/decisions/ADR-017-ai-compliance-proxy.md.html" title="ADR-017: AICompliancePort — mandatory reverse-proxy compliance gateway in front of every LLM + Vision call">ADR-017</a>: input firewall T-263–268 + output firewall T-278a) + policy-as-code + cost guardrails + red-team corpus (T-292a) + evals (EVAL_PLAN). Mapped to OWASP LLM Top-10 2025 + ASI + MITRE ATLAS in <code>COMPLIANCE_MATRIX.md</code>.</p>
+<h2 id="5-network--infra--supply-chain-plane">5. Network / infra / supply-chain plane</h2>
+<p>Least-priv containers (non-root, read-only FS where possible) · no unnecessary ports · dependency pinning + Dependabot + OSV + <code>npm audit</code> (CI security lane, non-blocking) · CycloneDX SBOM + cosign-signed releases (<code>release.yml</code>, tag-driven) · GitHub Actions pinned to <strong>major-version tags as an interim measure</strong> — full commit-SHA pinning is still open (<code><a href="../../repo/.github/PINNING_CHECKLIST.md.html">.github/PINNING_CHECKLIST.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.github/PINNING_CHECKLIST.md" title="open on GitHub" rel="noopener">↗</a></code>). <strong>Not wired (planned, <code><a href="../../repo/SECURITY.md.html">SECURITY.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/SECURITY.md" title="open on GitHub" rel="noopener">↗</a></code>):</strong> Semgrep/CodeQL SAST, DAST (OWASP ZAP baseline), SLSA provenance, OpenSSF Scorecard.</p>
+<h2 id="6-verification-all-in-ci">6. Verification (all in CI)</h2>
+<p>SCA (OSV, npm audit) · secrets (gitleaks) · <strong>security-headers assertion test</strong> · XSS/CSRF/authz e2e · the AI red-team corpus (T-292a). SAST (Semgrep/CodeQL), DAST (ZAP baseline) and a container scan are <strong>planned, not wired</strong> (<code><a href="../../repo/SECURITY.md.html">SECURITY.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/SECURITY.md" title="open on GitHub" rel="noopener">↗</a></code> says so; this section used to overstate it — corrected 2026-09-16). Every control that IS listed as wired has a test; a regression fails the PR. Full STRIDE-per-asset detail: <code><a href="../../repo/docs/architecture/THREAT_MODEL.md.html">docs/architecture/THREAT_MODEL.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/THREAT_MODEL.md" title="open on GitHub" rel="noopener">↗</a></code>.</p>
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>

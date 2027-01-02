@@ -1,0 +1,373 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BEACON — Operator Guide · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../../index.html">Start</a><a href="../../repo/index.html">Documents</a><a href="../../pictures.html">Pictures</a><a href="../../phase2/index.html">Phase 2</a><a href="../../ref/reference.html">How it runs today</a><a href="../../ref/reference-2.html">Questions and answers</a><a href="../../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta"><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/OPERATOR_GUIDE.md" rel="noopener">open on GitHub</a><code>docs/OPERATOR_GUIDE.md</code></p><details class="toc" open><summary>On this page (21)</summary><ul><li class="l3"><a href="#-judges--first-time-readers--start-here-judge_matrixmd">🔎 Judges &amp; first-time readers — start here: JUDGE_MATRIX.md</a></li><li class="l2"><a href="#1-personas--sign-in">1. Personas &amp; sign-in</a></li><li class="l3"><a href="#signing-in">Signing in</a></li><li class="l2"><a href="#2-situation-report-sitrep">2. Situation Report (SitRep)</a></li><li class="l3"><a href="#what-you-are-looking-at">What you are looking at</a></li><li class="l3"><a href="#freshness-and-refresh">Freshness and refresh</a></li><li class="l3"><a href="#what-you-deliberately-cannot-do">What you deliberately cannot do</a></li><li class="l3"><a href="#relevant-settings-pointers-only">Relevant settings (pointers only)</a></li><li class="l2"><a href="#3-logistics--resources-shelters-tasking">3. Logistics — resources, shelters, tasking</a></li><li class="l3"><a href="#task-lifecycle">Task lifecycle</a></li><li class="l3"><a href="#adding-a-resource--api-only-today">Adding a resource — API-only today</a></li><li class="l3"><a href="#dock-panels-added-2026-08-s3">Dock panels (added 2026-08, S3)</a></li><li class="l3"><a href="#persistence-caveat--read-this-before-demoing">Persistence caveat — read this before demoing</a></li><li class="l3"><a href="#pre-positioning-panel">Pre-positioning panel</a></li><li class="l3"><a href="#edxl-rm-mutual-aid--api-only">EDXL-RM mutual-aid — API-only</a></li><li class="l2"><a href="#4-evacuation-routing">4. Evacuation routing</a></li><li class="l3"><a href="#routing-engine-ladder">Routing engine ladder</a></li><li class="l3"><a href="#routes-are-not-saved">Routes are not saved</a></li><li class="l2"><a href="#4a-working-offline-and-installing-the-app-adr-047-deployments-built-with-next_public_pwaon">4a. Working offline and installing the app (ADR-047, deployments built with NEXT_PUBLIC_PWA=on)</a></li><li class="l2"><a href="#5-settings-quick-reference">5. Settings quick reference</a></li><li class="l2"><a href="#6-known-limitations-relevant-to-operators">6. Known limitations relevant to operators</a></li></ul></details><h1 id="beacon--operator-guide">BEACON — Operator Guide</h1>
+<blockquote>
+<h3 id="-judges--first-time-readers--start-here-judge_matrixmd">🔎 Judges &amp; first-time readers — start here: <strong><a href="../../repo/JUDGE_MATRIX.md.html">JUDGE_MATRIX.md</a></strong></h3>
+<p>One page, built for a fast scan: what was promised vs what shipped, the five judging criteria with evidence, production readiness, what's genuinely new, and the honest limitations. Everything below and throughout <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/docs" title="open on GitHub" rel="noopener">docs/</a></code> is the supporting detail behind it.</p>
+</blockquote>
+<blockquote>
+<p>How to <strong>use</strong> the three core workflows — Situation Report, Logistics &amp; Tasking, Evacuation Routing — as an operator or judge, in any posture (local <code>npm run dev</code>, Docker, or the cloud deploy). This guide states honest limitations inline (project law: degradation is labelled, never hidden). For the 60-second orientation, run commands and the doc map, read <code><a href="../../repo/docs/QUICK_GUIDE.md.html">docs/QUICK_GUIDE.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/QUICK_GUIDE.md" title="open on GitHub" rel="noopener">↗</a></code> first — this guide does not repeat it.</p>
+<p>Executable walkthroughs of everything below: <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/e2e/logistics-tasking.spec.ts" title="open on GitHub" rel="noopener">e2e/logistics-tasking.spec.ts</a></code> (roster → task lifecycle → pre-positioning) and <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/e2e/golden-path.spec.ts" title="open on GitHub" rel="noopener">e2e/golden-path.spec.ts</a></code> (report → verify → SitRep → route). A step-by-step filmed narrative lives in <code><a href="../../repo/docs/DEMO_SCRIPT.md.html">docs/DEMO_SCRIPT.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/DEMO_SCRIPT.md" title="open on GitHub" rel="noopener">↗</a></code>.</p>
+<p><strong>Running this for real, not as a demo?</strong> <code><a href="../../repo/docs/LIVE_PRODUCTION_GUIDE.md.html">docs/LIVE_PRODUCTION_GUIDE.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/LIVE_PRODUCTION_GUIDE.md" title="open on GitHub" rel="noopener">↗</a></code> is the production posture: every source that can serve live serving live (<strong>38 of 45</strong> adapters — the other seven are named with their reasons), a real PostgreSQL store behind logistics/reports/audit, real AI synthesis, real alert delivery, real road routing, and how to cover any region worldwide.</p>
+</blockquote>
+<hr />
+<h2 id="1-personas--sign-in">1. Personas &amp; sign-in</h2>
+<p>BEACON has four roles (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/app-user.ts" title="open on GitHub" rel="noopener">src/domain/app-user.ts</a></code>): <strong>PUBLIC</strong>, <strong>RESPONDER</strong>, <strong>VERIFIER</strong>, <strong>EM</strong> (Emergency Manager). PUBLIC needs no account — anyone can open the COP, view every map layer and SitRep, submit a public report or SOS, and request an evacuation route. Privileged roles unlock writes, in escalating order.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Capability</th>
+<th>PUBLIC</th>
+<th>RESPONDER</th>
+<th>VERIFIER</th>
+<th>EM</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>View COP map, layers, incident detail</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td>Read the Situation Report (<code>GET /incidents/{id}/sitrep</code>)</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>Submit a public report / SOS (<code>POST /reports</code>)</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td>Request an evacuation route (<code>POST /routes</code>)</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>List resources / see the logistics roster</td>
+<td>—</td>
+<td>✅ (own org)</td>
+<td>✅</td>
+<td>✅ (all orgs)</td>
+</tr>
+<tr class="even">
+<td>Task a resource / advance the task lifecycle</td>
+<td>—</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>Register a resource (API-only, see <a href="../../repo/docs/OPERATOR_GUIDE.md.html#3-logistics--resources-shelters-tasking">§3</a>)</td>
+<td>—</td>
+<td>✅ (own org)</td>
+<td>✅</td>
+<td>✅ (any org)</td>
+</tr>
+<tr class="even">
+<td>Pre-positioning suggestions (<code>GET /pre-positioning</code>)</td>
+<td>—</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>EDXL-RM mutual-aid import/export (API-only)</td>
+<td>—</td>
+<td>✅ (own org)</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td>Verify/reject public reports (triage queue)</td>
+<td>—</td>
+<td>—</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>EDXL-SitRep export, CAP alert approval</td>
+<td>—</td>
+<td>—</td>
+<td>✅*</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table></div>
+<p>* EDXL-SitRep export is EM-only per <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/api/openapi.yaml" title="open on GitHub" rel="noopener">docs/api/openapi.yaml</a></code> (<code>x-required-role: EM</code>); report verification is VERIFIER+.</p>
+<h3 id="signing-in">Signing in</h3>
+<ul>
+<li><strong>Named-account sign-in</strong> (the real auth surface, cloud-safe): a user/password control in the COP toolbar (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/login-control.tsx" title="open on GitHub" rel="noopener">app/_components/login-control.tsx</a></code>). It calls <code>POST /api/v1/auth/login</code>; accounts come from the server's <code>AUTH_USERS</code> env var (<code>id:ROLE:password</code> triples — config, not a DB table; a production IdP is post-v1 roadmap and the code says so). The minted bearer is a fail-closed HS256 JWT — the <strong>server</strong> decides your role; the client can never ask for one. The control renders only in builds made with <code>NEXT_PUBLIC_AUTH_TOKEN_LOGIN=on</code> (the cloud deploy is; the default offline build is not).</li>
+<li><strong>Sign-in survives a reload of the same tab, and only that</strong> — the auth/session slice (role + bearer) is mirrored to <strong>sessionStorage</strong> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_lib/store.ts" title="open on GitHub" rel="noopener">app/_lib/store.ts</a></code>), so a reload mid-incident does not sign you out, while closing the tab drops the session entirely (nothing ever lands in localStorage). A tampered or forged stored token verifies to PUBLIC server-side — fail-closed. Sign-out removes the stored session. <em>(Changed 2026-08 — earlier versions of this guide said sign-in was per-page-load.)</em></li>
+<li><strong>Dev role-switcher</strong>: in dev-posture builds only (no <code>NEXT_PUBLIC_DEPLOY_POSTURE=live</code>), the toolbar shows a role dropdown that sets a spoofable <code>x-beacon-role</code> header. The server honours it only when <code>AUTH_DEV_TRUST_HEADER=on</code>; on cloud it is hard-off and the switcher is replaced by a LIVE chip. It is a demo convenience, not authentication.</li>
+<li><strong>Project links for the emergency manager</strong>: signed in as EM, the title line above the toolbar shows links to the repository, the README, the judge matrix, this guide and the reference documentation (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/project-links.tsx" title="open on GitHub" rel="noopener">app/_components/project-links.tsx</a></code>). No other role sees them.</li>
+<li>Auth configuration reference: <code><a href="../../repo/docs/architecture/CONFIGURATION.md.html">docs/architecture/CONFIGURATION.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/CONFIGURATION.md" title="open on GitHub" rel="noopener">↗</a></code> <a href="../../repo/docs/architecture/CONFIGURATION.md.html#10-security--auth">§10</a>.</li>
+</ul>
+<hr />
+<h2 id="2-situation-report-sitrep">2. Situation Report (SitRep)</h2>
+<p>Open an incident (map marker or incident list) and the SitRep panel renders the AI intel view.</p>
+<h3 id="what-you-are-looking-at">What you are looking at</h3>
+<ul>
+<li><strong>Cited fields</strong> — every factual field carries <code>citations[]</code> resolving to a <code>SOURCE_RECORD</code>. A field with no citation renders as a <strong>visible error</strong> (<code>data-testid="uncited-field"</code>), never silently. This is contract, not decoration (Constitution Art. XII, iron rule F2).</li>
+<li><strong>Trend</strong> — a deterministic escalation-trend sentence (computed by <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/application/escalation-trend" title="open on GitHub" rel="noopener">src/application/escalation-trend</a></code>, never by the LLM). It stays in English and is labelled as engine output.</li>
+<li><strong>Ranked priorities</strong> — an ordered list whose ranks and scores are read verbatim from the API response; the UI never computes or re-ranks them.</li>
+<li><strong>AI narration</strong> — when an LLM is enabled (<code>AI_MODE=cloud|local</code>), a prose summary appears, explicitly labelled as AI. Numbers are <strong>stripped before the model sees the facts</strong>; an ungrounded citation in the model's output rejects the narration entirely. Narration is locale-aware (follows the <code>beacon-locale</code> language you pick); the underlying claims stay English by contract.</li>
+<li><strong>Deterministic-only rung</strong> — with AI off or failed, the narration disappears and a labelled "deterministic-only" badge appears. Facts, citations, trend and priorities remain fully functional. This is the required degraded mode, not a broken state.</li>
+<li><strong>Provenance popover</strong> — the panel header's provenance control lists every source record and freshness timestamp behind the response.</li>
+<li><strong>EN chips</strong> — when the UI language is not English, engine-produced English content (trend, claims) is marked with an EN language chip rather than being machine-translated.</li>
+<li><strong>Outlook section</strong> — forecast outlook data is always on the wire; the panel section renders only in builds with <code>NEXT_PUBLIC_FEATURE_OUTLOOK_PANEL=on</code> (render gate only).</li>
+</ul>
+<h3 id="freshness-and-refresh">Freshness and refresh</h3>
+<p>There is <strong>no stored SitRep</strong>. Every read computes the report fresh from current inputs (<code>synthesizeSitRep</code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/application/sitrep-synthesis" title="open on GitHub" rel="noopener">src/application/sitrep-synthesis</a></code>); the <code>sitrep</code>/<code>citation</code> DB tables exist in the schema but are never written — no cache, no "last known SitRep". To refresh:</p>
+<ul>
+<li>use the panel's <strong>retry</strong> button on an error state,</li>
+<li>let <strong>SSE-driven updates</strong> invalidate and refetch automatically, or</li>
+<li>switch region/incident and back — any re-select recomputes.</li>
+</ul>
+<p><em>(A formerly documented <code>?refresh=true</code> query on the SitRep endpoint was removed from the OpenAPI 2026-08-10 — the handler never read it, and since nothing is cached a plain re-request is already a full recomputation.)</em></p>
+<h3 id="what-you-deliberately-cannot-do">What you deliberately cannot do</h3>
+<p>An operator <strong>cannot edit facts, priorities, or citations</strong>. This is Constitution Art. XII by design: numbers and rankings come only from the deterministic engine; the human role is to act on them (verify reports, approve alerts, task resources), not to hand-edit the picture.</p>
+<h3 id="relevant-settings-pointers-only">Relevant settings (pointers only)</h3>
+<ul>
+<li><code>AI_MODE</code> and the LLM ladder — <code><a href="../../repo/docs/architecture/CONFIGURATION.md.html">docs/architecture/CONFIGURATION.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/CONFIGURATION.md" title="open on GitHub" rel="noopener">↗</a></code> <a href="../../repo/docs/architecture/CONFIGURATION.md.html#4-ai--text-llm-env-driven-model--provider-full-fallback-ladder">§4</a>.</li>
+<li><code>DATA_SOURCE_COMPOSITION=adapters</code> switches SitRep inputs from the offline seed to live adapters (news grounding merges in only in this mode).</li>
+<li><code>NEXT_PUBLIC_FEATURE_OUTLOOK_PANEL</code> — render gate for the Outlook section (data unaffected).</li>
+</ul>
+<hr />
+<h2 id="3-logistics--resources-shelters-tasking">3. Logistics — resources, shelters, tasking</h2>
+<p>Open the <strong>Resources</strong> tab (RESPONDER+; the dev role-switcher or a signed-in account gets you there). What you see is the seeded demo roster:</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Seeded item</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ca-engine-1</code></td>
+<td>ENGINE, AVAILABLE, California org</td>
+</tr>
+<tr class="even">
+<td><code>ca-crew-1</code></td>
+<td>CREW, AVAILABLE, California org</td>
+</tr>
+<tr class="odd">
+<td><code>ro-medical-1</code></td>
+<td>MEDICAL, AVAILABLE, Romania org</td>
+</tr>
+<tr class="even">
+<td><code>ca-shelter-1</code></td>
+<td>capacity 200, occupancy 20, OPEN</td>
+</tr>
+<tr class="odd">
+<td><code>ro-shelter-1</code></td>
+<td>capacity 120, occupancy 0, OPEN</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two incidents are seeded as <strong>verified</strong>: <code>us-ca-wildfire-demo</code> and <code>ro-flood-demo</code>. <strong>Tasking any other incident is refused (403) by design</strong> — a resource may never be tasked from an unverified picture (Art. XIII). This is the tasking gate, not a bug.</p>
+<h3 id="task-lifecycle">Task lifecycle</h3>
+<p><code>PROPOSED → TASKED → ENROUTE → ONSCENE → CLEARED</code>, strictly forward, <strong>one hop per click</strong>. The Task button on a resource row (RESPONDER+) creates the task at PROPOSED and each subsequent click advances exactly one state. There is no skip and no rollback. The full click-through is executable in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/e2e/logistics-tasking.spec.ts" title="open on GitHub" rel="noopener">e2e/logistics-tasking.spec.ts</a></code>.</p>
+<h3 id="adding-a-resource--api-only-today">Adding a resource — API-only today</h3>
+<p>There is <strong>no UI form</strong> for registering a resource. The only path is <code>POST /api/v1/resources</code> with a RESPONDER+ bearer:</p>
+<pre class="bash"><code># 1. Mint a bearer from a configured AUTH_USERS account
+TOKEN=$(curl -s -X POST http://localhost:3000/api/v1/auth/login \
+  -H &#39;Content-Type: application/json&#39; \
+  -d &#39;{&quot;userId&quot;:&quot;em1&quot;,&quot;password&quot;:&quot;&lt;password&gt;&quot;}&#39; | jq -r .token)
+
+# 2. Register the resource (kind + org required; status defaults to AVAILABLE)
+curl -s -X POST http://localhost:3000/api/v1/resources \
+  -H &quot;Authorization: Bearer $TOKEN&quot; \
+  -H &#39;Content-Type: application/json&#39; \
+  -d &#39;{
+        &quot;kind&quot;: &quot;ENGINE&quot;,
+        &quot;org&quot;: &quot;org-ca-calfire&quot;,
+        &quot;status&quot;: &quot;AVAILABLE&quot;,
+        &quot;geom&quot;: { &quot;type&quot;: &quot;Point&quot;, &quot;coordinates&quot;: [-121.50, 39.70] }
+      }&#39;</code></pre>
+<p>(In a local dev posture with <code>AUTH_DEV_TRUST_HEADER=on</code>, <code>-H 'x-beacon-role: EM'</code> works instead of the bearer — demo convenience only, never available on cloud.)</p>
+<p><strong>Shelters are config-defined.</strong> The shelter roster loads from <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/shelters.json" title="open on GitHub" rel="noopener">config/shelters.json</a></code> at boot (operator-editable without touching code — edit the file, restart), but there is no <code>/shelters</code> write route or UI: capacity and occupancy are fixed for the life of the process. Runtime shelter editing does not exist (see <a href="../../repo/docs/OPERATOR_GUIDE.md.html#6-known-limitations-relevant-to-operators">§6</a>).</p>
+<h3 id="dock-panels-added-2026-08-s3">Dock panels (added 2026-08, S3)</h3>
+<p>The logistics dock additionally shows three read-only panels — <strong>Supplies</strong>, <strong>Volunteer teams</strong> and <strong>Shelter status</strong> — plus the <strong>shelter capacity widget</strong> (per-shelter occupancy/capacity with a Within-capacity / Over-capacity verdict, computed from the same map-projection data the COP uses). The SitRep dock gains <strong>Damage reports</strong> (triage-status buckets) and the <strong>CEMS damage overlay</strong> panel. All five panels are honest about their feed: <strong>their provenance says MOCK because they are fixture-fed</strong> — no supply/volunteer/shelter/EMS source adapter exists yet, and the damage buckets aggregate the fixture, not the live report store. A failed or malformed response lands each panel on a labelled error state with a Retry button, never a blank or crashed dock. Each panel is flag-gated (<code>FEATURE_D4_*</code> / <code>FEATURE_D6_*</code>, default on).</p>
+<blockquote>
+<p><strong>Superseded 2026-09-12 (<a href="../../repo/docs/architecture/decisions/ADR-041-db-backed-operator-panels.md.html" title="ADR-041 — Operator-maintained panels: reading the five dock panels from the database, and the provenance word for data nobody publishes">ADR-041</a>):</strong> every one of the five panels now reads the operator-maintained store under <code>FEATURE_STORE=postgres</code> and is labelled <code>DB</code>; the fixture rung (<code>MOCK</code>) serves only on the memory posture or while a table is empty, and the envelope says which. See <a href="../../repo/docs/OPERATOR_GUIDE.md.html#6-known-limitations-relevant-to-operators">§6</a> below.</p>
+</blockquote>
+<h3 id="persistence-caveat--read-this-before-demoing">Persistence caveat — read this before demoing</h3>
+<p>The logistics store is <strong>in-memory by default</strong> and <strong>durable under <code>FEATURE_STORE=postgres</code></strong>: since the 2026-08 live-demo increment, <code>feature-seed.ts</code> composes <code>makePgLogisticsStore</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/logistics/pg-logistics.ts" title="open on GitHub" rel="noopener">src/adapters/logistics/pg-logistics.ts</a></code>) when that flag is set, so registered resources and task state survive a restart. On the default in-memory profile they are still lost on restart — that is the labelled degraded rung, not a bug. <em>(Evacuation routes remain unpersisted in both profiles — see <a href="../../repo/docs/OPERATOR_GUIDE.md.html#4-evacuation-routing">§4</a>.)</em></p>
+<h3 id="pre-positioning-panel">Pre-positioning panel</h3>
+<p>The pre-positioning panel shows <strong>advisory suggestions</strong>: AVAILABLE resources and OPEN shelters with spare capacity that sit <em>near but not inside</em> the incident's projected hazard extent. The selection radius (20 km) and per-category cap (top 5) are <strong>code constants</strong>, not configuration. The engine suggests; a human decides — nothing is ever auto-tasked. All four empty states are labelled rather than blank.</p>
+<h3 id="edxl-rm-mutual-aid--api-only">EDXL-RM mutual-aid — API-only</h3>
+<p>Import/export of EDXL-RM 1.0 mutual-aid messages has no UI; use the API (RESPONDER+ bearer):</p>
+<pre class="bash"><code># Import a mutual-aid resource request (server assigns a round-trip messageId)
+curl -s -X POST http://localhost:3000/api/v1/edxl/rm \
+  -H &quot;Authorization: Bearer $TOKEN&quot; \
+  -H &#39;Content-Type: application/json&#39; \
+  -d &#39;{&quot;messageType&quot;:&quot;RequestResource&quot;,&quot;originatingMessageID&quot;:&quot;ma-demo-001&quot;}&#39;
+
+# Export the message + its round-trip chain (JSON; EDXL-RM has no XML output)
+curl -s http://localhost:3000/api/v1/edxl/rm/&lt;messageId&gt; \
+  -H &quot;Authorization: Bearer $TOKEN&quot;</code></pre>
+<p>The full message body contract is <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/schemas/edxl-rm.schema.json" title="open on GitHub" rel="noopener">schemas/edxl-rm.schema.json</a></code>; the store is in-memory (same restart caveat as above).</p>
+<hr />
+<h2 id="4-evacuation-routing">4. Evacuation routing</h2>
+<p>Open the <strong>Route</strong> tab. The flow is:</p>
+<ol type="1">
+<li><strong>Click the map to set the origin.</strong> The picked point appears in the panel and is editable.</li>
+<li><strong>Select an incident — required.</strong> The incident provides the hazard polygon the route must avoid; the submit button stays disabled without one.</li>
+<li><strong>Destination resolves automatically</strong> to the nearest <strong>OPEN</strong> shelter with headroom (occupancy &lt; capacity), chosen deterministically server-side. If no open shelter is in range you get a typed NOT_FOUND — never a route to nowhere. Supplying an explicit <code>to</code> destination is API-only (<code>POST /api/v1/routes</code> with a <code>destination</code> in the body); the UI never sends one.</li>
+<li><strong>Read the result.</strong> The panel shows the nearest shelters with capacity/occupancy, plus:
+<ul>
+<li>whether the route <strong>avoids the hazard</strong> (<code>avoidsHazard</code> — when the engine could not clear the hazard it says so, labelled, rather than pretending),</li>
+<li>the <strong>suggested evacuation start</strong> — projected hazard arrival − travel clearance time − a 30-minute margin. This is a first-order, labelled estimate from seeded arrival times (CA 02:00Z / RO 06:00Z in the demo seed), not a physics-grade forecast.</li>
+</ul></li>
+</ol>
+<h3 id="routing-engine-ladder">Routing engine ladder</h3>
+<p><code>FEATURE_ROUTING=heuristic|ors</code> (<code><a href="../../repo/docs/architecture/CONFIGURATION.md.html">docs/architecture/CONFIGURATION.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/CONFIGURATION.md" title="open on GitHub" rel="noopener">↗</a></code> <a href="../../repo/docs/architecture/CONFIGURATION.md.html#7-routing">§7</a>). <code>ors</code> requires <code>ORS_API_KEY</code> (fail-fast at boot) and uses OpenRouteService with hazard avoid-polygons; <strong>any</strong> ORS failure falls back to the labelled heuristic (250 m hazard buffer, perpendicular detour steps; if nothing clears, a straight line labelled <code>avoidsHazard: false</code>). The default heuristic works fully offline.</p>
+<h3 id="routes-are-not-saved">Routes are not saved</h3>
+<p>The computed route lives in component state only. There is no route history, no recall, and the <code>evac_route</code> table is never written. Re-submit to recompute.</p>
+<hr />
+<h2 id="4a-working-offline-and-installing-the-app-adr-047-deployments-built-with-next_public_pwaon">4a. Working offline and installing the app (ADR-047, deployments built with <code>NEXT_PUBLIC_PWA=on</code>)</h2>
+<p>When your deployment enables it, BEACON installs like an app (browser menu → <em>Install</em> / <em>Add to Home Screen</em>) and keeps working when the connection drops:</p>
+<ul>
+<li><strong>What you keep offline:</strong> the screen itself and the <strong>last public picture</strong> this device saw — regions, incidents, the map layers, each incident's SitRep and exposure list, the source list. Navigate it as usual.</li>
+<li><strong>What you cannot do offline:</strong> send a report, verify one, approve an alert, task a resource, sign in. Those need the server and fail visibly; nothing is queued for later.</li>
+<li><strong>How you know:</strong> a banner at the top says <em>"Offline — showing the picture saved at HH:MM"</em> (or <em>"Server unreachable — …"</em> if your network is up but the server is not). The time is when the oldest saved part on screen was saved, in your locale. If a copy carries no time the banner says so instead of guessing; offline before anything saved is on screen it says <em>"no saved picture yet on this device"</em>.</li>
+<li><strong>Language:</strong> saved copies are kept per language. Switching language offline shows only what this device saved in that language. This needs a browser with the Cookie Store API (Chrome 87+, Firefox 132+, Safari 18.4+); an older browser keeps the app's build assets but saves no picture and no page, so it can never show the wrong language — it simply has nothing to show offline.</li>
+<li><strong>What a signed-in role sees offline:</strong> the public picture. Only anonymous copies are ever stored on the device, so responder-only detail (a precise report position) is not available from the cache.</li>
+<li><strong>First visit vs later visits:</strong> the picture is saved from the second visit on (the first visit installs the worker). Reload once after installing.</li>
+<li><strong>Turning it off:</strong> a deployment rebuilt without the flag removes the worker and its saved copies the next time you open the page.</li>
+</ul>
+<h2 id="5-settings-quick-reference">5. Settings quick reference</h2>
+<p>All configuration is env-driven (12-factor; nothing hardcoded). The single source of truth is <code><a href="../../repo/docs/architecture/CONFIGURATION.md.html">docs/architecture/CONFIGURATION.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/CONFIGURATION.md" title="open on GitHub" rel="noopener">↗</a></code> — this table points, it does not restate values.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Topic</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AI text LLM (AI_MODE, tiers, providers, fallback ladder)</td>
+<td>CONFIGURATION.md <a href="../../repo/docs/OPERATOR_GUIDE.md.html#4-evacuation-routing">§4</a> (+ <a href="../../repo/docs/OPERATOR_GUIDE.md.html#4a-working-offline-and-installing-the-app-adr-047-deployments-built-with-next_public_pwaon">§4a</a> compliance proxy &amp; budget)</td>
+</tr>
+<tr class="even">
+<td>Routing engine (<code>FEATURE_ROUTING</code>, <code>ORS_API_KEY</code>)</td>
+<td>CONFIGURATION.md §7</td>
+</tr>
+<tr class="odd">
+<td>Regions (registry, <code>DEFAULT_REGION_ID</code>, iso/tz/languages)</td>
+<td>CONFIGURATION.md §9</td>
+</tr>
+<tr class="even">
+<td>Auth (<code>AUTH_USERS</code>, <code>AUTH_SECRET</code>, <code>NEXT_PUBLIC_AUTH_TOKEN_LOGIN</code>, dev-login flags)</td>
+<td>CONFIGURATION.md §10</td>
+</tr>
+<tr class="odd">
+<td>Redundancy ladders (which flag drives which degrade path)</td>
+<td>CONFIGURATION.md §11</td>
+</tr>
+<tr class="even">
+<td>Decision-engine tunables (trend, priority weights, thresholds)</td>
+<td>CONFIGURATION.md §12</td>
+</tr>
+<tr class="odd">
+<td><strong>Full-live production profile</strong> (all source modes, keys, Postgres, Redis, AI, channels, worldwide regions)</td>
+<td><strong><code><a href="../../repo/docs/LIVE_PRODUCTION_GUIDE.md.html">docs/LIVE_PRODUCTION_GUIDE.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/LIVE_PRODUCTION_GUIDE.md" title="open on GitHub" rel="noopener">↗</a></code></strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Cloud-deploy specifics (token minting for judges, posture flags): <code><a href="../../repo/docs/CLOUD_DEPLOY_RAILWAY.md.html">docs/CLOUD_DEPLOY_RAILWAY.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/CLOUD_DEPLOY_RAILWAY.md" title="open on GitHub" rel="noopener">↗</a></code>.</p>
+<hr />
+<h2 id="6-known-limitations-relevant-to-operators">6. Known limitations relevant to operators</h2>
+<p>The complete honest-limitations ledger is <code><a href="../../repo/docs/SPEC.md.html">docs/SPEC.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/SPEC.md" title="open on GitHub" rel="noopener">↗</a></code> <a href="../../repo/docs/SPEC.md.html#13-known-limitations-consolidated--nfr-f10-added-mw-ee1-2026-07-31">§13</a>; the consolidated register of documented-but-unimplemented items is <code><a href="../../repo/docs/audit/UNIMPLEMENTED_REGISTER.md.html">docs/audit/UNIMPLEMENTED_REGISTER.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/audit/UNIMPLEMENTED_REGISTER.md" title="open on GitHub" rel="noopener">↗</a></code>. The subset an operator will actually bump into:</p>
+<ul>
+<li><strong>No shelter editing in the COP.</strong> Shelters come from the agency registry (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/shelters.json" title="open on GitHub" rel="noopener">config/shelters.json</a></code>, and FEMA's live directory for California); there is no write route or UI, so capacity and occupancy change only when the registry or the directory does.</li>
+<li><strong>Routes are not recallable in the COP.</strong> Evacuation routes are computed per request; under <code>FEATURE_STORE=postgres</code> each computed route is written to the <code>evac_route</code> trail (<a href="../../repo/docs/architecture/decisions/ADR-039-live-provenance-persistence.md.html" title="ADR-039 — The database fills itself from the live world: provenance, incidents and the two FK defects">ADR-039</a>) for the audit record, but the UI has no "saved routes" list.</li>
+<li><strong>Logistics durability is opt-in.</strong> On the default in-memory profile, runtime-added resources and task state are lost on restart; <code>FEATURE_STORE=postgres</code> makes them durable (<a href="../../repo/docs/OPERATOR_GUIDE.md.html#3-logistics--resources-shelters-tasking">§3</a>). Full production database setup — provisioning, migration, what becomes durable and the two persistence gaps that remain — is <code><a href="../../repo/docs/LIVE_PRODUCTION_GUIDE.md.html">docs/LIVE_PRODUCTION_GUIDE.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/LIVE_PRODUCTION_GUIDE.md" title="open on GitHub" rel="noopener">↗</a></code> <a href="../../repo/docs/LIVE_PRODUCTION_GUIDE.md.html#4-step-3--a-real-database-durable-logistics-reports-alerts-audit">§4</a>.</li>
+<li><strong>There is no SitRep refresh parameter</strong> — every read is already a fresh computation, so a plain refetch is the refresh. (The dead <code>?refresh</code> param was removed from the OpenAPI 2026-08-10.)</li>
+<li><strong>Pre-positioning radius and cap are code constants</strong> (20 km / top-5 per category), not env vars — you cannot tune them via configuration today.</li>
+<li><strong>Sign-in is per-tab</strong> (<a href="../../repo/docs/OPERATOR_GUIDE.md.html#1-personas--sign-in">§1</a> — survives a same-tab reload via sessionStorage, dies with the tab) and the dev role-switcher is a dev-posture demo control, not authentication.</li>
+<li><strong>The five dock panels are operator data</strong> (<a href="../../repo/docs/OPERATOR_GUIDE.md.html#3-logistics--resources-shelters-tasking">§3</a>) — under <code>FEATURE_STORE=postgres</code> each reads the operator store (<a href="../../repo/docs/architecture/decisions/ADR-041-db-backed-operator-panels.md.html" title="ADR-041 — Operator-maintained panels: reading the five dock panels from the database, and the provenance word for data nobody publishes">ADR-041</a>; edited in the Directus admin, labelled <code>DB</code> in the UI) and falls back to the recorded fixtures (<code>MOCK</code>, labelled, with the reason) on the memory posture or an empty table. The seed provides supplies, volunteer teams, damage reports and the shelter roster; the EMS overlay has no seed rows on the merits and stays fixture-fed.</li>
+<li><strong>Offline is read-only</strong> (<a href="../../repo/docs/OPERATOR_GUIDE.md.html#4a-working-offline-and-installing-the-app-adr-047-deployments-built-with-next_public_pwaon">§4a</a>) — a report written without a connection is not queued.</li>
+</ul>
+<p>When something is degraded — a source down, AI off, ORS unreachable — BEACON labels the state ("estimated", "deterministic-only", "unavailable + freshness") instead of hiding it. If you see such a label, that is the system working as specified, not failing.</p>
+<hr />
+<p><em>Cross-references: <code><a href="../../repo/docs/QUICK_GUIDE.md.html">docs/QUICK_GUIDE.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/QUICK_GUIDE.md" title="open on GitHub" rel="noopener">↗</a></code> (orientation) · <code><a href="../../repo/docs/UI_UX_DESIGN.md.html">docs/UI_UX_DESIGN.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/UI_UX_DESIGN.md" title="open on GitHub" rel="noopener">↗</a></code> (design charter) · <code><a href="../../repo/docs/DEMO_SCRIPT.md.html">docs/DEMO_SCRIPT.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/DEMO_SCRIPT.md" title="open on GitHub" rel="noopener">↗</a></code> (filmed walkthrough) · <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/api/openapi.yaml" title="open on GitHub" rel="noopener">docs/api/openapi.yaml</a></code> (API contract) · <code><a href="../../repo/docs/SPEC.md.html">docs/SPEC.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/SPEC.md" title="open on GitHub" rel="noopener">↗</a></code> <a href="../../repo/docs/SPEC.md.html#13-known-limitations-consolidated--nfr-f10-added-mw-ee1-2026-07-31">§13</a> (limitations ledger) · <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/e2e/logistics-tasking.spec.ts" title="open on GitHub" rel="noopener">e2e/logistics-tasking.spec.ts</a></code> + <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/e2e/golden-path.spec.ts" title="open on GitHub" rel="noopener">e2e/golden-path.spec.ts</a></code> (executable walkthroughs).</em></p>
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>

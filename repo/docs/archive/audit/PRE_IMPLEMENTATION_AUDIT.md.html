@@ -1,0 +1,160 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BEACON — Pre-Implementation Audit (7-lens, before S05) · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../../../../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../../../../index.html">Start</a><a href="../../../../repo/index.html">Documents</a><a href="../../../../pictures.html">Pictures</a><a href="../../../../phase2/index.html">Phase 2</a><a href="../../../../ref/reference.html">How it runs today</a><a href="../../../../ref/reference-2.html">Questions and answers</a><a href="../../../../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta"><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/archive/audit/PRE_IMPLEMENTATION_AUDIT.md" rel="noopener">open on GitHub</a><code>docs/archive/audit/PRE_IMPLEMENTATION_AUDIT.md</code></p><details class="toc" open><summary>On this page (7)</summary><ul><li class="l2"><a href="#verdict-build-ready--sound-complete-defensible-no-true-blockers">Verdict: BUILD-READY — sound, complete, defensible. No true blockers.</a></li><li class="l2"><a href="#verified-facts-refuting-false-alarms">Verified facts (refuting false alarms)</a></li><li class="l2"><a href="#per-lens-summary">Per-lens summary</a></li><li class="l2"><a href="#auto-fixed-now-no-decision-needed">Auto-fixed now (no decision needed)</a></li><li class="l2"><a href="#recorded-for-s05-implementation-time-bindings--captured-not-blocking">Recorded for S05 (implementation-time bindings — captured, not blocking)</a></li><li class="l2"><a href="#optional-deferred--asked-not-auto-applied">Optional (deferred — asked, not auto-applied)</a></li><li class="l2"><a href="#strengths-confirmed-do-not-change">Strengths confirmed (do not change)</a></li></ul></details><h1 id="beacon--pre-implementation-audit-7-lens-before-s05">BEACON — Pre-Implementation Audit (7-lens, before S05)</h1>
+<blockquote>
+<p><strong>Archived record.</strong> Correct on its own date; not maintained since. The current documents are listed in <a href="../../../../repo/docs/README.md.html"><code>docs/README.md</code></a>; what to read instead of this one is in <a href="../../../../repo/docs/archive/README.md.html"><code>docs/archive/README.md</code></a>.</p>
+</blockquote>
+<p><em>IEEE Response Quest 2026 · Phase 3 · run 2026-07-01. A holistic audit across the dimensions the user set — correctness · completeness · non-redundancy · simplest-implementation (reuse libs/APIs) · redundancy/ availability (OSS/free) · scalable/secure/reliable · MVP-out-of-the-box · rubric satisfaction · clean+safe code/arch/AI · usable · innovative · extensible · clear/concise/documented/searchable/testable — via <strong>7 parallel GABBE-persona read-only lenses</strong>. Companion to <code>FINAL_AUDIT-2026-06-29.md</code>; enforced against <code><a href="../../../../repo/docs/ENGINEERING_PRINCIPLES.md.html">docs/ENGINEERING_PRINCIPLES.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/ENGINEERING_PRINCIPLES.md" title="open on GitHub" rel="noopener">↗</a></code>.</em></p>
+<h2 id="verdict-build-ready--sound-complete-defensible-no-true-blockers">Verdict: <strong>BUILD-READY — sound, complete, defensible.</strong> No true blockers.</h2>
+<p>The design is clean, non-redundant by intention, library-leveraged, redundant/offline, secure, and rubric-complete. Findings are refinements + S05 implementation-bindings, plus a few cheap doc gaps (now auto-fixed). Three "blocker" flags were <strong>false alarms</strong> (verified below). The spec base is paused correctly before code.</p>
+<hr />
+<h2 id="verified-facts-refuting-false-alarms">Verified facts (refuting false alarms)</h2>
+<ul>
+<li><strong>Task count = 448</strong> (machine-counted <code>| T-</code> rows: E0 39 · E1 54 · E3 40 · E4 41 · E5 60 · E6 53 · E7 56 · E8 50 · E9 55). A1's "599 ≠ 448" was a miscount. E1 stops at T-093 (the "T-104" it saw is an E3 cross-ref).</li>
+<li><strong>API surface = 21 paths / 22 operations</strong> (OpenAPI, machine-counted). Earlier "23 routes" was loose → <strong>corrected to 22 operations</strong> across all docs.</li>
+<li><strong>Files A6 thought missing all EXIST:</strong> <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/schemas/adapter-manifest.schema.json" title="open on GitHub" rel="noopener">schemas/adapter-manifest.schema.json</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/schemas/sitrep.schema.json" title="open on GitHub" rel="noopener">schemas/sitrep.schema.json</a></code>, <code><a href="../../../../repo/docs/architecture/COMPLIANCE_MATRIX.md.html">docs/architecture/COMPLIANCE_MATRIX.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/COMPLIANCE_MATRIX.md" title="open on GitHub" rel="noopener">↗</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/adapters.json" title="open on GitHub" rel="noopener">config/adapters.json</a></code>.</li>
+<li><strong>A7's "missing" <code>docker-compose.yml</code> / <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/package.json" title="open on GitHub" rel="noopener">package.json</a></code> / <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/.github/workflows" title="open on GitHub" rel="noopener">.github/workflows/</a></code> are the first S05 tasks</strong> (E0·T-002/007/012/018/020), intentionally not built at the S04 pause — not gaps.</li>
+<li><strong>ADR-008a exists</strong> (<code>ADR-008a-vision-provider-profiles.md</code>, Gemma profile).</li>
+</ul>
+<hr />
+<h2 id="per-lens-summary">Per-lens summary</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Lens</th>
+<th>Verdict</th>
+<th>Headline</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Correctness &amp; completeness</td>
+<td>🟢 (after refute)</td>
+<td>Golden thread intact; counts reconciled; no true orphan/contradiction</td>
+</tr>
+<tr class="even">
+<td>Non-redundancy &amp; simplicity</td>
+<td>🟢</td>
+<td>"Exceptionally clean"; a few optional doc-dedups (deferred/asked)</td>
+</tr>
+<tr class="odd">
+<td>Library leverage</td>
+<td>🟢</td>
+<td>Strong lib discipline; unnamed libs now pinned in <code><a href="../../../../repo/docs/LIBRARIES.md.html">docs/LIBRARIES.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/LIBRARIES.md" title="open on GitHub" rel="noopener">↗</a></code></td>
+</tr>
+<tr class="even">
+<td>Redundancy / offline / free</td>
+<td>🟢</td>
+<td>No SPOF; offline demo fully specified; NOTICE file added</td>
+</tr>
+<tr class="odd">
+<td>Security &amp; clean/safe AI</td>
+<td>🟡→🟢</td>
+<td>Sound + fail-closed; 3 impl-bindings recorded (gate-token seal, per-incident cost, regex-compile)</td>
+</tr>
+<tr class="even">
+<td>Clean arch / scale / extensible</td>
+<td>🟢</td>
+<td>Clean boundaries; real flag rungs; change-tolerant; tunable keys added</td>
+</tr>
+<tr class="odd">
+<td>MVP out-of-box + rubric</td>
+<td>🟢</td>
+<td>All 5 rubrics covered; scaffold is S05; demo script + TTTP budget added</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="auto-fixed-now-no-decision-needed">Auto-fixed now (no decision needed)</h2>
+<ol type="1">
+<li><strong>API count corrected</strong> to "22 operations / 21 paths" in <code>project/TASKS.md</code>, <code>E7-*.md</code>, <code><a href="../../../../repo/docs/SUMMARY.md.html">docs/SUMMARY.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/SUMMARY.md" title="open on GitHub" rel="noopener">↗</a></code>.</li>
+<li><strong><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/NOTICE" title="open on GitHub" rel="noopener">NOTICE</a></code></strong> created — per-source attribution (OSM ODbL, CC-BY WorldPop/Open-Meteo/FloodHub, CC-BY-SA OpenCelliD, US public-domain, Copernicus) + Apache-2.0; xView2/xBD explicitly excluded.</li>
+<li><strong><code><a href="../../../../repo/docs/DEMO_SCRIPT.md.html">docs/DEMO_SCRIPT.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/DEMO_SCRIPT.md" title="open on GitHub" rel="noopener">↗</a></code></strong> created — golden-path walkthrough + per-step TTTP budget (&lt; 10 s) doubling as the 2–5 min video script (rubric 1 + deliverable).</li>
+<li><strong><code><a href="../../../../repo/docs/LIBRARIES.md.html">docs/LIBRARIES.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/LIBRARIES.md" title="open on GitHub" rel="noopener">↗</a></code></strong> created — every capability pinned to a free/OSS lib (resolves the "confirm lib" items: Zod, Ajv, fast-xml-parser, jose, cockatiel, Node crypto, OTel SDK, pino, PMTiles, axe-core, …).</li>
+<li><strong><code><a href="../../../../repo/docs/ENGINEERING_PRINCIPLES.md.html">docs/ENGINEERING_PRINCIPLES.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/ENGINEERING_PRINCIPLES.md" title="open on GitHub" rel="noopener">↗</a></code></strong> created (standing quality bar, all phases) + <strong>wired into the memory-load path</strong> (RESUME_POINTER, PROJECT_STATE, PROJECT_KNOWLEDGE) so it loads every session.</li>
+<li><strong><code>CONFIGURATION.md</code></strong> extended — E5 tunable keys (<code>PRIORITY_VULNERABILITY_BOOST</code>, <code>POPULATION_NORMALIZATION</code>, <code>CAPACITY_MATCH_DIRECTION</code>, <code>TREND_DEADBAND</code>) with safe defaults; Romania <code>NOT_COVERED</code> handling; required-key prominence (FIRMS_MAP_KEY, NWS_USER_AGENT, RELIEFWEB_APPNAME, ORS).</li>
+<li><strong>E6 open-items extended</strong> with the 3 AI-safety impl-bindings (below).</li>
+</ol>
+<h2 id="recorded-for-s05-implementation-time-bindings--captured-not-blocking">Recorded for S05 (implementation-time bindings — captured, not blocking)</h2>
+<ul>
+<li><strong>Gate-token seal (A5-🔴→binding):</strong> the compliance stamp is an in-process capability token minted only at the composition root (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/main" title="open on GitHub" rel="noopener">src/main</a></code>) and passed in-memory to provider adapters (never over the wire), so an adapter cannot mint its own; F16 test asserts un-sealed calls are refused. <em>(<a href="../../../../repo/docs/architecture/decisions/ADR-017-ai-compliance-proxy.md.html" title="ADR-017: AICompliancePort — mandatory reverse-proxy compliance gateway in front of every LLM + Vision call">ADR-017</a> / E6·T-255/256.)</em></li>
+<li><strong>Per-incident cost accounting (A5-🔴→binding):</strong> <code>incident_id</code> comes from request context; the cost guard sums recent <code>AUDIT_EVENT.cost_usd</code> for that incident before reserving; hard-block when cumulative ≥ <code>per_incident_usd</code>; F17 tests it. <em>(<a href="../../../../repo/docs/architecture/decisions/ADR-018-cost-guardrails-budget.md.html" title="ADR-018: Cost guardrails + budget posture (5 minimum-viable guardrails, pre-step reservation, soft-within-budget / hard-block-on-cap)">ADR-018</a> / E6·T-281/285.)</em></li>
+<li><strong>Policy regex-compile check (A5-🟡):</strong> boot compiles every <code>policies.yml</code> PII/blocked-command regex (Ajv <code>regex</code> format via ajv-formats + a compile smoke-test); fail-fast on a bad pattern. <em>(E6·T-240/242.)</em></li>
+<li><strong>Breaker→ladder handoff (A6):</strong> a proxy circuit-breaker-open descends the AI ladder (cloud→Haiku→Ollama→ deterministic-only), never dead-ends. <em>(<a href="../../../../repo/docs/architecture/decisions/ADR-017-ai-compliance-proxy.md.html" title="ADR-017: AICompliancePort — mandatory reverse-proxy compliance gateway in front of every LLM + Vision call">ADR-017</a> + <a href="../../../../repo/docs/architecture/decisions/ADR-007-ai-litellm-provider-ladder.md.html" title="ADR-007: AI — LiteLLM Provider-Agnostic Ladder (Groq → OpenRouter/Claude Haiku → Ollama → Deterministic)">ADR-007</a> / E6·T-259/260.)</em></li>
+<li><strong>Verifier-agent failure mode (A5):</strong> on verifier failure/timeout → emit SitRep unchanged (advisory skipped); on disagreement → log AUDIT_EVENT + "flagged" note, never override. <em>(<a href="../../../../repo/docs/architecture/decisions/ADR-022-observability-cost-attribution.md.html" title="ADR-022: Observability + cost attribution — OTel GenAI span hierarchy, per-step token/cost, verifier-agent, privacy sampling">ADR-022</a> / E6·T-289.)</em></li>
+<li><strong>⚠-source re-verify gate (A4):</strong> every <code>⚠</code> source defaults <code>SOURCE_*_MODE=mock</code>; live only after a documented live-fetch + license check. <em>(E4 Part B.)</em></li>
+</ul>
+<h2 id="optional-deferred--asked-not-auto-applied">Optional (deferred — asked, not auto-applied)</h2>
+<ul>
+<li>Doc de-dups (A2): trim CONFIGURATION prose to reference-only (cite <a href="../../../../repo/docs/architecture/decisions/ADR-012-config-for-everything.md.html" title="ADR-012: Config-for-Everything — 12-Factor, Env-Driven Models/Providers/Keys/Flags, Fail-Fast Validation">ADR-012</a>/018); strip commented-out seed block in <code>schema.sql</code> (already in MIGRATION_PLAN §5). Zero coverage loss, but touches large docs — see gate question. Do <strong>not</strong> touch feature flags, redundancy ladders, or the deterministic→AI→human chain.</li>
+</ul>
+<h2 id="strengths-confirmed-do-not-change">Strengths confirmed (do not change)</h2>
+<p>Hexagonal boundaries + F9 purity · feature-flag scale rungs (real, not rewrites) · total-redundancy ladders on every layer · AI compliance proxy as unbypassable fail-closed chokepoint · deterministic source of truth (F3) + citations (F2) + HITL (F8) · full standards cross-walk (OWASP LLM/ASI, NIST, ISO 42001, EU AI Act, MITRE) · change-resilient modular backlog · all-free/OSS stack · rubric-complete on all 5 categories.</p>
+<p><em>Enforcement: fitness functions F1–F19 + CI gates 1–7 + <code>ENGINEERING_PRINCIPLES.md</code>. AGENTS/CONSTITUTION FROZEN; Phase-2 untouched; no auto-commit.</em></p>
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>

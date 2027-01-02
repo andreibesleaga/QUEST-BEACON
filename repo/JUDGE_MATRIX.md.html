@@ -1,0 +1,726 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BEACON — Judge Matrix (IEEE Response Quest 2026 · Phase 3 · Entry #5320) · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../index.html">Start</a><a href="../repo/index.html">Documents</a><a href="../pictures.html">Pictures</a><a href="../phase2/index.html">Phase 2</a><a href="../ref/reference.html">How it runs today</a><a href="../ref/reference-2.html">Questions and answers</a><a href="../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta"><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/JUDGE_MATRIX.md" rel="noopener">open on GitHub</a><code>JUDGE_MATRIX.md</code></p><details class="toc" open><summary>On this page (30)</summary><ul><li class="l2"><a href="#why-this-exceeds-the-brief">Why this exceeds the brief</a></li><li class="l2"><a href="#1-at-a-glance-every-figure-machine-produced-and-reproducible-from-this-repo">1. At a glance (every figure machine-produced and reproducible from this repo)</a></li><li class="l2"><a href="#2-the-five-official-judging-criteria--phase-2-promise--phase-3-delivery--evidence">2. The five official judging criteria — Phase-2 promise → Phase-3 delivery → evidence</a></li><li class="l3"><a href="#21-timeliness-real-time-responsiveness--technical-reliability--phase-2-42">2.1 Timeliness, Real-Time Responsiveness &amp; Technical Reliability — Phase-2: 4.2</a></li><li class="l3"><a href="#22-comprehensiveness-use-of-available-data--novel-data-discovery--phase-2-47">2.2 Comprehensiveness, Use of Available Data &amp; Novel Data Discovery — Phase-2: 4.7</a></li><li class="l3"><a href="#23-integration-synthesis-quality--responsible-data-handling--phase-2-45">2.3 Integration, Synthesis Quality &amp; Responsible Data Handling — Phase-2: 4.5</a></li><li class="l3"><a href="#24-usability-clarity--operational-readiness--phase-2-43">2.4 Usability, Clarity &amp; Operational Readiness — Phase-2: 4.3</a></li><li class="l3"><a href="#25-scenario-fit-insightfulness-innovation--technicaldata-creativity--phase-2-47">2.5 Scenario Fit, Insightfulness, Innovation &amp; Technical/Data Creativity — Phase-2: 4.7</a></li><li class="l2"><a href="#3-the-four-flagship-capabilities-from-the-accepted-entry--delivery-state">3. The four flagship capabilities from the accepted entry — delivery state</a></li><li class="l2"><a href="#4-decision-support-the-promised-two-engine-design-delivered">4. Decision support: the promised two-engine design, delivered</a></li><li class="l2"><a href="#5-engineering-method--full-sdlc-ai-assisted-human-gated-gabbe">5. Engineering method — full SDLC, AI-assisted, human-gated (GABBE)</a></li><li class="l2"><a href="#6-production-readiness--run-it-test-it-operate-it">6. Production readiness — run it, test it, operate it</a></li><li class="l2"><a href="#7-what-is-genuinely-new-here-innovation-summary--each-item-verifiable-in-this-repo">7. What is genuinely new here (innovation summary — each item verifiable in this repo)</a></li><li class="l3"><a href="#70-scan-table">7.0 Scan table</a></li><li class="l3"><a href="#71-one-model-spanning-early-warning-cop-synthesis-and-logistics">7.1 One model spanning early warning, COP, synthesis and logistics</a></li><li class="l3"><a href="#72-ai-governance-that-is-running-code-not-a-document">7.2 AI governance that is running code, not a document</a></li><li class="l3"><a href="#73-grounding-enforced-by-types-provable-by-a-toggle">7.3 Grounding enforced by types, provable by a toggle</a></li><li class="l3"><a href="#74-telecom-network-signals-as-a-first-class-emergency-layer-camaragsma">7.4 Telecom-network signals as a first-class emergency layer (CAMARA/GSMA)</a></li><li class="l3"><a href="#75-a-channel-agnostic-core-one-router-many-ways-in">7.5 A channel-agnostic core: one router, many ways in</a></li><li class="l3"><a href="#76-anticipatory-action-encoded-as-replaceable-protocol-config">7.6 Anticipatory action encoded as replaceable protocol config</a></li><li class="l3"><a href="#77-role-scoped-geometry-enforced-server-side">7.7 Role-scoped geometry, enforced server-side</a></li><li class="l3"><a href="#78-cross-domain-corroboration-between-independent-physical-signals">7.8 Cross-domain corroboration between independent physical signals</a></li><li class="l3"><a href="#79-region-portability-proven-by-a-test">7.9 Region portability proven by a test</a></li><li class="l3"><a href="#710-honesty-engineering--enforced-by-machines-not-good-intentions">7.10 Honesty engineering — enforced by machines, not good intentions</a></li><li class="l3"><a href="#711-live-views-and-external-context--novel-data-without-scraping">7.11 Live Views and external context — novel data without scraping</a></li><li class="l3"><a href="#712-sustainability-disclosure-in-emergency-software">7.12 Sustainability disclosure in emergency software</a></li><li class="l3"><a href="#713-local-first--0-infrastructure-cloud-identical">7.13 Local-first ≈ $0 infrastructure, cloud-identical</a></li><li class="l3"><a href="#714-an-agentic-sdlc-with-a-human-gate-on-every-action">7.14 An agentic SDLC with a human gate on every action</a></li><li class="l2"><a href="#8-roadmap-post-submission-in-the-open">8. Roadmap (post-submission, in the open)</a></li><li class="l2"><a href="#9-honest-limitations-stated-last-on-purpose--and-stated-openly">9. Honest limitations (stated last, on purpose — and stated openly)</a></li></ul></details><blockquote>
+<p><strong>Refreshed snapshot — read this first (2026-09-16).</strong> The figures in this document are the <strong>final product state on <code>main</code></strong>, machine-produced on the final commit (2026-09-15/16). The contest entry as first uploaded is preserved at the immutable <code>v1.0.0-submission</code> tag; where a number there differs from this file, the tag is the historical record and this file is the current truth. The final audit that trued every figure and claim up is <code><a href="../repo/docs/archive/audit/FINAL-AUDIT-2026-09-16.md.html">docs/archive/audit/FINAL-AUDIT-2026-09-16.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/archive/audit/FINAL-AUDIT-2026-09-16.md" title="open on GitHub" rel="noopener">↗</a></code>.</p>
+<p><strong>Latest audit (2026-12-07):</strong> <a href="../repo/docs/audit/FINAL-AUDIT-2026-12-07.md.html"><code>docs/audit/FINAL-AUDIT-2026-12-07.md</code></a> states the product as it is on <code>main</code> on that day: what is built and working, every data source and what the ones that are not live need, the five criteria, and where the scope ends. What is open, what works behind a switch or a key, and what is done: <code><a href="../repo/docs/audit/UNIMPLEMENTED_REGISTER.md.html">docs/audit/UNIMPLEMENTED_REGISTER.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/audit/UNIMPLEMENTED_REGISTER.md" title="open on GitHub" rel="noopener">↗</a></code>.</p>
+<p>This file lives in the source repository and is COPIED to the judge repository on export — it is not maintained separately in two places.</p>
+</blockquote>
+<hr />
+<h1 id="beacon--judge-matrix-ieee-response-quest-2026--phase-3--entry-5320">BEACON — Judge Matrix (IEEE Response Quest 2026 · Phase 3 · Entry #5320)</h1>
+<p><strong>BEACON</strong> — Browser-based Emergency Awareness &amp; Coordination Open Network: an open-source, local-first, near-real-time <strong>common operating picture (COP)</strong> for wildfires and floods, with cited AI situational synthesis, human-gated alerting, evacuation routing and responder logistics.</p>
+<div class="tw"><table>
+<tbody>
+<tr class="odd">
+<td><strong>Live deployment</strong></td>
+<td><a href="https://quest-beacon.up.railway.app" rel="noopener">https://quest-beacon.up.railway.app</a> — production posture; online for the judging window and on request (sign-in accounts provided with the entry)</td>
+</tr>
+<tr class="even">
+<td><strong>Repository</strong></td>
+<td><a href="https://github.com/andreibesleaga/QUEST-BEACON" rel="noopener">https://github.com/andreibesleaga/QUEST-BEACON</a> — <strong>public</strong>; not required — the uploaded archive is the complete, self-contained product</td>
+</tr>
+<tr class="odd">
+<td><strong>Reproduce locally</strong></td>
+<td><code>npm run docker:up</code> → http://localhost:3000 — full COP with <strong>zero keys, zero egress, ~$0</strong></td>
+</tr>
+<tr class="even">
+<td><strong>License / data</strong></td>
+<td>Apache-2.0; 100 % open-source dependencies; free/open data sources only</td>
+</tr>
+<tr class="odd">
+<td><strong>Phase-2 concept score</strong></td>
+<td><strong>4.48 / 5</strong> (Review Committee 1, 10 evaluators) — advanced to Phase 3</td>
+</tr>
+<tr class="even">
+<td><strong>Entrant</strong></td>
+<td>Andrei Nicolae Besleaga (individual entry, active IEEE member)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Access.</strong> Repository: <a href="https://github.com/andreibesleaga/QUEST-BEACON" rel="noopener">https://github.com/andreibesleaga/QUEST-BEACON</a> (public) · Live deployment: <a href="https://quest-beacon.up.railway.app" rel="noopener">https://quest-beacon.up.railway.app</a> (brought online for the judging window and on request; the public picture needs no account, the operator sign-in accounts are supplied with the entry). No access is needed to evaluate: <strong>the uploaded archive is the complete, self-contained product</strong> — <code>docker compose -f <a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/infra/docker-compose.yml" title="open on GitHub" rel="noopener">infra/docker-compose.yml</a> up -d --build</code> reproduces the full COP with zero keys and zero network.</p>
+</blockquote>
+<blockquote>
+<p><strong>Submission cut-off &amp; living repository.</strong> The product submitted to the contest is the repository state at the submission tag — everything the judges evaluate is frozen there and reproducible from it. This repository then continues as the project's open-source home: post-submission fixes, versions and the roadmap (<a href="../repo/docs/features/ROADMAP-POST-V1.md.html">docs/features/ROADMAP-POST-V1.md</a>) land here, openly. Judges are welcome to look at both: the tag is the entry; the repo is the project's life after it.</p>
+</blockquote>
+<hr />
+<h2 id="why-this-exceeds-the-brief">Why this exceeds the brief</h2>
+<p>Every row below is <strong>promise → what actually shipped</strong>, and every one is verifiable in this repository or on the live deployment right now.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>The Phase-2 concept promised</th>
+<th>What is running today</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A concept, to be built in Phase 3</td>
+<td>A <strong>live, signed-in deployment</strong> plus one-command local reproduction with <strong>zero keys and zero egress</strong></td>
+</tr>
+<tr class="even">
+<td>"Some sources live, some cached or mocked"</td>
+<td><strong>45 adapters</strong>, honestly tiered — <strong>38 can serve live</strong>, 29 with no key at all</td>
+</tr>
+<tr class="odd">
+<td>Demonstrated on US data</td>
+<td><strong>5 regions on 3 continents · 14 locales</strong> incl. RTL — a new region is a config entry, proven by a test</td>
+</tr>
+<tr class="even">
+<td>WCAG 2.1 AA</td>
+<td><strong>WCAG 2.2 AA</strong> with an <strong>axe gate in CI</strong></td>
+</tr>
+<tr class="odd">
+<td>AI-fused, cited situational report</td>
+<td>Cited SitRep where <strong>any model prose containing a figure is rejected</strong> (digits in any script; number words in English), so every number comes from the engine — provable in one toggle (AI-on == AI-off)</td>
+</tr>
+<tr class="even">
+<td>Human-in-the-loop before action</td>
+<td>Enforced <strong>at the type level</strong>, behind a <strong>fail-closed AI-compliance gateway</strong> no adapter can bypass</td>
+</tr>
+<tr class="odd">
+<td>CAP / EDXL interoperability</td>
+<td><strong>CAP v1.2 + EDXL-RM + EDXL-SitRep round-trips</strong>, schema-validated</td>
+</tr>
+<tr class="even">
+<td>Push, don't poll</td>
+<td>Real <strong>SSE push ~1.7 s</strong>; time-to-trustworthy-picture <strong>~1 s</strong> against a &lt; 10 s budget</td>
+</tr>
+<tr class="odd">
+<td>Runs locally at near-zero cost</td>
+<td>Runs <strong>fully air-gapped</strong> on one machine — the <em>same artifact</em> runs in the cloud</td>
+</tr>
+<tr class="even">
+<td>Modular adapter core</td>
+<td>Hexagonal boundaries <strong>machine-enforced</strong>, 0 violations across 929 modules</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>And several things the brief never asked for</strong>, each working in the live demo unless marked: early-warning, COP, cited synthesis and responder logistics on <strong>one canonical model</strong> (normally three or four separate systems) · <strong>anticipatory-action protocols</strong> in the IFRC Early-Action-Protocol shape, as replaceable config · <strong>live camera layers and external context deep-links</strong> (novel data with no scraping, no embedding, no key) · <strong>cross-domain corroboration</strong> (air quality corroborating fire) · a <strong>governance drill mode that structurally cannot reach a real alert channel</strong> (built and tested in code and enforced in CI; it has no screen or API route yet, so it is not part of the live demo) · <strong>role-scoped geometry</strong> enforced server-side · and a <strong><code>.well-known/sustainability</code> disclosure</strong> an agency can audit programmatically.</p>
+<p>Full detail: <strong><a href="../repo/JUDGE_MATRIX.md.html#7-what-is-genuinely-new-here-innovation-summary--each-item-verifiable-in-this-repo">§7</a> What is genuinely new</strong> · evidence per criterion: <strong><a href="../repo/JUDGE_MATRIX.md.html#2-the-five-official-judging-criteria--phase-2-promise--phase-3-delivery--evidence">§2</a></strong>.</p>
+<hr />
+<h2 id="1-at-a-glance-every-figure-machine-produced-and-reproducible-from-this-repo">1. At a glance (every figure machine-produced and reproducible from this repo)</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Dimension</th>
+<th>Figure</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Data-source adapters</td>
+<td><strong>45 registered</strong> (id↔︎factory match test-asserted) · 41 consumed · 4 deliberately not (2 MOCK-only by design, 1 held, 1 covers another state — <a href="../repo/JUDGE_MATRIX.md.html#7-what-is-genuinely-new-here-innovation-summary--each-item-verifiable-in-this-repo">§7</a>)</td>
+</tr>
+<tr class="even">
+<td>Map layers</td>
+<td><strong>15</strong>: 14 data layers, each with its own LIVE/CACHED/MOCK freshness badge and a tooltip on every point (the accessible list fallback covers all 14), plus a satellite precipitation overlay (NASA GPM IMERG via NASA GIBS) labelled as an estimate several hours behind (<a href="../repo/docs/architecture/decisions/ADR-048-precipitation-raster-overlay.md.html" title="ADR-048 — Precipitation as a browser-fetched satellite raster overlay">ADR-048</a>)</td>
+</tr>
+<tr class="odd">
+<td>Regions / locales</td>
+<td><strong>5 zones</strong> (US-CA, RO, ES, GR, PH) · <strong>14 locales</strong> incl. RTL (ar, ur) — region/locale are config, not code</td>
+</tr>
+<tr class="even">
+<td>Tests</td>
+<td><strong>5,517 unit/integration tests passed / 6 skipped</strong> (exit 0, 2026-12-08) · Playwright e2e across <strong>5 zones × 4 device projects</strong> incl. axe WCAG 2.2 AA, visual baselines and a real offline reload</td>
+</tr>
+<tr class="odd">
+<td>Coverage floors (CI-enforced)</td>
+<td>domain + application <strong>99/99/99/99</strong> · main 97/79/96/97 · adapters 90/83/93/90 · app 89/86/89/89 — floors are never lowered (measured 96.0 % / 90.9 % overall, 2026-09-15)</td>
+</tr>
+<tr class="even">
+<td>Architecture</td>
+<td>Hexagonal ports &amp; adapters, <strong>0 boundary violations</strong> (dependency-cruiser gate, 929 modules) · <strong>50 ADR files</strong> (001–048 + 008a; two files share the 036 number — a recorded finding)</td>
+</tr>
+<tr class="odd">
+<td>API</td>
+<td>OpenAPI: <strong>36 paths / 39 operations / 66 schemas</strong>, zero <code>x-status: planned</code> — everything documented is served; the document is contract-tested (<code>npm run docs</code>)</td>
+</tr>
+<tr class="even">
+<td>Time-to-Trustworthy-Picture</td>
+<td><strong>&lt; 10 s budget, measured ~1 s</strong> per zone, phone included (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/e2e/perf.spec.ts" title="open on GitHub" rel="noopener">e2e/perf.spec.ts</a></code>)</td>
+</tr>
+<tr class="odd">
+<td>Real-time push</td>
+<td>SSE delta in <strong>~1.7 s</strong> browser-proven (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/e2e/sse-push.spec.ts" title="open on GitHub" rel="noopener">e2e/sse-push.spec.ts</a></code>); 15 s polling is the labelled fallback</td>
+</tr>
+<tr class="even">
+<td>Interop</td>
+<td>OASIS <strong>CAP v1.2</strong> + <strong>EDXL-RM / EDXL-SitRep</strong> round-trips, schema-validated with captured payloads</td>
+</tr>
+<tr class="odd">
+<td>Security</td>
+<td>scrypt credentials + HS256 JWT (fail-closed to PUBLIC), RBAC on every route, hash-chained audit ledger, CSP + HSTS, an offline cache that holds only anonymous answers, CI: gitleaks/OSV/npm audit</td>
+</tr>
+<tr class="even">
+<td>Cost to run</td>
+<td><strong>≈ $0</strong> — free data, open-source stack, one machine or free-tier cloud</td>
+</tr>
+</tbody>
+</table></div>
+<p>Reproduce the gates yourself: <code>npm install &amp;&amp; npx tsc --noEmit &amp;&amp; npx eslint . &amp;&amp; npx vitest run</code> (then <code>npm run docker:up</code> and the runbooks in <a href="../repo/JUDGE_MATRIX.md.html#6-production-readiness--run-it-test-it-operate-it">§6</a>).</p>
+<hr />
+<h2 id="2-the-five-official-judging-criteria--phase-2-promise--phase-3-delivery--evidence">2. The five official judging criteria — Phase-2 promise → Phase-3 delivery → evidence</h2>
+<p><em>Phase-2 jury scores shown per criterion (Review Committee 1, 10 evaluators).</em></p>
+<h3 id="21-timeliness-real-time-responsiveness--technical-reliability--phase-2-42">2.1 Timeliness, Real-Time Responsiveness &amp; Technical Reliability — Phase-2: 4.2</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Phase-2 form promise</th>
+<th>Shipped in Phase 3</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>"Push, don't poll" — workers poll at native cadence, push deltas over WebSocket/SSE</td>
+<td>Real <strong>SSE push</strong>: server-side publisher → browser <code>EventSource</code>, delta arrives ~1.7 s, no reload; deltas carry only <code>{type, region, entity, at}</code> — the client refetches over REST where provenance + RBAC apply</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/e2e/sse-push.spec.ts" title="open on GitHub" rel="noopener">e2e/sse-push.spec.ts</a></code> (real browser proof) · <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/channels/http" title="open on GitHub" rel="noopener">src/adapters/channels/http/</a></code></td>
+</tr>
+<tr class="even">
+<td>Freshness timestamp on every layer; honest latencies</td>
+<td><strong>Per-layer</strong> freshness badges from each source's own <code>fetchedAt</code> (not one shared stamp); honest LIVE/CACHED/MOCK labels everywhere</td>
+<td>COP UI · <code>GET /api/v1/sources</code></td>
+</tr>
+<tr class="odd">
+<td>Retries, circuit-breakers, cached last-known-good, graceful degradation</td>
+<td>Per-adapter redundancy ladder <strong>live → secondary → cache → mock</strong>, labelled at every rung; one source's outage marks its layer degraded, never breaks the picture; a malformed feed can never 5xx the COP</td>
+<td>Art. XVI acceptance tests · scenario runbooks (<a href="../repo/JUDGE_MATRIX.md.html#6-production-readiness--run-it-test-it-operate-it">§6</a>)</td>
+</tr>
+<tr class="even">
+<td>Rate-limit budgets, backpressure</td>
+<td>Per-adapter modes + rate handling; demo defaults are cached/mock so judges replaying the demo cannot exhaust free tiers</td>
+<td><code><a href="../repo/docs/architecture/CONFIGURATION.md.html">docs/architecture/CONFIGURATION.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/CONFIGURATION.md" title="open on GitHub" rel="noopener">↗</a></code></td>
+</tr>
+<tr class="odd">
+<td><strong>Beyond the promise</strong></td>
+<td><strong>TTTP measured ~1 s</strong> (budget &lt; 10 s) on all 5 zones incl. phone; fresh-server deterministic e2e; the whole app remains fully functional <strong>air-gapped</strong></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/e2e/perf.spec.ts" title="open on GitHub" rel="noopener">e2e/perf.spec.ts</a></code> · scenario A (<a href="../repo/JUDGE_MATRIX.md.html#6-production-readiness--run-it-test-it-operate-it">§6</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="22-comprehensiveness-use-of-available-data--novel-data-discovery--phase-2-47">2.2 Comprehensiveness, Use of Available Data &amp; Novel Data Discovery — Phase-2: 4.7</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Phase-2 form promise</th>
+<th>Shipped in Phase 3</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fire, flood, weather/alerts, infrastructure, outages, cell, population, news, crowdsourced</td>
+<td>All families shipped through <strong>45 port-conforming adapters</strong>: FIRMS, NIFC, EFFIS, NWPS, USGS, GloFAS, FEMA NFHL, NWS CAP, Open-Meteo, OSM Overpass, EAGLE-I, OpenCelliD, WorldPop, Census, ReliefWeb, GDACS, InciWeb/agency RSS, GDELT, Bluesky/Mastodon, air quality (OpenAQ/AirNow/Sensor.Community), and more</td>
+<td><code><a href="../repo/docs/audit/DATA_SOURCE_VERIFICATION.md.html">docs/audit/DATA_SOURCE_VERIFICATION.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/audit/DATA_SOURCE_VERIFICATION.md" title="open on GitHub" rel="noopener">↗</a></code> (per-source verified table) · <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/adapter-registry.ts" title="open on GitHub" rel="noopener">src/main/adapter-registry.ts</a></code></td>
+</tr>
+<tr class="even">
+<td>Novel/underutilized sources: NWPS crest, EAGLE-I, Sentinel-2 burn-area, GDELT, CAMARA/GSMA</td>
+<td>NWPS crest × NFHL predicted flood impact <strong>shipped</strong>; EAGLE-I outage layer <strong>shipped</strong> (honestly labelled "ASSUMED offline" — county-granular inference); Sentinel-2 burn-area as consent-gated advisory <strong>vision</strong> finding; GDELT wired; CAMARA/GSMA modelled as a MOCK-only adapter awaiting operator agreements (honest)</td>
+<td>COP layers · verifier vision chip · <a href="../repo/JUDGE_MATRIX.md.html#7-what-is-genuinely-new-here-innovation-summary--each-item-verifiable-in-this-repo">§7</a></td>
+</tr>
+<tr class="odd">
+<td>Derived layers no single source publishes</td>
+<td>Risk intersections, NFHL∩crest predicted impact, assumed-offline inference, authority-ranked news corroboration</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/application" title="open on GitHub" rel="noopener">src/application/</a></code> + prediction layer labels</td>
+</tr>
+<tr class="even">
+<td>Region coverage declared per adapter</td>
+<td><strong>Region-generic composition</strong>: 5 zones on 3 continents; a new zone is a config entry (test: <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/tests/zones/add-a-zone.test.ts" title="open on GitHub" rel="noopener">tests/zones/add-a-zone.test.ts</a></code>)</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/regions.json" title="open on GitHub" rel="noopener">config/regions.json</a></code></td>
+</tr>
+<tr class="odd">
+<td><strong>Beyond the promise</strong></td>
+<td><strong>Live Views</strong>: live fire/traffic/webcam cameras as map pins (ALERTCalifornia, Caltrans, 511, Windy) + 11 external deep-links per incident (Google Earth 3D, NASA FIRMS worldwide fires, Google Flood Hub) — novel data discovery delivered <em>on top of</em> the canonical COP with the same provenance discipline</td>
+<td><a href="../repo/docs/architecture/decisions/ADR-027-live-camera-sources.md.html" title="ADR-027 — Live camera sources as SourceAdapterPort&lt;CameraFeed&gt;">ADR-027</a>/028/029 · COP camera layer</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="23-integration-synthesis-quality--responsible-data-handling--phase-2-45">2.3 Integration, Synthesis Quality &amp; Responsible Data Handling — Phase-2: 4.5</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Phase-2 form promise</th>
+<th>Shipped in Phase 3</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Anti-corruption layer → one canonical model; CAP/EDXL interchange</td>
+<td>Hexagonal ACL: every source normalized into one domain model; <strong>CAP v1.2 + EDXL-RM + EDXL-SitRep round-trips</strong> schema-validated</td>
+<td>dependency-cruiser gate (0 violations) · <code>POST /api/v1/edxl/*</code></td>
+</tr>
+<tr class="even">
+<td>AI report where every claim links to its data; numbers from deterministic computation, LLM narrates, never invents</td>
+<td><strong>Structurally enforced</strong>: <code>citations[]</code> is required — an uncited SitRep field renders as an error; the news-fusion field is minted by a deterministic authority-ranked pass <strong>before</strong> the LLM; the <strong>F3 contract</strong> proves AI-on and AI-off produce identical numbers</td>
+<td>AI probe against a <strong>real cloud model</strong> 2026-08-25: 28 citations, prose carries no figure, <strong>F3 PASS</strong> (<a href="../repo/docs/audit/LIVE_VERIFICATION.md.html">docs/audit/LIVE_VERIFICATION.md</a>) · SitRep UI</td>
+</tr>
+<tr class="odd">
+<td>Provenance on every datum</td>
+<td>Every API response is a <code>{ data, provenance[], freshness }</code> envelope; every datum carries source, fetch time, adapter</td>
+<td>API envelope · provenance popovers</td>
+</tr>
+<tr class="even">
+<td>Consent, confidence, human-in-the-loop, no PII, flag-don't-merge</td>
+<td>Consent at the <strong>type level</strong> (<code>consent: true</code> or the report cannot exist); a new report is stored <code>UNVERIFIED</code> and reaches the verifier with its text; the confidence blend (geocode/authority/classifier/corroboration) is defined and shown on the seeded sample reports, and is not yet computed for a new report (<a href="../repo/JUDGE_MATRIX.md.html#9-honest-limitations-stated-last-on-purpose--and-stated-openly">§9</a>); <strong>no CAP/EDXL from an unverified report</strong>; misinformation flagged and rejectable with no outbound action; PII-free broadcasts; hash-chained audit</td>
+<td>Art. XIII/XIV tests · verifier queue UI</td>
+</tr>
+<tr class="odd">
+<td><strong>Beyond the promise</strong></td>
+<td>Fail-closed <strong>AI compliance proxy</strong> (governance tier); DRILL_MODE structurally cannot reach a real channel; role-scoped geometry (public sees generalized positions, responders see precise)</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/governance.json" title="open on GitHub" rel="noopener">config/governance.json</a></code> · <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/build-drill.ts" title="open on GitHub" rel="noopener">src/main/build-drill.ts</a></code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="24-usability-clarity--operational-readiness--phase-2-43">2.4 Usability, Clarity &amp; Operational Readiness — Phase-2: 4.3</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Phase-2 form promise</th>
+<th>Shipped in Phase 3</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Three users: EM, responder/IC, public reporter</td>
+<td>Role-based UI: PUBLIC / RESPONDER / VERIFIER / EM — RBAC-gated panels, named-account sign-in, audit trail names <strong>who</strong> acted</td>
+<td>login + RBAC e2e (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/e2e/logistics-tasking.spec.ts" title="open on GitHub" rel="noopener">e2e/logistics-tasking.spec.ts</a></code>)</td>
+</tr>
+<tr class="even">
+<td>Crisis-first UX: low cognitive load, one meaning per colour, trust cues everywhere</td>
+<td>Layer toggles default to the hazard's needs; severity vocabulary tested; freshness + "Unverified" badges pervasive</td>
+<td>UI test suites · <code><a href="../repo/docs/UI_UX_DESIGN.md.html">docs/UI_UX_DESIGN.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/UI_UX_DESIGN.md" title="open on GitHub" rel="noopener">↗</a></code></td>
+</tr>
+<tr class="odd">
+<td>monitor → assess → decide → act, "act" one click from the map</td>
+<td>Act menu on the COP: route, alert, task — one click; command palette for keyboard operators</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/act-menu.tsx" title="open on GitHub" rel="noopener">app/_components/act-menu.tsx</a></code></td>
+</tr>
+<tr class="even">
+<td>Responsive (EOC → tablet → field phone), dark ops mode, WCAG 2.1 AA, throttled networks, run locally</td>
+<td><strong>WCAG 2.2 AA</strong> (exceeds the promised 2.1) with an <strong>axe CI gate</strong>; dark/light × desktop/tablet/phone Playwright matrix; keyboard-only operation incl. map zoom/re-center controls; fully offline-capable</td>
+<td>axe gate in e2e · visual baselines (8 files)</td>
+</tr>
+<tr class="odd">
+<td><strong>Beyond the promise</strong></td>
+<td><strong>14 locales incl. RTL</strong>; accessible map fallback lists all 14 data layers when WebGL is absent (never a dead-end); session survives reload mid-incident; <code><a href="../repo/docs/OPERATOR_GUIDE.md.html">docs/OPERATOR_GUIDE.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/OPERATOR_GUIDE.md" title="open on GitHub" rel="noopener">↗</a></code> is a judge-readable workflow guide</td>
+<td>i18n suite · <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/e2e/i18n-rtl.spec.ts" title="open on GitHub" rel="noopener">e2e/i18n-rtl.spec.ts</a></code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="25-scenario-fit-insightfulness-innovation--technicaldata-creativity--phase-2-47">2.5 Scenario Fit, Insightfulness, Innovation &amp; Technical/Data Creativity — Phase-2: 4.7</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Phase-2 form promise</th>
+<th>Shipped in Phase 3</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fire modelled as track/direction/speed/intensity; flood as stage vs category, rate of rise, crest</td>
+<td>Both shipped, plus storm track/cone/surge as a third modelled hazard family</td>
+<td>domain model · COP layers</td>
+</tr>
+<tr class="even">
+<td>Prediction layer: spread cone, crest × NFHL inundation, impact-over-time, escalation trend, suggested evacuation start — each with method, inputs, uncertainty</td>
+<td>Shipped as a <strong>first-order, honestly-labelled</strong> prediction layer: every figure names its method, inputs and uncertainty; NFHL∩crest predicted impact; escalation trend; anticipatory triggers are fixture-fed and replayable — <strong>no LLM produces any number</strong></td>
+<td>prediction layer UI labels · trigger evaluator tests</td>
+</tr>
+<tr class="odd">
+<td>Ranked "areas needing immediate attention"; hazard-avoiding routing; shelter capacity vs demand</td>
+<td>Deterministic weighted priority ranking (0.45/0.35/0.20); ORS road routing with hazard avoid-polygons + labelled offline heuristic fallback (the UI names its engine); shelter capacity widget + CSV export</td>
+<td>SitRep priorities · route panel · logistics board</td>
+</tr>
+<tr class="even">
+<td>Innovation: modular adapter core + classic-plus-AI decision intelligence with provenance and a human gate + local-first ~$0 deployment</td>
+<td>All three delivered and <strong>combined</strong>, which is the white space: cited deterministic-AI synthesis × offline local-first × responder logistics × free data — reproducible by a judge with one command</td>
+<td>this whole repo</td>
+</tr>
+<tr class="odd">
+<td><strong>Beyond the promise</strong></td>
+<td><strong>Pre-positioning from predictions</strong> (advisory, human decides); real <strong>Telegram</strong> broadcast channel post-approval; governance drill mode; <code>.well-known/sustainability</code> disclosure; live-camera + external-context views</td>
+<td>logistics board · <a href="../repo/docs/architecture/decisions/ADR-020-sustainability-reporting.md.html" title="ADR-020: Sustainability Reporting — GET /.well-known/sustainability (Out-of-Band, Modeled/Estimated)">ADR-020</a> · scenario runbooks</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="3-the-four-flagship-capabilities-from-the-accepted-entry--delivery-state">3. The four flagship capabilities from the accepted entry — delivery state</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Flagship (Phase-2 form, verbatim scope)</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Unified live geospatial COP — region selector, toggleable timestamped layers (fire, perimeters, gauges, forecasts, weather, alerts, infrastructure, outages, cell)</td>
+<td>✅ Shipped — 14 layers, per-layer freshness, 5 regions, accessible fallback</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>AI situational-intelligence fusion — ranked, cited SitRep + escalation trend + threshold early-warning; misinformation flagged, never auto-trusted</td>
+<td>✅ Shipped — deterministic-first citations, F3 no-LLM-numbers contract, flag-not-merge, threshold → <strong>DRAFT-only</strong> alerts</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Responsible crowdsourced SOS + evacuation routing — consent → AI geocode/triage/confidence → human verification → CAP; hazard-avoidance routes + shelters</td>
+<td>✅ Shipped, one part open — consent at type level, HITL verify, CAP v1.2 export, ORS + labelled fallback routing. Not built: AI geocoding/triage of a report, and the confidence blend at intake (seeded sample reports carry one) — <a href="../repo/JUDGE_MATRIX.md.html#9-honest-limitations-stated-last-on-purpose--and-stated-openly">§9</a></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Responder comms, logistics &amp; resource management — live registry, tasking, shelter capacity-vs-demand, pre-positioning, EDXL-RM/SitRep/CAP interop</td>
+<td>✅ Shipped — forward-only tasking lifecycle, capacity widget, pre-positioning advisories, full interop round-trips, durable under Postgres</td>
+</tr>
+</tbody>
+</table></div>
+<p>The Phase-2 disclaimer explicitly allowed source substitution and mock/cache tiers; <a href="../repo/JUDGE_MATRIX.md.html#7-what-is-genuinely-new-here-innovation-summary--each-item-verifiable-in-this-repo">§7</a> lists exactly which sources run in which tier — every tier is honestly labelled in the running product.</p>
+<hr />
+<h2 id="4-decision-support-the-promised-two-engine-design-delivered">4. Decision support: the promised two-engine design, delivered</h2>
+<p>The accepted entry promised: <em>deterministic algorithms own the facts and rankings; the LLM owns synthesis and explanation; a human owns the decision; if the AI is unavailable the deterministic layer still produces usable, ranked decisions.</em> This is the shipped architecture, machine-enforced:</p>
+<ul>
+<li><strong>Deterministic engine</strong> — risk intersection, weighted priority ranking, threshold rules, constraint-based routing, capacity/resource matching, news corroboration counting. All figures.</li>
+<li><strong>LLM (narrate-only)</strong> — cited prose over deterministic facts. The <strong>F3 contract test</strong> proves the numbers are identical with AI on and off; <code>AI_MODE=off</code> is the default and the product is complete.</li>
+<li><strong>Human gate</strong> — alerts are DRAFT until a named, authenticated role approves; SOS reports influence nothing until a human verifies; vision findings are advisory chips, never decisions.</li>
+</ul>
+<hr />
+<h2 id="5-engineering-method--full-sdlc-ai-assisted-human-gated-gabbe">5. Engineering method — full SDLC, AI-assisted, human-gated (GABBE)</h2>
+<p>The product was built under <strong>GABBE</strong>, the author's agentic-SDLC governance framework — the same <em>deterministic → AI → human</em> principle the product itself enforces, applied to its own construction:</p>
+<ul>
+<li><strong>Structured SDLC</strong>: S00 discovery → requirements (EARS) → architecture (C4 + 50 ADR files) → spec → task decomposition (~500 atomic tasks, <code>docs/archive/project/TASKS*.md</code>) → test-first build waves → audits → go-live — the full golden thread <em>requirement → ADR → spec → test → code</em> is preserved in this repo.</li>
+<li><strong>AI-assisted, never AI-trusted</strong>: agents wrote code under frozen operational law, with quality gates (types, lint, 99 % coverage floors, boundary checks, golden tests) that no change may weaken; every external fact was verified against the real provider (per-row verdicts in <code><a href="../repo/docs/audit/DATA_SOURCE_VERIFICATION.md.html">docs/audit/DATA_SOURCE_VERIFICATION.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/audit/DATA_SOURCE_VERIFICATION.md" title="open on GitHub" rel="noopener">↗</a></code>; zero fabricated facts — <code><a href="../repo/docs/archive/audit/EXTERNAL_VERIFICATION.md.html">docs/archive/audit/EXTERNAL_VERIFICATION.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/archive/audit/EXTERNAL_VERIFICATION.md" title="open on GitHub" rel="noopener">↗</a></code>).</li>
+<li><strong>Human-gated</strong>: every commit, baseline, release and public action was taken by the human author; audits (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/docs/audit" title="open on GitHub" rel="noopener">docs/audit/</a></code>) record findings <em>and their resolutions</em> rather than hiding them.</li>
+<li><strong>Honesty as a gate</strong>: the register of everything declared-but-not-real (<code><a href="../repo/docs/audit/UNIMPLEMENTED_REGISTER.md.html">docs/audit/UNIMPLEMENTED_REGISTER.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/audit/UNIMPLEMENTED_REGISTER.md" title="open on GitHub" rel="noopener">↗</a></code>) is maintained and re-verified like code. See <a href="../repo/JUDGE_MATRIX.md.html#7-what-is-genuinely-new-here-innovation-summary--each-item-verifiable-in-this-repo">§7</a>.</li>
+</ul>
+<p>Principles of record: <a href="../repo/docs/ENGINEERING_PRINCIPLES.md.html">docs/ENGINEERING_PRINCIPLES.md</a> · architecture: <a href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/docs/architecture">docs/architecture/</a> · CI/CD standard: <a href="../repo/docs/CI_CD.md.html">docs/CI_CD.md</a>.</p>
+<hr />
+<h2 id="6-production-readiness--run-it-test-it-operate-it">6. Production readiness — run it, test it, operate it</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Surface</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Live cloud deployment</strong></td>
+<td><a href="https://quest-beacon.up.railway.app" rel="noopener">https://quest-beacon.up.railway.app</a> — production posture (dev seams hard-off), named-account sign-in; runs the demo posture (in-memory seed) beside a migrated, seeded Postgres browsable in a Directus admin UI</td>
+</tr>
+<tr class="even">
+<td>One-command local reproduction</td>
+<td><code>npm run docker:up</code> (Postgres + migrations + seeds + app); air-gapped mode works with zero config</td>
+</tr>
+<tr class="odd">
+<td><strong>Deploy anywhere</strong></td>
+<td><a href="../repo/docs/DEPLOYMENT.md.html">docs/DEPLOYMENT.md</a> — local, any Docker host, Railway (reference: <a href="../repo/docs/CLOUD_DEPLOY_RAILWAY.md.html">docs/CLOUD_DEPLOY_RAILWAY.md</a>), <strong>Kubernetes manifests</strong> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/infra/k8s" title="open on GitHub" rel="noopener">infra/k8s/</a></code>, kustomize: migration Job, HPA, SSE-aware Ingress), Cloud Run / ECS / Fly</td>
+</tr>
+<tr class="even">
+<td>CI (blocking)</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.github/workflows/ci.yml" title="open on GitHub" rel="noopener">.github/workflows/ci.yml</a></code> — static, unit (+coverage floors), build, integration (real Postgres, every migrated table asserted — 23), browser (Playwright); security lane (npm audit, gitleaks, OSV) non-blocking; no SAST/DAST job is wired (planned, <code><a href="../repo/SECURITY.md.html">SECURITY.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/SECURITY.md" title="open on GitHub" rel="noopener">↗</a></code>)</td>
+</tr>
+<tr class="odd">
+<td>Operator guide</td>
+<td><a href="../repo/docs/OPERATOR_GUIDE.md.html">docs/OPERATOR_GUIDE.md</a> — the monitor→assess→decide→act workflow · <a href="../repo/docs/USER_GUIDE.md.html">docs/USER_GUIDE.md</a> for everyone else</td>
+</tr>
+<tr class="even">
+<td><strong>Release &amp; live variables</strong></td>
+<td><a href="../repo/docs/RELEASE_GUIDE.md.html">docs/RELEASE_GUIDE.md</a> — cut a release, what a live deployment must set, verify, rotate, the demo switch · <a href="../repo/docs/DEVELOPER_HANDBOOK.md.html">docs/DEVELOPER_HANDBOOK.md</a> for the whole system end to end</td>
+</tr>
+<tr class="odd">
+<td><strong>Installable / offline COP</strong></td>
+<td><code>NEXT_PUBLIC_PWA=on</code> (<a href="../repo/docs/architecture/decisions/ADR-047-installable-offline-cop.md.html" title="ADR-047 — An installable, offline-capable COP behind a default-off flag">ADR-047</a>): the browser keeps the last public picture, serves it offline and names when it was saved; default off, complete fallback</td>
+</tr>
+<tr class="even">
+<td><strong>Full-live production guide</strong></td>
+<td><a href="../repo/docs/LIVE_PRODUCTION_GUIDE.md.html">docs/LIVE_PRODUCTION_GUIDE.md</a> — how to run BEACON as a real EWS: every live-capable source live, real PostgreSQL behind logistics/reports/audit, real AI, real alert delivery, real road routing, any region worldwide. <strong>States the honest ceiling: 38 of 45 adapters can serve live</strong> (29 keyless, 9 on free credentials); the other seven are named individually with their evidence</td>
+</tr>
+<tr class="odd">
+<td>Live-test runbooks</td>
+<td><a href="../repo/docs/FINAL_LIVE_TEST_AND_DEMO.md.html">docs/FINAL_LIVE_TEST_AND_DEMO.md</a> (scenarios A–Y incl. every key needed) · <a href="../repo/docs/E2E_TESTING_PLAYBOOK.md.html">docs/E2E_TESTING_PLAYBOOK.md</a></td>
+</tr>
+<tr class="even">
+<td>Security &amp; threat model</td>
+<td><a href="../repo/SECURITY.md.html">SECURITY.md</a> · <a href="../repo/docs/SECURITY_BASELINE.md.html">docs/SECURITY_BASELINE.md</a> · <a href="../repo/docs/architecture/THREAT_MODEL.md.html">docs/architecture/THREAT_MODEL.md</a></td>
+</tr>
+<tr class="odd">
+<td>Responsible data &amp; AI</td>
+<td><a href="../repo/docs/RESPONSIBLE_DATA.md.html">docs/RESPONSIBLE_DATA.md</a> · compliance matrix in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/docs/architecture" title="open on GitHub" rel="noopener">docs/architecture/</a></code></td>
+</tr>
+<tr class="even">
+<td>Sustainability</td>
+<td><code>GET /.well-known/sustainability</code> (<a href="../repo/docs/architecture/decisions/ADR-020-sustainability-reporting.md.html" title="ADR-020: Sustainability Reporting — GET /.well-known/sustainability (Out-of-Band, Modeled/Estimated)">ADR-020</a>) · <a href="../repo/docs/SUSTAINABILITY.md.html">docs/SUSTAINABILITY.md</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Demo posture vs production posture</strong>: the public demo deliberately runs a mixed ladder (some sources CACHED/MOCK) so it is reproducible offline, costs nothing, and cannot be broken by an upstream outage mid-judging. <code><a href="../repo/docs/LIVE_PRODUCTION_GUIDE.md.html">docs/LIVE_PRODUCTION_GUIDE.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/LIVE_PRODUCTION_GUIDE.md" title="open on GitHub" rel="noopener">↗</a></code> turns that ladder all the way up and documents exactly where the ceiling is and why — the same honesty discipline applied to our own capability claims.</p>
+<p><strong>Maintainability</strong>: hexagonal boundaries are machine-enforced, every adapter is swappable behind a port, configuration covers every knob (12-factor), and the coverage floors + golden tests make regressions loud. Adding a hazard, region, locale or source is configuration plus one adapter — the extension path the Phase-2 entry promised.</p>
+<hr />
+<h2 id="7-what-is-genuinely-new-here-innovation-summary--each-item-verifiable-in-this-repo">7. What is genuinely new here (innovation summary — each item verifiable in this repo)</h2>
+<p><strong>The one-sentence case.</strong> Individually, several ideas below exist somewhere in the emergency-tech landscape. What does not exist — and what this repository contains — is <strong>all of them in one coherent product</strong>: a system that spans <em>early warning → common operating picture → cited synthesis → responder logistics</em> on <strong>one canonical domain model</strong>, where every number is deterministic, every claim is citable, every AI call passes a fail-closed governance proxy, every degradation is labelled on screen, and the whole thing runs air-gapped on one machine at ≈ $0. The integration <strong>is</strong> the invention.</p>
+<h3 id="70-scan-table">7.0 Scan table</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Innovation</th>
+<th>Why it is unusual</th>
+<th>Verify at</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>EWS + COP + SitRep + Logistics as <strong>one model</strong></td>
+<td>These are normally 3–4 separate procurements that integrate over brittle exports</td>
+<td><a href="../repo/JUDGE_MATRIX.md.html#71-one-model-spanning-early-warning-cop-synthesis-and-logistics">§7.1</a></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>AI compliance proxy with an <strong>unforgeable capability seal</strong></td>
+<td>AI governance as <em>running code that refuses</em>, not a policy PDF</td>
+<td><a href="../repo/JUDGE_MATRIX.md.html#72-ai-governance-that-is-running-code-not-a-document">§7.2</a></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><strong>Citations as a structural type</strong></td>
+<td>An uncited field renders as an error — grounding enforced by the compiler, not by prompting</td>
+<td><a href="../repo/JUDGE_MATRIX.md.html#73-grounding-enforced-by-types-provable-by-a-toggle">§7.3</a></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><strong>F3 contract</strong>: AI-on == AI-off numbers</td>
+<td>One toggle proves the LLM has no arithmetic authority</td>
+<td><a href="../repo/JUDGE_MATRIX.md.html#73-grounding-enforced-by-types-provable-by-a-toggle">§7.3</a></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><strong>Telecom-network signals as a domain port</strong> (CAMARA/GSMA, OpenCelliD, ITU)</td>
+<td>Operator-gated telco APIs modelled as first-class emergency data with an honest MOCK rung</td>
+<td><a href="../repo/JUDGE_MATRIX.md.html#74-telecom-network-signals-as-a-first-class-emergency-layer-camaragsma">§7.4</a></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><strong>Channel-agnostic core</strong> — one router, N channels</td>
+<td>Same RBAC + provenance guarantees over HTTP, CLI and messaging</td>
+<td><a href="../repo/JUDGE_MATRIX.md.html#75-a-channel-agnostic-core-one-router-many-ways-in">§7.5</a></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><strong>Anticipatory action encoded as replaceable protocol config</strong> (IFRC EAP shape)</td>
+<td>Humanitarian doctrine as data, not hardcoded logic</td>
+<td><a href="../repo/JUDGE_MATRIX.md.html#76-anticipatory-action-encoded-as-replaceable-protocol-config">§7.6</a></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><strong>Role-scoped geometry</strong>, server-side</td>
+<td>Privacy-preserving spatial disclosure by actor role</td>
+<td><a href="../repo/JUDGE_MATRIX.md.html#77-role-scoped-geometry-enforced-server-side">§7.7</a></td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><strong>Cross-domain corroboration</strong> (air quality corroborating fire)</td>
+<td>Independent physical signals raising confidence without inventing a category</td>
+<td><a href="../repo/JUDGE_MATRIX.md.html#78-cross-domain-corroboration-between-independent-physical-signals">§7.8</a></td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td><strong>Region portability proven by a test</strong>, not claimed</td>
+<td>Adding a zone on another continent is a config entry</td>
+<td><a href="../repo/JUDGE_MATRIX.md.html#79-region-portability-proven-by-a-test">§7.9</a></td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td><strong>Honesty engineering</strong> — machine-enforced</td>
+<td>Architecture, drill isolation and unimplemented claims are all CI-gated</td>
+<td><a href="../repo/JUDGE_MATRIX.md.html#710-honesty-engineering--enforced-by-machines-not-good-intentions">§7.10</a></td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td><strong>Live Views</strong> + external context deep-links</td>
+<td>Novel data discovery with zero scraping and zero embedding</td>
+<td><a href="../repo/JUDGE_MATRIX.md.html#711-live-views-and-external-context--novel-data-without-scraping">§7.11</a></td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td><strong>Sustainability disclosure</strong> in emergency software</td>
+<td><code>.well-known/sustainability</code> — a footprint an agency can audit</td>
+<td><a href="../repo/JUDGE_MATRIX.md.html#712-sustainability-disclosure-in-emergency-software">§7.12</a></td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td><strong>Local-first ≈ $0</strong>, cloud-identical</td>
+<td>The same artifact runs air-gapped and in production</td>
+<td><a href="../repo/JUDGE_MATRIX.md.html#713-local-first--0-infrastructure-cloud-identical">§7.13</a></td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td><strong>Agentic SDLC with a human gate on every action</strong></td>
+<td>The build method demonstrates the pattern the product enforces</td>
+<td><a href="../repo/JUDGE_MATRIX.md.html#714-an-agentic-sdlc-with-a-human-gate-on-every-action">§7.14</a></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="71-one-model-spanning-early-warning-cop-synthesis-and-logistics">7.1 One model spanning early warning, COP, synthesis and logistics</h3>
+<p>In practice an agency buys an alerting/COP platform, a GIS stack, and a resource-management system separately, then integrates them over exports — which is exactly the fragmentation the Phase-2 entry identified. BEACON collapses that into <strong>one canonical domain model and one response envelope</strong>:</p>
+<ul>
+<li>the <em>same</em> hazard geometry that paints the COP feeds the prediction cone,</li>
+<li>the <em>same</em> prediction feeds the anticipatory trigger and the pre-positioning suggestion,</li>
+<li>the <em>same</em> exposure computation feeds the SitRep priority ranking,</li>
+<li>the <em>same</em> verified report is the only thing that can produce a CAP alert or task a resource,</li>
+<li>and the <em>same</em> provenance/freshness discipline applies to all of it.</li>
+</ul>
+<p>There is no export step, no schema drift between subsystems, and no place for a number to change meaning as it crosses a boundary — because it never crosses one. Outward interoperability is then a <strong>choice</strong> (CAP v1.2, EDXL-RM, EDXL-SitRep round-trips), not a dependency.</p>
+<p><strong>Why it matters operationally:</strong> the chain <em>forecast → warning → picture → decision → tasking</em> is traceable end-to-end for an after-action review, in one system, with one audit ledger.</p>
+<h3 id="72-ai-governance-that-is-running-code-not-a-document">7.2 AI governance that is running code, not a document</h3>
+<p><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/compliance" title="open on GitHub" rel="noopener">src/adapters/compliance/</a></code> is a <strong>mandatory reverse-proxy chokepoint in front of every LLM and Vision call</strong>, with a fixed pipeline: role-scope → rate-limit → circuit-breaker → semantic firewall → policy-as-code → PII detect/redact → cost guardrails → hash-chained audit → upstream → output firewall.</p>
+<p>Three properties make it more than middleware:</p>
+<ol type="1">
+<li><strong>Safety stages fail CLOSED.</strong> A detector error blocks the call. Availability stages (breaker, upstream) degrade down the AI ladder instead. The distinction is deliberate and tested.</li>
+<li><strong>An adapter cannot bypass it.</strong> The gateway mints an in-process <strong>capability seal</strong> (short-lived HS256 JWT under a process-local random secret, never sent over the wire); provider adapters refuse an unstamped call. This closes the "just call the SDK directly" bypass that defeats most AI policies.</li>
+<li><strong>No audit write ⇒ no upstream call.</strong> Every AI decision is committed to a tamper-evident hash-chained ledger (<code>hash = linkHash(prevHash, payload)</code>) <em>before</em> the model is reached, storing UUIDs and generalized fields only — no PII, no raw content. This is EU-AI-Act-Article-12-shaped record-keeping implemented as an enforced code path.</li>
+</ol>
+<p>Add per-incident and per-region <strong>hard cost ceilings</strong> with a soft escalation threshold, and the result is an AI integration an agency's risk officer can actually sign off on.</p>
+<h3 id="73-grounding-enforced-by-types-provable-by-a-toggle">7.3 Grounding enforced by types, provable by a toggle</h3>
+<ul>
+<li><strong>Citations are structural.</strong> A SitRep field carries <code>citations[]</code> or it renders as an error. Grounding is a type-system and renderer guarantee — not a prompt asking a model to behave.</li>
+<li><strong>The news-fusion field is minted deterministically <em>before</em> the LLM</strong> by an authority-ranked pass (OFFICIAL &gt; MEDIA &gt; SOCIAL, corroboration counted).</li>
+<li><strong>The F3 contract</strong> — every number is identical with AI on and AI off — is verified by a shipped probe (<code>npm run ai:probe</code>) and provable live in one toggle in front of judges.</li>
+</ul>
+<p>The LLM narrates. It has no arithmetic authority anywhere in the system. That is a deployable answer to the single biggest objection to AI in crisis tooling, and it is falsifiable in ten seconds.</p>
+<h3 id="74-telecom-network-signals-as-a-first-class-emergency-layer-camaragsma">7.4 Telecom-network signals as a first-class emergency layer (CAMARA/GSMA)</h3>
+<p>The Phase-2 entry named CAMARA/GSMA Open Gateway as a novel source. It is delivered as a <strong>real, port-conforming adapter</strong> (<code>TelecomPort</code> P13) beside OpenCelliD and ITU — and this is where the honesty discipline shows its engineering value:</p>
+<ul>
+<li>CAMARA/GSMA APIs are <strong>operator-gated</strong>; there is no public keyless endpoint.</li>
+<li>So the adapter <strong>refuses <code>SOURCE_CAMARA_GSMA_MODE=live</code> with a CONFIG error at boot</strong> — fail-fast, never a silent no-op that fakes coverage data.</li>
+<li>The day an operator sandbox agreement exists, it serves through the <em>same port</em>, with <strong>no core change</strong> — the plugin claim, demonstrated rather than asserted.</li>
+</ul>
+<p>Around it sits derived telecom intelligence no single feed publishes: cell coverage joined against the hazard footprint, and a power-outage layer that produces an <strong>"ASSUMED offline"</strong> inference — explicitly labelled as inference, at county granularity, never as observation. Naming the epistemic status of a derived layer <em>in the UI</em> is rare, and it is what makes such a layer safe to act on.</p>
+<h3 id="75-a-channel-agnostic-core-one-router-many-ways-in">7.5 A channel-agnostic core: one router, many ways in</h3>
+<p>Every channel — HTTP, CLI, and messaging (Telegram/WhatsApp) — funnels through <strong>one command router</strong> that authorizes by RBAC rank, dispatches to the use-case, and returns <strong>one universal Envelope</strong>. The router imports ports and domain only; adapter imports are blocked by lint <em>and</em> dependency-cruiser.</p>
+<p>The consequence is operational, not architectural vanity: an emergency manager on a degraded connection can drive the same authorized, audited, provenance-carrying core from a messaging app that a full EOC drives from a browser — with identical guarantees, because it is literally the same code path. Public alert broadcast rides the same seam, only ever <em>after</em> a human approves DRAFT → ACTUAL.</p>
+<h3 id="76-anticipatory-action-encoded-as-replaceable-protocol-config">7.6 Anticipatory action encoded as replaceable protocol config</h3>
+<p><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/config/eap" title="open on GitHub" rel="noopener">config/eap/</a></code> carries five Early Action Protocols (US-CA, RO, ES, GR, PH) <strong>structurally faithful to the six IFRC EAP elements</strong> — trigger thresholds, early actions, lead times, roles, ceilings, durations — as <em>data</em>, evaluated by a deterministic trigger engine.</p>
+<p>Each file is explicitly stamped <code>"status": "ILLUSTRATIVE"</code> with a provenance note stating that the thresholds are invented for demonstration and <strong>not approved by any National Society or hydromet service</strong>, and that a real deployment replaces the file with its own signed-off protocol. Encoding humanitarian anticipatory-action doctrine as swappable configuration — and refusing to imply endorsement — is both the technical and the ethical design.</p>
+<h3 id="77-role-scoped-geometry-enforced-server-side">7.7 Role-scoped geometry, enforced server-side</h3>
+<p>Precise report and PII-bearing geometry is <strong>RESPONDER+ only, gated in the application layer</strong>, not in the client. The public COP shows generalized positions; responders see precise ones; the decision is made once, server-side, keyed on the actor's role. A privacy control that lives in the browser is not a privacy control — this one cannot be bypassed by reading the network tab.</p>
+<h3 id="78-cross-domain-corroboration-between-independent-physical-signals">7.8 Cross-domain corroboration between independent physical signals</h3>
+<p>Air-quality readings (OpenAQ / AirNow / Sensor.Community) corroborate fire activity — an <em>independent physical measurement</em> raising or tempering confidence in a thermal hotspot. The discipline around it is the interesting part: the system will surface a <strong>source-published AQI</strong> at or above a threshold, or a <strong>concentration</strong> at or above a fixed constant, but it will <strong>never derive an AQI category from a raw concentration</strong> — that would be inventing an official classification. Corroboration strengthens confidence; it never manufactures authority.</p>
+<h3 id="79-region-portability-proven-by-a-test">7.9 Region portability proven by a test</h3>
+<p>Five zones across three continents (US-CA, RO, ES, GR, PH) run on the same engine. A region is a <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/regions.json" title="open on GitHub" rel="noopener">config/regions.json</a></code> entry — bbox plus an <strong>ordered</strong> <code>enabled_adapters</code> list where order <em>is</em> precedence (first adapter to serve a slot wins it; all consulted are cited in order). US-only sources report <code>NOT_COVERED</code> outside their coverage instead of fabricating.</p>
+<p><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/tests/zones/add-a-zone.test.ts" title="open on GitHub" rel="noopener">tests/zones/add-a-zone.test.ts</a></code> asserts the property directly: adding a zone requires <strong>no code change</strong>. "Portable to any region" is the kind of claim that is usually asserted in a slide; here it is a failing test if it stops being true.</p>
+<h3 id="710-honesty-engineering--enforced-by-machines-not-good-intentions">7.10 Honesty engineering — enforced by machines, not good intentions</h3>
+<p>The rarest thing in this repository may be that <strong>it is hard to lie in it</strong>:</p>
+<ul>
+<li><strong>Hexagonal boundaries</strong> are machine-enforced (dependency-cruiser, 0 violations across 929 modules).</li>
+<li><strong>Drill mode structurally cannot reach a live channel</strong> — a dependency-cruiser rule fails the build if exercise/anticipatory code so much as imports a messaging transport. Practice without risk, by construction rather than by discipline.</li>
+<li><strong>The unimplemented register</strong> tracks everything declared-but-not-real and is re-verified against code like a test — the register itself once caught documentation that had gone <em>stale in the optimistic direction</em>, and that correction is recorded.</li>
+<li><strong>Coverage floors</strong> (99/99/99/99 on domain and application) are never lowered; CI caught a real drift to 98.97% and it was fixed with tests, not by moving the floor.</li>
+<li><strong>Adapter registry integrity</strong> is a test: <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/adapters.json" title="open on GitHub" rel="noopener">config/adapters.json</a></code> ↔︎ factories must match exactly, 45↔︎45.</li>
+<li><strong>The API cannot document what it does not serve</strong> — zero <code>x-status: planned</code> in OpenAPI.</li>
+</ul>
+<h3 id="711-live-views-and-external-context--novel-data-without-scraping">7.11 Live Views and external context — novel data without scraping</h3>
+<p>Live fire, traffic and webcam feeds (ALERTCalifornia, Caltrans, state 511, Windy) appear as provenance-disciplined <strong>map pins that open the provider's own page</strong>, plus 11 coordinate deep-links per incident (Google Earth 3D, NASA FIRMS worldwide fires, Google Flood Hub). No embedding, no scraping, no key, no egress, no re-hosting of anyone's imagery — and no engine or AI ever reads a pixel from them (advisory-not-fact). Novel data discovery that is also licence-clean is a harder problem than it looks, and the deep-link coordinate order for each provider was verified against the provider's own client code rather than its documentation.</p>
+<h3 id="712-sustainability-disclosure-in-emergency-software">7.12 Sustainability disclosure in emergency software</h3>
+<p><code>GET /.well-known/sustainability</code> (<a href="../repo/docs/architecture/decisions/ADR-020-sustainability-reporting.md.html" title="ADR-020: Sustainability Reporting — GET /.well-known/sustainability (Out-of-Band, Modeled/Estimated)">ADR-020</a>) publishes the deployment's own environmental disclosure at a machine-readable well-known URI. Emergency systems essentially never report their own footprint; making it auditable — in a product whose ≈$0, single-machine profile is already a resource-efficiency argument — turns a claim into something a procuring agency can verify programmatically.</p>
+<h3 id="713-local-first--0-infrastructure-cloud-identical">7.13 Local-first ≈ $0 infrastructure, cloud-identical</h3>
+<p>The complete product — COP, prediction, SitRep, routing, logistics, interop — runs <strong>air-gapped on one machine</strong> with <code>AI_MODE=off</code> and every source on fixtures, and the <em>same artifact</em> runs in the cloud with everything live (see <code><a href="../repo/docs/LIVE_PRODUCTION_GUIDE.md.html">docs/LIVE_PRODUCTION_GUIDE.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/LIVE_PRODUCTION_GUIDE.md" title="open on GitHub" rel="noopener">↗</a></code>, which documents both postures and states the honest live ceiling: <strong>38 of 45</strong> adapters can serve live, with the other seven named individually). For an under-resourced agency, a disconnected field deployment and a funded EOC are the same software.</p>
+<h3 id="714-an-agentic-sdlc-with-a-human-gate-on-every-action">7.14 An agentic SDLC with a human gate on every action</h3>
+<p>The product was built through a governed agentic SDLC (deterministic → AI → human) in which <strong>no agent ever committed, pushed, published or re-minted a baseline</strong> — every such action was taken by the human entrant. The build process embodies the same deterministic-first, human-gated pattern the product enforces at runtime, and its durable outputs are the committed ADRs, audits and ledgers in this repo.</p>
+<h2 id="8-roadmap-post-submission-in-the-open">8. Roadmap (post-submission, in the open)</h2>
+<p>Tracked in <a href="../repo/docs/features/ROADMAP-POST-V1.md.html">docs/features/ROADMAP-POST-V1.md</a>; near-term: hifld merge-not-replace integration · sitrep/citation FK-safe persistence wiring · evac-route persistence · EFFIS endpoint re-point · forecast evidence on the wire · multilingual likelihood guard · Valhalla/OSRM self-hosted routing rung · production IdP integration. None blocks the submitted product; saying so openly is part of the honesty posture above.</p>
+<hr />
+<p><em>Every claim in this document is traceable to a file, test, gate or runbook in this repository, and the running product at the live URL. Where a capability is partial, <a href="../repo/JUDGE_MATRIX.md.html#7-what-is-genuinely-new-here-innovation-summary--each-item-verifiable-in-this-repo">§7</a> says so. Nothing here is aspirational: if it is listed as shipped, it is in the code, gated, and reproducible.</em></p>
+<hr />
+<h2 id="9-honest-limitations-stated-last-on-purpose--and-stated-openly">9. Honest limitations (stated last, on purpose — and stated openly)</h2>
+<p>Everything in <a href="../repo/JUDGE_MATRIX.md.html#1-at-a-glance-every-figure-machine-produced-and-reproducible-from-this-repo">§1</a>–<a href="../repo/JUDGE_MATRIX.md.html#8-roadmap-post-submission-in-the-open">§8</a> is built, tested and running. This closing section is the short list of what is <strong>not</strong>, because a system meant for emergencies must never overstate itself — and because the discipline of saying so is itself part of what is being submitted. None of it blocks the delivered product.</p>
+<p>The authoritative ledgers are <code><a href="../repo/docs/SPEC.md.html">docs/SPEC.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/SPEC.md" title="open on GitHub" rel="noopener">↗</a></code> <a href="../repo/docs/SPEC.md.html#13-known-limitations-consolidated--nfr-f10-added-mw-ee1-2026-07-31">§13</a> and <code><a href="../repo/docs/audit/UNIMPLEMENTED_REGISTER.md.html">docs/audit/UNIMPLEMENTED_REGISTER.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/audit/UNIMPLEMENTED_REGISTER.md" title="open on GitHub" rel="noopener">↗</a></code>. Headlines:</p>
+<ul>
+<li>The five dock panels (supplies, volunteer teams, shelter status, damage reports, CEMS damage overlay) are <strong>operator data, not a public feed</strong>: <code>DB</code> from the operator store under <code>FEATURE_STORE=postgres</code>, recorded fixtures labelled <code>MOCK</code> otherwise; the EMS overlay has no seed rows on the merits.</li>
+<li>Three coordination modules are <strong>not composed by plan</strong>: rumor board, mutual aid, reunification links.</li>
+<li><code>hifld</code> infrastructure is registered but <strong>held</strong> out of every region (2019 snapshot would displace fresher seeded data; needs merge-not-replace); <code>dot511</code> covers Georgia only.</li>
+<li><strong>Seven of 45 adapters cannot serve live on free public routes</strong> — ITU and CAMARA/GSMA (operator-gated by design), USGS Water (partial OGC migration), <code>hifld</code> (static 2019), CNADNR (no machine-readable feed), EAGLE-I (needs an entitled endpoint), EFFIS (the adapter does not yet read the open WFS feature service found on 2026-12-07). What each one needs, and who can run it live today, is in <a href="../repo/docs/LIVE_STATUS_SOURCE_OF_TRUTH.md.html">docs/LIVE_STATUS_SOURCE_OF_TRUTH.md §6</a>.</li>
+<li>The EAGLE-I outage layer is an <strong>inference</strong> ("ASSUMED offline"), county-granular — not per-address.</li>
+<li>The LLM likelihood-word guard covers <strong>English narration only</strong>.</li>
+<li>The offline (installable) COP is <strong>read-only and public</strong>: no queued writes, anonymous copies only.</li>
+<li>Logistics, reports, audit, SitRep history and provenance are durable only under <code>FEATURE_STORE=postgres</code>; the memory posture derives everything fresh per read.</li>
+<li>Text-to-speech playback of alerts (FOP-3) was specified and <strong>never built</strong>; no <code>FEATURE_TTS</code> exists.</li>
+<li>A new public report carries <strong>no confidence score</strong>: the four-part blend (<a href="../repo/docs/architecture/decisions/ADR-015-confidence-scoring.md.html" title="ADR-015: Deterministic confidence-scoring for public reports">ADR-015</a>) is defined and displayed for the seeded sample reports, but nothing computes it at intake, and no model geocodes or triages a report. A person verifies every report; nothing unverified can raise an alert or a task.</li>
+<li>Reports arrive by the web form, the API, the CLI and, for allow-listed operators, the Telegram bot. There is <strong>no SMS gateway</strong> (<code>SMS</code> is a channel value in the data model only).</li>
+<li>The model ladder (<a href="../repo/docs/architecture/decisions/ADR-007-ai-litellm-provider-ladder.md.html" title="ADR-007: AI — LiteLLM Provider-Agnostic Ladder (Groq → OpenRouter/Claude Haiku → Ollama → Deterministic)">ADR-007</a>) runs on the project's own OpenAI-compatible client; <strong>LiteLLM is not a dependency</strong>.</li>
+</ul>
+<p>Each limitation is labelled <strong>in the running product</strong> wherever it surfaces — the app never claims LIVE for CACHED/MOCK, and no figure appears without its method and unit.</p>
+<hr />
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>

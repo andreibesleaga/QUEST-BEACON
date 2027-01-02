@@ -1,0 +1,1678 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How it runs today · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../index.html">Start</a><a href="../repo/index.html">Documents</a><a href="../pictures.html">Pictures</a><a href="../phase2/index.html">Phase 2</a><a href="../ref/reference.html">How it runs today</a><a href="../ref/reference-2.html">Questions and answers</a><a href="../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta">What runs today, and where each thing is in the code, the documents and on the screen.</p><details class="toc" open><summary>On this page (8)</summary><ul><li class="l3"><a href="#161-the-workflow-step-by-step">16.1 The workflow, step by step</a></li><li class="l3"><a href="#162-every-threshold-and-number">16.2 Every threshold and number</a></li><li class="l3"><a href="#163-data-sources-45-adapters-their-state-on-4-dec-and-what-each-one-needs">16.3 Data sources: 45 adapters, their state on 4 Dec, and what each one needs</a></li><li class="l3"><a href="#164-ports-and-adapters">16.4 Ports and adapters</a></li><li class="l3"><a href="#165-settings-default-value-on-the-live-site-when-to-change">16.5 Settings: default, value on the live site, when to change</a></li><li class="l3"><a href="#166-roles">16.6 Roles</a></li><li class="l3"><a href="#167-three-ways-to-run-it">16.7 Three ways to run it</a></li><li class="l3"><a href="#1613-where-to-find-it">16.13 Where to find it</a></li></ul></details><h3 id="161-the-workflow-step-by-step">16.1 The workflow, step by step</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>What happens</th>
+<th>Who or what decides</th>
+<th>Code</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Start</td>
+<td>All settings are read and checked once. A wrong combination stops the start with the reason</td>
+<td>The settings schema</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/config/index.ts" title="open on GitHub" rel="noopener">src/config/index.ts</a></code></td>
+</tr>
+<tr class="even">
+<td>2. Data cycle</td>
+<td>Every source of every region is asked again, on a fixed interval, two regions at a time. The first picture after a start takes 5 to 6 minutes (measured: 301 s and 356 s)</td>
+<td><code>LIVE_REINGEST_INTERVAL_SEC</code>, <code>LIVE_REGION_CONCURRENCY</code></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/live-composition.ts" title="open on GitHub" rel="noopener">src/main/live-composition.ts</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/live-refresh.ts" title="open on GitHub" rel="noopener">src/main/live-refresh.ts</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/scheduler.ts" title="open on GitHub" rel="noopener">src/main/scheduler.ts</a></code></td>
+</tr>
+<tr class="odd">
+<td>3. One source</td>
+<td>Asked with a time limit and retries. If it fails it steps down: live answer → last good answer → labelled sample. The layer shows which one it is</td>
+<td>The source's mode (<code>SOURCE_&lt;NAME&gt;_MODE</code>, else the manifest), the breaker</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/_shared" title="open on GitHub" rel="noopener">src/adapters/_shared/</a></code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/_shared/resilient-http.ts" title="open on GitHub" rel="noopener">resilient-http.ts</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/_shared/circuit-breaker.ts" title="open on GitHub" rel="noopener">circuit-breaker.ts</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/_shared/redundancy.ts" title="open on GitHub" rel="noopener">redundancy.ts</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/_shared/last-known-good-cache.ts" title="open on GitHub" rel="noopener">last-known-good-cache.ts</a></code>), <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/adapters.json" title="open on GitHub" rel="noopener">config/adapters.json</a></code></td>
+</tr>
+<tr class="even">
+<td>4. Which source fills a layer</td>
+<td>The first source in the region's list that answers. Every source that was asked is cited</td>
+<td>The order of <code>enabled_adapters</code></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/regions.json" title="open on GitHub" rel="noopener">config/regions.json</a></code></td>
+</tr>
+<tr class="odd">
+<td>5. One model</td>
+<td>Each answer is translated into the same domain objects; a record outside the region is dropped</td>
+<td>The adapter's own translation file (<code>*-acl.ts</code>)</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/sources" title="open on GitHub" rel="noopener">src/adapters/sources/</a>&lt;name&gt;/</code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/domain" title="open on GitHub" rel="noopener">src/domain/</a></code></td>
+</tr>
+<tr class="even">
+<td>6. Incident found</td>
+<td>An official fire perimeter or a published flood event becomes an incident at once. Satellite hotspots become one only when enough of them are close together</td>
+<td>Three constants</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/discovery/discover-incidents.ts" title="open on GitHub" rel="noopener">src/application/discovery/discover-incidents.ts</a></code></td>
+</tr>
+<tr class="odd">
+<td>7. Exposure and ranking</td>
+<td>Sites within a fixed distance of the hazard are listed and ranked by a weighted sum</td>
+<td>Distances per site type, three weights</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/scenario-inputs.ts" title="open on GitHub" rel="noopener">src/main/scenario-inputs.ts</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/application/priority-ranking" title="open on GitHub" rel="noopener">src/application/priority-ranking/</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/shared/config.ts" title="open on GitHub" rel="noopener">src/application/shared/config.ts</a></code></td>
+</tr>
+<tr class="even">
+<td>8. Projection</td>
+<td>Fire: a cone from the wind. Flood: forecast crest against flood zones. Each states its method and uncertainty</td>
+<td>Constants and three files</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/application/prediction-projection" title="open on GitHub" rel="noopener">src/application/prediction-projection/</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/trend-projection.json" title="open on GitHub" rel="noopener">config/trend-projection.json</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/forecast-trigger.json" title="open on GitHub" rel="noopener">config/forecast-trigger.json</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/likelihood-thresholds.json" title="open on GitHub" rel="noopener">config/likelihood-thresholds.json</a></code></td>
+</tr>
+<tr class="odd">
+<td>9. Report figures</td>
+<td>The engine writes every field with its sources. A field with no source is an error on the screen</td>
+<td>Code only, no model</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/sitrep-synthesis/sitrep-synthesis.ts" title="open on GitHub" rel="noopener">src/application/sitrep-synthesis/sitrep-synthesis.ts</a></code></td>
+</tr>
+<tr class="even">
+<td>10. Report sentences</td>
+<td>One model call writes sentences from the finished fields. A text with any figure is rejected and the engine's own sentences are shown</td>
+<td>The checker, the policy file, the budget</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/ai/llm/output-validator.ts" title="open on GitHub" rel="noopener">src/adapters/ai/llm/output-validator.ts</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/compliance" title="open on GitHub" rel="noopener">src/adapters/compliance/</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/policies.yml" title="open on GitHub" rel="noopener">config/policies.yml</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/build-ai.ts" title="open on GitHub" rel="noopener">src/main/build-ai.ts</a></code></td>
+</tr>
+<tr class="odd">
+<td>11. Rule check</td>
+<td>At every data cycle each rule is checked against the live picture. A rule that fires writes a <strong>draft</strong> alert. No rule sends anything</td>
+<td>The rows of table <code>threshold_rule</code></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/application/threshold-evaluation" title="open on GitHub" rel="noopener">src/application/threshold-evaluation/</a></code>, seed in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/reference-data.json" title="open on GitHub" rel="noopener">config/reference-data.json</a></code></td>
+</tr>
+<tr class="even">
+<td>12. Public report</td>
+<td>Text and consent are required. It is stored as unverified, with no name and no phone number</td>
+<td>The report type</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/public-report.ts" title="open on GitHub" rel="noopener">src/domain/public-report.ts</a></code>, <code>POST /api/v1/reports</code></td>
+</tr>
+<tr class="odd">
+<td>13. Verification</td>
+<td>A verifier or emergency manager approves or rejects it. "Approve + CAP" also writes a draft alert</td>
+<td>The role check on the server</td>
+<td><code>PATCH /api/v1/reports/{id}</code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/channels/http/routes/queue.ts" title="open on GitHub" rel="noopener">src/adapters/channels/http/routes/queue.ts</a></code></td>
+</tr>
+<tr class="even">
+<td>14. Alert approval</td>
+<td>A verifier or emergency manager approves a draft. Only then it becomes actual, is written in CAP 1.2 and goes to the alert channel. A second approval is refused</td>
+<td>The role check; the alert's state</td>
+<td><code>POST /api/v1/alerts/{id}/approve</code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/alert.ts" title="open on GitHub" rel="noopener">src/domain/alert.ts</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/alerting/alert-sink.ts" title="open on GitHub" rel="noopener">src/adapters/alerting/alert-sink.ts</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/interop/cap-xml.ts" title="open on GitHub" rel="noopener">src/adapters/interop/cap-xml.ts</a></code></td>
+</tr>
+<tr class="odd">
+<td>15. Route</td>
+<td>A road route that avoids the hazard area. If the routing service fails: a straight line, labelled as such</td>
+<td><code>FEATURE_ROUTING</code>, the key</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/routing/ors-routing.ts" title="open on GitHub" rel="noopener">src/adapters/routing/ors-routing.ts</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/routing/memory-routing.ts" title="open on GitHub" rel="noopener">src/adapters/routing/memory-routing.ts</a></code></td>
+</tr>
+<tr class="even">
+<td>16. Screen update</td>
+<td>The server pushes "something changed"; the browser reads the data again with its own rights. Polling is the fallback</td>
+<td><code>FEATURE_REALTIME</code></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/channels/http/routes/stream.ts" title="open on GitHub" rel="noopener">src/adapters/channels/http/routes/stream.ts</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_lib/hooks.ts" title="open on GitHub" rel="noopener">app/_lib/hooks.ts</a></code></td>
+</tr>
+<tr class="odd">
+<td>17. Record</td>
+<td>Every approval, rejection and model call is added to a chain of hashes</td>
+<td>Always on</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/compliance/audit-chain.ts" title="open on GitHub" rel="noopener">src/adapters/compliance/audit-chain.ts</a></code>, <code>GET /api/v1/audit-events</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="162-every-threshold-and-number">16.2 Every threshold and number</h3>
+<h4 id="when-is-an-incident-declared-in-a-region">When is an incident declared in a region?</h4>
+<p>By code, from the data, at every data cycle. No person and no model declares one, and there is no screen for doing it by hand. An incident by itself alerts nobody.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>What</th>
+<th>Value</th>
+<th>Where</th>
+<th>Change by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Official fire perimeter or published flood event</td>
+<td>always an incident, no minimum</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/discovery/discover-incidents.ts" title="open on GitHub" rel="noopener">src/application/discovery/discover-incidents.ts</a></code></td>
+<td>code</td>
+</tr>
+<tr class="even">
+<td>Satellite hotspots</td>
+<td>at least 3 in one cell of 0.25° (about 25 km)</td>
+<td>same file</td>
+<td>code</td>
+</tr>
+<tr class="odd">
+<td>Incidents per region</td>
+<td>at most 5</td>
+<td>same file</td>
+<td>code</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="what-raises-an-alert-that-a-person-must-verify-and-approve">What raises an alert that a person must verify and approve?</h4>
+<p>Nothing reaches the public without a person. A <strong>draft</strong> alert is written in three ways: a rule fires (the first three rows), a verifier approves a public report with "Approve + CAP", or an operator drafts one through the API. Every draft waits under <strong>Draft alerts</strong> until a verifier or an emergency manager approves it.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>What</th>
+<th>Value today</th>
+<th>Where</th>
+<th>Change by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fire close to a critical site (California)</td>
+<td>a site within 2000 m of the fire → draft, severity SEVERE, category Fire</td>
+<td>table <code>threshold_rule</code>, target <code>HAZARD_BUFFER</code>; first filled from <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/reference-data.json" title="open on GitHub" rel="noopener">config/reference-data.json</a></code></td>
+<td>row</td>
+</tr>
+<tr class="even">
+<td>River gauge (Romania)</td>
+<td>category MODERATE or above → draft, SEVERE, category Met</td>
+<td>same table, target <code>GAUGE_CATEGORY</code></td>
+<td>row</td>
+</tr>
+<tr class="odd">
+<td>River forecast (Romania)</td>
+<td>the forecast crosses MAJOR → draft, EXTREME, category Met</td>
+<td>same table, target <code>FORECAST_GAUGE_CATEGORY</code></td>
+<td>row</td>
+</tr>
+<tr class="even">
+<td>Which forecast may fire a rule</td>
+<td>likelihood LIKELY or higher; 0 to 168 hours ahead; forecast not older than 24 hours</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/forecast-trigger.json" title="open on GitHub" rel="noopener">config/forecast-trigger.json</a></code></td>
+<td>file</td>
+</tr>
+<tr class="odd">
+<td>Likelihood words</td>
+<td>LIKELY from 0.30, VERY LIKELY from 0.60</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/likelihood-thresholds.json" title="open on GitHub" rel="noopener">config/likelihood-thresholds.json</a></code></td>
+<td>file</td>
+</tr>
+<tr class="even">
+<td>Severity and category of a rule-made draft</td>
+<td>set by code from the kind of rule and the type of incident; a row changes the threshold only</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/threshold-evaluation/live-signals.ts" title="open on GitHub" rel="noopener">src/application/threshold-evaluation/live-signals.ts</a></code></td>
+<td>code</td>
+</tr>
+<tr class="odd">
+<td>One draft per rule and incident</td>
+<td>the draft's id is <code>live:&lt;rule&gt;:&lt;incident&gt;</code>; a rule fires once when its condition becomes true</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/threshold-evaluation/live-signals.ts" title="open on GitHub" rel="noopener">src/application/threshold-evaluation/live-signals.ts</a></code></td>
+<td>code</td>
+</tr>
+<tr class="even">
+<td>Report approved with "Approve + CAP"</td>
+<td>draft, severity MODERATE, category from the incident type</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/interaction/command-router.ts" title="open on GitHub" rel="noopener">src/application/interaction/command-router.ts</a></code></td>
+<td>code</td>
+</tr>
+<tr class="odd">
+<td>Who may approve</td>
+<td>verifier or emergency manager; signed out → refused (403); a second approval → refused (409)</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/api/openapi.yaml" title="open on GitHub" rel="noopener">docs/api/openapi.yaml</a></code>, the route files</td>
+<td>code</td>
+</tr>
+<tr class="even">
+<td>Rules on the screen</td>
+<td>read-only list for the emergency manager: <code>GET /api/v1/threshold-rules</code>. There is no screen or API that changes a rule</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/channels/http/routes/threshold-rules.ts" title="open on GitHub" rel="noopener">src/adapters/channels/http/routes/threshold-rules.ts</a></code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="exposure-ranking-and-projection-the-numbers">Exposure, ranking and projection: the numbers</h4>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>What</th>
+<th>Value</th>
+<th>Where</th>
+<th>Change by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Distance within which a site counts as exposed</td>
+<td>hospital 2000 m · nursing home 2000 m · shelter 1500 m · power 1000 m · cell tower 1000 m · road 500 m · rail 500 m</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/scenario-inputs.ts" title="open on GitHub" rel="noopener">src/main/scenario-inputs.ts</a></code></td>
+<td>code</td>
+</tr>
+<tr class="even">
+<td>Priority score</td>
+<td>0.45 closeness + 0.35 vulnerability + 0.20 population</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/shared/config.ts" title="open on GitHub" rel="noopener">src/application/shared/config.ts</a></code></td>
+<td>code</td>
+</tr>
+<tr class="odd">
+<td>Vulnerability by site type</td>
+<td>hospital 1.0 · nursing home 1.0 · shelter 0.8 · power 0.7 · cell 0.6 · rail 0.5 · road 0.3; a site already offline counts 1.5 times; population is scaled against 10,000</td>
+<td>same file</td>
+<td>code</td>
+</tr>
+<tr class="even">
+<td>Fire cone</td>
+<td>30° each side of the wind direction; uncertainty 0.2, plus 0.1 per hour ahead</td>
+<td>same file</td>
+<td>code</td>
+</tr>
+<tr class="odd">
+<td>Trend (escalating or not)</td>
+<td>at least 3 readings; a change under 0.5 per hour counts as steady</td>
+<td>same file</td>
+<td>code</td>
+</tr>
+<tr class="even">
+<td>Trend and impact uncertainty</td>
+<td>6 readings wanted, 0.4 base, plus 0.1 per missing reading; impact at 6, 12 and 24 hours</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/trend-projection.json" title="open on GitHub" rel="noopener">config/trend-projection.json</a></code></td>
+<td>file</td>
+</tr>
+<tr class="odd">
+<td>Evacuation timing</td>
+<td>safety margin 1800 s; travel speed 8.94 m/s</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/shared/config.ts" title="open on GitHub" rel="noopener">src/application/shared/config.ts</a></code></td>
+<td>code</td>
+</tr>
+<tr class="even">
+<td>Impact estimates (operator defaults, marked "not verified" in the file)</td>
+<td>0.15 of people seek shelter · 0.7 take part · 2.5 people per vehicle · 1200 vehicles per hour per road · 15 km assignment radius · under 10 people a figure is not shown</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/impact-params.json" title="open on GitHub" rel="noopener">config/impact-params.json</a></code></td>
+<td>file</td>
+</tr>
+<tr class="odd">
+<td>Pre-positioning advice</td>
+<td>resources within 20 km, the top 5</td>
+<td><code>PREPOSITION_RADIUS_KM</code>, <code>PREPOSITION_TOP_N</code></td>
+<td>variable</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="the-ai-what-it-may-do-and-its-limits">The AI: what it may do, and its limits</h4>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>What</th>
+<th>Value</th>
+<th>Where</th>
+<th>Change by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>What the model may write</td>
+<td>sentences only. Rejected if it contains any digit, a number word or a ranking word</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/ai/llm/output-validator.ts" title="open on GitHub" rel="noopener">src/adapters/ai/llm/output-validator.ts</a></code></td>
+<td>code</td>
+</tr>
+<tr class="even">
+<td>Model call</td>
+<td>temperature 0, at most 800 output tokens, 15 s limit</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/ai/llm/openai-compatible-provider.ts" title="open on GitHub" rel="noopener">src/adapters/ai/llm/openai-compatible-provider.ts</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/ai/llm/ladder-config.ts" title="open on GitHub" rel="noopener">ladder-config.ts</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/ai/http-client.ts" title="open on GitHub" rel="noopener">src/adapters/ai/http-client.ts</a></code></td>
+<td>code</td>
+</tr>
+<tr class="odd">
+<td>How long the page waits for the sentences</td>
+<td>1.5 s; after that the engine's sentences are shown and the model's text appears at the next read</td>
+<td><code>AI_NARRATION_DEADLINE_MS</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/build-core.ts" title="open on GitHub" rel="noopener">src/main/build-core.ts</a></code>)</td>
+<td>variable</td>
+</tr>
+<tr class="even">
+<td>Models in order</td>
+<td>default → fallback → local. A step exists only when its model and its address are both set</td>
+<td><code>LLM_TIER_DEFAULT_*</code>, <code>LLM_TIER_FALLBACK_*</code>, <code>LLM_TIER_LOCAL_*</code></td>
+<td>variable</td>
+</tr>
+<tr class="odd">
+<td>Text sent to the model</td>
+<td>e-mail, phone, card and identity numbers and coordinates are replaced by a placeholder first</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/policies.yml" title="open on GitHub" rel="noopener">config/policies.yml</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/compliance/pii.ts" title="open on GitHub" rel="noopener">src/adapters/compliance/pii.ts</a></code></td>
+<td>file</td>
+</tr>
+<tr class="even">
+<td>Tokens per role</td>
+<td>emergency manager and verifier 1500 · responder 800 · public 400 (public: local model only)</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/policies.yml" title="open on GitHub" rel="noopener">config/policies.yml</a></code></td>
+<td>file</td>
+</tr>
+<tr class="odd">
+<td>Calls and money</td>
+<td>60 calls a minute · 5 USD per incident · 50 USD per region in the file, 10 on the live site · from 0.50 USD a person must confirm</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/policies.yml" title="open on GitHub" rel="noopener">config/policies.yml</a></code>, <code>BUDGET_PER_REGION_USD</code> and its neighbours</td>
+<td>file, variable</td>
+</tr>
+<tr class="even">
+<td>AI switched off</td>
+<td><code>AI_MODE=off</code>: the same figures, the engine's sentences</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/build-ai.ts" title="open on GitHub" rel="noopener">src/main/build-ai.ts</a></code></td>
+<td>variable</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="reliability-access-and-privacy-the-numbers">Reliability, access and privacy: the numbers</h4>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>What</th>
+<th>Value</th>
+<th>Where</th>
+<th>Change by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Data cycle</td>
+<td>300 s on the live site (60 is the lowest allowed; 0 means once at start)</td>
+<td><code>LIVE_REINGEST_INTERVAL_SEC</code></td>
+<td>variable</td>
+</tr>
+<tr class="even">
+<td>One source</td>
+<td>8 s time limit · 2 retries · after 5 failures it is left alone for 120 s (ten heavier sources: 4 failures, 300 s)</td>
+<td><code>SOURCE_&lt;NAME&gt;_TIMEOUT_MS</code>; <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/_shared" title="open on GitHub" rel="noopener">src/adapters/_shared/</a></code>; <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/adapters.json" title="open on GitHub" rel="noopener">config/adapters.json</a></code></td>
+<td>variable, file</td>
+</tr>
+<tr class="odd">
+<td>"Stale" badge</td>
+<td>data older than 900 s</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/channels/http/routes/adapter-health.ts" title="open on GitHub" rel="noopener">src/adapters/channels/http/routes/adapter-health.ts</a></code></td>
+<td>code</td>
+</tr>
+<tr class="even">
+<td>Requests per role (all signed-out visitors share one allowance)</td>
+<td>60 at once, refilled at 30 a second</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/channels/http/rate-limit.ts" title="open on GitHub" rel="noopener">src/adapters/channels/http/rate-limit.ts</a></code></td>
+<td>code</td>
+</tr>
+<tr class="odd">
+<td>Live stream to browsers</td>
+<td>a sign of life every 15 s; at most 100 open streams</td>
+<td><code>SSE_HEARTBEAT_SEC</code>, <code>SSE_MAX_CONNECTIONS</code></td>
+<td>variable</td>
+</tr>
+<tr class="even">
+<td>Sign-in</td>
+<td>lasts 12 hours</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/channels/http/http-dispatcher.ts" title="open on GitHub" rel="noopener">src/adapters/channels/http/http-dispatcher.ts</a></code></td>
+<td>code</td>
+</tr>
+<tr class="odd">
+<td>Public report</td>
+<td>at most 2000 characters; consent required (refused with 422 without it)</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/public-report.ts" title="open on GitHub" rel="noopener">src/domain/public-report.ts</a></code></td>
+<td>code</td>
+</tr>
+<tr class="even">
+<td>Reports kept</td>
+<td>30 days, then deleted by an hourly sweep</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/governance.json" title="open on GitHub" rel="noopener">config/governance.json</a></code>, <code>RETENTION_SWEEP_ENABLED</code></td>
+<td>file, variable</td>
+</tr>
+<tr class="odd">
+<td>Audit record</td>
+<td>365 days is the period named in the policy file; no job deletes audit records</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/policies.yml" title="open on GitHub" rel="noopener">config/policies.yml</a></code></td>
+<td>file</td>
+</tr>
+<tr class="even">
+<td>Route</td>
+<td>the hazard area is avoided when it is under 180 km²; the straight-line fallback keeps 250 m from it</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/routing/ors-routing.ts" title="open on GitHub" rel="noopener">src/adapters/routing/ors-routing.ts</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/routing/memory-routing.ts" title="open on GitHub" rel="noopener">memory-routing.ts</a></code></td>
+<td>code</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="163-data-sources-45-adapters-their-state-on-4-dec-and-what-each-one-needs">16.3 Data sources: 45 adapters, their state on 4 Dec, and what each one needs</h3>
+<p>45 adapters are registered in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/adapters.json" title="open on GitHub" rel="noopener">config/adapters.json</a></code>; the five regions use 41 of them (California 31, Romania 25, Spain 22, Greece 22, Philippines 20; lists in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/regions.json" title="open on GitHub" rel="noopener">config/regions.json</a></code>). Code: 44 folders under <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/sources" title="open on GitHub" rel="noopener">src/adapters/sources/</a></code> (the Spanish and Greek weather warnings share one). On the screen: <strong>Layers</strong> (badge per layer), <strong>Provenance</strong> in the report, and <code>/api/v1/sources?regionId=us-ca</code>.</p>
+<p><strong>Measured on 4 Dec, 09:21 UTC (database store, as on the live site): 33 sources listed, 24 live, 9 sample, 0 stale.</strong> Earlier that morning, per region (08:43 UTC): California 20 live of 24, Romania 17 of 21, Spain 16 of 19, Greece 15 of 19, Philippines 13 of 17.</p>
+<p><strong>On the live site the same day, 10:39 UTC: 34 sources listed, 23 live, 11 sample</strong> (anm, census, eagle-i, effis, gdacs, gdelt, glofas, osm-overpass, usgs-water, wmo-swic, worldpop). Three of the 11 were live on the laptop an hour earlier (gdacs, glofas, osm-overpass): free public services answer on one reading and not on the next, and the badge says which. The map of California had 1 fire perimeter, 195 shelters and 369 camera links.</p>
+<p><em>Live on 4 Dec (30)</em></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>Gives</th>
+<th>Regions</th>
+<th>Key or account</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>firms (NASA)</td>
+<td>fire hotspots</td>
+<td>all</td>
+<td>free map key</td>
+</tr>
+<tr class="even">
+<td>nifc</td>
+<td>US fire perimeters</td>
+<td>California</td>
+<td>none</td>
+</tr>
+<tr class="odd">
+<td>gdacs · eonet (NASA) · cemsrm (Copernicus)</td>
+<td>disaster events</td>
+<td>all</td>
+<td>none</td>
+</tr>
+<tr class="even">
+<td>nws</td>
+<td>US weather and warnings</td>
+<td>California</td>
+<td>none</td>
+</tr>
+<tr class="odd">
+<td>open-meteo · metno</td>
+<td>weather</td>
+<td>all</td>
+<td>none; metno requires a contact line (<code>METNO_USER_AGENT</code>)</td>
+</tr>
+<tr class="even">
+<td>nwps (NOAA)</td>
+<td>US river gauges and forecasts</td>
+<td>California</td>
+<td>none</td>
+</tr>
+<tr class="odd">
+<td>glofas (Copernicus)</td>
+<td>river forecast, at the one configured point (Galați)</td>
+<td>Romania; sample elsewhere</td>
+<td>none</td>
+</tr>
+<tr class="even">
+<td>meteoalarm-ro · -es · -gr</td>
+<td>official weather warnings</td>
+<td>Romania, Spain, Greece</td>
+<td>none</td>
+</tr>
+<tr class="odd">
+<td>caphub (IFRC) · openfema · reliefweb · agency-rss</td>
+<td>alerts and agency news</td>
+<td>by region</td>
+<td>none; ReliefWeb requires a registered app name (<code>RELIEFWEB_APPNAME</code>)</td>
+</tr>
+<tr class="even">
+<td>mastodon · bluesky</td>
+<td>vetted public posts</td>
+<td>by region</td>
+<td>Bluesky: its own account</td>
+</tr>
+<tr class="odd">
+<td>lanceflood (NASA)</td>
+<td>satellite flood water</td>
+<td>all</td>
+<td>free Earthdata token, valid to 18 Dec 2026</td>
+</tr>
+<tr class="even">
+<td>nri (FEMA) · hdxpop (UN OCHA)</td>
+<td>population</td>
+<td>California · Romania</td>
+<td>none</td>
+</tr>
+<tr class="odd">
+<td>openaq · sensorcommunity · airnow</td>
+<td>air quality</td>
+<td>by region</td>
+<td>OpenAQ: free key; the others none</td>
+</tr>
+<tr class="even">
+<td>osm-overpass</td>
+<td>hospitals, power, roads</td>
+<td>all</td>
+<td>none. Public servers: live in the first run, refused in the next two</td>
+</tr>
+<tr class="odd">
+<td>shelters-fema</td>
+<td>195 shelters</td>
+<td>California</td>
+<td>none</td>
+</tr>
+<tr class="even">
+<td>alertwildfire · caltrans-cctv · windy-webcams</td>
+<td>camera links: 50 + 11 + 48 in California; Windy 33 Romania, 38 Spain, 48 Greece, 7 Philippines</td>
+<td>by region</td>
+<td>Windy: free key</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Not live, or not seen, on 4 Dec (11), and what each needs</em></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>Shown instead</th>
+<th>Reason seen in the log</th>
+<th>To make it live</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>effis (EU fires)</td>
+<td>sample</td>
+<td>set to "cached"; a cached source asks nobody, and after a restart there is no stored answer</td>
+<td>the EU fire service publishes map images only, with no readable data service on a free route; live needs its data account</td>
+</tr>
+<tr class="even">
+<td>eagle-i (US power outages)</td>
+<td>sample; outages are inferred per county and marked "assumed"</td>
+<td>the same. The public data is a historical download, not a live service</td>
+<td>an agency's own access to the operational service: its address in <code>SOURCE_EAGLE_I_URL</code>, then mode live</td>
+</tr>
+<tr class="odd">
+<td>census (US population)</td>
+<td>sample; FEMA's county table serves population live</td>
+<td>the same; the key is empty</td>
+<td>a free Census key (<code>CENSUS_API_KEY</code>), then <code>SOURCE_CENSUS_MODE=live</code></td>
+</tr>
+<tr class="even">
+<td>anm (Romanian weather service)</td>
+<td>sample; Open-Meteo and MET Norway serve weather live</td>
+<td>the same. The live step is built and needs no key, but ANM's address did not answer when it was built</td>
+<td>try <code>SOURCE_ANM_MODE=live</code> after the contest; if it fails, it steps down by itself</td>
+</tr>
+<tr class="odd">
+<td>cnadnr-ro (Romanian road cameras)</td>
+<td>5 links from a hand-checked list</td>
+<td>the road agency's camera pages have no interface to read</td>
+<td>nothing: the list is the catalogue; live mode is refused at start</td>
+</tr>
+<tr class="even">
+<td>usgs-water (US gauges)</td>
+<td>sample; NOAA's gauges serve live</td>
+<td>set to "mock" on the live site: the US water service is half-way through a move to a new interface</td>
+<td>wait for the provider's move to finish, then mode live (no key)</td>
+</tr>
+<tr class="odd">
+<td>gdelt (news)</td>
+<td>sample</td>
+<td>time limit passed, or "too many requests"</td>
+<td>nothing to buy: a free service with its own limits</td>
+</tr>
+<tr class="even">
+<td>wmo-swic (Philippine warnings)</td>
+<td>sample</td>
+<td>the provider's address answers "not found"</td>
+<td>a corrected feed address for PAGASA</td>
+</tr>
+<tr class="odd">
+<td>nfhl (US flood zones)</td>
+<td>sample</td>
+<td>time limit passed</td>
+<td>a longer limit: <code>SOURCE_NFHL_TIMEOUT_MS</code></td>
+</tr>
+<tr class="even">
+<td>opencellid (cell towers)</td>
+<td>sample</td>
+<td>answers only for 4 km² at a time, so it is asked only around an incident</td>
+<td>nothing: by design. Key present and valid</td>
+</tr>
+<tr class="odd">
+<td>worldpop (population)</td>
+<td>sample on the live site (10:39 UTC); not in the laptop's source list</td>
+<td>not established; the log was not searched for it. It is the first population source for Spain, Greece and the Philippines</td>
+<td>look at its line in the log after the next switch-on</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Update, 7 Dec 2026: what was switched on, and what each source that is not live needs</em></p>
+<p>On the live site on 7 Dec, after two settings: <strong>38 sources listed, 27 live, 3 cached, 8 sample</strong>, the same in all five regions (precisely: 34 adapters, 26 live and 8 sample, plus 4 source records the database has held since September: "NASA FIRMS" marked live and three marked cached). The two settings: the Romanian weather service (anm) is read live, and the flood service (glofas) has 13 reporting points instead of 1, so it is live in all five regions (Romania: Siret. Spain: Ebro at Zaragoza and at Castejón, Minho. Greece, rivers that enter Greece: Struma, Maritsa/Evros. Philippines: Cagayan at Tuguegarao and at its mouth, Tineg. California: Sacramento, San Joaquin, Klamath twice).</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>What it needs</th>
+<th>Works today for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>census (US population)</td>
+<td>a free Census key, then mode live</td>
+<td>anyone with a Census key; FEMA's county table serves population live meanwhile</td>
+</tr>
+<tr class="even">
+<td>eagle-i (US power outages)</td>
+<td>an agency's access to the operational service</td>
+<td>an agency that holds that access; the public data is a historical download</td>
+</tr>
+<tr class="odd">
+<td>itu, camara-gsma (mobile-network data)</td>
+<td>an agreement with a network operator</td>
+<td>nobody on a public route; sample only, by design</td>
+</tr>
+<tr class="even">
+<td>cnadnr-ro (Romanian road cameras)</td>
+<td>nothing to set: no feed a program can read</td>
+<td>the hand-checked list is the catalogue</td>
+</tr>
+<tr class="odd">
+<td>opencellid (cell towers)</td>
+<td>nothing: it answers 4 km² at a time, so it is asked only around an incident</td>
+<td>anyone with a free key, around an incident</td>
+</tr>
+<tr class="even">
+<td>osm-overpass (hospitals, power, masts)</td>
+<td>nothing to set: the public servers do not return a whole region, so it is asked for the small areas around incidents. Two more public servers were tried on 7 Dec and did not serve whole regions either</td>
+<td>anyone, around an incident; an operator with its own server sets its address</td>
+</tr>
+<tr class="odd">
+<td>effis (EU fires)</td>
+<td>a small code change. An open data address of the EU fire service was found on 7 Dec; its field names differ from the ones read today, so an old burnt area would be shown as observed now. It stays off until that is written</td>
+<td>nobody yet</td>
+</tr>
+<tr class="even">
+<td>usgs-water (US gauges)</td>
+<td>a code change: the older service refuses an area as large as a state</td>
+<td>nobody yet; NOAA's gauges serve live</td>
+</tr>
+<tr class="odd">
+<td>wmo-swic (Philippine warnings)</td>
+<td>a code change: WMO removed the per-country feed (it answers "not found" for every country checked on 7 Dec)</td>
+<td>nobody yet</td>
+</tr>
+<tr class="even">
+<td>worldpop (population)</td>
+<td>the provider: its service address led to a missing page on 7 Dec</td>
+<td>nobody while the provider's service is down; the UN and FEMA tables serve live</td>
+</tr>
+<tr class="odd">
+<td>gdelt (news)</td>
+<td>nothing to buy: a free service that limits requests; it returns by itself</td>
+<td>anyone, when the provider allows</td>
+</tr>
+</tbody>
+</table></div>
+<p>Seven of the 45 cannot be live on a free public route, whatever is set: itu, camara-gsma, usgs-water, hifld, cnadnr-ro, eagle-i and effis (<code><a href="../repo/JUDGE_MATRIX.md.html">JUDGE_MATRIX.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/JUDGE_MATRIX.md" title="open on GitHub" rel="noopener">↗</a></code>, "Honest limitations"). The others in the table above are outages or limits of the day.</p>
+<p><em>Registered, used by no region (4):</em> itu and camara-gsma (mobile-network data: sample only, they need an operator agreement) · dot511 (road cameras of another US state; needs that state's key) · hifld (US infrastructure, a 2019 list; held back because it would replace the fresher one).</p>
+<h4 id="how-fresh-is-the-data-and-is-a-five-minute-cycle-enough">How fresh is the data, and is a five-minute cycle enough?</h4>
+<p><strong>Near real-time, not real-time.</strong> Every source is asked again on one cycle of 300 s. What is on the screen is, at most, as old as: the provider's own delay + the age of our last reading (measured on the live site: never more than 488 s, about 8 minutes; 10 minutes just after a start) + about 2 s to reach the browser. Most providers publish every 5 to 60 minutes or slower, so asking more often returns the same answer. A few publish within seconds; for those a stream exists, and it is not built today.</p>
+<p><em>Our side, measured on 4 Dec</em></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>What</th>
+<th>Value</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>The cycle</td>
+<td>300 s on the live site, one cycle for all sources and regions. Lowest allowed: 60 s. The code's own comment recommends 900 s for a site left running</td>
+<td><code>LIVE_REINGEST_INTERVAL_SEC</code> (variable) · <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/config/index.ts" title="open on GitHub" rel="noopener">src/config/index.ts</a></code> · <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/scheduler.ts" title="open on GitHub" rel="noopener">src/main/scheduler.ts</a></code></td>
+</tr>
+<tr class="even">
+<td>A cycle that is still running when the next one is due</td>
+<td>the next one is skipped, never stacked</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/scheduler.ts" title="open on GitHub" rel="noopener">src/main/scheduler.ts</a></code></td>
+</tr>
+<tr class="odd">
+<td>First picture after a start</td>
+<td>304 s on the live site; 301 s and 356 s on the laptop</td>
+<td>measured</td>
+</tr>
+<tr class="even">
+<td>Age of the last reading, per live source, on the live site</td>
+<td>over 9 minutes (15 readings, 10:42 to 10:51 UTC, 24 sources): the youngest 2 s, the oldest 488 s. The largest age seen for one source ran from 272 s (caphub, lanceflood) to 488 s (nifc). Twelve minutes after the start, before the second pass: up to 591 s</td>
+<td><code>/api/v1/health/adapters</code> · <strong>DATA AGE</strong> on the screen</td>
+</tr>
+<tr class="odd">
+<td>From the server to an open browser</td>
+<td>about 1.7 s (pushed, the page does not ask)</td>
+<td>browser test</td>
+</tr>
+<tr class="even">
+<td>A reading is marked stale</td>
+<td>after 900 s without a new one</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/_shared" title="open on GitHub" rel="noopener">src/adapters/_shared/</a></code></td>
+</tr>
+<tr class="odd">
+<td>The rhythm each source declares for itself</td>
+<td>300 s to 86,400 s (the column "Rhythm in our manifest" below). The manifest and a per-source variable carry it, but the running system does not use it yet: one cycle reads them all</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/adapters.json" title="open on GitHub" rel="noopener">config/adapters.json</a></code> · <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/_shared/source-config.ts" title="open on GitHub" rel="noopener">src/adapters/_shared/source-config.ts</a></code></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Each provider's own rhythm.</em> "Page" = read on the provider's own page on 4 Dec 2026. "Summary" = taken that day from a search result's summary of the provider's page; the page itself was not opened. "Not stated" = the provider's page gives no figure.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>The provider's own rhythm or delay</th>
+<th>A stream or push route</th>
+<th>Stated limit on the free route</th>
+<th>Rhythm in our manifest</th>
+<th>Read from</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>firms (NASA fire hotspots)</td>
+<td>for much of the US and Canada "less than 60 seconds" after the satellite passes (ultra real-time); real-time data within 60 minutes; the rest of the world within 3 hours</td>
+<td>no: request only</td>
+<td>5,000 requests per 10 minutes</td>
+<td>300 s</td>
+<td>page; the 3 hours from a summary</td>
+</tr>
+<tr class="even">
+<td>nifc (US fire perimeters)</td>
+<td>the map service is refreshed every 5 minutes; a change at the source can take up to 15 minutes</td>
+<td>no</td>
+<td>not stated</td>
+<td>1,800 s</td>
+<td>summary</td>
+</tr>
+<tr class="odd">
+<td>gdacs</td>
+<td>not stated</td>
+<td>no (feeds to request)</td>
+<td>100 records per request</td>
+<td>900 s</td>
+<td>summary</td>
+</tr>
+<tr class="even">
+<td>eonet (NASA) · cemsrm (Copernicus)</td>
+<td>not stated</td>
+<td>no</td>
+<td>not stated</td>
+<td>900 s · 3,600 s</td>
+<td>page</td>
+</tr>
+<tr class="odd">
+<td>nws (US weather and warnings)</td>
+<td>warnings: "within 10 seconds of issuance" on the push route. Observations "may be delayed up to 20 minutes"</td>
+<td>yes, with conditions: a text stream (NWWS-OI) on an account that the weather service issues, with a wait of "up to 30+ days"; its satellite routes need a receiver</td>
+<td>the request limit is "not public information"</td>
+<td>300 s</td>
+<td>page</td>
+</tr>
+<tr class="even">
+<td>open-meteo</td>
+<td>a new model run every 1, 3, 6 or 12 hours, by model</td>
+<td>no</td>
+<td>600 a minute, 5,000 an hour, 10,000 a day; non-commercial use</td>
+<td>900 s</td>
+<td>page</td>
+</tr>
+<tr class="odd">
+<td>metno (MET Norway)</td>
+<td>every answer carries its own expiry time: "Never repeat requests until the time indicated in the Expires response header"</td>
+<td>no; for alerts "don't make more than one poll every 10 mins"</td>
+<td>under 20 requests a second; a contact line is required</td>
+<td>1,800 s</td>
+<td>page</td>
+</tr>
+<tr class="even">
+<td>nwps (NOAA river gauges)</td>
+<td>not stated for the data service; its map service states "Update Frequency: 30 Minutes"</td>
+<td>no</td>
+<td>not stated</td>
+<td>600 s</td>
+<td>summary</td>
+</tr>
+<tr class="odd">
+<td>usgs-water</td>
+<td>not stated; provisional data. The old service closes on 22 Feb 2027</td>
+<td>no</td>
+<td>not stated</td>
+<td>900 s</td>
+<td>summary</td>
+</tr>
+<tr class="even">
+<td>glofas (Copernicus river forecast)</td>
+<td>one forecast a day</td>
+<td>no</td>
+<td>not stated</td>
+<td>3,600 s</td>
+<td>page ("daily flood forecasts")</td>
+</tr>
+<tr class="odd">
+<td>meteoalarm (Romania, Spain, Greece)</td>
+<td>not stated</td>
+<td>yes: each country's feed carries a WebSub (push) link; the terms of that link are not stated</td>
+<td>not stated; licence CC BY 4.0</td>
+<td>1,800 s</td>
+<td>page</td>
+</tr>
+<tr class="even">
+<td>caphub (IFRC) · wmo-swic</td>
+<td>not stated</td>
+<td>none found</td>
+<td>not stated</td>
+<td>900 s</td>
+<td>page</td>
+</tr>
+<tr class="odd">
+<td>openfema (US disaster declarations)</td>
+<td>refreshed every 20 minutes</td>
+<td>no</td>
+<td>200 requests per 5 minutes, 2 at a time</td>
+<td>3,600 s</td>
+<td>page</td>
+</tr>
+<tr class="even">
+<td>reliefweb</td>
+<td>not stated</td>
+<td>no</td>
+<td>a registered app name is required; limits not shown</td>
+<td>1,800 s</td>
+<td>page</td>
+</tr>
+<tr class="odd">
+<td>gdelt (news)</td>
+<td>"updates every 15 minutes"</td>
+<td>no</td>
+<td>250 records per request</td>
+<td>900 s</td>
+<td>page</td>
+</tr>
+<tr class="even">
+<td>bluesky</td>
+<td>a post is there when it is written</td>
+<td>yes: a public stream of all posts (Jetstream), readable live without an account</td>
+<td>not stated</td>
+<td>900 s</td>
+<td>summary; its documentation page did not open</td>
+</tr>
+<tr class="odd">
+<td>mastodon</td>
+<td>a post is there when it is written</td>
+<td>yes, with a condition: since version 4.2.0 the public streams "require a User token"</td>
+<td>300 requests per 5 minutes</td>
+<td>900 s</td>
+<td>page</td>
+</tr>
+<tr class="even">
+<td>lanceflood (NASA flood water)</td>
+<td>"3 hours or less from observation"</td>
+<td>no</td>
+<td>not stated</td>
+<td>21,600 s</td>
+<td>summary</td>
+</tr>
+<tr class="odd">
+<td>osm-overpass (hospitals, power, roads)</td>
+<td>a map edit shows after "a couple of minutes"</td>
+<td>no</td>
+<td>about 10,000 requests a day, under 1 GB a day</td>
+<td>3,600 s</td>
+<td>page</td>
+</tr>
+<tr class="even">
+<td>openaq</td>
+<td>"near real-time"; it depends on each station</td>
+<td>no</td>
+<td>60 a minute, 2,000 an hour with the free key</td>
+<td>900 s</td>
+<td>page</td>
+</tr>
+<tr class="odd">
+<td>airnow</td>
+<td>once an hour: the previous hour is "generally available between 10 and 30 minutes past the hour"</td>
+<td>no</td>
+<td>per key; the number is not on the page</td>
+<td>3,600 s</td>
+<td>page</td>
+</tr>
+<tr class="even">
+<td>sensorcommunity</td>
+<td>"the last 5 minutes" of each sensor</td>
+<td>no</td>
+<td>a contact line is required</td>
+<td>300 s</td>
+<td>page</td>
+</tr>
+<tr class="odd">
+<td>shelters-fema</td>
+<td>checked every 20 minutes; synchronised daily with the Red Cross</td>
+<td>no</td>
+<td>not stated</td>
+<td>300 s</td>
+<td>summary</td>
+</tr>
+<tr class="even">
+<td>opencellid (cell towers)</td>
+<td>a daily export</td>
+<td>no</td>
+<td>1,000 requests a day</td>
+<td>86,400 s</td>
+<td>page</td>
+</tr>
+<tr class="odd">
+<td>windy-webcams</td>
+<td>image rhythm not stated; a free image link is valid for 10 minutes</td>
+<td>no</td>
+<td>not stated</td>
+<td>900 s</td>
+<td>page</td>
+</tr>
+<tr class="even">
+<td>alertwildfire (ALERTCalifornia cameras)</td>
+<td>a picture every 15 seconds</td>
+<td>no public interface found; BEACON links to the camera's page</td>
+<td>—</td>
+<td>900 s</td>
+<td>summary</td>
+</tr>
+<tr class="odd">
+<td>caltrans-cctv</td>
+<td>per camera, from 1 to 1,440 minutes; the goal is 20 minutes or less</td>
+<td>no</td>
+<td>not stated</td>
+<td>300 s</td>
+<td>summary</td>
+</tr>
+<tr class="even">
+<td>eagle-i (US power outages)</td>
+<td>the operational system: county figures every 15 minutes; the public release: once a year</td>
+<td>not public</td>
+<td>—</td>
+<td>900 s</td>
+<td>summary</td>
+</tr>
+<tr class="odd">
+<td>nfhl · worldpop · census · nri · hdxpop</td>
+<td>reference data: from "added continuously" (flood zones) to once a year (population)</td>
+<td>no</td>
+<td>not stated</td>
+<td>86,400 s</td>
+<td>page and summary</td>
+</tr>
+<tr class="even">
+<td>agency-rss</td>
+<td>each agency's own feed; not looked up</td>
+<td>—</td>
+<td>—</td>
+<td>900 s</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>What the table says</em></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Group</th>
+<th>Sources</th>
+<th>What a shorter cycle would bring</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>The provider is slower than our 300 s</td>
+<td>open-meteo, metno, glofas, airnow, gdelt, openfema, shelters-fema, nwps, lanceflood, eagle-i, opencellid, the Caltrans cameras, the flood-zone and population tables, NWS observations</td>
+<td>nothing: the same answer again, and more load on a free service</td>
+</tr>
+<tr class="even">
+<td>The provider's rhythm equals ours</td>
+<td>nifc (5 minutes), sensorcommunity (5 minutes)</td>
+<td>nothing</td>
+</tr>
+<tr class="odd">
+<td>The provider is faster than our 300 s</td>
+<td>NWS warnings, FIRMS over the US and Canada, bluesky, mastodon, the ALERTCalifornia pictures</td>
+<td>up to 5 minutes sooner on the screen, at the cost of five times the requests at 60 s</td>
+</tr>
+<tr class="even">
+<td>The provider states no rhythm</td>
+<td>gdacs, eonet, cemsrm, meteoalarm, caphub, wmo-swic, reliefweb, usgs-water, windy-webcams</td>
+<td>not known</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Which sources could be read as a stream</em></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>Route</th>
+<th>What it needs</th>
+<th>Built today</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>bluesky</td>
+<td>the public post stream (Jetstream)</td>
+<td>nothing but a connection; BEACON would keep only the posts of its vetted accounts</td>
+<td>no</td>
+</tr>
+<tr class="even">
+<td>meteoalarm</td>
+<td>the WebSub link in each feed: the provider calls BEACON when the feed changes</td>
+<td>a public address to be called on; the link's terms are not stated</td>
+<td>no</td>
+</tr>
+<tr class="odd">
+<td>nws</td>
+<td>the NWWS-OI text stream</td>
+<td>an account issued by the US weather service, up to 30+ days to get</td>
+<td>no</td>
+</tr>
+<tr class="even">
+<td>mastodon</td>
+<td>the streaming interface</td>
+<td>an account token on each server</td>
+<td>no</td>
+</tr>
+<tr class="odd">
+<td>firms</td>
+<td>no stream; the same request, asked more often (the limit of 5,000 per 10 minutes leaves room)</td>
+<td>using the per-source rhythm that the manifest already declares</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<p>All other sources offer requests only. In the design a stream is one more adapter behind the same port: it keeps the last messages and answers the same read the cycle already makes, so nothing in the core changes. The second half of the path is already pushed: the server sends each new picture to the open browsers.</p>
+<p><strong>In one sentence:</strong> the picture was never more than about 8 minutes behind what each provider had published (measured), the cycle is one variable, and the sources where seconds matter (official US warnings, public posts) have a stream that fits the adapter design and is not built yet.</p>
+<h3 id="164-ports-and-adapters">16.4 Ports and adapters</h3>
+<p>A port is an interface the core owns; an adapter is one implementation of it. The core never imports an adapter (run again on 7 Dec: <code>./node_modules/.bin/depcruise src app</code> → 0 violations, 929 modules). 33 port interfaces in 11 files under <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/ports" title="open on GitHub" rel="noopener">src/ports/</a></code>; adapters under <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters" title="open on GitHub" rel="noopener">src/adapters/</a></code>; they are joined in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/main" title="open on GitHub" rel="noopener">src/main/</a></code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/adapter-registry.ts" title="open on GitHub" rel="noopener">adapter-registry.ts</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/build-core.ts" title="open on GitHub" rel="noopener">build-core.ts</a></code>).</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Group</th>
+<th>Ports</th>
+<th>Adapters built</th>
+<th>Folder</th>
+<th>On the live site</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Data sources</td>
+<td>hazard, weather, flood gauge, flood zone, news, infrastructure, population, outage, telecom, cameras, air quality, shelters</td>
+<td>45 (table above)</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/sources" title="open on GitHub" rel="noopener">src/adapters/sources/</a></code></td>
+<td>41 in use</td>
+</tr>
+<tr class="even">
+<td>Storage</td>
+<td>repository, reports, panels, snapshots, provenance, retention, report history</td>
+<td>PostgreSQL (Drizzle, 23 tables, 11 migrations) · in memory</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/persistence" title="open on GitHub" rel="noopener">src/adapters/persistence/</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/memory" title="open on GitHub" rel="noopener">src/adapters/memory/</a></code></td>
+<td>PostgreSQL</td>
+</tr>
+<tr class="odd">
+<td>Geometry</td>
+<td>spatial</td>
+<td>Turf (in the process) · PostGIS: a named place, not built</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/spatial" title="open on GitHub" rel="noopener">src/adapters/spatial/</a></code></td>
+<td>Turf</td>
+</tr>
+<tr class="even">
+<td>Routing</td>
+<td>routing</td>
+<td>openrouteservice · straight-line fallback</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/routing" title="open on GitHub" rel="noopener">src/adapters/routing/</a></code></td>
+<td>openrouteservice, fallback when it fails</td>
+</tr>
+<tr class="odd">
+<td>AI text</td>
+<td>language model, AI compliance</td>
+<td>any OpenAI-compatible address, three steps · compliance gate</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/ai/llm" title="open on GitHub" rel="noopener">src/adapters/ai/llm/</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/compliance" title="open on GitHub" rel="noopener">src/adapters/compliance/</a></code></td>
+<td>one cloud model</td>
+</tr>
+<tr class="even">
+<td>AI vision</td>
+<td>vision</td>
+<td>cloud model on satellite tiles · off</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/ai/vision" title="open on GitHub" rel="noopener">src/adapters/ai/vision/</a></code></td>
+<td>on, advisory only</td>
+</tr>
+<tr class="odd">
+<td>Alerts out</td>
+<td>alert sink, notification, messaging</td>
+<td>CAP 1.2 file · Telegram · a mock that sends nothing</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/alerting" title="open on GitHub" rel="noopener">src/adapters/alerting/</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/channels/messaging" title="open on GitHub" rel="noopener">src/adapters/channels/messaging/</a></code></td>
+<td>Telegram, after approval</td>
+</tr>
+<tr class="even">
+<td>Standards</td>
+<td>(mappers)</td>
+<td>CAP 1.2 JSON and XML, EDXL resource and situation messages, GeoJSON</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/interop" title="open on GitHub" rel="noopener">src/adapters/interop/</a></code></td>
+<td>on</td>
+</tr>
+<tr class="odd">
+<td>Ways in</td>
+<td>interaction</td>
+<td>HTTP API (36 paths) · command line · messaging</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/channels" title="open on GitHub" rel="noopener">src/adapters/channels/</a></code></td>
+<td>HTTP</td>
+</tr>
+<tr class="even">
+<td>Cache, events, queue</td>
+<td>cache, event bus, queue</td>
+<td>cache and events in memory; the timer is a loop in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/scheduler.ts" title="open on GitHub" rel="noopener">src/main/scheduler.ts</a></code> · Redis cache: a stub file that refuses to run · Redis events and a job queue: a setting name only, no adapter</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/cache" title="open on GitHub" rel="noopener">src/adapters/cache/</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/eventbus" title="open on GitHub" rel="noopener">src/adapters/eventbus/</a></code></td>
+<td>in memory</td>
+</tr>
+<tr class="odd">
+<td>Logistics</td>
+<td>resources and shelters</td>
+<td>PostgreSQL · in memory</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/logistics" title="open on GitHub" rel="noopener">src/adapters/logistics/</a></code></td>
+<td>PostgreSQL</td>
+</tr>
+<tr class="even">
+<td>Governance</td>
+<td>ledger, drill recorder</td>
+<td>hash chain · drill mode that cannot reach a real channel</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/governance" title="open on GitHub" rel="noopener">src/adapters/governance/</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/build-drill.ts" title="open on GitHub" rel="noopener">src/main/build-drill.ts</a></code></td>
+<td>ledger on, drill off</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="165-settings-default-value-on-the-live-site-when-to-change">16.5 Settings: default, value on the live site, when to change</h3>
+<p>Most settings are declared and checked in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/config/index.ts" title="open on GitHub" rel="noopener">src/config/index.ts</a></code>; the AI steps, the money limits, the stream limits and the per-source switches are read where they are used. the list with explanations is <code><a href="../repo/docs/architecture/CONFIGURATION.md.html">docs/architecture/CONFIGURATION.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/CONFIGURATION.md" title="open on GitHub" rel="noopener">↗</a></code>. "Default" is what a fresh copy uses with nothing set.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>Default</th>
+<th>Live site</th>
+<th>What it does · when to change</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>DATA_SOURCE_COMPOSITION</code></td>
+<td>seed</td>
+<td>adapters</td>
+<td>seed = the exercise scenario only; adapters = real sources</td>
+</tr>
+<tr class="even">
+<td><code>LIVE_PICTURE</code></td>
+<td>auto</td>
+<td>auto</td>
+<td>auto = only what the sources report; hybrid = the same plus the exercise incident (use it for a demo on a quiet day)</td>
+</tr>
+<tr class="odd">
+<td><code>LIVE_REINGEST_INTERVAL_SEC</code></td>
+<td>0</td>
+<td>300</td>
+<td>the data cycle. 900 is kinder to the free services if the site runs for weeks</td>
+</tr>
+<tr class="even">
+<td><code>FEATURE_STORE</code></td>
+<td>memory</td>
+<td>postgres</td>
+<td>where reports, rules, resources and the audit record live</td>
+</tr>
+<tr class="odd">
+<td><code>FEATURE_CACHE</code> · <code>FEATURE_EVENTBUS</code> · <code>FEATURE_QUEUE</code></td>
+<td>memory · memory · cron</td>
+<td>the same</td>
+<td>one server. The Redis choices are declared but not built</td>
+</tr>
+<tr class="even">
+<td><code>FEATURE_SPATIAL</code></td>
+<td>turf</td>
+<td>turf</td>
+<td>the PostGIS choice is declared but not built</td>
+</tr>
+<tr class="odd">
+<td><code>FEATURE_REALTIME</code></td>
+<td>sse</td>
+<td>sse</td>
+<td>push to the browser</td>
+</tr>
+<tr class="even">
+<td><code>FEATURE_ROUTING</code></td>
+<td>heuristic</td>
+<td>ors</td>
+<td>road routing; needs <code>ORS_API_KEY</code></td>
+</tr>
+<tr class="odd">
+<td><code>AI_MODE</code></td>
+<td>off</td>
+<td>cloud</td>
+<td>off = the engine's sentences only</td>
+</tr>
+<tr class="even">
+<td><code>LLM_TIER_DEFAULT_MODEL</code></td>
+<td>—</td>
+<td>anthropic/claude-haiku-4.5 through OpenRouter</td>
+<td>the model that writes sentences</td>
+</tr>
+<tr class="odd">
+<td><code>LLM_TIER_FALLBACK_*</code> · <code>LLM_TIER_LOCAL_*</code></td>
+<td>—</td>
+<td>fallback: a model name without an address, so it is not used; local: not set</td>
+<td>a second cloud model or a local one (Ollama)</td>
+</tr>
+<tr class="even">
+<td><code>AI_NARRATION_DEADLINE_MS</code></td>
+<td>1500</td>
+<td>1500</td>
+<td>how long a page waits for the sentences</td>
+</tr>
+<tr class="odd">
+<td><code>COMPLIANCE_PROXY_ENABLED</code></td>
+<td>on</td>
+<td>on</td>
+<td>the gate in front of every model call</td>
+</tr>
+<tr class="even">
+<td><code>FEATURE_VISION</code> · <code>VISION_MODE</code></td>
+<td>off · off</td>
+<td>on · cloud (google/gemma-3-4b-it)</td>
+<td>advisory image reading for the verifier; images up to 8 MB; an image is read only with consent and after the personal-data screen</td>
+</tr>
+<tr class="odd">
+<td><code>CHANNEL_TELEGRAM_MODE</code></td>
+<td>mock</td>
+<td>live</td>
+<td>live sends approved alerts to the alert chat</td>
+</tr>
+<tr class="even">
+<td><code>CAP_PROFILE</code></td>
+<td>base</td>
+<td>base</td>
+<td>the CAP profile. A CAP message is written at approval; nothing goes to a national alerting system. <code>CAP_EMIT_MODE</code> and <code>IPAWS_ENABLED</code> are set on the live site but no code reads them</td>
+</tr>
+<tr class="odd">
+<td><code>FEATURE_CAMERAS</code> · <code>FEATURE_EXTERNAL_VIEWS</code></td>
+<td>on · on</td>
+<td>on · on</td>
+<td>camera links and outside views</td>
+</tr>
+<tr class="even">
+<td><code>FEATURE_CITIZEN_STREAM</code> · <code>FEATURE_ANTICIPATORY_PANEL</code></td>
+<td>off · off</td>
+<td>on · on</td>
+<td>a live-stream link in a public report · the early-action panel</td>
+</tr>
+<tr class="odd">
+<td><code>SOURCE_&lt;NAME&gt;_MODE</code></td>
+<td>from the manifest (26 cached, 14 live, 5 mock)</td>
+<td>live for 36 sources, cached for 5, mock for 3</td>
+<td>one switch per source</td>
+</tr>
+<tr class="even">
+<td><code>SOURCE_GLOFAS_POINTS</code></td>
+<td>—</td>
+<td>one point (Galați)</td>
+<td>river forecast points; add a point per river to watch</td>
+</tr>
+<tr class="odd">
+<td><code>BUDGET_PER_INCIDENT_USD</code> · <code>BUDGET_PER_REGION_USD</code> · <code>BUDGET_ESCALATION_THRESHOLD_USD</code></td>
+<td>5 · 50 · 0.50</td>
+<td>5 · 10 · 0.50</td>
+<td>the money limits of the AI</td>
+</tr>
+<tr class="even">
+<td><code>RETENTION_SWEEP_ENABLED</code></td>
+<td>on, hourly</td>
+<td>on, hourly</td>
+<td>deletes reports after 30 days</td>
+</tr>
+<tr class="odd">
+<td><code>NEXT_PUBLIC_DEPLOY_POSTURE</code></td>
+<td>dev</td>
+<td>live</td>
+<td>live = the green <strong>LIVE</strong> chip, real sign-in, no role switcher. The chip is about the deployment, not about the data</td>
+</tr>
+<tr class="even">
+<td><code>NEXT_PUBLIC_BASEMAP_MODE</code></td>
+<td>online</td>
+<td>online</td>
+<td>offline = no background map is requested (for a room with no internet)</td>
+</tr>
+<tr class="odd">
+<td><code>DRILL_MODE</code></td>
+<td>off</td>
+<td>off</td>
+<td>an exercise in which no real channel can be reached</td>
+</tr>
+</tbody>
+</table></div>
+<p>A browser flag that mirrors a server flag (<code>NEXT_PUBLIC_FEATURE_…</code>, drill mode) must equal it, or the start is refused.</p>
+<h3 id="166-roles">16.6 Roles</h3>
+<p>Four roles, each including the ones before it: public → responder → verifier → emergency manager. Checked on the server for every request (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/api/openapi.yaml" title="open on GitHub" rel="noopener">docs/api/openapi.yaml</a></code>, 36 paths).</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Role</th>
+<th>May, in addition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Public (signed out)</td>
+<td>see the map, the report and its sources, the source list; send a report with consent; ask for a route</td>
+</tr>
+<tr class="even">
+<td>Responder</td>
+<td>resources, tasks, shelters, supplies, teams, damage reports, pre-positioning advice, source health</td>
+</tr>
+<tr class="odd">
+<td>Verifier</td>
+<td>the report queue; approve or reject a report; list, draft and approve alerts; send an all-clear; read the audit record; send the situation message in EDXL</td>
+</tr>
+<tr class="even">
+<td>Emergency manager</td>
+<td>the rule list</td>
+</tr>
+</tbody>
+</table></div>
+<p>On the screen: the chip beside <strong>LIVE</strong> shows the role in use. Signed out, the <strong>Resources</strong> tab says that it needs a responder.</p>
+<h3 id="167-three-ways-to-run-it">16.7 Three ways to run it</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Live site</th>
+<th>Laptop, with internet</th>
+<th>Laptop, no internet</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Data</td>
+<td>real sources</td>
+<td>real sources, plus the exercise incident</td>
+<td>the exercise scenario; every layer labelled as sample</td>
+</tr>
+<tr class="even">
+<td>Database</td>
+<td>PostgreSQL</td>
+<td>PostgreSQL in a container</td>
+<td>PostgreSQL in a container</td>
+</tr>
+<tr class="odd">
+<td>AI</td>
+<td>cloud model</td>
+<td>cloud model</td>
+<td>off: the engine's sentences</td>
+</tr>
+<tr class="even">
+<td>Route</td>
+<td>road route</td>
+<td>road route</td>
+<td>straight line, labelled</td>
+</tr>
+<tr class="odd">
+<td>Alert channel</td>
+<td>Telegram</td>
+<td>Telegram</td>
+<td>none: marked as mock</td>
+</tr>
+<tr class="even">
+<td>Background map</td>
+<td>from the internet</td>
+<td>from the internet</td>
+<td>from the internet if there is any; the data layers do not need it</td>
+</tr>
+<tr class="odd">
+<td>First picture after start</td>
+<td>about 5 minutes (304 s on 4 Dec)</td>
+<td>5 to 6 minutes (301 s and 356 s)</td>
+<td>under 1 minute</td>
+</tr>
+<tr class="even">
+<td>Redis, queue, PostGIS</td>
+<td>not used</td>
+<td>not used</td>
+<td>not used</td>
+</tr>
+</tbody>
+</table></div>
+<p>One command starts the public repository's own copy with no keys: <code>npm run docker:up</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/infra/docker-compose.yml" title="open on GitHub" rel="noopener">infra/docker-compose.yml</a></code>).</p>
+<h3 id="1613-where-to-find-it">16.13 Where to find it</h3>
+<p>Fastest on the session day: the search box of the HTML help. Otherwise this table.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Question about</th>
+<th>On the screen</th>
+<th>Code</th>
+<th>Document</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Is this data live? How old?</td>
+<td><strong>Layers</strong> (badge per layer) · <strong>DATA AGE</strong> in the top strip · <strong>Provenance</strong> in the report</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/_shared/redundancy.ts" title="open on GitHub" rel="noopener">src/adapters/_shared/redundancy.ts</a></code> · <code>/api/v1/sources</code></td>
+<td><code><a href="../repo/docs/LIVE_STATUS_SOURCE_OF_TRUTH.md.html">docs/LIVE_STATUS_SOURCE_OF_TRUTH.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/LIVE_STATUS_SOURCE_OF_TRUTH.md" title="open on GitHub" rel="noopener">↗</a></code> (state of 15 Sep)</td>
+</tr>
+<tr class="even">
+<td>Is it real-time? How often is each source read?</td>
+<td><strong>DATA AGE</strong> · <code>/api/v1/health/adapters</code> (signed in)</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/scheduler.ts" title="open on GitHub" rel="noopener">src/main/scheduler.ts</a></code> · <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/adapters.json" title="open on GitHub" rel="noopener">config/adapters.json</a></code> (<code>intervalSec</code>)</td>
+<td>on this page: "How fresh is the data, and is a five-minute cycle enough?"</td>
+</tr>
+<tr class="odd">
+<td>Which sources, which licence</td>
+<td><strong>Legend</strong> · <code>/api/v1/sources?regionId=us-ca</code></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/adapters.json" title="open on GitHub" rel="noopener">config/adapters.json</a></code> · <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/sources" title="open on GitHub" rel="noopener">src/adapters/sources/</a></code></td>
+<td><code><a href="../repo/docs/audit/DATA_SOURCE_VERIFICATION.md.html">docs/audit/DATA_SOURCE_VERIFICATION.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/audit/DATA_SOURCE_VERIFICATION.md" title="open on GitHub" rel="noopener">↗</a></code> · <code><a href="../repo/docs/RESPONSIBLE_DATA.md.html">docs/RESPONSIBLE_DATA.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/RESPONSIBLE_DATA.md" title="open on GitHub" rel="noopener">↗</a></code></td>
+</tr>
+<tr class="even">
+<td>A source fails</td>
+<td>its badge in <strong>Layers</strong> turns to "Unavailable" or "Mock"</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/_shared/circuit-breaker.ts" title="open on GitHub" rel="noopener">src/adapters/_shared/circuit-breaker.ts</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/_shared/resilient-http.ts" title="open on GitHub" rel="noopener">resilient-http.ts</a></code></td>
+<td><code><a href="../repo/docs/architecture/decisions/ADR-009-total-redundancy-offline-first.md.html">docs/architecture/decisions/ADR-009-total-redundancy-offline-first.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/decisions/ADR-009-total-redundancy-offline-first.md" title="open on GitHub" rel="noopener">↗</a></code></td>
+</tr>
+<tr class="odd">
+<td>Where a figure in the report comes from</td>
+<td><strong>SitRep</strong> → the chip beside the field → <strong>Provenance</strong></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/sitrep-synthesis/sitrep-synthesis.ts" title="open on GitHub" rel="noopener">src/application/sitrep-synthesis/sitrep-synthesis.ts</a></code></td>
+<td><code><a href="../repo/docs/SPEC.md.html">docs/SPEC.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/SPEC.md" title="open on GitHub" rel="noopener">↗</a></code></td>
+</tr>
+<tr class="even">
+<td>What the AI does and cannot do</td>
+<td><strong>Decision</strong> tab: "Deterministic figures" beside "AI narration"; the badge "AI-generated" or "deterministic-only"</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/ai/llm/output-validator.ts" title="open on GitHub" rel="noopener">src/adapters/ai/llm/output-validator.ts</a></code> · <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/build-ai.ts" title="open on GitHub" rel="noopener">src/main/build-ai.ts</a></code></td>
+<td><code><a href="../repo/docs/audit/LIVE_VERIFICATION.md.html">docs/audit/LIVE_VERIFICATION.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/audit/LIVE_VERIFICATION.md" title="open on GitHub" rel="noopener">↗</a></code> · <code><a href="../repo/docs/architecture/decisions/ADR-017-ai-compliance-proxy.md.html">docs/architecture/decisions/ADR-017-ai-compliance-proxy.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/decisions/ADR-017-ai-compliance-proxy.md" title="open on GitHub" rel="noopener">↗</a></code></td>
+</tr>
+<tr class="odd">
+<td>AI rules, personal data, cost limits</td>
+<td>—</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/policies.yml" title="open on GitHub" rel="noopener">config/policies.yml</a></code> · <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/compliance" title="open on GitHub" rel="noopener">src/adapters/compliance/</a></code></td>
+<td><code><a href="../repo/docs/architecture/COMPLIANCE_MATRIX.md.html">docs/architecture/COMPLIANCE_MATRIX.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/COMPLIANCE_MATRIX.md" title="open on GitHub" rel="noopener">↗</a></code> · <code><a href="../repo/docs/RESPONSIBLE_DATA.md.html">docs/RESPONSIBLE_DATA.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/RESPONSIBLE_DATA.md" title="open on GitHub" rel="noopener">↗</a></code></td>
+</tr>
+<tr class="even">
+<td>How an incident is found</td>
+<td>the incident's name: "Wildfire perimeter near …" (official) or "Wildfire — … hotspots" (satellite)</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/discovery/discover-incidents.ts" title="open on GitHub" rel="noopener">src/application/discovery/discover-incidents.ts</a></code></td>
+<td><code><a href="../repo/docs/architecture/decisions/ADR-043-live-only-picture.md.html">docs/architecture/decisions/ADR-043-live-only-picture.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/decisions/ADR-043-live-only-picture.md" title="open on GitHub" rel="noopener">↗</a></code></td>
+</tr>
+<tr class="odd">
+<td>What triggers an alert</td>
+<td><strong>Draft alerts</strong> tab</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/application/threshold-evaluation" title="open on GitHub" rel="noopener">src/application/threshold-evaluation/</a></code> · <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/reference-data.json" title="open on GitHub" rel="noopener">config/reference-data.json</a></code> · <code>/api/v1/threshold-rules</code></td>
+<td><code><a href="../repo/docs/architecture/decisions/ADR-044-live-threshold-alerting.md.html">docs/architecture/decisions/ADR-044-live-threshold-alerting.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/decisions/ADR-044-live-threshold-alerting.md" title="open on GitHub" rel="noopener">↗</a></code></td>
+</tr>
+<tr class="even">
+<td>Who approves an alert</td>
+<td><strong>Verify</strong> → <strong>Approve + CAP</strong> · <strong>Draft alerts</strong> → <strong>Review &amp; approve</strong></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/alert.ts" title="open on GitHub" rel="noopener">src/domain/alert.ts</a></code> · <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/channels/http/routes/queue.ts" title="open on GitHub" rel="noopener">src/adapters/channels/http/routes/queue.ts</a></code></td>
+<td><code><a href="../repo/docs/OPERATOR_GUIDE.md.html">docs/OPERATOR_GUIDE.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/OPERATOR_GUIDE.md" title="open on GitHub" rel="noopener">↗</a></code></td>
+</tr>
+<tr class="odd">
+<td>The alert standard</td>
+<td>the approved alert (CAP 1.2 XML in the answer)</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/interop/cap-xml.ts" title="open on GitHub" rel="noopener">src/adapters/interop/cap-xml.ts</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/interop/cap-mapper.ts" title="open on GitHub" rel="noopener">cap-mapper.ts</a></code></td>
+<td><code><a href="../repo/docs/architecture/decisions/ADR-010-interop-cap-edxl-geojson.md.html">docs/architecture/decisions/ADR-010-interop-cap-edxl-geojson.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/decisions/ADR-010-interop-cap-edxl-geojson.md" title="open on GitHub" rel="noopener">↗</a></code></td>
+</tr>
+<tr class="even">
+<td>Public reports, consent, privacy</td>
+<td><strong>Report SOS</strong> tab (the consent box)</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/public-report.ts" title="open on GitHub" rel="noopener">src/domain/public-report.ts</a></code> · <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/compliance/pii.ts" title="open on GitHub" rel="noopener">src/adapters/compliance/pii.ts</a></code></td>
+<td><code><a href="../repo/docs/RESPONSIBLE_DATA.md.html">docs/RESPONSIBLE_DATA.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/RESPONSIBLE_DATA.md" title="open on GitHub" rel="noopener">↗</a></code></td>
+</tr>
+<tr class="odd">
+<td>Fire direction, flood crest, uncertainty</td>
+<td>the cone on the map, with its method and uncertainty</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/application/prediction-projection" title="open on GitHub" rel="noopener">src/application/prediction-projection/</a></code> · <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/application/escalation-trend" title="open on GitHub" rel="noopener">src/application/escalation-trend/</a></code></td>
+<td><code><a href="../repo/docs/architecture/decisions/ADR-035-predicted-impact-methods.md.html">docs/architecture/decisions/ADR-035-predicted-impact-methods.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/decisions/ADR-035-predicted-impact-methods.md" title="open on GitHub" rel="noopener">↗</a></code></td>
+</tr>
+<tr class="even">
+<td>Priority areas, the weights</td>
+<td>the ranked list in <strong>SitRep</strong></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/application/priority-ranking" title="open on GitHub" rel="noopener">src/application/priority-ranking/</a></code> · <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/shared/config.ts" title="open on GitHub" rel="noopener">src/application/shared/config.ts</a></code></td>
+<td><code><a href="../repo/docs/SPEC.md.html">docs/SPEC.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/SPEC.md" title="open on GitHub" rel="noopener">↗</a></code></td>
+</tr>
+<tr class="odd">
+<td>Early action, forecasts</td>
+<td>the early-action panel</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/application/anticipatory" title="open on GitHub" rel="noopener">src/application/anticipatory/</a></code> · <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/forecast-trigger.json" title="open on GitHub" rel="noopener">config/forecast-trigger.json</a></code></td>
+<td><code><a href="../repo/docs/architecture/decisions/ADR-034-anticipatory-action-engine.md.html">docs/architecture/decisions/ADR-034-anticipatory-action-engine.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/decisions/ADR-034-anticipatory-action-engine.md" title="open on GitHub" rel="noopener">↗</a></code></td>
+</tr>
+<tr class="even">
+<td>Evacuation route</td>
+<td><strong>Evac route</strong> → <strong>Request route</strong></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/routing" title="open on GitHub" rel="noopener">src/adapters/routing/</a></code> · <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/application/evac-routing" title="open on GitHub" rel="noopener">src/application/evac-routing/</a></code></td>
+<td><code><a href="../repo/docs/architecture/decisions/ADR-016-routing-ladder.md.html">docs/architecture/decisions/ADR-016-routing-ladder.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/decisions/ADR-016-routing-ladder.md" title="open on GitHub" rel="noopener">↗</a></code></td>
+</tr>
+<tr class="odd">
+<td>Resources, shelters, tasks</td>
+<td><strong>Resources</strong> tab (signed in)</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/logistics" title="open on GitHub" rel="noopener">src/adapters/logistics/</a></code> · <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/application/coordination" title="open on GitHub" rel="noopener">src/application/coordination/</a></code></td>
+<td><code><a href="../repo/docs/OPERATOR_GUIDE.md.html">docs/OPERATOR_GUIDE.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/OPERATOR_GUIDE.md" title="open on GitHub" rel="noopener">↗</a></code></td>
+</tr>
+<tr class="even">
+<td>Roles and sign-in</td>
+<td>the role chip beside <strong>LIVE</strong></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/channels/http/http-dispatcher.ts" title="open on GitHub" rel="noopener">src/adapters/channels/http/http-dispatcher.ts</a></code> · <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/api/openapi.yaml" title="open on GitHub" rel="noopener">docs/api/openapi.yaml</a></code></td>
+<td><code><a href="../repo/docs/SECURITY_BASELINE.md.html">docs/SECURITY_BASELINE.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/SECURITY_BASELINE.md" title="open on GitHub" rel="noopener">↗</a></code> · <code><a href="../repo/docs/architecture/THREAT_MODEL.md.html">docs/architecture/THREAT_MODEL.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/THREAT_MODEL.md" title="open on GitHub" rel="noopener">↗</a></code></td>
+</tr>
+<tr class="odd">
+<td>The record of who did what</td>
+<td><code>/api/v1/audit-events</code> (verifier)</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/compliance/audit-chain.ts" title="open on GitHub" rel="noopener">src/adapters/compliance/audit-chain.ts</a></code></td>
+<td><code><a href="../repo/docs/SECURITY_BASELINE.md.html">docs/SECURITY_BASELINE.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/SECURITY_BASELINE.md" title="open on GitHub" rel="noopener">↗</a></code></td>
+</tr>
+<tr class="even">
+<td>Another region or language</td>
+<td>the Region selector · the language list</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/regions.json" title="open on GitHub" rel="noopener">config/regions.json</a></code> · <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_lib/i18n.tsx" title="open on GitHub" rel="noopener">app/_lib/i18n.tsx</a></code></td>
+<td><code><a href="../repo/docs/architecture/decisions/ADR-011-multi-region-registry.md.html">docs/architecture/decisions/ADR-011-multi-region-registry.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/decisions/ADR-011-multi-region-registry.md" title="open on GitHub" rel="noopener">↗</a></code>, <code><a href="../repo/docs/architecture/decisions/ADR-030-i18n-architecture.md.html">ADR-030-i18n-architecture.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/decisions/ADR-030-i18n-architecture.md" title="open on GitHub" rel="noopener">↗</a></code></td>
+</tr>
+<tr class="odd">
+<td>Architecture in one picture</td>
+<td>—</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/domain" title="open on GitHub" rel="noopener">src/domain</a></code> → <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/application" title="open on GitHub" rel="noopener">src/application</a></code> → <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/ports" title="open on GitHub" rel="noopener">src/ports</a></code> → <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters" title="open on GitHub" rel="noopener">src/adapters</a></code> → <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/main" title="open on GitHub" rel="noopener">src/main</a></code></td>
+<td><code><a href="../repo/docs/architecture/C4_ARCHITECTURE.md.html">docs/architecture/C4_ARCHITECTURE.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/C4_ARCHITECTURE.md" title="open on GitHub" rel="noopener">↗</a></code> · <code><a href="../repo/docs/architecture/DOMAIN_MODEL.md.html">docs/architecture/DOMAIN_MODEL.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/DOMAIN_MODEL.md" title="open on GitHub" rel="noopener">↗</a></code></td>
+</tr>
+<tr class="even">
+<td>Every setting</td>
+<td><code>/api/v1/health</code> (the mode in use)</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/config/index.ts" title="open on GitHub" rel="noopener">src/config/index.ts</a></code></td>
+<td><code><a href="../repo/docs/architecture/CONFIGURATION.md.html">docs/architecture/CONFIGURATION.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/CONFIGURATION.md" title="open on GitHub" rel="noopener">↗</a></code></td>
+</tr>
+<tr class="odd">
+<td>The database</td>
+<td>—</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/persistence/schema" title="open on GitHub" rel="noopener">src/adapters/persistence/schema/</a></code></td>
+<td><code><a href="../repo/docs/architecture/DOMAIN_MODEL.md.html">docs/architecture/DOMAIN_MODEL.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/DOMAIN_MODEL.md" title="open on GitHub" rel="noopener">↗</a></code></td>
+</tr>
+<tr class="even">
+<td>The API</td>
+<td><code>/api/v1/…</code></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/channels/http/routes" title="open on GitHub" rel="noopener">src/adapters/channels/http/routes/</a></code></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/api/openapi.yaml" title="open on GitHub" rel="noopener">docs/api/openapi.yaml</a></code></td>
+</tr>
+<tr class="odd">
+<td>Tests and what they prove</td>
+<td>—</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/tests" title="open on GitHub" rel="noopener">tests/</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/e2e" title="open on GitHub" rel="noopener">e2e/</a></code>, files ending in <code>.test.ts</code></td>
+<td><code><a href="../repo/docs/TEST_PLAN.md.html">docs/TEST_PLAN.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/TEST_PLAN.md" title="open on GitHub" rel="noopener">↗</a></code> · <code><a href="../repo/docs/CI_CD.md.html">docs/CI_CD.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/CI_CD.md" title="open on GitHub" rel="noopener">↗</a></code></td>
+</tr>
+<tr class="even">
+<td>Running it on a laptop or a server</td>
+<td>—</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/infra/docker-compose.yml" title="open on GitHub" rel="noopener">infra/docker-compose.yml</a></code></td>
+<td><code><a href="../repo/docs/QUICK_GUIDE.md.html">docs/QUICK_GUIDE.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/QUICK_GUIDE.md" title="open on GitHub" rel="noopener">↗</a></code> · <code><a href="../repo/docs/DEPLOYMENT.md.html">docs/DEPLOYMENT.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/DEPLOYMENT.md" title="open on GitHub" rel="noopener">↗</a></code> · <code><a href="../repo/docs/CLOUD_DEPLOY_RAILWAY.md.html">docs/CLOUD_DEPLOY_RAILWAY.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/CLOUD_DEPLOY_RAILWAY.md" title="open on GitHub" rel="noopener">↗</a></code></td>
+</tr>
+<tr class="odd">
+<td>Cost and energy</td>
+<td><code>/.well-known/sustainability</code></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/ai/cost-rates.ts" title="open on GitHub" rel="noopener">src/adapters/ai/cost-rates.ts</a></code></td>
+<td><code><a href="../repo/docs/SUSTAINABILITY.md.html">docs/SUSTAINABILITY.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/SUSTAINABILITY.md" title="open on GitHub" rel="noopener">↗</a></code></td>
+</tr>
+<tr class="even">
+<td>Promise against delivery, per criterion</td>
+<td>—</td>
+<td>—</td>
+<td><code><a href="../repo/JUDGE_MATRIX.md.html">JUDGE_MATRIX.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/JUDGE_MATRIX.md" title="open on GitHub" rel="noopener">↗</a></code></td>
+</tr>
+<tr class="odd">
+<td>Limits, stated openly</td>
+<td>—</td>
+<td>—</td>
+<td><code><a href="../repo/JUDGE_MATRIX.md.html">JUDGE_MATRIX.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/JUDGE_MATRIX.md" title="open on GitHub" rel="noopener">↗</a></code> ("Honest limitations") · <code><a href="../repo/docs/archive/PRODUCT-POSITIONING.md.html">docs/archive/PRODUCT-POSITIONING.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/archive/PRODUCT-POSITIONING.md" title="open on GitHub" rel="noopener">↗</a></code></td>
+</tr>
+</tbody>
+</table></div>
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>

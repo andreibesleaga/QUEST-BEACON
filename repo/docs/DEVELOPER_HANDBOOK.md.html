@@ -1,0 +1,508 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BEACON — Developer Handbook (end to end) · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../../index.html">Start</a><a href="../../repo/index.html">Documents</a><a href="../../pictures.html">Pictures</a><a href="../../phase2/index.html">Phase 2</a><a href="../../ref/reference.html">How it runs today</a><a href="../../ref/reference-2.html">Questions and answers</a><a href="../../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta"><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/DEVELOPER_HANDBOOK.md" rel="noopener">open on GitHub</a><code>docs/DEVELOPER_HANDBOOK.md</code></p><details class="toc" open><summary>On this page (15)</summary><ul><li class="l2"><a href="#0-ten-facts-to-hold-in-your-head">0. Ten facts to hold in your head</a></li><li class="l2"><a href="#1-repository-map">1. Repository map</a></li><li class="l2"><a href="#2-run-it">2. Run it</a></li><li class="l2"><a href="#3-how-a-request-flows-read-this-once-with-the-files-open">3. How a request flows (read this once with the files open)</a></li><li class="l2"><a href="#4-how-the-live-picture-is-built">4. How the live picture is built</a></li><li class="l2"><a href="#5-adding-things-the-plugin-points">5. Adding things (the &quot;plugin&quot; points)</a></li><li class="l2"><a href="#6-debugging-playbook">6. Debugging playbook</a></li><li class="l2"><a href="#7-persistence">7. Persistence</a></li><li class="l2"><a href="#8-frontend">8. Frontend</a></li><li class="l2"><a href="#9-security-model-short">9. Security model (short)</a></li><li class="l2"><a href="#10-testing-strategy-and-what-each-gate-protects">10. Testing strategy and what each gate protects</a></li><li class="l2"><a href="#11-performance-notes">11. Performance notes</a></li><li class="l2"><a href="#12-questions-a-judge-or-reviewer-will-ask--and-the-file-that-answers">12. Questions a judge or reviewer will ask — and the file that answers</a></li><li class="l2"><a href="#13-for-a-coding-agent-the-shortest-paths">13. For a coding agent: the shortest paths</a></li><li class="l2"><a href="#14-glossary">14. Glossary</a></li></ul></details><h1 id="beacon--developer-handbook-end-to-end">BEACON — Developer Handbook (end to end)</h1>
+<blockquote>
+<p>For a developer who has to understand, run, debug, fix, extend or optimise BEACON with no other help — and for a coding agent that needs the shortest path to the right file. It is a map with the reasoning attached; the reference documents it points at hold the detail and stay authoritative: <code><a href="../../repo/docs/architecture/C4_ARCHITECTURE.md.html">docs/architecture/C4_ARCHITECTURE.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/C4_ARCHITECTURE.md" title="open on GitHub" rel="noopener">↗</a></code> (diagrams, ADR index), <code><a href="../../repo/docs/SPEC.md.html">docs/SPEC.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/SPEC.md" title="open on GitHub" rel="noopener">↗</a></code> (contract of record), <code><a href="../../repo/docs/architecture/CONFIGURATION.md.html">docs/architecture/CONFIGURATION.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/CONFIGURATION.md" title="open on GitHub" rel="noopener">↗</a></code> (every variable), <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/api/openapi.yaml" title="open on GitHub" rel="noopener">docs/api/openapi.yaml</a></code> (the API), <code><a href="../../repo/docs/TEST_PLAN.md.html">docs/TEST_PLAN.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/TEST_PLAN.md" title="open on GitHub" rel="noopener">↗</a></code>, <code><a href="../../repo/docs/CI_CD.md.html">docs/CI_CD.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/CI_CD.md" title="open on GitHub" rel="noopener">↗</a></code>, <code><a href="../../repo/docs/architecture/THREAT_MODEL.md.html">docs/architecture/THREAT_MODEL.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/THREAT_MODEL.md" title="open on GitHub" rel="noopener">↗</a></code>, and the ADRs under <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/docs/architecture/decisions" title="open on GitHub" rel="noopener">docs/architecture/decisions/</a></code>.</p>
+</blockquote>
+<h2 id="0-ten-facts-to-hold-in-your-head">0. Ten facts to hold in your head</h2>
+<ol type="1">
+<li><strong>Hexagonal.</strong> <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/domain" title="open on GitHub" rel="noopener">src/domain</a></code> (pure) → <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/application" title="open on GitHub" rel="noopener">src/application</a></code> (use-cases, pure) → <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/ports" title="open on GitHub" rel="noopener">src/ports</a></code> (interfaces) → <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters" title="open on GitHub" rel="noopener">src/adapters</a></code> (everything that touches the world) → <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/main" title="open on GitHub" rel="noopener">src/main</a></code> (composition root) → <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/app" title="open on GitHub" rel="noopener">app/</a></code> (Next.js UI + thin API delegators). Boundaries are machine-enforced (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.dependency-cruiser.cjs" title="open on GitHub" rel="noopener">.dependency-cruiser.cjs</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/eslint.config.js" title="open on GitHub" rel="noopener">eslint.config.js</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/tests/architecture" title="open on GitHub" rel="noopener">tests/architecture/</a>*</code>).</li>
+<li><strong>One request path.</strong> <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/api/v1/%5B...path%5D/route.ts" title="open on GitHub" rel="noopener">app/api/v1/[...path]/route.ts</a></code> → <code>handleHttp()</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/channels/http/http-dispatcher.ts" title="open on GitHub" rel="noopener">src/adapters/channels/http/http-dispatcher.ts</a></code>) → <code>resolveRoute()</code> → either a canonical <code>Command</code> dispatched through the <code>InteractionPort</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/interaction/command-router.ts" title="open on GitHub" rel="noopener">src/application/interaction/command-router.ts</a></code>, which owns RBAC) or a feature route (<code>routes/feature-router.ts</code> and siblings). Every answer is the envelope <code>{ data, provenance[], freshness }</code>.</li>
+<li><strong>The picture is composed, not queried.</strong> Under <code>DATA_SOURCE_COMPOSITION=adapters</code>, <code>assembleLiveSeeds()</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/live-composition.ts" title="open on GitHub" rel="noopener">src/main/live-composition.ts</a></code>) builds ONE adapter registry per region, fetches every enabled source through the redundancy ladder, and produces the seeds the deterministic engines derive the COP from. <code>runLiveReingest()</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/live-refresh.ts" title="open on GitHub" rel="noopener">src/main/live-refresh.ts</a></code>) repeats that every <code>LIVE_REINGEST_INTERVAL_SEC</code> and swaps the whole picture in one statement.</li>
+<li><strong>The ladder is everywhere.</strong> Every source adapter runs inside <code>RedundancyEngine.run()</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/_shared/redundancy.ts" title="open on GitHub" rel="noopener">src/adapters/_shared/redundancy.ts</a></code>): LIVE → last-known-good CACHED → recorded MOCK → unavailable, with a circuit breaker, per-source timeouts, and a <code>[beacon] source degraded:</code> log line naming why.</li>
+<li><strong>Numbers are deterministic; the LLM narrates.</strong> <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/application" title="open on GitHub" rel="noopener">src/application/</a>*</code> computes exposure, ranking, thresholds, projections, routes; <code>sitrep-synthesis</code> hands cited facts to <code>LLMPort</code> which may only narrate them, through the compliance proxy (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/compliance" title="open on GitHub" rel="noopener">src/adapters/compliance/</a>*</code>). AI off ⇒ same facts.</li>
+<li><strong>A human approves every public action.</strong> Alerts are DRAFT until <code>POST /alerts/{id}/approve</code> by VERIFIER+; every state change writes a hash-chained <code>audit_event</code>.</li>
+<li><strong>Config is everything.</strong> <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/config/index.ts" title="open on GitHub" rel="noopener">src/config/index.ts</a></code> (<code>EnvSchema</code>, zod, fail-fast) + <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/config" title="open on GitHub" rel="noopener">config/</a>*.json</code> (regions, adapters manifest, shelters, EAPs, thresholds). <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.env.example" title="open on GitHub" rel="noopener">.env.example</a></code> documents every variable and a test keeps it that way.</li>
+<li><strong>Roles:</strong> PUBLIC &lt; RESPONDER &lt; VERIFIER &lt; EM. Identity is a verified HS256 JWT (<code>rbac.ts</code>, jose, fail-closed to PUBLIC). <code>x-beacon-role</code> is honoured only with <code>AUTH_DEV_TRUST_HEADER=on</code> and never in cloud/production.</li>
+<li><strong>The UI reads the wire, never derives.</strong> <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_lib/api.ts" title="open on GitHub" rel="noopener">app/_lib/api.ts</a></code> (typed client) → <code>hooks.ts</code> (TanStack Query) → panels/map. <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_lib/map-data.ts" title="open on GitHub" rel="noopener">app/_lib/map-data.ts</a></code> projects the served map envelope into deck.gl layers (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/map/build-layers.ts" title="open on GitHub" rel="noopener">app/_components/map/build-layers.ts</a></code>). The status strip counts lists the server sent.</li>
+<li><strong>Everything is verifiable offline.</strong> <code>npm run dev</code> with no <code>.env</code> renders the full COP from the seed (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/seed.ts" title="open on GitHub" rel="noopener">src/main/seed.ts</a></code>) with MOCK provenance; the gates run with zero keys and zero egress.</li>
+</ol>
+<h2 id="1-repository-map">1. Repository map</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Path</th>
+<th>What lives there</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/domain" title="open on GitHub" rel="noopener">src/domain/</a></code></td>
+<td>Entities, value objects, invariants, pure functions (<code>alert</code>, <code>incident</code>, <code>threshold-rule</code>, <code>citation</code>, <code>value-objects/geo</code>, …). Imports nothing framework-ish (lint rule)</td>
+</tr>
+<tr class="even">
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/application" title="open on GitHub" rel="noopener">src/application/</a></code></td>
+<td>Use-cases: <code>derivation</code> (derive-cop, derive-alerts), <code>risk-intersection</code>, <code>priority-ranking</code>, <code>threshold-evaluation</code> (+ <code>live-signals</code>), <code>prediction-projection</code>, <code>escalation-trend</code>, <code>evac-routing</code>, <code>sitrep-synthesis</code>, <code>forecast-likelihood</code>, <code>outlook</code>, <code>anticipatory</code>, <code>impact</code>, <code>pre-positioning</code>, <code>coordination</code> (D4/D6 panels), <code>aggregate</code>, <code>governance</code> (retention sweep), <code>privacy</code>, <code>interaction</code> (command router = the one InteractionPort)</td>
+</tr>
+<tr class="odd">
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/ports" title="open on GitHub" rel="noopener">src/ports/</a></code></td>
+<td>The interfaces adapters implement: data sources, infrastructure sources, cameras, air quality, intel (LLM/Vision/compliance), public reports, logistics/routing/shelters, panels, interaction (Envelope, Command), infra (repository, cache, spatial, event bus, provenance sink, incident snapshot)</td>
+</tr>
+<tr class="even">
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/_shared" title="open on GitHub" rel="noopener">src/adapters/_shared/</a></code></td>
+<td>The adapter framework: <code>redundancy.ts</code> (ladder), <code>circuit-breaker.ts</code>, <code>resilient-http.ts</code> (timeouts, manual redirects, SSRF guard), <code>last-known-good-cache.ts</code>, <code>recorded-mock.ts</code>, <code>source-config.ts</code> (<code>SOURCE_&lt;PREFIX&gt;_*</code> resolution), <code>coverage.ts</code>, <code>manifest.ts</code>, <code>provenance.ts</code>, <code>anti-corruption.ts</code></td>
+</tr>
+<tr class="odd">
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/sources" title="open on GitHub" rel="noopener">src/adapters/sources/</a>&lt;id&gt;/</code></td>
+<td>One directory per data source: 44 directories for the 45 adapters (<code>meteoalarm/</code> serves both <code>meteoalarm-gr</code> and <code>meteoalarm-es</code>). Each has <code>&lt;id&gt;-adapter.ts</code> (factory + class implementing <code>SourceAdapterPort&lt;T&gt;</code> and the outward domain port), <code>__fixtures__/</code> (recorded upstream responses = the MOCK rung), tests</td>
+</tr>
+<tr class="even">
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/channels" title="open on GitHub" rel="noopener">src/adapters/channels/</a></code></td>
+<td>Driving adapters: <code>http/</code> (dispatcher, routing, rbac, credentials, rate limit, routes/*), <code>cli/</code>, <code>messaging/</code> (Telegram webhook/poll)</td>
+</tr>
+<tr class="odd">
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/persistence" title="open on GitHub" rel="noopener">src/adapters/persistence/</a></code></td>
+<td>Drizzle schema (<code>schema/*.ts</code>), <code>client.ts</code>, read-models, repositories, seed, region/reference/shelter registries, provenance sink, incident snapshot, threshold rules, retention store; SQL migrations in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/drizzle" title="open on GitHub" rel="noopener">drizzle/</a></code></td>
+</tr>
+<tr class="even">
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters" title="open on GitHub" rel="noopener">src/adapters/</a>{ai,compliance,alerting,interop,routing,logistics,spatial,cache,eventbus,memory,governance}/</code></td>
+<td>LLM/vision ladder + observability; the compliance proxy (firewall, PII, budget, audit chain, gate token); CAP/EDXL mappers + schema validation; ORS/heuristic routing; logistics stores; Turf/PostGIS; caches; event bus; the in-memory core read-models; drill recorder</td>
+</tr>
+<tr class="odd">
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/main" title="open on GitHub" rel="noopener">src/main/</a></code></td>
+<td>Composition: <code>build-core.ts</code> (sync offline core + async live core), <code>build-ai.ts</code>, <code>build-vision.ts</code>, <code>build-drill.ts</code>, <code>adapter-registry.ts</code> (manifest → wired adapters per region), <code>live-seed.ts</code> / <code>map-seed.ts</code> / <code>live-composition.ts</code> (registry → seeds), <code>feature-seed.ts</code> (feature deps: rules, routing, logistics, panels), <code>live-refresh.ts</code>, <code>scheduler.ts</code> (background loop), <code>seed.ts</code> (offline demo seed)</td>
+</tr>
+<tr class="even">
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/app" title="open on GitHub" rel="noopener">app/</a></code></td>
+<td>Next.js App Router. <code>page.tsx</code> = the COP orchestrator; <code>layout.tsx</code> = fonts, i18n, PWA bridge; <code>_components/</code> (map, panels, ui, status strip, controls, pwa); <code>_lib/</code> (api client, hooks, store, i18n, map-data, mappers, query client, pwa); <code>api/v1/**/route.ts</code> delegators; <code>globals.css</code> tokens</td>
+</tr>
+<tr class="odd">
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/config" title="open on GitHub" rel="noopener">config/</a></code></td>
+<td><code>regions.json</code> (zones, bbox, tz, enabled_adapters, source_mode_overrides), <code>adapters.json</code> (manifest: id, prefix, mode, coverage, port), <code>shelters.json</code>, <code>reference-data.json</code> (resource roster), <code>eap/*.json</code>, thresholds/likelihood/trend/impact params, <code>policies.yml</code> (compliance), <code>locales.json</code></td>
+</tr>
+<tr class="even">
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/schemas" title="open on GitHub" rel="noopener">schemas/</a></code></td>
+<td>JSON Schemas (adapter manifest, regions, CAP 1.2, EDXL-RM/SitRep, SitRep, source-ref, D5/D6 rows, policies…) + <code>adapter-contract.md</code></td>
+</tr>
+<tr class="odd">
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/messages" title="open on GitHub" rel="noopener">messages/</a></code></td>
+<td>14 locale catalogues; <code>en.json</code> is the schema; parity is tested</td>
+</tr>
+<tr class="even">
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/scripts" title="open on GitHub" rel="noopener">scripts/</a></code></td>
+<td><code>migrate.mjs</code>, <code>build-seed.mjs</code> → <code>seed.mjs</code> (runtime image), <code>check-live.mjs</code>, <code>demo.mjs</code>, <code>live-probe.ts</code>, <code>ai-probe.ts</code>, <code>pg-probe.ts</code>, <code>telegram-poll.ts</code>, <code>mint-judge-tokens.ts</code>, <code>demo-reset.ts</code>, <code>capture-playbook.ts</code>, <code>copy-maplibre-worker.mjs</code> (prebuild), <code>build-pwa-icons.mjs</code></td>
+</tr>
+<tr class="odd">
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/e2e" title="open on GitHub" rel="noopener">e2e/</a></code></td>
+<td>Playwright: golden path, logistics tasking, zones, layers, SSE push, session persistence, a11y (axe), perf (TTTP), visual baselines, i18n/RTL, WebGL smoke, PWA offline</td>
+</tr>
+<tr class="even">
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/tests" title="open on GitHub" rel="noopener">tests/</a></code></td>
+<td>Cross-cutting: <code>architecture/</code> fitness functions, <code>i18n/</code> catalog parity, <code>redundancy/</code> acceptance harness, <code>zones/</code>, <code>geo/</code>, <code>integration/</code> (real Postgres, opt-in), <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/fixtures" title="open on GitHub" rel="noopener">fixtures/</a></code></td>
+</tr>
+<tr class="odd">
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/infra" title="open on GitHub" rel="noopener">infra/</a></code></td>
+<td><code>Dockerfile</code> (multi-stage; runtime image carries migrator + seed), <code>docker-compose.yml</code>, <code>env-for-docker.sh</code>, <code>k8s/</code> (kustomize)</td>
+</tr>
+<tr class="even">
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/docs" title="open on GitHub" rel="noopener">docs/</a></code></td>
+<td>Everything above plus guides: USER, OPERATOR, RELEASE, DEPLOYMENT, CLOUD_DEPLOY_RAILWAY, LIVE_PRODUCTION, SECURITY_BASELINE, RESPONSIBLE_DATA, audits of record under <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/docs/audit" title="open on GitHub" rel="noopener">docs/audit/</a></code>; <code><a href="../../repo/docs/audit/FINAL-AUDIT-2026-12-07.md.html">docs/audit/FINAL-AUDIT-2026-12-07.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/audit/FINAL-AUDIT-2026-12-07.md" title="open on GitHub" rel="noopener">↗</a></code> = the latest audit (what is built, every data source, where the scope ends); <code><a href="../../repo/docs/archive/audit/FINAL-AUDIT-2026-09-16.md.html">docs/archive/audit/FINAL-AUDIT-2026-09-16.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/archive/audit/FINAL-AUDIT-2026-09-16.md" title="open on GitHub" rel="noopener">↗</a></code> = the code-and-docs audit of the contest entry (inventory of what is implemented, every corrected claim)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-run-it">2. Run it</h2>
+<pre class="bash"><code>nvm use &amp;&amp; npm ci
+npm run dev                     # http://localhost:3000 — offline seed, no keys, MOCK sources
+cp .env.example .env            # then set what you need (see docs/RELEASE_GUIDE.md §3)
+npm run docker:up               # renders .env for compose: Postgres → migrate → seed → app
+npm run cli -- status --region us-ca   # the same core over the CLI channel</code></pre>
+<p>Gates (identical to CI): <code>npm run typecheck</code>, <code>npm run lint</code>, <code>npm run boundaries</code>, <code>npm run format:check</code>, <code>npm run test:coverage</code>, <code>npm run build</code>, <code>npx playwright test</code>, <code>npm audit --audit-level=high</code>, <code>npm run docs</code> (OpenAPI contract test). <code>npm run test:integration</code> needs <code>DATABASE_URL_TEST</code>.</p>
+<h2 id="3-how-a-request-flows-read-this-once-with-the-files-open">3. How a request flows (read this once with the files open)</h2>
+<ol type="1">
+<li>Browser → <code>GET /api/v1/regions/us-ca/incidents</code> with <code>authorization: Bearer …</code> (or nothing).</li>
+<li><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/api/v1/%5B...path%5D/route.ts" title="open on GitHub" rel="noopener">app/api/v1/[...path]/route.ts</a></code> converts the <code>Request</code> to the transport-neutral <code>HttpRequest</code> and calls <code>handleHttp(req, await getHttpDepsAsync())</code>. <code>getHttpDepsAsync</code> memoises the composition (built once per process; warmed at boot by <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/instrumentation.ts" title="open on GitHub" rel="noopener">instrumentation.ts</a></code>).</li>
+<li><code>handleHttp</code>: <code>resolvePrincipal</code> (JWT → <code>{role, sub}</code> or PUBLIC) → rate limit (token bucket per actor) → <code>scanInjection</code> on text bodies → <code>resolveRoute</code> (path → <code>Command</code> or feature route) → dispatch.</li>
+<li>Core commands go through <code>createCommandRouter</code> → <code>MIN_ROLE</code> gate → use-case → <code>Envelope</code>. Feature routes (<code>routes/*.ts</code>) do the same with their own deps (<code>HttpFeatureDeps</code>: threshold rules, routing, logistics, panels, map projection, streams).</li>
+<li><code>error-mapping.ts</code> turns a <code>DomainError.code</code> into a status; nothing leaks a stack.</li>
+<li>The UI (<code>hooks.ts</code>) caches per query key; <code>RegionStream</code> (SSE <code>/stream</code>, polling fallback) invalidates keys on deltas, so the UI refetches grounded data rather than trusting a pushed payload.</li>
+</ol>
+<h2 id="4-how-the-live-picture-is-built">4. How the live picture is built</h2>
+<ul>
+<li><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/adapters.json" title="open on GitHub" rel="noopener">config/adapters.json</a></code> lists every adapter (id, <code>configPrefix</code>, default mode, coverage, port). <code>buildAdapterRegistry()</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/adapter-registry.ts" title="open on GitHub" rel="noopener">src/main/adapter-registry.ts</a></code>) calls each factory with a mode-resolved env (<strong>env <code>SOURCE_&lt;PREFIX&gt;_MODE</code> &gt; region <code>source_mode_overrides</code> &gt; manifest mode</strong>), keeps only the region's <code>enabled_adapters</code>, and <strong>excludes</strong> any adapter whose factory refuses (missing key, bad URL) with a <code>[beacon] source excluded from registry:</code> line.</li>
+<li><code>assembleLiveSeeds()</code> fetches every registry entry (concurrency <code>LIVE_REGION_CONCURRENCY</code>), maps results into <code>CoreSeed</code> (SitRep inputs) + <code>MapInputsSeed</code> (geometry), discovers incidents from live hazards (<code>discovered:&lt;region&gt;:…</code>, <a href="../../repo/docs/architecture/decisions/ADR-043-live-only-picture.md.html" title="ADR-043 — Under the live posture, the picture is live-only">ADR-043</a>), applies focus areas (<a href="../../repo/docs/architecture/decisions/ADR-045-focus-areas.md.html" title="ADR-045 — Lifeline and telecom sources are asked about the incidents, not the whole region">ADR-045</a>), clips records to the region (<a href="../../repo/docs/architecture/decisions/ADR-042-records-are-clipped-to-the-region.md.html" title="ADR-042 — A record that is not about the region is not served for the region">ADR-042</a>), mirrors provenance and incidents to Postgres (<a href="../../repo/docs/architecture/decisions/ADR-039-live-provenance-persistence.md.html" title="ADR-039 — The database fills itself from the live world: provenance, incidents and the two FK defects">ADR-039</a>), and evaluates live threshold rules from the <code>threshold_rule</code> table (<a href="../../repo/docs/architecture/decisions/ADR-044-live-threshold-alerting.md.html" title="ADR-044 — Threshold alerting evaluates the live picture">ADR-044</a>). <code>LIVE_PICTURE=hybrid</code> keeps the seeded demo beside it.</li>
+<li><code>withLiveOverlay()</code> / <code>reingestedDeps()</code> in the dispatcher merge the overlay into the feature deps and refresh derived lookups on every re-ingest.</li>
+<li>If anything fails, the caller keeps the last complete picture (never a half-built one, never blank).</li>
+</ul>
+<h2 id="5-adding-things-the-plugin-points">5. Adding things (the "plugin" points)</h2>
+<p><strong>A data source.</strong> Copy the nearest adapter directory (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/sources" title="open on GitHub" rel="noopener">src/adapters/sources/</a>&lt;similar&gt;/</code>), implement the factory (<code>resolveSourceConfig({ prefix, env, defaultMode, defaultUrl })</code>) and the class (<code>fetch()</code> → <code>engine.run({...})</code> with <code>fetchLive</code>, <code>loadMockRaw</code>, a mapper into the domain entity, <code>coverage</code>), record a real response into <code>__fixtures__/</code> (the MOCK rung; never invent it), register it in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/adapters.json" title="open on GitHub" rel="noopener">config/adapters.json</a></code>, add it to the regions it covers in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/regions.json" title="open on GitHub" rel="noopener">config/regions.json</a></code> (<strong>only</strong> regions it covers — a structural test checks "consulted == enabled"), document <code>SOURCE_&lt;PREFIX&gt;_*</code> in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.env.example" title="open on GitHub" rel="noopener">.env.example</a></code> and <code>CONFIGURATION.md</code> <a href="../../repo/docs/DEVELOPER_HANDBOOK.md.html#6-debugging-playbook">§6</a>, add its licence to <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/NOTICE" title="open on GitHub" rel="noopener">NOTICE</a></code>, and write the mode-switch tests every adapter has (MOCK/CACHED/LIVE, degradation, coverage). The redundancy acceptance harness (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/tests/redundancy" title="open on GitHub" rel="noopener">tests/redundancy/</a></code>) and <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/adapter-registry.test.ts" title="open on GitHub" rel="noopener">src/main/adapter-registry.test.ts</a></code> pick it up.</p>
+<p><strong>A region.</strong> One object in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/regions.json" title="open on GitHub" rel="noopener">config/regions.json</a></code> (id, name, bbox, iso, tz, languages, enabled_adapters, optional overrides and focus). Seeds, e2e zone specs and the selector derive from it.</p>
+<p><strong>A locale.</strong> <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/locales.json" title="open on GitHub" rel="noopener">config/locales.json</a></code> + <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/messages" title="open on GitHub" rel="noopener">messages/</a>&lt;locale&gt;.json</code> mirroring <code>en.json</code> (parity test), with an honest <code>_meta</code> (machine vs reviewed). Fonts: <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/layout.tsx" title="open on GitHub" rel="noopener">app/layout.tsx</a></code> if a new script.</p>
+<p><strong>An API route.</strong> Add the path to <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/api/openapi.yaml" title="open on GitHub" rel="noopener">docs/api/openapi.yaml</a></code> first (with <code>x-required-role</code>), then the route module under <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/channels/http/routes" title="open on GitHub" rel="noopener">src/adapters/channels/http/routes/</a></code>, wire it in <code>feature-router.ts</code>, add the client function in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_lib/api.ts" title="open on GitHub" rel="noopener">app/_lib/api.ts</a></code> and a hook. If it is a PUBLIC GET the service worker may cache it — the policy test will tell you.</p>
+<p><strong>A threshold rule.</strong> A row in <code>threshold_rule</code> (EM edits it in Directus, or <code>config</code>/seed); rules are loaded at composition and on every re-ingest; DRAFT alerts only.</p>
+<p><strong>A dock panel.</strong> <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/application/coordination" title="open on GitHub" rel="noopener">src/application/coordination/</a>*</code> (pure), <code>routes/panels.ts</code>, a JSON Schema under <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/schemas" title="open on GitHub" rel="noopener">schemas/</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/app/_components/panels" title="open on GitHub" rel="noopener">app/_components/panels/</a>*.tsx</code>, a <code>FEATURE_D4_*</code>/<code>D6_*</code> flag + <code>NEXT_PUBLIC_</code> mirror.</p>
+<h2 id="6-debugging-playbook">6. Debugging playbook</h2>
+<p><strong>Start with the log.</strong> Every line the app emits is prefixed <code>[beacon]</code>:</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Line</th>
+<th>Meaning</th>
+<th>Do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>boot warm-up scheduled/started/complete</code></td>
+<td>composition ran at boot (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/instrumentation.ts" title="open on GitHub" rel="noopener">instrumentation.ts</a></code>)</td>
+<td>if <code>failed</code>, the first request retries</td>
+</tr>
+<tr class="even">
+<td><code>seeded N regions, …</code> / <code>seed failed: …</code></td>
+<td><a href="../../repo/docs/architecture/decisions/ADR-046-self-seeding.md.html" title="ADR-046 — The app seeds its own database when it finds it unseeded">ADR-046</a> self-seed</td>
+<td>on failure the SQLSTATE is in the line; run the pre-deploy command</td>
+</tr>
+<tr class="odd">
+<td><code>database not seeded (…)</code></td>
+<td>region rows without natural keys</td>
+<td>let the app seed, or run <code>node scripts/seed.mjs</code></td>
+</tr>
+<tr class="even">
+<td><code>source excluded from registry: &lt;id&gt; — &lt;reason&gt;</code></td>
+<td>factory refused (missing key, bad URL)</td>
+<td>fix the variable; the region composes without it</td>
+</tr>
+<tr class="odd">
+<td><code>source degraded: &lt;id&gt; LIVE-&gt;CACHED/MOCK — &lt;kind&gt;: &lt;reason&gt;</code></td>
+<td>the ladder fell a rung</td>
+<td>read the reason: 406 = no User-Agent, 429 = rate limit/budget, <code>network/timeout: fetch failed</code> = DNS/egress from that host, <code>no … reporting point lies inside region</code> = config, <code>NOT_COVERED</code> = wrong region</td>
+</tr>
+<tr class="even">
+<td><code>routing degraded: ors -&gt; heuristic — &lt;code&gt;</code></td>
+<td>ORS unreachable or keyless</td>
+<td>set <code>ORS_API_KEY</code>; the heuristic is labelled</td>
+</tr>
+<tr class="odd">
+<td><code>unhandled request failure</code></td>
+<td>a non-domain throw became a 500</td>
+<td>the stack is in stderr; the body never carries it</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>LOG_LEVEL=debug</code> (or <code>BEACON_DEBUG_LIVE=1</code>) names why a region's registry fell back to the seed.</p>
+<p><strong>Probes and checkers.</strong></p>
+<pre class="bash"><code>npm run check:live -- --region ro [--user id --pass pw]   # 11–17 checks against a deployment
+BEACON_DEBUG_LIVE=1 npm run live:probe                    # per-source LIVE/CACHED/MOCK from this machine
+PROBE_ROLE=EM npm run ai:probe                            # one real narration through the proxy
+npm run pg:probe                                          # durability round-trip on a real Postgres
+curl -s $B/api/v1/sources?regionId=us-ca | jq &#39;.data.sources[]|{sourceId,mode,fetchedAt}&#39;
+curl -s $B/api/v1/health                                  # startedAtMs vs fetchedAt = &quot;did the process restart?&quot;</code></pre>
+<p><strong>Common failures and where the fix is.</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Symptom</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Everything MOCK on a live deploy</td>
+<td><code>DATA_SOURCE_COMPOSITION</code> is <code>seed</code></td>
+<td>set <code>adapters</code> + <code>LIVE_REINGEST_INTERVAL_SEC</code> (RELEASE_GUIDE <a href="../../repo/docs/DEVELOPER_HANDBOOK.md.html#3-how-a-request-flows-read-this-once-with-the-files-open">§3</a>)</td>
+</tr>
+<tr class="even">
+<td>A source CACHED although the store says <code>live</code></td>
+<td>the running process has the old env (staged, undeployed) — or a region override; env wins in code (<code>resolveEntryEnv</code>)</td>
+<td>compare <code>railway ssh … env</code>; redeploy</td>
+</tr>
+<tr class="odd">
+<td><code>cached</code> source shows MOCK after restart</td>
+<td>in-memory LKG cache is cold and <code>cached</code> never fetches</td>
+<td>use <code>live</code></td>
+</tr>
+<tr class="even">
+<td>Overpass <code>406</code></td>
+<td>no User-Agent</td>
+<td>default header since 2026-09-15; set <code>SOURCE_OSM_OVERPASS_USER_AGENT</code></td>
+</tr>
+<tr class="odd">
+<td>Overpass <code>fetch failed</code> from the cloud host</td>
+<td>egress/DNS to that mirror</td>
+<td><code>SOURCE_OSM_OVERPASS_MIRRORS</code> with a mirror the host can reach; raise <code>SOURCE_OSM_OVERPASS_TIMEOUT_MS</code></td>
+</tr>
+<tr class="even">
+<td>OpenCelliD 429</td>
+<td>free-tier quota</td>
+<td><code>SOURCE_OPENCELLID_MAX_TILES</code>, <code>SOURCE_OPENCELLID_DAILY_BUDGET</code>; needs a focus area</td>
+</tr>
+<tr class="odd">
+<td>GloFAS CACHED with mode live</td>
+<td>no <code>SOURCE_GLOFAS_POINTS</code> inside that region</td>
+<td>add a reporting point in the bbox</td>
+</tr>
+<tr class="even">
+<td>Login hangs after deploy</td>
+<td>first request paid the whole composition (pre-2026-09-11)</td>
+<td>fixed by boot warm-up; check <code>boot warm-up</code> lines</td>
+</tr>
+<tr class="odd">
+<td>403 on <code>/reports</code> as EM</td>
+<td>token not verified (wrong <code>AUTH_SECRET</code>, expired) → PUBLIC</td>
+<td><code>/api/v1/me</code> shows the resolved role</td>
+</tr>
+<tr class="even">
+<td>Map blank rectangle</td>
+<td>basemap host refused (200 + "Access blocked" image)</td>
+<td>ladder walks OpenFreeMap → VersaTiles → OSM; <code>NEXT_PUBLIC_BASEMAP_TILE_URL</code> to pin</td>
+</tr>
+<tr class="odd">
+<td>Panel shows fixtures under postgres</td>
+<td>table empty / DB read failed → labelled fallback (<a href="../../repo/docs/architecture/decisions/ADR-041-db-backed-operator-panels.md.html" title="ADR-041 — Operator-maintained panels: reading the five dock panels from the database, and the provenance word for data nobody publishes">ADR-041</a>)</td>
+<td>seed or fill rows in Directus</td>
+</tr>
+<tr class="even">
+<td>A <code>NEXT_PUBLIC_*</code> change has no effect</td>
+<td>build-time variable</td>
+<td>rebuild (Docker ARG / platform build vars)</td>
+</tr>
+<tr class="odd">
+<td><code>/status</code> and <code>/sources</code> answer 422 <code>SourceRecord.license is required</code> (postgres posture)</td>
+<td>a <code>source_record</code> row with a NULL licence (written before 2026-09-11) reached a SourceRecord factory</td>
+<td>fixed 2026-09-15: the read model projects views without the factory and the sink heals the column on the next poll; on an older build, set the licence on that row</td>
+</tr>
+<tr class="even">
+<td>Offline app never caches</td>
+<td>first visit installs the worker; PWA flag off retires it</td>
+<td>second visit; <code>NEXT_PUBLIC_PWA=on</code>; HTTPS</td>
+</tr>
+<tr class="odd">
+<td>Offline banner never appears</td>
+<td>it renders only while a worker controls the page (<code>navigator.serviceWorker.controller</code>)</td>
+<td>reload once after install; check DevTools → Application → Service Workers</td>
+</tr>
+<tr class="even">
+<td>Offline picture in the wrong language</td>
+<td>impossible by construction: saved copies are keyed by URL + <code>beacon-locale</code> (<code>localizedKey</code> in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/public/sw.js" title="open on GitHub" rel="noopener">public/sw.js</a></code>); without the Cookie Store API the worker saves and serves no page or data at all</td>
+<td>switch language online once so that language is saved</td>
+</tr>
+<tr class="odd">
+<td>No offline picture at all in one browser</td>
+<td>it lacks the Cookie Store API (<code>self.cookieStore</code>: Chrome 87+, Firefox 132+, Safari 18.4+) — the worker then passes pages and data through</td>
+<td>use a current browser; build assets are still cached</td>
+</tr>
+<tr class="even">
+<td>CI red on coverage</td>
+<td>a floor in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/vitest.config.ts" title="open on GitHub" rel="noopener">vitest.config.ts</a></code></td>
+<td>add tests; <strong>never lower a floor</strong></td>
+</tr>
+<tr class="odd">
+<td><code>docker compose up</code> "no configuration file"</td>
+<td>compose file lives in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/infra" title="open on GitHub" rel="noopener">infra/</a></code></td>
+<td><code>-f <a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/infra/docker-compose.yml" title="open on GitHub" rel="noopener">infra/docker-compose.yml</a></code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Reading a degraded line's redaction:</strong> URLs keep scheme + host; paths, query strings, userinfo and anything that looks like a key are redacted before logging (<code>redactSecrets</code>).</p>
+<h2 id="7-persistence">7. Persistence</h2>
+<p>Tables (Drizzle, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/persistence/schema" title="open on GitHub" rel="noopener">src/adapters/persistence/schema/</a>*.ts</code>; SQL in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/drizzle" title="open on GitHub" rel="noopener">drizzle/</a></code>): <code>region</code>, <code>incident</code>, <code>hazard_geometry</code>, <code>exposure</code>, <code>infrastructure_node</code>, <code>gauge</code>, <code>prediction</code>, <code>public_report</code>, <code>alert</code>, <code>audit_event</code>, <code>citation</code>, <code>sitrep</code>, <code>source_record</code>, <code>resource</code>, <code>resource_task</code>, <code>shelter</code>, <code>evac_route</code>, <code>threshold_rule</code>, <code>app_user</code>, <code>supply_lot</code>, <code>volunteer_team</code>, <code>damage_assessment_entry</code>, <code>ems_overlay_product</code>. Migrations are forward-only; <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/scripts/migrate.mjs" title="open on GitHub" rel="noopener">scripts/migrate.mjs</a></code> applies them; the CI integration job asserts the table set and the latest columns. The incident COP itself is always derived in memory per read; Postgres holds the durable records (reports, audit, provenance mirror, logistics, panels, rules). Natural keys (<code>domain_id</code>) make the seed idempotent (<code>natural-keys.ts</code>). Retention: the scheduler runs the Art. XIV purge (<code>RETENTION_SWEEP_*</code>).</p>
+<h2 id="8-frontend">8. Frontend</h2>
+<ul>
+<li><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/page.tsx" title="open on GitHub" rel="noopener">app/page.tsx</a></code> orchestrates: region, role, incident selection, the toolbar, the COP shell (<code>cop-layout.tsx</code>), the map (<code>MapView</code> → <code>map-engine.ts</code> MapLibre + deck.gl; <code>MapFeatureList</code> is the accessible fallback when WebGL is absent), the docks (SitRep, logistics, panels).</li>
+<li>State: Zustand (<code>store.ts</code>; auth slice mirrored to sessionStorage), TanStack Query (<code>query-client.ts</code>).</li>
+<li>i18n: next-intl without routing; locale cookie resolved server-side (<code>messages.server.ts</code>); <code>useT('namespace')</code> is compile-checked against <code>en.json</code>; times formatted in the region's tz.</li>
+<li>Tokens: <code>globals.css</code> (dark default, light theme, WCAG 7:1 body text, severity/status colours never the only signal). Tailwind utilities map to tokens.</li>
+<li>Security headers/CSP: <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/next.config.mjs" title="open on GitHub" rel="noopener">next.config.mjs</a></code> (<code>securityHeaders</code>, tested against the basemap ladder).</li>
+<li>PWA: <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/public/sw.js" title="open on GitHub" rel="noopener">public/sw.js</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/app/_lib/pwa" title="open on GitHub" rel="noopener">app/_lib/pwa/</a>*</code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/app/_components/pwa" title="open on GitHub" rel="noopener">app/_components/pwa/</a>*</code> (<a href="../../repo/docs/architecture/decisions/ADR-047-installable-offline-cop.md.html" title="ADR-047 — An installable, offline-capable COP behind a default-off flag">ADR-047</a>).</li>
+<li>Tests: component tests in happy-dom next to the component; contract tests against a real in-process server (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_lib/__testing__/real-server-fetch.ts" title="open on GitHub" rel="noopener">app/_lib/__testing__/real-server-fetch.ts</a></code>).</li>
+</ul>
+<h2 id="9-security-model-short">9. Security model (short)</h2>
+<p>JWT identity fail-closed to PUBLIC; RBAC in the command router (one gate for every channel); precise PII geometry only to RESPONDER+; consent required at the type level (<code>PublicReportPort</code>); every AI/vision call through the compliance proxy (firewall, PII screen, budget, gate token, audit chain); manual redirects and host allow-lists on outbound HTTP (SSRF); CSP + HSTS; secrets only in env; gitleaks/OSV/npm audit in CI. Threat model and residual risks: <code><a href="../../repo/docs/architecture/THREAT_MODEL.md.html">docs/architecture/THREAT_MODEL.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/THREAT_MODEL.md" title="open on GitHub" rel="noopener">↗</a></code>; baseline: <code><a href="../../repo/docs/SECURITY_BASELINE.md.html">docs/SECURITY_BASELINE.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/SECURITY_BASELINE.md" title="open on GitHub" rel="noopener">↗</a></code>.</p>
+<h2 id="10-testing-strategy-and-what-each-gate-protects">10. Testing strategy and what each gate protects</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Gate</th>
+<th>Protects</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>tsc</code> strict + <code>exactOptionalPropertyTypes</code></td>
+<td>contracts (a missing field is a compile error)</td>
+</tr>
+<tr class="even">
+<td>ESLint (complexity ≤ 10, no <code>any</code>, domain purity)</td>
+<td>readability, boundaries</td>
+</tr>
+<tr class="odd">
+<td>dependency-cruiser + madge</td>
+<td>hexagonal direction, no cycles</td>
+</tr>
+<tr class="even">
+<td>Vitest unit (≈5,300 tests) with floors (domain/application 99 %, main 97/79, adapters 90/83, app 89/86)</td>
+<td>behaviour; <strong>floors ratchet up only</strong></td>
+</tr>
+<tr class="odd">
+<td>Snapshot tests (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/main/__snapshots__" title="open on GitHub" rel="noopener">src/main/__snapshots__</a></code>)</td>
+<td>the composed registry per region (which adapter, which mode)</td>
+</tr>
+<tr class="even">
+<td>Architecture tests (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/tests/architecture" title="open on GitHub" rel="noopener">tests/architecture</a></code>)</td>
+<td>D6 no-PII, served-mode vocabulary, enum pins, link policy, RTL CSS</td>
+</tr>
+<tr class="odd">
+<td>Catalog parity (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/tests/i18n" title="open on GitHub" rel="noopener">tests/i18n</a></code>)</td>
+<td>14 locales × every key, ICU validity, honest <code>_meta</code></td>
+</tr>
+<tr class="even">
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.env.example" title="open on GitHub" rel="noopener">.env.example</a></code> tests</td>
+<td>every documented value boots; every schema key documented</td>
+</tr>
+<tr class="odd">
+<td>OpenAPI contract tests (<code>npm run docs</code>, <code>sw-policy.test.ts</code>, mode vocabulary)</td>
+<td>the API document and the code agree</td>
+</tr>
+<tr class="even">
+<td>Playwright (5 zones × 4 devices; axe; perf TTTP &lt; 10 s; visual baselines; offline)</td>
+<td>the product in a browser</td>
+</tr>
+<tr class="odd">
+<td>Integration (real Postgres)</td>
+<td>migrations and the durable paths</td>
+</tr>
+<tr class="even">
+<td>Security lane (non-blocking)</td>
+<td>advisories, secrets, lockfile CVEs (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/osv-scanner.toml" title="open on GitHub" rel="noopener">osv-scanner.toml</a></code> records accepted dev-only items)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Determinism rules: fixed clocks (<code>nowIso</code> injected), no live network in tests (fetch stubbed), recorded fixtures, fresh server per Playwright run, serial browser workers.</p>
+<h2 id="11-performance-notes">11. Performance notes</h2>
+<ul>
+<li>Composition cost is per region and per re-ingest (five regions ≈ 15–20 s on the cloud host, bounded by the slowest adapter's timeout); tune <code>LIVE_REGION_CONCURRENCY</code>, per-source <code>_TIMEOUT_MS</code>, and keep the Overpass ladder ≤ 3. The picture is served from memory between re-ingests (sub-second).</li>
+<li>A model call can take 30–90 s for a new fact set (memoised after). The SitRep read waits at most <code>AI_NARRATION_DEADLINE_MS</code> (default 1500 ms, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/build-core.ts" title="open on GitHub" rel="noopener">src/main/build-core.ts</a></code>) and then serves the deterministic report while narration finishes in the background (<a href="../../repo/docs/architecture/decisions/ADR-038-async-sitrep-narration.md.html" title="ADR-038 — Asynchronous SitRep narration: the read path never waits for a model">ADR-038</a>); <code>0</code> makes it synchronous.</li>
+<li>The browser measures TTTP in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/e2e/perf.spec.ts" title="open on GitHub" rel="noopener">e2e/perf.spec.ts</a></code> (&lt; 10 s budget, ≈ 1 s measured on the offline seed).</li>
+<li>Build assets are hashed and immutable; the PWA makes repeat loads local.</li>
+</ul>
+<h2 id="12-questions-a-judge-or-reviewer-will-ask--and-the-file-that-answers">12. Questions a judge or reviewer will ask — and the file that answers</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>Answer / evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Does the AI ever produce a number?</td>
+<td>No: <code>sitrep-synthesis</code> passes computed, cited facts; the F3 guard rejects numeric tokens in narration; AI-off equals AI-on numerically (tests in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/application/sitrep-synthesis" title="open on GitHub" rel="noopener">src/application/sitrep-synthesis</a></code>)</td>
+</tr>
+<tr class="even">
+<td>What happens when a source is down?</td>
+<td>The ladder: cached, then recorded mock, labelled; <code>[beacon] source degraded:</code> names it; the UI badge shows the mode (<code>redundancy.test.ts</code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/tests/redundancy" title="open on GitHub" rel="noopener">tests/redundancy/</a></code>)</td>
+</tr>
+<tr class="odd">
+<td>Can a report become a public alert automatically?</td>
+<td>No: <code>alert</code> is DRAFT until <code>POST /alerts/{id}/approve</code> by VERIFIER+; <code>CAP_EMIT_MODE</code> draft-only; audit chain (<code>routes/queue.ts</code>, <code>audit-chain.ts</code>)</td>
+</tr>
+<tr class="even">
+<td>Where does precise location go?</td>
+<td>Only to RESPONDER+ (<code>toReportItem(r, role)</code>); PUBLIC gets the generalised position; the PWA cache stores only anonymous answers</td>
+</tr>
+<tr class="odd">
+<td>Is it really offline-capable?</td>
+<td><code>npm run dev</code> with no <code>.env</code>; the Playwright gates run with zero egress; <code>NEXT_PUBLIC_BASEMAP_MODE=offline</code>; <code>NEXT_PUBLIC_PWA=on</code> for the browser</td>
+</tr>
+<tr class="even">
+<td>How do you know the data is real?</td>
+<td><code><a href="../../repo/docs/audit/DATA_SOURCE_VERIFICATION.md.html">docs/audit/DATA_SOURCE_VERIFICATION.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/audit/DATA_SOURCE_VERIFICATION.md" title="open on GitHub" rel="noopener">↗</a></code> per source; <code><a href="../../repo/docs/audit/LIVE_VERIFICATION.md.html">docs/audit/LIVE_VERIFICATION.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/audit/LIVE_VERIFICATION.md" title="open on GitHub" rel="noopener">↗</a></code>; <code>check:live</code> on the deployment; provenance on every envelope</td>
+</tr>
+<tr class="odd">
+<td>How portable to a new region?</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/regions.json" title="open on GitHub" rel="noopener">config/regions.json</a></code> + adapters with <code>coverage</code>; Romania, Spain, Greece, the Philippines shipped that way; <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/tests/zones" title="open on GitHub" rel="noopener">tests/zones</a></code></td>
+</tr>
+<tr class="even">
+<td>How is misinformation handled?</td>
+<td>Social sources are corroboration-only and flagged, never merged (<code>Art. XIV</code>, <code>bluesky</code>/<code>mastodon</code> adapters, <code>sitrep-synthesis</code> grounding order)</td>
+</tr>
+<tr class="odd">
+<td>What is not done?</td>
+<td><code><a href="../../repo/docs/SPEC.md.html">docs/SPEC.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/SPEC.md" title="open on GitHub" rel="noopener">↗</a></code> <a href="../../repo/docs/SPEC.md.html#13-known-limitations-consolidated--nfr-f10-added-mw-ee1-2026-07-31">§13</a>, <code><a href="../../repo/docs/audit/UNIMPLEMENTED_REGISTER.md.html">docs/audit/UNIMPLEMENTED_REGISTER.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/audit/UNIMPLEMENTED_REGISTER.md" title="open on GitHub" rel="noopener">↗</a></code> — read before claiming anything</td>
+</tr>
+<tr class="even">
+<td>What does it cost to run?</td>
+<td>≈ $0: free data, open-source stack, one container + Postgres; <code>GET /.well-known/sustainability</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="13-for-a-coding-agent-the-shortest-paths">13. For a coding agent: the shortest paths</h2>
+<ul>
+<li>"Source X is wrong on the map" → <code>src/adapters/sources/X/X-adapter.ts</code> (mapper) → <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_lib/map-data.ts" title="open on GitHub" rel="noopener">app/_lib/map-data.ts</a></code> → <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/map/build-layers.ts" title="open on GitHub" rel="noopener">app/_components/map/build-layers.ts</a></code>. Fixture in <code>__fixtures__/</code>; snapshot in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/main/__snapshots__" title="open on GitHub" rel="noopener">src/main/__snapshots__</a></code>.</li>
+<li>"Add a variable" → <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/config/index.ts" title="open on GitHub" rel="noopener">src/config/index.ts</a></code> (schema) → <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.env.example" title="open on GitHub" rel="noopener">.env.example</a></code> (documented, or the test fails) → <code><a href="../../repo/docs/architecture/CONFIGURATION.md.html">docs/architecture/CONFIGURATION.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/CONFIGURATION.md" title="open on GitHub" rel="noopener">↗</a></code> row → (if <code>NEXT_PUBLIC_</code>) <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/infra/Dockerfile" title="open on GitHub" rel="noopener">infra/Dockerfile</a></code> ARG + compose args.</li>
+<li>"A route returns the wrong status" → <code>routing.ts</code> / <code>routes/feature-router.ts</code> → <code>error-mapping.ts</code>; the OpenAPI is the contract — change it in the same commit.</li>
+<li>"A text is wrong" → <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/messages/en.json" title="open on GitHub" rel="noopener">messages/en.json</a></code> first; keys additive-only; all 14 catalogues; parity test.</li>
+<li>"Change a threshold / rule" → <code>threshold_rule</code> table (postgres) or <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/feature-seed.ts" title="open on GitHub" rel="noopener">src/main/feature-seed.ts</a></code> (<code>DEFAULT_FEATURE_SEED</code>); evaluation in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/application/threshold-evaluation" title="open on GitHub" rel="noopener">src/application/threshold-evaluation</a></code>.</li>
+<li>"Something only happens on the live deploy" → <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/scripts/check-live.mjs" title="open on GitHub" rel="noopener">scripts/check-live.mjs</a></code> first, then the deploy log, then <code>railway ssh … env</code> to compare the store with the process.</li>
+<li>"Make it faster" → <code>LIVE_REGION_CONCURRENCY</code>, per-source timeouts, the Overpass ladder length, <code>AI_MODE</code>, the narration memo; measure with <code>perf.spec.ts</code> and <code>check:live</code> timings.</li>
+<li>Do not: rename public identifiers, lower a coverage floor, add a dependency without a decision, put a secret in a tracked file, or edit <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.github/workflows/ci.yml" title="open on GitHub" rel="noopener">.github/workflows/ci.yml</a></code> without the owner.</li>
+</ul>
+<h2 id="14-glossary">14. Glossary</h2>
+<p>COP common operating picture · TTTP time-to-trustworthy-picture · LKG last-known-good cache · CAP OASIS Common Alerting Protocol 1.2 · EDXL-RM / SitRep OASIS resource-messaging and situation-report standards · HITL human in the loop · ACL anti-corruption layer · ADR architecture decision record · PWA progressive web app · SSE server-sent events · EAP early-action protocol · GABBE the governed agentic SDLC kit the project was built with (not part of the product).</p>
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>

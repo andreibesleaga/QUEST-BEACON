@@ -1,0 +1,370 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BEACON — S03 specification delta: THE FINAL COMPLETE VERSION · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../../index.html">Start</a><a href="../../repo/index.html">Documents</a><a href="../../pictures.html">Pictures</a><a href="../../phase2/index.html">Phase 2</a><a href="../../ref/reference.html">How it runs today</a><a href="../../ref/reference-2.html">Questions and answers</a><a href="../../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta"><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/SPEC-FINAL-VERSION-DELTA.md" rel="noopener">open on GitHub</a><code>docs/SPEC-FINAL-VERSION-DELTA.md</code></p><details class="toc" open><summary>On this page (8)</summary><ul><li class="l2"><a href="#1-contract-change-principles-apply-to-every-item">1. Contract-change principles (apply to every item)</a></li><li class="l2"><a href="#2-new-schema-artifacts">2. New schema artifacts</a></li><li class="l2"><a href="#3-message-catalogs-mw-a">3. Message catalogs (MW-A)</a></li><li class="l2"><a href="#4-domain-deltas">4. Domain deltas</a></li><li class="l2"><a href="#5-api-deltas-docsapiopenapiyaml-additive">5. API deltas (docs/api/openapi.yaml, additive)</a></li><li class="l2"><a href="#6-configuration-deltas-docsarchitectureconfigurationmd--envexample">6. Configuration deltas (docs/architecture/CONFIGURATION.md + .env.example)</a></li><li class="l2"><a href="#7-known-limitations-to-add-to-the-spec-ledger-mw-ee1">7. Known limitations to add to the SPEC ledger (MW-E/E1)</a></li><li class="l2"><a href="#8-verification-of-this-delta">8. Verification of this delta</a></li></ul></details><h1 id="beacon--s03-specification-delta-the-final-complete-version">BEACON — S03 specification delta: THE FINAL COMPLETE VERSION</h1>
+<blockquote>
+<p><strong>GABBE phase:</strong> S03 (technical spec) for <code>../../CURRENT-MASTER-PLAN.md</code>. Requirements: <code>requirements/EARS_FINAL_VERSION.md</code> · Architecture: <a href="../../repo/docs/architecture/decisions/ADR-030-i18n-architecture.md.html" title="ADR-030 — Localization: next-intl v4 without i18n routing, English-source catalogs, deterministic core untouched">ADR-030</a>…036 · Backlog: <code>archive/project/TASKS-FINAL-VERSION.md</code>. <strong>This file is a DELTA</strong> — <code>SPEC.md</code> remains the spec of record and is updated in place at MW-E/E1. Everything below is <strong>additive</strong>: no existing contract is broken. ⛔ Agents never run git commit/push/tag.</p>
+</blockquote>
+<h2 id="1-contract-change-principles-apply-to-every-item">1. Contract-change principles (apply to every item)</h2>
+<ol type="1">
+<li><strong>Additive only.</strong> New domain fields are optional; new API fields are additive; new DB migrations add columns/tables and never rewrite. A v1 client that ignores every new field keeps working.</li>
+<li><strong>Enums grow, they never change meaning.</strong> Adding <code>STORM</code> / <code>TRACK</code> / <code>CONE</code> / <code>STORM_SURGE</code> / <code>ESCALATION</code> / <code>IMPACT_OVER_TIME</code> widens closed vocabularies; existing tokens keep their exact semantics. Every widening must land in BOTH the TypeScript union and the DB <code>CHECK</code> constraint in the same change.</li>
+<li><strong>Machine values are never translated.</strong> CAP/EDXL tokens, identifiers, geometry, and units of record stay as they are in every locale (FR-I18N-6 / FUW-2).</li>
+<li><strong>Numbers stay deterministic.</strong> Every field added below is produced by typed code, never by the LLM (Art. XII). The output-validator contract grows to cover likelihood WORDS as well as digits.</li>
+<li><strong>Config, not code.</strong> Thresholds, protocol definitions, clearance parameters, CAP profiles, and plain- language templates are data files validated by a JSON-Schema — never literals in a use-case.</li>
+</ol>
+<h2 id="2-new-schema-artifacts">2. New schema artifacts</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Schema</th>
+<th>Validates</th>
+<th>Wave</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/schemas/locales.schema.json" title="open on GitHub" rel="noopener">schemas/locales.schema.json</a></code></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/locales.json" title="open on GitHub" rel="noopener">config/locales.json</a></code> (shipped-locale registry)</td>
+<td>MW-A</td>
+<td>☑ shipped</td>
+</tr>
+<tr class="even">
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/schemas/regions.schema.json" title="open on GitHub" rel="noopener">schemas/regions.schema.json</a></code></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/regions.json" title="open on GitHub" rel="noopener">config/regions.json</a></code> incl. required <code>iso</code> / <code>tz</code> / <code>languages</code>, minus the misleading <code>units</code></td>
+<td>MW-B</td>
+<td>☑ shipped</td>
+</tr>
+<tr class="odd">
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/schemas/likelihood-thresholds.schema.json" title="open on GitHub" rel="noopener">schemas/likelihood-thresholds.schema.json</a></code></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/likelihood-thresholds.json" title="open on GitHub" rel="noopener">config/likelihood-thresholds.json</a></code> — the source-signal → likelihood-class threshold table; <code>source</code> and the displayed <code>method</code> are <strong>required</strong> per row, so no band can ship without stating where the number came from</td>
+<td>MW-C</td>
+<td>☑ shipped</td>
+</tr>
+<tr class="even">
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/schemas/eap.schema.json" title="open on GitHub" rel="noopener">schemas/eap.schema.json</a></code></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/config/eap" title="open on GitHub" rel="noopener">config/eap/</a>*.json</code> — the six IFRC EAP elements, <code>stop</code> <strong>required</strong></td>
+<td>MW-D</td>
+<td>☐</td>
+</tr>
+<tr class="odd">
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/schemas/cap-profiles" title="open on GitHub" rel="noopener">schemas/cap-profiles/</a>*.schema.json</code></td>
+<td>selectable CAP profile rules (<code>CAP_PROFILE</code>); IPAWS rules are <strong>transcribed from the authority's published spec at implementation time, never invented</strong></td>
+<td>MW-D</td>
+<td>☐</td>
+</tr>
+<tr class="even">
+<td><code>schemas/d6-*.schema.json</code></td>
+<td>the five D6 aggregate entities, <code>additionalProperties: false</code> (this is what the person-identifying-field guard walks)</td>
+<td>MW-D</td>
+<td>☐</td>
+</tr>
+<tr class="odd">
+<td><code>schemas/incident-summary.schema.json</code></td>
+<td>the incident-close export payload</td>
+<td>MW-D</td>
+<td>☐</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Dead schema to resolve (F-33):</strong> <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/schemas/threshold-rule.schema.json" title="open on GitHub" rel="noopener">schemas/threshold-rule.schema.json</a></code> has zero code references and has drifted from its domain type. At MW-E either wire it or delete it — a schema nobody validates against is worse than none, because it reads as a guarantee.</p>
+<h2 id="3-message-catalogs-mw-a">3. Message catalogs (MW-A)</h2>
+<ul>
+<li><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/messages" title="open on GitHub" rel="noopener">messages/</a>&lt;locale&gt;.json</code>, ICU syntax, namespaced by surface, with a <code>_meta</code> block (<code>locale</code>, <code>review</code>, <code>machineTranslated</code>). English is the source and the fallback.</li>
+<li><strong>Key parity is a build gate</strong>: every catalog has exactly the English key tree; ICU arguments may not be invented, dropped, or renamed; no blank or placeholder values (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/tests/i18n/catalog-parity.test.ts" title="open on GitHub" rel="noopener">tests/i18n/catalog-parity.test.ts</a></code>).</li>
+<li>Catalog keys are <strong>compile-checked</strong> at every call site — a typo is a <code>tsc</code> error, not a runtime blank.</li>
+</ul>
+<h2 id="4-domain-deltas">4. Domain deltas</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Entity</th>
+<th>Addition</th>
+<th>Wave</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Incident</code></td>
+<td><code>STORM</code> incident type</td>
+<td>MW-B</td>
+<td>+ DB <code>CHECK</code></td>
+</tr>
+<tr class="even">
+<td><code>HazardGeometry</code></td>
+<td><code>TRACK</code>, <code>CONE</code>, <code>STORM_SURGE</code> kinds</td>
+<td>MW-B</td>
+<td><code>SPREAD_CONE</code> is the <em>wildfire</em> cone and is NOT reused (F-19); + DB <code>CHECK</code></td>
+</tr>
+<tr class="odd">
+<td><code>Gauge</code></td>
+<td><code>exceedanceProbability?</code>, <code>tendency?</code></td>
+<td>MW-C</td>
+<td>the fields the GloFAS ACL currently parses and throws away (F-15)</td>
+</tr>
+<tr class="even">
+<td><code>Prediction</code></td>
+<td><code>likelihoodClass?</code> (<code>POSSIBLE</code>|<code>LIKELY</code>|<code>VERY_LIKELY</code>), <code>etaHours?</code>, <code>hazardArrival?</code></td>
+<td>MW-C</td>
+<td>class derives ONLY from source-provided signals</td>
+</tr>
+<tr class="odd">
+<td><code>Prediction</code></td>
+<td><code>ESCALATION</code>, <code>IMPACT_OVER_TIME</code> kinds actually constructed</td>
+<td>MW-C</td>
+<td>already in the enum + DB CHECK, never built (F-16)</td>
+</tr>
+<tr class="even">
+<td>SitRep / COP slice</td>
+<td><code>predictions[]</code> <strong>plural</strong> end-to-end</td>
+<td>MW-C</td>
+<td>6 lockstep sites</td>
+</tr>
+<tr class="odd">
+<td><code>Alert</code></td>
+<td><code>msgType</code>, <code>references[]</code>, <code>responseType</code>, <code>urgency</code>, <code>certainty</code>, structured text</td>
+<td>MW-D</td>
+<td>Update/Cancel/all-clear are unconstructible today (F-29)</td>
+</tr>
+<tr class="even">
+<td><code>Region</code></td>
+<td><code>iso</code>, <code>tz</code>, <code>languages[]</code></td>
+<td>MW-B</td>
+<td>currently parsed into region meta and dropped (F-04/F-05)</td>
+</tr>
+<tr class="odd">
+<td><code>Resource</code></td>
+<td>volunteer TEAM + SUPPLY kinds (<code>SUPPLY</code> already exists)</td>
+<td>MW-D</td>
+<td>aggregate-only; no person-identifying field may exist</td>
+</tr>
+<tr class="even">
+<td><code>PublicReport</code></td>
+<td>damage/needs category + aggregate casualty tally</td>
+<td>MW-D</td>
+<td>tally always labeled "unverified — not authoritative"</td>
+</tr>
+<tr class="odd">
+<td>new</td>
+<td><code>EarlyActionProtocol</code>, <code>TriggerEvaluation</code>, <code>TriggerState</code>, <code>LedgerEntry</code></td>
+<td>MW-D</td>
+<td>evaluation is pure and clock-free</td>
+</tr>
+<tr class="even">
+<td>new</td>
+<td><code>PredictedImpact</code> (people · alert-reach · shelter demand · clearance)</td>
+<td>MW-D</td>
+<td>every figure carries method + inputs + uncertainty</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Correction (2026-07-27, MW-C/C1.3 implementation):</strong> the <code>Prediction</code> row above lists <code>hazardArrival?</code> among the entity's additions. It is <strong>not</strong> a field on <code>Prediction</code>, and shipping it as one would have been a real defect: <code>hazardArrival</code> = now + <code>etaHours</code>, so storing it forces a wall-clock read into <code>makePrediction</code>, which every other domain factory in this codebase refuses to do (<code>makeGauge</code>, <code>makeHazardGeometry</code>, <code>makeAlert</code> all take injected timestamps). <a href="../../repo/docs/architecture/decisions/ADR-033-forecast-likelihood-and-outlook.md.html" title="ADR-033 — Forecast likelihood classes, plural predictions, and the ranked Outlook">ADR-033</a> <a href="../../repo/docs/architecture/decisions/ADR-033-forecast-likelihood-and-outlook.md.html#3-domain-fields">§3</a> and its "Alternatives considered" already decided this explicitly — hazard arrival is <strong>computed at the application layer</strong> from an injected clock (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/forecast-likelihood/forecast-likelihood.ts" title="open on GitHub" rel="noopener">src/application/forecast-likelihood/forecast-likelihood.ts</a></code>), exactly as <code>horizon</code> already is. Implemented that way; the delta row is corrected here rather than quietly reinterpreted. The other three additions (<code>likelihoodClass?</code>, <code>etaHours?</code> on <code>Prediction</code>; <code>exceedanceProbability?</code>, <code>tendency?</code> on <code>Gauge</code>) shipped verbatim as written.</p>
+</blockquote>
+<blockquote>
+<p><strong>Implementation note (2026-07-28, MW-C/C2.1 — <code>predictions[]</code> plural).</strong> The "SitRep / COP slice" row above shipped as a <strong>widening, not a rename</strong>, so principle §1.1 holds literally rather than only in spirit (<a href="../../repo/docs/architecture/decisions/ADR-033-forecast-likelihood-and-outlook.md.html" title="ADR-033 — Forecast likelihood classes, plural predictions, and the ranked Outlook">ADR-033</a> <a href="../../repo/docs/architecture/decisions/ADR-033-forecast-likelihood-and-outlook.md.html#31-the-singular-prediction-assumption--where-it-lives-today-fileline">§3.1</a> called it "a breaking rename at the type level"):</p>
+<ul>
+<li><code>MapSource.predictions: readonly Prediction[]</code>, <code>MapProjection.predictions: readonly ProjectedPrediction[]</code> and <code>MapProjectionData.predictions: readonly ProjectedPredictionData[]</code> are <strong>required, default <code>[]</code></strong> — a new construction site cannot forget them (<code>tsc</code> fails). <code>MapDerivationInput.predictions: readonly PredictionSpec[]</code> likewise.</li>
+<li><code>MapProjection.prediction</code> / <code>MapProjectionData.prediction</code> <strong>survive as <code>@deprecated</code> mirrors of <code>predictions[0]</code></strong>, omitted when <code>predictions</code> is empty. A v1 client of <code>GET /regions/{id}/map</code> that never learned the plural field therefore keeps rendering the first cone byte-identically. <code>openapi.yaml</code> marks the singular <code>deprecated: true</code> and adds <code>predictions</code> to <code>MapProjection.required</code>.</li>
+<li>The <strong><code>LayerId</code> vocabulary was NOT touched</strong>: <code>'prediction'</code> remains the toggle/layer id in <code>LAYER_IDS</code>, <code>LAYER_META</code>, <code>LAYER_PALETTE</code>, <code>layerSources</code> and all 14 message catalogs. Only <em>data</em> field names moved. Renaming the layer id would have been a breaking closed-vocabulary change that <a href="../../repo/docs/architecture/decisions/ADR-033-forecast-likelihood-and-outlook.md.html" title="ADR-033 — Forecast likelihood classes, plural predictions, and the ranked Outlook">ADR-033</a> never asks for (finding F-75).</li>
+<li>Each prediction keeps its <strong>own</strong> method + inputs + uncertainty end-to-end: <code>buildPredictionLayers</code> emits one descriptor <strong>per</strong> cone, each with its own <code>predictionCaveat</code>. Multiple predictions are multiple labelled cones, never one merged polygon with an averaged caveat (Art. XII).</li>
+<li><strong>No persistence path was touched</strong> — predictions still reach no repository, so <strong>F-61 stays open</strong>.</li>
+<li>Not in scope and deliberately left to C2.2/C2.3: <code>ProjectedPrediction.geometry</code> is still <strong>required</strong>, so a geometry-less prediction (the <code>ESCALATION</code>/<code>IMPACT_OVER_TIME</code> kinds C2.2 will build) is skipped by <code>projectMap</code> and does <strong>not</strong> appear in the map wire's <code>predictions[]</code> (finding F-77).</li>
+</ul>
+</blockquote>
+<h2 id="5-api-deltas-docsapiopenapiyaml-additive">5. API deltas (<code>docs/api/openapi.yaml</code>, additive)</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Endpoint</th>
+<th>Change</th>
+<th>Wave</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>GET /regions</code></td>
+<td><strong>actually served</strong> — currently <code>x-status: planned</code> with no <code>Command</code> verb and an injected-but-unused read model (F-01). Returns id, name, iso, tz, languages, bbox.</td>
+<td>MW-B</td>
+</tr>
+<tr class="even">
+<td><code>GET /regions/{id}/map</code></td>
+<td>new optional layers: storm track/cone/surge</td>
+<td>MW-B</td>
+</tr>
+<tr class="odd">
+<td><code>GET /regions/{id}/map</code></td>
+<td>new required <code>predictions[]</code>; the singular <code>prediction</code> stays as a <code>deprecated</code> mirror of <code>predictions[0]</code> (see the C2.1 note above)</td>
+<td>MW-C</td>
+</tr>
+<tr class="even">
+<td><code>GET /incidents/{id}/sitrep</code></td>
+<td><code>predictions[]</code> + ranked <code>outlook[]</code></td>
+<td>MW-C</td>
+</tr>
+<tr class="odd">
+<td><code>GET /incidents/{id}/impact</code></td>
+<td>predicted-impact figures (aggregate-only)</td>
+<td>MW-D</td>
+</tr>
+<tr class="even">
+<td><code>GET /eap</code> · <code>GET /eap/{id}/state</code></td>
+<td>protocol definitions + current trigger state and evidence</td>
+<td>MW-D</td>
+</tr>
+<tr class="odd">
+<td><code>POST /alerts/{id}/all-clear</code></td>
+<td>Cancel + all-clear referencing the original identifier</td>
+<td>MW-D</td>
+</tr>
+<tr class="even">
+<td><code>GET /incidents/{id}/summary</code></td>
+<td>incident-close export (CSV/JSON) of already-held aggregates</td>
+<td>MW-D</td>
+</tr>
+<tr class="odd">
+<td>envelope</td>
+<td><code>InteractionRequest</code> gains optional <code>locale</code> (<a href="../../repo/docs/architecture/decisions/ADR-023-multi-channel-interaction.md.html" title="ADR-023 — Multi-channel interaction: CLI + messaging comm adapters (channel-agnostic core)">ADR-023</a> documents it; the type never had it — F-02)</td>
+<td>MW-A</td>
+</tr>
+<tr class="even">
+<td>CAP output</td>
+<td>one <code>&lt;info&gt;</code> per required language, identical machine values across blocks (F-03)</td>
+<td>MW-A</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-configuration-deltas-docsarchitectureconfigurationmd--envexample">6. Configuration deltas (<code>docs/architecture/CONFIGURATION.md</code> + <code>.env.example</code>)</h2>
+<blockquote>
+<p><strong>Correction (2026-07-27, finding F-37):</strong> an earlier draft of this table listed <code>NEXT_PUBLIC_DEFAULT_LOCALE</code>. <strong>No such variable exists and nothing reads it</strong> — the default locale is registry-driven (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/locales.json" title="open on GitHub" rel="noopener">config/locales.json</a></code> <code>defaultLocale</code> + <code>DEFAULT_LOCALE</code> in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/config/locales.ts" title="open on GitHub" rel="noopener">src/config/locales.ts</a></code>). The row has been removed. Localization is deliberately not env-configured; an env override would need code before a doc. This is recorded rather than silently corrected because inventing a config knob in a spec is precisely the drift the docs-truth audit lens exists to catch — including when this project writes it.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Var</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>CAP_PROFILE</code></td>
+<td><code>base</code></td>
+<td>selectable CAP profile for pre-emit validation</td>
+</tr>
+<tr class="even">
+<td><code>FEATURE_TTS</code></td>
+<td><code>off</code></td>
+<td>opt-in alert speech; never auto-plays — <strong>as built: never implemented; no such variable exists</strong> (<code><a href="../../repo/docs/audit/UNIMPLEMENTED_REGISTER.md.html">docs/audit/UNIMPLEMENTED_REGISTER.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/audit/UNIMPLEMENTED_REGISTER.md" title="open on GitHub" rel="noopener">↗</a></code>)</td>
+</tr>
+<tr class="odd">
+<td><code>FEATURE_ANTICIPATORY</code></td>
+<td><code>on</code></td>
+<td>anticipatory engine (DRAFT/suggestion-only by design) — <strong>as built: the engine is always composed; the panel flag is <code>FEATURE_ANTICIPATORY_PANEL</code> (default <code>off</code>) with its <code>NEXT_PUBLIC_</code> mirror</strong></td>
+</tr>
+<tr class="even">
+<td><code>FEATURE_PREDICTION_IMPACT</code></td>
+<td><code>on</code></td>
+<td>predicted-impact quantification — <strong>as built: no such variable; the quantifications are always computed and the D6 surfaces are the five <code>FEATURE_D6_*</code> flags</strong></td>
+</tr>
+<tr class="odd">
+<td><code>DRILL_MODE</code></td>
+<td><code>off</code></td>
+<td>exercise mode; structurally cannot reach a real channel</td>
+</tr>
+<tr class="even">
+<td><code>FEATURE_D4_*</code> (5)</td>
+<td><code>on</code></td>
+<td>rumor · mutual-aid · shelter-status · damage-reports · EMS-overlay</td>
+</tr>
+<tr class="odd">
+<td><code>FEATURE_D6_*</code> (5)</td>
+<td><code>on</code></td>
+<td>volunteer-teams · supplies · reunification-links · incident-export · casualty-tally</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Browser-flag gap (F-32):</strong> no <code>FEATURE_*</code> value currently reaches the client — <code>FEATURE_CAMERAS</code> and <code>FEATURE_EXTERNAL_VIEWS</code> are declared and never read. Every new <strong>panel</strong> flag therefore needs a <code>NEXT_PUBLIC_</code> mirror, following the two existing precedents (<code>NEXT_PUBLIC_AUTH_DEV_LOGIN</code>, <code>NEXT_PUBLIC_FEATURE_CITIZEN_STREAM</code>), with the server remaining authoritative.</p>
+<h2 id="7-known-limitations-to-add-to-the-spec-ledger-mw-ee1">7. Known limitations to add to the SPEC ledger (MW-E/E1)</h2>
+<ol type="1">
+<li><strong>Machine-translated locales are unreviewed</strong> (all except English — <strong>Romanian included</strong>: it is <code>review: machine</code> until the entrant, a native speaker, reviews <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/messages/ro.json" title="open on GitHub" rel="noopener">messages/ro.json</a></code> and flips it) — declared in each catalog's <code>_meta</code> and labeled in the UI while that locale is active. (Finding F-42.)</li>
+<li><strong>Basemap labels cannot be localized</strong> (F-07): the default style is <em>raster</em> OSM tiles, so place labels are baked into the bitmaps. There is no <code>text-field</code> to switch. Only BEACON's own chrome translates.</li>
+<li><strong>Deterministic fact claims remain English</strong>, language-marked — a deliberate Art. XII boundary, not an oversight; translating engine-generated claims would put the LLM between the data and the number.</li>
+<li><strong>CJK text uses the system font stack</strong> — bundling a usable Simplified-Chinese face would exceed the font and repo budgets by an order of magnitude.</li>
+<li><strong>Ensemble member fraction is not a calibrated probability</strong>; it is the share of forecast members over a threshold, shown as evidence beside a class, never as a percentage of occurrence.</li>
+<li><strong>The member-counting evaluator has no wired live ensemble source</strong> (F-34): GloFAS reporting points expose a derived probability, so ensemble evidence ships from cached files and is labeled as such.</li>
+<li><strong>Comms-blackout is geometric</strong>, not an RF or network model (F-28): cell sites inside a predicted extent, with no per-operator truth and no liveness signal.</li>
+<li><strong>Evacuation-clearance parameters are literature-based</strong>, cited in config, not local measurements.</li>
+<li><strong>The cell-broadcast view is a preview/authoring aid</strong> — BEACON is not a cell-broadcast entity and has no telco delivery path.</li>
+<li><strong>Three new zones are demo-grade</strong>, not full parity: only US and Romania are fully covered.</li>
+</ol>
+<h2 id="8-verification-of-this-delta">8. Verification of this delta</h2>
+<p>Each row above is bound to at least one test named in <code>requirements/EARS_FINAL_VERSION.md</code> §0 and <code>archive/project/TASKS-FINAL-VERSION.md</code>. The delta is complete when: every new schema validates its config in a test · every enum widening appears in both the TS union and the DB CHECK · openapi additions are structurally valid and match the served routes · CONFIGURATION and <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.env.example" title="open on GitHub" rel="noopener">.env.example</a></code> list every new var · the limitations above appear verbatim in <code>SPEC.md</code>'s consolidated "Known limitations" section.</p>
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>

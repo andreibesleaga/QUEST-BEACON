@@ -1,0 +1,1222 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BEACON — Threat Model (S02) · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../../../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../../../index.html">Start</a><a href="../../../repo/index.html">Documents</a><a href="../../../pictures.html">Pictures</a><a href="../../../phase2/index.html">Phase 2</a><a href="../../../ref/reference.html">How it runs today</a><a href="../../../ref/reference-2.html">Questions and answers</a><a href="../../../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta"><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/THREAT_MODEL.md" rel="noopener">open on GitHub</a><code>docs/architecture/THREAT_MODEL.md</code></p><details class="toc" open><summary>On this page (37)</summary><ul><li class="l2"><a href="#1-scope-method--risk-scale">1. Scope, method &amp; risk scale</a></li><li class="l3"><a href="#11-stride-legend">1.1 STRIDE legend</a></li><li class="l3"><a href="#12-likelihood--impact--risk">1.2 Likelihood × Impact → Risk</a></li><li class="l3"><a href="#13-crown-jewel-assets-ranked">1.3 Crown-jewel assets (ranked)</a></li><li class="l3"><a href="#14-trust-boundaries-data-flow-overview">1.4 Trust boundaries (data-flow overview)</a></li><li class="l2"><a href="#2-tb1--public-sos-intake-consent-pii-abusespam-geolocation-spoofing">2. TB1 — Public SOS intake (consent, PII, abuse/spam, geolocation spoofing)</a></li><li class="l2"><a href="#3-tb2--verify--capedxl-alert-path-false-alert-liability-authz">3. TB2 — Verify → CAP/EDXL alert path (false-alert liability, authz)</a></li><li class="l2"><a href="#4-tb3--crowdsourced--social-misinformation">4. TB3 — Crowdsourced / social misinformation</a></li><li class="l2"><a href="#5-tb4--external-data-source-adapters-poisonedcompromised-feed-supply-chain">5. TB4 — External data-source adapters (poisoned/compromised feed, supply chain)</a></li><li class="l2"><a href="#6-tb5--the-llm-prompt-injection-hallucination-data-exfiltration">6. TB5 — The LLM (prompt injection, hallucination, data exfiltration)</a></li><li class="l2"><a href="#7-tb6--rbac-public--responder--verifier--em">7. TB6 — RBAC (PUBLIC / RESPONDER / VERIFIER / EM)</a></li><li class="l2"><a href="#8-tb8--secrets--keys">8. TB8 — Secrets / keys</a></li><li class="l2"><a href="#9-tb7--audit-log-integrity">9. TB7 — Audit-log integrity</a></li><li class="l2"><a href="#10-input-validation--anti-prompt-injection-ingested-text--images--owasp-llm-top-10">10. Input validation &amp; anti-prompt-injection (ingested text + images) — OWASP LLM Top 10</a></li><li class="l3"><a href="#101-trust-posture">10.1 Trust posture</a></li><li class="l3"><a href="#102-controls-mapped-to-owasp-llm-top-10-2025">10.2 Controls (mapped to OWASP LLM Top 10 2025)</a></li><li class="l3"><a href="#103-detection">10.3 Detection</a></li><li class="l2"><a href="#11-pii-handling-no-retention--responder-only-precise-location--image-pii-screen">11. PII handling (no retention · responder-only precise location · image PII screen)</a></li><li class="l3"><a href="#111-data-minimization--retention">11.1 Data-minimization &amp; retention</a></li><li class="l3"><a href="#112-cross-cutting-pii-rules">11.2 Cross-cutting PII rules</a></li><li class="l3"><a href="#113-image-pii-screen-pipeline">11.3 Image PII-screen pipeline</a></li><li class="l2"><a href="#12-alert-liability--human-in-the-loop-hitl">12. Alert liability &amp; Human-in-the-Loop (HITL)</a></li><li class="l2"><a href="#13-tb9--multi-tenant--multi-region-isolation">13. TB9 — Multi-tenant / multi-region isolation</a></li><li class="l2"><a href="#14-tb10--offline--local--air-gapped-deployment">14. TB10 — Offline / local / air-gapped deployment</a></li><li class="l2"><a href="#14a-tb11--ai-compliance-proxy-the-mandatory-llmvision-chokepoint">14a. TB11 — AI Compliance Proxy (the mandatory LLM/Vision chokepoint)</a></li><li class="l3"><a href="#14a1-tiered-autonomy-a--b--c-governance-note">14a.1 Tiered Autonomy (A / B / C) governance note</a></li><li class="l2"><a href="#15-residual-risks--assumptions">15. Residual risks &amp; assumptions</a></li><li class="l2"><a href="#16-security-checklist--s07-gate">16. Security checklist — S07 gate</a></li><li class="l3"><a href="#161-authn--authz-tb6">16.1 AuthN / AuthZ (TB6)</a></li><li class="l3"><a href="#162-pii--privacy-tb1-11">16.2 PII / privacy (TB1, §11)</a></li><li class="l3"><a href="#163-alert--hitl-integrity-tb2-12">16.3 Alert / HITL integrity (TB2, §12)</a></li><li class="l3"><a href="#164-llm--ingestion-tb5-tb11-10-14a">16.4 LLM / ingestion (TB5, TB11, §10, §14a)</a></li><li class="l3"><a href="#165-adapters--supply-chain-tb4">16.5 Adapters / supply chain (TB4)</a></li><li class="l3"><a href="#166-secrets-tb8">16.6 Secrets (TB8)</a></li><li class="l3"><a href="#167-audit--observability-tb7-tb11-art-vi">16.7 Audit &amp; observability (TB7, TB11, Art. VI)</a></li><li class="l3"><a href="#168-isolation--deployment-tb9-tb10">16.8 Isolation &amp; deployment (TB9, TB10)</a></li><li class="l3"><a href="#169-standards-traceability">16.9 Standards traceability</a></li></ul></details><h1 id="beacon--threat-model-s02">BEACON — Threat Model (S02)</h1>
+<p><em>IEEE Response Quest 2026 · Phase 3 · GABBE SDLC S02 (Architecture). Persona: <code>ops-security</code>. Required by <strong>CONSTITUTION Article V</strong> ("Threat model required before implementing any: authentication, authorization, data storage, file upload, … external API integration"). Inputs: <code>../requirements/PRD.md</code> (<a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#11-pii-handling-no-retention--responder-only-precise-location--image-pii-screen">§11</a>, <a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#5-tb4--external-data-source-adapters-poisonedcompromised-feed-supply-chain">§5</a> EARS), <code><a href="../../../repo/docs/archive/audit/v1/CLARIFICATIONS.md.html">docs/archive/audit/v1/CLARIFICATIONS.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/archive/audit/v1/CLARIFICATIONS.md" title="open on GitHub" rel="noopener">↗</a></code> (§B.Q6 RBAC), <code>CONSTITUTION.md</code> (Art. IV, V, XII, XIII, XIV, XVI), <code>../../../Phase2/submission/RESPONSIBLE_DATA.md</code>. Method: <strong>STRIDE</strong> per trust boundary, mapped to <strong>OWASP</strong> (Top 10 2021, <strong>LLM Top 10 2025</strong>, <strong>API Security Top 10 2023</strong>) and <strong>NIST</strong> (SP 800-53 Rev.5, SP 800-61r2, AI RMF 1.0). Gate: feeds the <strong>S07</strong> security gate checklist (<a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#16-security-checklist--s07-gate">§16</a>).</em></p>
+<blockquote>
+<p>In a crisis a wrong, unattributed, or false-positive output can cost lives. For BEACON, <strong>trust, provenance, and human control are constitutional, not features</strong> (CONSTITUTION preamble to Art. XI–XVI). This threat model therefore treats <em>integrity of the decision</em> and <em>integrity of the alert</em> as the crown-jewel assets, above confidentiality.</p>
+</blockquote>
+<hr />
+<h2 id="1-scope-method--risk-scale">1. Scope, method &amp; risk scale</h2>
+<h3 id="11-stride-legend">1.1 STRIDE legend</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Letter</th>
+<th>Property threatened</th>
+<th>Desired property</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>S</strong></td>
+<td>Spoofing</td>
+<td>Authentication</td>
+</tr>
+<tr class="even">
+<td><strong>T</strong></td>
+<td>Tampering</td>
+<td>Integrity</td>
+</tr>
+<tr class="odd">
+<td><strong>R</strong></td>
+<td>Repudiation</td>
+<td>Non-repudiation / audit</td>
+</tr>
+<tr class="even">
+<td><strong>I</strong></td>
+<td>Information disclosure</td>
+<td>Confidentiality</td>
+</tr>
+<tr class="odd">
+<td><strong>D</strong></td>
+<td>Denial of service</td>
+<td>Availability</td>
+</tr>
+<tr class="even">
+<td><strong>E</strong></td>
+<td>Elevation of privilege</td>
+<td>Authorization</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="12-likelihood--impact--risk">1.2 Likelihood × Impact → Risk</h3>
+<p>Likelihood ∈ {Low, Med, High}; Impact ∈ {Low, Med, High, <strong>Critical</strong>}. Risk = product, with <strong>Critical</strong> reserved for life-safety (false public alert, suppressed real alert, PII leak of an at-risk person). Each row maps a mitigation to a <strong>CONSTITUTION article</strong> and/or an <strong>EARS requirement</strong> (PRD <a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#5-tb4--external-data-source-adapters-poisonedcompromised-feed-supply-chain">§5</a>) plus an external standard.</p>
+<h3 id="13-crown-jewel-assets-ranked">1.3 Crown-jewel assets (ranked)</h3>
+<ol type="1">
+<li><strong>Outbound alert integrity</strong> (CAP v1.2 / EDXL emitted to the world) — a false or suppressed alert is a direct life-safety hazard.</li>
+<li><strong>Reporter PII</strong> (precise location, contact, free-text, SOS images) of people <em>currently in danger</em>.</li>
+<li><strong>Decision integrity</strong> (deterministic exposure/ranking + cited SitRep) — the basis of dispatch.</li>
+<li><strong>Audit log</strong> (<code>AUDIT_EVENT</code>) — the accountability and forensic record.</li>
+<li><strong>Secrets</strong> (provider keys, DB creds) and <strong>availability</strong> of the COP itself.</li>
+</ol>
+<h3 id="14-trust-boundaries-data-flow-overview">1.4 Trust boundaries (data-flow overview)</h3>
+<pre><code>              UNTRUSTED                          │  SEMI-TRUSTED            │   TRUSTED CORE
+ ┌──────────────────────────────────────────┐   │ ┌─────────────────────┐ │ ┌────────────────────────┐
+ │ Public reporter (web/SMS)  ── TB1 ───────▶│   │ │ Source adapters TB4 │ │ │ Domain (deterministic) │
+ │ Crowd/social signal ─────── TB3 ─────────▶│   │ │ (FIRMS/NWS/Overpass │ │ │  exposure/ranking/U3   │
+ │ External data feeds ─────── TB4 ─────────▶│   │ │  /GDELT/ReliefWeb…) │ │ │ Application use-cases   │
+ │ Ingested text+images ────── TB5 (LLM) ───▶│   │ └─────────────────────┘ │ │ AlertSink (CAP/EDXL) TB2│
+ └──────────────────────────────────────────┘   │ ┌─────────────────────┐ │ │ Repository / Audit TB7 │
+ ┌──────────────────────────────────────────┐   │ │ LLM provider  TB5   │ │ │ RBAC enforcement  TB6  │
+ │ Authn&#39;d users PUBLIC/RESPONDER/           │   │ │ (Groq/OpenRouter/   │ │ │ Secrets / config  TB8  │
+ │ VERIFIER/EM ─────────────── TB6 ─────────▶│   │ │  local Ollama)      │ │ │ Region isolation  TB9  │
+ └──────────────────────────────────────────┘   │ └─────────────────────┘ │ └────────────────────────┘
+                                                                            offline/air-gapped = TB10</code></pre>
+<p>Boundaries covered: <strong>TB1</strong> public SOS intake · <strong>TB2</strong> verify→CAP/EDXL alert path · <strong>TB3</strong> crowd/social misinformation · <strong>TB4</strong> external data-source adapters / supply chain · <strong>TB5</strong> the LLM · <strong>TB6</strong> RBAC (PUBLIC/RESPONDER/VERIFIER/EM) · <strong>TB7</strong> audit-log integrity · <strong>TB8</strong> secrets/keys · <strong>TB9</strong> multi-tenant / multi-region isolation · <strong>TB10</strong> offline / local deployment · <strong>TB11</strong> AI Compliance Proxy (the mandatory chokepoint in front of every LLM+Vision call — <a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#14a-tb11--ai-compliance-proxy-the-mandatory-llmvision-chokepoint">§14a</a>).</p>
+<hr />
+<h2 id="2-tb1--public-sos-intake-consent-pii-abusespam-geolocation-spoofing">2. TB1 — Public SOS intake (consent, PII, abuse/spam, geolocation spoofing)</h2>
+<p><em>Asset:</em> <code>PUBLIC_REPORT</code> (consent flag, contact, free text, coordinates, image). <em>Entry point:</em> <code>POST /reports</code> (web + SMS gateway). Untrusted, anonymous, internet-facing.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>STRIDE</th>
+<th>Attack</th>
+<th>Impact</th>
+<th>L</th>
+<th>Mitigation → mapping</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T1.1</td>
+<td><strong>S</strong></td>
+<td>Attacker spoofs another person's location/identity to mis-direct responders</td>
+<td>Med–High</td>
+<td>High</td>
+<td>All reports enter as <code>UNVERIFIED</code>; <strong>HITL verify gate</strong> before any action (Art. XIII; <strong>EV4/EV5/ST1/UW5</strong>). Deterministic <code>confidence</code> blends <code>source_authority</code> + <code>corroboration</code> (CLARIF §B.Q4) so a lone spoof scores low.</td>
+</tr>
+<tr class="even">
+<td>T1.2</td>
+<td><strong>T</strong></td>
+<td><strong>Geolocation spoofing</strong> — forged GPS/address to create phantom hotspots</td>
+<td>High</td>
+<td>High</td>
+<td>Geocode precision component scored deterministically (CLARIF Q4); corroboration weighting; crowd signal is <em>supplementary, never overrides official data</em> (Art. XI). Cross-check against authoritative hazard geometry before promotion.</td>
+</tr>
+<tr class="odd">
+<td>T1.3</td>
+<td><strong>R</strong></td>
+<td>Reporter denies/forges a submission; no trace of who acted on it</td>
+<td>Med</td>
+<td>Med</td>
+<td>Every state change → <code>AUDIT_EVENT(actor, action, target, time)</code> (Art. XIII; CLARIF Q6 footer; <strong>NIST AU-2/AU-3</strong>).</td>
+</tr>
+<tr class="even">
+<td>T1.4</td>
+<td><strong>I</strong></td>
+<td>PII (contact, precise coords, free text) leaked to public COP or logs</td>
+<td><strong>Critical</strong></td>
+<td>Med</td>
+<td><strong>ST3</strong>: precise location/contact in <strong>responder-authenticated view only</strong>; public view generalized. <strong>UW6/Art. IV</strong>: never log PII — log UUID + generalized cell + status + confidence components. See <a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#11-pii-handling-no-retention--responder-only-precise-location--image-pii-screen">§11</a>.</td>
+</tr>
+<tr class="odd">
+<td>T1.5</td>
+<td><strong>I</strong></td>
+<td>Submission without genuine consent → unlawful PII processing</td>
+<td>High</td>
+<td>Med</td>
+<td><strong>EV4</strong> requires explicit consent before store; no consent ⇒ reject. Consent recorded (timestamp + scope) per RESPONSIBLE_DATA <a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#2-tb1--public-sos-intake-consent-pii-abusespam-geolocation-spoofing">§2</a>; data minimization (Art. IV).</td>
+</tr>
+<tr class="even">
+<td>T1.6</td>
+<td><strong>D</strong></td>
+<td><strong>Abuse/spam flood</strong> of fake reports drowns verifiers / exhausts triage budget</td>
+<td>High</td>
+<td>High</td>
+<td>Per-IP/per-number rate limiting + CAPTCHA/proof-of-work on web; SMS throttle; dedup/cooldown (mirrors threshold <code>cooldown</code>/<code>hysteresis</code>, CLARIF Q5). Triage queue backpressure; LLM token budget cap (CLARIF Q10) bounds cost-amplification. <strong>OWASP API4:2023 (Unrestricted Resource Consumption)</strong>, <strong>API6 (Sensitive Business Flows)</strong>.</td>
+</tr>
+<tr class="odd">
+<td>T1.7</td>
+<td><strong>D</strong></td>
+<td>Oversized/malformed payload or SMS bomb crashes intake worker</td>
+<td>Med</td>
+<td>Med</td>
+<td>Strict input validation + size limits at the boundary (Art. V "input validation at all boundaries"); typed parser returns <code>Result</code>, never throws upstream (AGENTS <a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#4-tb3--crowdsourced--social-misinformation">§4</a>).</td>
+</tr>
+<tr class="even">
+<td>T1.8</td>
+<td><strong>T</strong></td>
+<td>Malicious file upload (SOS image) — polyglot/oversized/EXIF-geotag exploit, malware</td>
+<td>Med–High</td>
+<td>Med</td>
+<td>MIME/type/size allow-list; re-encode/strip metadata; PII screen before storage (Art. XIV; OP1 vision is consent+PII-screened). <strong>OWASP A05/ASVS file-upload</strong>; see <a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#113-image-pii-screen-pipeline">§11.3</a>. Only derived non-identifying classification persists.</td>
+</tr>
+<tr class="odd">
+<td>T1.9</td>
+<td><strong>E</strong></td>
+<td>Forged role/field in report body to self-escalate (e.g. claim "official account")</td>
+<td>Med</td>
+<td>Low</td>
+<td><code>source_authority</code> is assigned server-side from the authenticated channel, never trusted from the payload (Art. V least privilege). Mass-assignment guard.</td>
+</tr>
+<tr class="even">
+<td>T1.10</td>
+<td><strong>S/I/D</strong></td>
+<td><strong>Citizen live-view link abuse</strong> (E11 "Live Views" v1.2, <a href="../../../repo/docs/architecture/decisions/ADR-029-citizen-live-view.md.html" title="ADR-029 — Citizen live-view links: consent-gated, HITL, one-way, permanently &quot;Unofficial&quot;">ADR-029</a>) — an SOS <code>liveViewUrl</code> used for SSRF (IP-literal/private/link-local/metadata host, <code>user:pass@</code> credential-smuggling), open-redirect/phishing, or to smuggle a non-stream URL onto the COP</td>
+<td>Med–High</td>
+<td>Med</td>
+<td><strong>Flag-off by default</strong> (<code>FEATURE_CITIZEN_STREAM</code>) — the field is REJECTED with a <strong>400</strong> when off (honest, never a silent drop), so the surface is opt-in per deployment. When on: <code>isAllowedLiveViewUrl</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/channels/http/routing.ts" title="open on GitHub" rel="noopener">src/adapters/channels/http/routing.ts</a></code>) enforces a <strong>STRICT https host allow-list</strong> (<code>youtube.com</code>/<code>www.</code> with a <code>^/(watch|live)</code> path, <code>youtu.be</code>, <code>twitch.tv</code>, <code>facebook.com</code>/<code>www.</code> non-root) — which by construction contains <strong>no IP literals and no private/link-local hosts</strong>; <code>user:pass@</code> userinfo is rejected; <code>≤2048</code> chars; <code>http:</code>/unparseable rejected. The URL is <strong>PARSED for validation only — NEVER fetched server-side</strong> (no HEAD, no thumbnail, no oEmbed) here or downstream (link-only doctrine). The stream is a distinct <code>CITIZEN_STREAM</code> trust category: <code>UNVERIFIED</code>, <strong>HITL-reviewable/delistable</strong> (Art. XIII), permanently badged <strong>"Live Feed — Unofficial"</strong>, <strong>2 h TTL</strong> (<code>isLiveViewFresh</code>, fail-open), never merged with agency cameras, and covered by the existing per-reporter <strong>rate bucket</strong> + PII purge (Art. XIV). Generic-https intake is DEFERRED behind its own review.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="3-tb2--verify--capedxl-alert-path-false-alert-liability-authz">3. TB2 — Verify → CAP/EDXL alert path (false-alert liability, authz)</h2>
+<p><em>Asset (crown jewel #1):</em> outbound <code>ALERT</code> (CAP v1.2), <code>EDXL-RM</code>/<code>EDXL-SitRep</code>. <em>Entry:</em> <code>POST /alerts</code>, EDXL export. <em>This is the highest-liability boundary — output acts on the public world.</em></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>STRIDE</th>
+<th>Attack</th>
+<th>Impact</th>
+<th>L</th>
+<th>Mitigation → mapping</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T2.1</td>
+<td><strong>E</strong></td>
+<td>Non-VERIFIER/EM emits a CAP alert</td>
+<td><strong>Critical</strong></td>
+<td>Med</td>
+<td>RBAC: only VERIFIER/EM "Approve report → emit CAP" (CLARIF §B.Q6). Server-side authz on <code>POST /alerts</code>; <strong>EV5/ST1/UW5</strong>. <strong>OWASP API1/API5 (BOLA/BFLA)</strong>.</td>
+</tr>
+<tr class="even">
+<td>T2.2</td>
+<td><strong>T</strong></td>
+<td>Unverified report or DRAFT threshold alert promoted straight to outbound CAP</td>
+<td><strong>Critical</strong></td>
+<td>Med</td>
+<td><strong>Art. XIII</strong> HITL: threshold fires create <strong>DRAFT</strong> only (EV6/CLARIF Q5); <code>UNVERIFIED</code>/<code>TRIAGED</code> cannot emit (<strong>ST1/UW5</strong>). State-machine guard enforced in the use-case, not the UI.</td>
+</tr>
+<tr class="odd">
+<td>T2.3</td>
+<td><strong>S/T</strong></td>
+<td><strong>False-alert liability</strong> — spoofed/poisoned input drives a real evacuation order</td>
+<td><strong>Critical</strong></td>
+<td>Med</td>
+<td>Defense-in-depth: corroboration + deterministic geometry cross-check (Art. XII) + mandatory human approval (Art. XIII) + full audit (who approved, on what evidence). <strong>No live IPAWS origination</strong> (PRD <a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#11-pii-handling-no-retention--responder-only-precise-location--image-pii-screen">§11</a>/<a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#12-alert-liability--human-in-the-loop-hitl">§12</a>, CLARIF C6) — BEACON <em>produces+validates</em> CAP, a human authority disseminates. Caps blast radius of any single failure.</td>
+</tr>
+<tr class="even">
+<td>T2.4</td>
+<td><strong>T</strong></td>
+<td>CAP/EDXL XML tampered/injected (XXE, malformed geometry) at serialization boundary</td>
+<td>High</td>
+<td>Med</td>
+<td>Validate every emitted message against <strong>CAP v1.2 / EDXL-RM/SitRep JSON-Schema</strong> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/schemas" title="open on GitHub" rel="noopener">schemas/</a></code>, S03) before send; XML built by a hardened serializer with <strong>XXE disabled</strong>, output-encoded (Art. V output encoding). <strong>OWASP A03/A05</strong>.</td>
+</tr>
+<tr class="odd">
+<td>T2.5</td>
+<td><strong>R</strong></td>
+<td>Approver denies authorizing an alert; or alert lacks evidentiary trail</td>
+<td>High</td>
+<td>Med</td>
+<td><code>AUDIT_EVENT</code> records actor + report id + provenance chain at approval; alert carries <code>provenance[]</code> to triggering <code>SOURCE_RECORD</code> (Art. XI, EV6). Tamper-evident log (<a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#9-tb7--audit-log-integrity">§9</a>). <strong>NIST AU-9/AU-10 (non-repudiation)</strong>.</td>
+</tr>
+<tr class="even">
+<td>T2.6</td>
+<td><strong>I</strong></td>
+<td>CAP message embeds reporter PII in description</td>
+<td><strong>Critical</strong></td>
+<td>Low</td>
+<td>CAP payload built from generalized/derived fields only; PII-screen step on alert composition (Art. IV/XIV; ST3).</td>
+</tr>
+<tr class="odd">
+<td>T2.7</td>
+<td><strong>D</strong></td>
+<td>Alert pipeline blocked → real warning never goes out (suppressed alert)</td>
+<td><strong>Critical</strong></td>
+<td>Low</td>
+<td>Redundancy ladder (Art. XVI): AlertSink failures surfaced loudly, never silently dropped; retries + dead-letter; degradation labeled, not hidden. Availability of the warning path is itself life-safety.</td>
+</tr>
+<tr class="even">
+<td>T2.8</td>
+<td><strong>E</strong></td>
+<td>RESPONDER tasks resources from another org via mutual-aid path</td>
+<td>Med</td>
+<td>Med</td>
+<td>"Register/task resources" = RESPONDER <strong>own-org only</strong> / EM (CLARIF §B.Q6). EDXL-RM commit checks org ownership (BFLA).</td>
+</tr>
+<tr class="odd">
+<td>T2.9</td>
+<td><strong>D/S</strong></td>
+<td>Telegram alert broadcast (<code>handleAlertApprove</code> → <code>broadcastApproval</code>, <a href="../../../repo/docs/architecture/decisions/ADR-026-telegram-alert-broadcast-subscriber-registry.md.html" title="ADR-026 — Telegram alert broadcast &amp; subscriber registry">ADR-026</a>) becomes an alternate/earlier emit path, or a broadcast failure blocks the approval</td>
+<td><strong>Critical</strong>/Med</td>
+<td>Low</td>
+<td><strong>Notifier-only injection</strong>: the handler only ever sees a <code>NotificationPort</code> (PII-redact + output-firewall + hash-chained audit are structural, never a raw <code>MessagingPort</code>) — a broadcast literally cannot be constructed without those controls. <strong>Strictly a post-emit side-effect</strong>: fired only AFTER <code>sink.emit</code> succeeds on an already-approved <code>EmittableAlert</code> (Art. XIII) — never an alternate path to ACTUAL. <strong>Audited-not-fatal</strong>: any per-chat-id send failure (typed err or thrown transport) is caught and swallowed per-recipient — never 5xx's the <code>POST /alerts/{id}/approve</code> response, never blocks the other subscribers (Art. XVI).</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="4-tb3--crowdsourced--social-misinformation">4. TB3 — Crowdsourced / social misinformation</h2>
+<p><em>Asset:</em> integrity of the fused SitRep and the COP (decision integrity, crown jewel #3).</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>STRIDE</th>
+<th>Attack</th>
+<th>Impact</th>
+<th>L</th>
+<th>Mitigation → mapping</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T3.1</td>
+<td><strong>T</strong></td>
+<td>Coordinated misinformation campaign injects false "facts" into the SitRep</td>
+<td>High</td>
+<td>Med</td>
+<td>Crowd/social is <strong>supplementary, never overrides official data</strong> (Art. XI). Conflicting/low-authority signals are <strong>flagged, never merged as fact</strong> (Art. XIV; RESPONSIBLE_DATA <a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#4-tb3--crowdsourced--social-misinformation">§4</a>). All SitRep fields require <code>citations[]</code> → authoritative <code>SOURCE_RECORD</code> (<strong>U2/Art. XI</strong>).</td>
+</tr>
+<tr class="even">
+<td>T3.2</td>
+<td><strong>S</strong></td>
+<td>Sockpuppet/bot accounts fake "official" corroboration to inflate confidence</td>
+<td>Med–High</td>
+<td>Med</td>
+<td><code>source_authority</code> tier (official &gt; consented &gt; public-social) + corroboration counts <em>independent</em> sources (CLARIF Q4); official accounts allow-listed, not inferred from display name.</td>
+</tr>
+<tr class="odd">
+<td>T3.3</td>
+<td><strong>T</strong></td>
+<td>Prompt-injection riding inside social text (see TB5/<a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#10-input-validation--anti-prompt-injection-ingested-text--images--owasp-llm-top-10">§10</a>)</td>
+<td>High</td>
+<td>Med</td>
+<td>Treat all ingested NL as untrusted data, not instructions (<a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#10-input-validation--anti-prompt-injection-ingested-text--images--owasp-llm-top-10">§10</a>; <strong>OWASP LLM01</strong>).</td>
+</tr>
+<tr class="even">
+<td>T3.4</td>
+<td><strong>I</strong></td>
+<td>Misinformation flag itself reveals an investigation target</td>
+<td>Low</td>
+<td>Low</td>
+<td>Flags are operational metadata, responder-view only; no PII (Art. IV).</td>
+</tr>
+<tr class="odd">
+<td>T3.5</td>
+<td><strong>D</strong></td>
+<td>Volume of low-quality social signal degrades fusion latency / TTTP &lt;10s</td>
+<td>Med</td>
+<td>Med</td>
+<td>Bounded grounding-fact set + token budget (CLARIF Q10); deterministic core unaffected by AI load (Art. XII/XVI).</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>No scraping of ToS-protected platforms</strong> (X/Twitter) — only consented intake + permitted public firehoses/official accounts (RESPONSIBLE_DATA <a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#2-tb1--public-sos-intake-consent-pii-abusespam-geolocation-spoofing">§2</a>; Art. XIV). This removes a whole class of legal + integrity risk at the source.</p>
+</blockquote>
+<hr />
+<h2 id="5-tb4--external-data-source-adapters-poisonedcompromised-feed-supply-chain">5. TB4 — External data-source adapters (poisoned/compromised feed, supply chain)</h2>
+<p><em>Asset:</em> canonical domain model (decision integrity); the dependency/build pipeline.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>STRIDE</th>
+<th>Attack</th>
+<th>Impact</th>
+<th>L</th>
+<th>Mitigation → mapping</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T5.1</td>
+<td><strong>T</strong></td>
+<td>A source feed is compromised/poisoned (e.g. spoofed gauge crest, fake hotspot) drives a false threshold alert</td>
+<td>High</td>
+<td>Med</td>
+<td>Threshold fires → <strong>DRAFT only</strong> + human verify (Art. XIII; EV6). Provenance to exact <code>SOURCE_RECORD</code> (Art. XI) makes a rogue feed traceable. Cross-source corroboration for high-stakes transitions; <code>hysteresis</code>/<code>cooldown</code> damp single-feed flap (CLARIF Q5).</td>
+</tr>
+<tr class="even">
+<td>T5.2</td>
+<td><strong>S</strong></td>
+<td>DNS/TLS MITM impersonates <code>api.weather.gov</code>/FIRMS → injected data</td>
+<td>High</td>
+<td>Low</td>
+<td><strong>TLS 1.3</strong> + cert validation on all egress (NFR <a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#10-input-validation--anti-prompt-injection-ingested-text--images--owasp-llm-top-10">§10</a>); pinned/known bases via config (U5); no plaintext fetch. <strong>NIST SC-8/SC-13</strong>.</td>
+</tr>
+<tr class="odd">
+<td>T5.3</td>
+<td><strong>T</strong></td>
+<td>Raw upstream format (ArcGIS/CSV/RSS/XML) carries an exploit through the parser (XXE, billion-laughs, CSV-injection)</td>
+<td>High</td>
+<td>Med</td>
+<td><strong>Anti-corruption layer</strong> normalizes &amp; validates before anything reaches the domain (Art. XV; AGENTS <a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#3-tb2--verify--capedxl-alert-path-false-alert-liability-authz">§3</a> "no raw format above ACL"); XML parsers with <strong>XXE/entity-expansion disabled</strong>; CSV sanitized. <strong>OWASP A03/A05</strong>.</td>
+</tr>
+<tr class="even">
+<td>T5.4</td>
+<td><strong>D</strong></td>
+<td>A source goes down, is rate-limited, or returns garbage</td>
+<td>Med</td>
+<td>High</td>
+<td>Per-adapter <strong>circuit breaker + last-known-good cache + recorded-mock fallback</strong> (Art. XV/XVI; <strong>UW2</strong>); degrade to "unavailable + freshness", never a dead-end.</td>
+</tr>
+<tr class="odd">
+<td>T5.5</td>
+<td><strong>T</strong></td>
+<td><strong>Supply-chain</strong>: malicious npm dependency / typosquat / compromised transitive package</td>
+<td><strong>Critical</strong></td>
+<td>Med</td>
+<td><code>npm audit --audit-level=high</code> gate (Art. V; AGENTS Gate 5) — no critical/high CVEs ship; lockfile pinned + integrity hashes; Dependabot; <strong>SBOM</strong> + provenance; minimal deps (Art. III). <strong>OWASP A06 (Vulnerable Components)</strong>, <strong>A08 (Software/Data Integrity)</strong>, <strong>NIST SR-3/SR-11</strong>.</td>
+</tr>
+<tr class="even">
+<td>T5.6</td>
+<td><strong>T</strong></td>
+<td>Compromised CI/CD injects code or exfiltrates secrets</td>
+<td>High</td>
+<td>Low</td>
+<td>CI secrets in GitHub Secrets only; least-privilege tokens; protected <code>main</code> (no direct push, AGENTS <a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#6-tb5--the-llm-prompt-injection-hallucination-data-exfiltration">§6</a>); CI config changes need human approval (AGENTS <a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#8-tb8--secrets--keys">§8</a>). <strong>NIST CM-3/SA-15</strong>.</td>
+</tr>
+<tr class="odd">
+<td>T5.7</td>
+<td><strong>I</strong></td>
+<td>Adapter logs raw upstream payload containing third-party PII or keys</td>
+<td>Med</td>
+<td>Med</td>
+<td>Redaction by default (Art. VI observability); never log full payloads/keys (Art. IV).</td>
+</tr>
+<tr class="even">
+<td>T5.8</td>
+<td><strong>E</strong></td>
+<td>An adapter granted broader DB/network rights than it needs</td>
+<td>Med</td>
+<td>Low</td>
+<td>Least privilege per adapter; adapters cannot import persistence/domain internals (Art. II/XV).</td>
+</tr>
+<tr class="odd">
+<td>T5.9</td>
+<td><strong>S</strong></td>
+<td>DNS/TLS MITM impersonates a new Phase-D <strong>feature-adapter</strong> egress host — <code>api.telegram.org</code> (outbound <code>sendMessage</code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/channels/messaging/messaging-port.ts" title="open on GitHub" rel="noopener">src/adapters/channels/messaging/messaging-port.ts</a></code> <code>TelegramLiveTransport</code>) or <code>api.heigit.org</code> (ORS routing; <code>api.openrouteservice.org</code> until the provider retired that host on 2026-11-24, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/routing/ors-routing.ts" title="open on GitHub" rel="noopener">src/adapters/routing/ors-routing.ts</a></code>) — injecting a forged bot reply or a hazard-crossing route</td>
+<td>High</td>
+<td>Low</td>
+<td>Same control as T5.2: <strong>TLS 1.3</strong> + cert validation, base URL from config/constant (never client-supplied), no plaintext fetch. <strong><code>redirect: 'manual'</code></strong> now covers all outbound clients — ORS/source adapters (<code>_shared/resilient-http.ts</code>), the Telegram <code>sendMessage</code> egress (<code>TelegramLiveTransport</code>), and the LLM/AI-provider client (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/ai/http-client.ts" title="open on GitHub" rel="noopener">src/adapters/ai/http-client.ts</a></code>) — so a MITM'd upstream cannot 3xx-redirect an egress to an internal/metadata address (SSRF-via-redirect); a 3xx surfaces as a non-2xx (<code>res.ok</code> false) failure, never a follow. Both are typed-<code>Result</code>, never-throw adapters (Art. XVI) — a failure degrades (ORS → heuristic route; Telegram send → audited-not-fatal, T2.9) rather than trusting a malformed response. The 14 new W1 source-catalog adapters (<code>gdelt</code>/<code>reliefweb</code>/<code>agency-rss</code>/<code>bluesky</code>/<code>nifc</code>/<code>effis</code>/<code>osm-overpass</code>/<code>worldpop</code>/<code>census</code>/<code>nfhl</code>/<code>eagle-i</code>/<code>opencellid</code>/<code>itu</code>/<code>camara-gsma</code>) are ordinary <code>SourceAdapterPort</code> entries and already covered generically by T5.1–T5.8 above (this doc does not enumerate a per-adapter host table, matching its existing granularity — see <code><a href="../../../repo/docs/audit/DATA_SOURCE_VERIFICATION.md.html">docs/audit/DATA_SOURCE_VERIFICATION.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/audit/DATA_SOURCE_VERIFICATION.md" title="open on GitHub" rel="noopener">↗</a></code> for the per-source endpoint list). <strong>NIST SC-8/SC-13</strong>.</td>
+</tr>
+<tr class="even">
+<td>T5.10</td>
+<td><strong>S/T</strong></td>
+<td>DNS/TLS MITM impersonates a new E11 <strong>camera-adapter</strong> egress host — <code>cwwp2.dot.ca.gov</code> (Caltrans CCTV), <code>services8.arcgis.com</code> (ALERTCalifornia ArcGIS Living Atlas FeatureServer), <code>api.windy.com</code> (Windy Webcams v3), <code>511ga.org</code> (GA 511 DOT) — injecting a forged camera list or a malicious <code>viewUrl</code></td>
+<td>High</td>
+<td>Low</td>
+<td>Same control as T5.2/T5.9: <strong>TLS 1.3</strong> + cert validation, base URL from config/constant (never client-supplied), <code>redirect:'manual'</code> on the shared resilient-http client (no 3xx-to-internal follow), typed-<code>Result</code> never-throw adapters that degrade LIVE→cache→recorded-mock (Art. XVI). Injected <code>viewUrl</code>s are still bounded by the https-only host-validation guard (T5.11). <strong><code>cnadnr-ro</code> is MOCK-only and performs NO server egress</strong> (hand-curated official RO pages served from a recorded fixture) — it has no live host to impersonate. <strong>NIST SC-8/SC-13</strong>.</td>
+</tr>
+<tr class="odd">
+<td>T5.11</td>
+<td><strong>T/S</strong></td>
+<td><strong>Camera link-out href-injection / open-redirect</strong> — a crafted or MITM'd upstream camera record carries a <code>javascript:</code>/<code>data:</code>/<code>http:</code> or attacker-controlled <code>viewUrl</code> that lands in an anchor the user clicks</td>
+<td>High</td>
+<td>Low</td>
+<td><strong>Structural https-only invariant</strong>: <code>makeCameraFeed</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/camera-feed.ts" title="open on GitHub" rel="noopener">src/domain/camera-feed.ts</a></code>) rejects any <code>viewUrl</code> whose <code>new URL(...).protocol !== 'https:'</code> (and any unparseable string) — a non-https/<code>javascript:</code>/<code>data:</code> URL can never construct a <code>CameraFeed</code>. A <code>viewUrl</code> is only ever an adapter-typed value (Caltrans direct field, ALERTCalifornia's authoritative <code>cameraURL</code> attribute, a Windy/511 detail page) or, for citizen streams, an allow-listed intake URL (T1.10) — <strong>never a raw upstream string echoed into an href without host validation</strong>. The external-views deep-links (<a href="../../../repo/docs/architecture/decisions/ADR-028-external-view-links.md.html" title="ADR-028 — External view links as a pure deterministic link builder (no adapter)">ADR-028</a>) interpolate only a <code>toFixed(5)</code> numeric coordinate into a hard-coded <code>https://&lt;fixed-host&gt;/…</code> template — nothing untyped reaches the href. All link-out anchors carry <code>target=_blank rel="noopener noreferrer"</code> / <code>window.open(...,'noopener,noreferrer')</code>. <strong>Attribution-compliance obligation:</strong> the mandatory <strong>"Webcams provided by windy.com"</strong> badge and <strong>"ALERTCalifornia | UC San Diego"</strong> credit are rendered in the legend <code>DATA_ATTRIBUTION</code> (a licensing, not a security, control, tracked here for completeness — Windy ToS + ALERT CC BY-NC-ND require it). <strong>OWASP A03 (Injection)/A01 (Broken Access — open redirect)</strong>.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="6-tb5--the-llm-prompt-injection-hallucination-data-exfiltration">6. TB5 — The LLM (prompt injection, hallucination, data exfiltration)</h2>
+<p><em>Asset:</em> SitRep integrity, secrets, PII. See the dedicated <strong><a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#10-input-validation--anti-prompt-injection-ingested-text--images--owasp-llm-top-10">§10</a> (anti-prompt-injection)</strong>; summary rows below. <em>Maps to <strong>OWASP LLM Top 10 2025</strong>.</em></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>STRIDE</th>
+<th>Attack</th>
+<th>Impact</th>
+<th>L</th>
+<th>OWASP LLM</th>
+<th>Mitigation → mapping</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T6.1</td>
+<td><strong>T</strong></td>
+<td><strong>Prompt injection</strong> via ingested news/social/SOS text/image → LLM follows hidden instructions</td>
+<td>High</td>
+<td>High</td>
+<td><strong>LLM01</strong></td>
+<td>Structured grounding (facts as data, not instructions); JSON-schema-validated output, reject+fallback on failure (<strong>U3/UW3</strong>, Art. XII); LLM has <strong>no tools/actions</strong> (narration only). See <a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#10-input-validation--anti-prompt-injection-ingested-text--images--owasp-llm-top-10">§10</a>.</td>
+</tr>
+<tr class="even">
+<td>T6.2</td>
+<td><strong>T</strong></td>
+<td><strong>Hallucination</strong> — LLM invents a number, ranking, or uncited claim</td>
+<td><strong>Critical</strong></td>
+<td>High</td>
+<td><strong>LLM09</strong></td>
+<td><strong>Art. XII</strong>: LLM never computes figures — all numbers deterministic (Turf/SQL). Every SitRep field needs <code>citations[]</code> (<strong>U2</strong>); uncited/invalid output rejected → deterministic fallback (<strong>UW3</strong>).</td>
+</tr>
+<tr class="odd">
+<td>T6.3</td>
+<td><strong>I</strong></td>
+<td><strong>Data exfiltration</strong> — injection coaxes the model to emit secrets, PII, or system prompt</td>
+<td>High</td>
+<td>Med</td>
+<td><strong>LLM02/LLM06</strong></td>
+<td>No secrets/PII ever placed in the prompt context (Art. IV); grounding facts are pre-screened, generalized; egress-bounded output (schema-constrained, no free URLs/markdown-image beacons).</td>
+</tr>
+<tr class="even">
+<td>T6.4</td>
+<td><strong>D/Cost</strong></td>
+<td>Token-flood / recursive prompt drives unbounded cost ("denial of wallet")</td>
+<td>Med</td>
+<td>Med</td>
+<td><strong>LLM10</strong></td>
+<td>Per-SitRep input truncation + output schema bound (CLARIF Q10); model tiering + budget (Art. X).</td>
+</tr>
+<tr class="odd">
+<td>T6.5</td>
+<td><strong>T</strong></td>
+<td>Compromised model/provider returns malicious or biased output</td>
+<td>Med</td>
+<td>Low</td>
+<td><strong>LLM03 Supply-Chain / LLM04 Data-&amp;-Model-Poisoning</strong> (OWASP LLM 2025 titles)</td>
+<td>Provider via config + fallback ladder (Groq→OpenRouter→<strong>local Ollama</strong>→deterministic-only, Art. XVI/UW1); local Ollama = no-egress option; output still schema-validated.</td>
+</tr>
+<tr class="even">
+<td>T6.6</td>
+<td><strong>I</strong></td>
+<td>Sensitive grounding context sent to a 3rd-party cloud LLM</td>
+<td>Med</td>
+<td>Med</td>
+<td>Offline/local mode (Ollama) for sensitive deployments — <strong>no data egress</strong> (Art. XVI; TB10); redact-by-default (Art. VI).</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>T6.7</td>
+<td><strong>T</strong></td>
+<td>Vision model misled by adversarial/poisoned imagery to mis-classify</td>
+<td>Med</td>
+<td>Low</td>
+<td>Vision is <strong>advisory, cited, confidence-scored</strong>, feeds verify pipeline, <strong>never auto-alerts, never overrides deterministic geometry</strong> (Art. XII; OP1/CLARIF Q11).</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="7-tb6--rbac-public--responder--verifier--em">7. TB6 — RBAC (PUBLIC / RESPONDER / VERIFIER / EM)</h2>
+<p><em>Asset:</em> authorization integrity. <em>Matrix authority:</em> the RBAC capability matrix is single-sourced in <strong><code><a href="../../../repo/docs/archive/audit/v1/CLARIFICATIONS.md.html">docs/archive/audit/v1/CLARIFICATIONS.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/archive/audit/v1/CLARIFICATIONS.md" title="open on GitHub" rel="noopener">↗</a> §B.Q6</code></strong> (not reproduced here) — PUBLIC/RESPONDER/VERIFIER/EM with precise-PII gated to RESPONDER+, triage/approve-CAP/audit-read to VERIFIER+, and config/threshold/region/adapter + resource/shelter mutation scoping per that matrix. The threat rows below assume it.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>STRIDE</th>
+<th>Attack</th>
+<th>Impact</th>
+<th>L</th>
+<th>Mitigation → mapping</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T7.1</td>
+<td><strong>E</strong></td>
+<td><strong>BOLA/IDOR</strong> — user fetches another report's precise PII by guessing an ID</td>
+<td><strong>Critical</strong></td>
+<td>Med</td>
+<td>Per-object authz on every endpoint, not just per-route; precise-PII fields gated to RESPONDER+ (ST3). <strong>OWASP API1:2023 (BOLA)</strong>; <strong>NIST AC-3/AC-4</strong>.</td>
+</tr>
+<tr class="even">
+<td>T7.2</td>
+<td><strong>E</strong></td>
+<td><strong>BFLA</strong> — PUBLIC calls the approve-CAP / configure-adapter function directly</td>
+<td><strong>Critical</strong></td>
+<td>Med</td>
+<td>Server-side function-level checks against the matrix; EM-only for config/threshold/region/adapter. <strong>OWASP API5:2023 (BFLA)</strong>.</td>
+</tr>
+<tr class="odd">
+<td>T7.3</td>
+<td><strong>E</strong></td>
+<td>RESPONDER tasks/edits resources outside own org</td>
+<td>Med</td>
+<td>Med</td>
+<td>"own org" scope enforced on resource/shelter mutations + EDXL-RM (CLARIF Q6).</td>
+</tr>
+<tr class="even">
+<td>T7.4</td>
+<td><strong>S</strong></td>
+<td>Stolen/replayed session or weak auth → impersonation of a VERIFIER/EM</td>
+<td>High</td>
+<td>Med</td>
+<td>Short-lived tokens, session expiry, <strong>MFA for admin (EM) operations</strong> (Art. V); SSO/strong authn for staff roles. <strong>NIST IA-2/IA-5</strong>.</td>
+</tr>
+<tr class="odd">
+<td>T7.5</td>
+<td><strong>E</strong></td>
+<td>Privilege creep / over-broad default role</td>
+<td>Med</td>
+<td>Low</td>
+<td>Least privilege (Art. V); deny-by-default; role assignment audited.</td>
+</tr>
+<tr class="even">
+<td>T7.6</td>
+<td><strong>R</strong></td>
+<td>Staff action with no attributable actor</td>
+<td>High</td>
+<td>Low</td>
+<td>Authenticated identity on every state change → <code>AUDIT_EVENT</code> (Q6 footer). PUBLIC is anonymous <strong>only</strong> for submit/view; all privileged actions require authenticated identity.</td>
+</tr>
+<tr class="odd">
+<td>T7.7</td>
+<td><strong>I</strong></td>
+<td>"View audit log" exposed below VERIFIER (contains actors/targets)</td>
+<td>Med</td>
+<td>Low</td>
+<td>Audit-log read = VERIFIER/EM only (Q6); audit entries themselves PII-minimized (<a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#9-tb7--audit-log-integrity">§9</a>).</td>
+</tr>
+<tr class="even">
+<td>T7.8</td>
+<td><strong>S/E</strong></td>
+<td>Forged/algorithm-confused bearer JWT (<code>alg=none</code>, RS↔︎HS confusion, expired token) grants an elevated role</td>
+<td><strong>Critical</strong></td>
+<td>Low</td>
+<td><code>resolvePrincipal</code>/<code>verifyBearerPrincipal</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/channels/http/rbac.ts" title="open on GitHub" rel="noopener">src/adapters/channels/http/rbac.ts</a></code>, <a href="../../../repo/docs/architecture/decisions/ADR-025-jwt-identity-dev-login.md.html" title="ADR-025 — Real per-user JWT identity + opt-in dev-login IdP">ADR-025</a>) use <strong>jose</strong> <code>jwtVerify</code> with an <strong>explicit pinned <code>algorithms:['HS256']</code> allow-list</strong> (rejects <code>alg=none</code> and RS-HS confusion) and enforces <code>exp</code>. <strong>Fail-closed on ANY failure</strong> (bad signature, wrong secret, expired, unknown role claim) → <code>{role:'PUBLIC'}</code> with no <code>sub</code> — never throws, never falls back to a higher-privilege default. A client-supplied <code>actorId</code>/<code>sub</code> in a request body is separately rejected 400 (never trusted) — the audit actor is always the <em>verified</em> claim or the role key. <strong>OWASP API2:2023 (Broken Authentication)</strong>; <strong>NIST IA-5</strong>.</td>
+</tr>
+<tr class="odd">
+<td>T7.9</td>
+<td><strong>E</strong></td>
+<td><code>POST /auth/dev-login</code> demo-IdP minter is reachable in a real deployment and mints an arbitrary-role token</td>
+<td><strong>Critical</strong></td>
+<td>Low</td>
+<td>Defense-in-depth, three independent gates in <code>handleDevLogin</code> (<code>http-dispatcher.ts</code>, <a href="../../../repo/docs/architecture/decisions/ADR-025-jwt-identity-dev-login.md.html" title="ADR-025 — Real per-user JWT identity + opt-in dev-login IdP">ADR-025</a>): (1) <strong>hard-off</strong> whenever <code>NODE_ENV=production</code> or <code>DEPLOY_MODE=cloud</code>, regardless of any other flag; (2) <strong>opt-in</strong>: requires BOTH <code>AUTH_SECRET</code> set AND <code>AUTH_DEV_LOGIN=on</code> explicitly — a secret alone never enables minting; (3) <strong>non-disclosing 404</strong>: disabled/prod/cloud all return the SAME generic <code>{code:'NOT_FOUND', message:'no such route'}</code> body as an unrouted path, never confirming the route exists or which gate blocked it (PR#3 Copilot hardening). Confirmed by the Phase-C security audit (<code><a href="../../../repo/docs/archive/audit/FINAL_LIVE_AUDIT-2026-08.md.html">docs/archive/audit/FINAL_LIVE_AUDIT-2026-08.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/archive/audit/FINAL_LIVE_AUDIT-2026-08.md" title="open on GitHub" rel="noopener">↗</a></code> <a href="../../../repo/docs/archive/audit/FINAL_LIVE_AUDIT-2026-08.md.html#3-findings--resolutions">§3</a>).</td>
+</tr>
+<tr class="even">
+<td>T7.10</td>
+<td><strong>S/E</strong></td>
+<td>Telegram webhook (<code>POST /channels/telegram/webhook</code>) spoofed by a non-Telegram sender, or an unlisted chat id drives a privileged command</td>
+<td><strong>Critical</strong></td>
+<td>Low</td>
+<td><code>handleTelegramWebhook</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/channels/messaging/telegram-webhook.ts" title="open on GitHub" rel="noopener">src/adapters/channels/messaging/telegram-webhook.ts</a></code>, <a href="../../../repo/docs/architecture/decisions/ADR-023-multi-channel-interaction.md.html" title="ADR-023 — Multi-channel interaction: CLI + messaging comm adapters (channel-agnostic core)">ADR-023</a>/<a href="../../../repo/docs/architecture/decisions/ADR-026-telegram-alert-broadcast-subscriber-registry.md.html" title="ADR-026 — Telegram alert broadcast &amp; subscriber registry">ADR-026</a>) requires the <code>X-Telegram-Bot-Api-Secret-Token</code> header to <strong>constant-time</strong> match <code>TELEGRAM_WEBHOOK_SECRET</code> (<code>node:crypto timingSafeEqual</code> — no early-out length/byte compare); absent/unconfigured secret ⇒ generic 404 (route disabled, non-disclosing, mirrors T7.9); bad token ⇒ generic 401. A verified update is then <strong>self-signed</strong> and re-enters the SAME <code>handleInbound</code> trust pipeline every channel uses (allow-list → replay → rate → firewall → parse, <code>trust.ts</code>) — an unlisted sender is rejected there. <strong>Replay/dedupe:</strong> because the webhook self-signs each verified update with a <strong>fresh clock</strong>, the trust pipeline's signature-keyed replay guard (and its freshness window) could not catch a captured/re-delivered POST on this path — replay within the secret-holder trust boundary was possible before <code>update_id</code> dedupe (<strong>closed 2026-07-15</strong>). The handler now dedupes Telegram's stable, monotonically-increasing per-update <code>update_id</code> (a bounded FIFO <code>seenUpdate</code> seam in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/api/v1/channels/telegram/webhook/route.ts" title="open on GitHub" rel="noopener">app/api/v1/channels/telegram/webhook/route.ts</a></code> — no timers/clock) <strong>after</strong> secret verification and <strong>before</strong> dispatch: an already-seen <code>update_id</code> is acked 200 without re-dispatching (Telegram redelivers the same id on retry). <strong>200-on-verified-but-unparseable/rejected/deduped</strong> is deliberate Telegram-retry-loop avoidance, not a bypass (the command is never dispatched). <strong>Poller/webhook mutual exclusion</strong> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/scripts/telegram-poll.ts" title="open on GitHub" rel="noopener">scripts/telegram-poll.ts</a></code> refuses to start when <code>TELEGRAM_WEBHOOK_SECRET</code> is set) prevents the Bot API <code>getUpdates</code>-while-webhook-registered conflict from creating a duplicate/confused inbound path. <strong>OWASP API2:2023</strong>.</td>
+</tr>
+<tr class="odd">
+<td>T7.11</td>
+<td><strong>E</strong></td>
+<td><em>(Accepted risk, not fully mitigated — see rationale.)</em> The inbound command allow-list is seeded from the SAME <code>TELEGRAM_ALERT_CHAT_IDS</code> list the outbound approved-alert broadcast (<a href="../../../repo/docs/architecture/decisions/ADR-026-telegram-alert-broadcast-subscriber-registry.md.html" title="ADR-026 — Telegram alert broadcast &amp; subscriber registry">ADR-026</a>) fans out to — an operator chat id can both <em>receive</em> broadcasts and <em>issue</em> RESPONDER-role commands over the bot; there is no separate "broadcast-only, no-inbound" chat-id class</td>
+<td>Med</td>
+<td>Low</td>
+<td><strong>Accepted risk, by design</strong> (2026-07-15): <code>TELEGRAM_ALERT_CHAT_IDS</code> is documented as "the operator/responder channel", so double-duty is the intended trust model for the demo/field-ops posture, not an oversight — see <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/api/v1/channels/telegram/webhook/route.ts" title="open on GitHub" rel="noopener">app/api/v1/channels/telegram/webhook/route.ts</a></code> <code>allowListFromEnv</code>. Every id still maps to <code>RESPONDER</code> only (never VERIFIER/EM) and every command still traverses the full trust pipeline (T7.10) + RBAC (this section) before acting. <strong>Recommended future control</strong> (not yet built): split into <code>TELEGRAM_ALERT_CHAT_IDS</code> (broadcast-only) + a separate <code>TELEGRAM_RESPONDER_CHAT_IDS</code> (inbound allow-list) so a compromised/leaked broadcast recipient list cannot be replayed as a command allow-list.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="8-tb8--secrets--keys">8. TB8 — Secrets / keys</h2>
+<p><em>Asset (crown jewel #5):</em> provider API keys (FIRMS MAP_KEY, ORS, OpenCelliD, LLM provider keys, ReliefWeb appname), DB credentials, SMS gateway creds, signing keys.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>STRIDE</th>
+<th>Attack</th>
+<th>Impact</th>
+<th>L</th>
+<th>Mitigation → mapping</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T8.1</td>
+<td><strong>I</strong></td>
+<td>Secret committed to git / baked into image / leaked in logs/errors</td>
+<td>High</td>
+<td>Med</td>
+<td><strong>No secrets in code or git history</strong> (Art. V); all via env (<code>.env</code> gitignored, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.env.example" title="open on GitHub" rel="noopener">.env.example</a></code> documented) + GitHub Secrets (AGENTS <a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#6-tb5--the-llm-prompt-injection-hallucination-data-exfiltration">§6</a>); redact-by-default (Art. IV/VI); secret-scanning in CI. <strong>NIST IA-5, SA-15</strong>.</td>
+</tr>
+<tr class="even">
+<td>T8.2</td>
+<td><strong>I</strong></td>
+<td>Secret returned to client / exposed via misconfigured config endpoint</td>
+<td>High</td>
+<td>Low</td>
+<td>Config read fail-fast at boot, server-side only (U5); no secret in any API envelope/client bundle.</td>
+</tr>
+<tr class="odd">
+<td>T8.3</td>
+<td><strong>E</strong></td>
+<td>Over-scoped key (e.g. write key where read suffices)</td>
+<td>Med</td>
+<td>Low</td>
+<td>Least-privilege per provider key; separate keys per env (Art. V).</td>
+</tr>
+<tr class="even">
+<td>T8.4</td>
+<td><strong>T</strong></td>
+<td>No rotation → long-lived compromise</td>
+<td>Med</td>
+<td>Low</td>
+<td>Rotation policy + short-lived tokens where supported (Art. V); rotation runbook in <a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#16-security-checklist--s07-gate">§16</a>.</td>
+</tr>
+<tr class="odd">
+<td>T8.5</td>
+<td><strong>D</strong></td>
+<td>Key exhaustion / quota abuse takes a source offline</td>
+<td>Med</td>
+<td>Med</td>
+<td>Per-adapter quota handling + circuit breaker + cache fallback (Art. XVI/UW2).</td>
+</tr>
+<tr class="even">
+<td>T8.6</td>
+<td><strong>S/T</strong></td>
+<td><code>AUTH_SECRET</code> (the HS256 JWT signing/verification key, <a href="../../../repo/docs/architecture/decisions/ADR-025-jwt-identity-dev-login.md.html" title="ADR-025 — Real per-user JWT identity + opt-in dev-login IdP">ADR-025</a>) leaks or is weak/absent → forged bearer tokens (see T7.8) or a silently-disabled auth path</td>
+<td><strong>Critical</strong></td>
+<td>Low</td>
+<td><code>AUTH_SECRET</code> is env-only (never committed, <code>.env</code> gitignored) and read server-side only (<code>rbac.ts</code>); <strong>absent <code>AUTH_SECRET</code> is fail-closed, not fail-open</strong> — <code>resolvePrincipal</code> falls back to the dev-header path (itself gated by <code>AUTH_DEV_TRUST_HEADER=on</code>, else PUBLIC) rather than accepting an unverifiable bearer token. Also gates the demo minter (T7.9: <code>AUTH_SECRET</code> alone does not enable <code>POST /auth/dev-login</code> — <code>AUTH_DEV_LOGIN=on</code> is required too, and both are hard-off in prod/cloud). Rotation follows the general key-rotation runbook (<a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#166-secrets-tb8">§16.6</a>); rotating <code>AUTH_SECRET</code> invalidates all outstanding tokens (short-lived, 1h default, bounds blast radius).</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="9-tb7--audit-log-integrity">9. TB7 — Audit-log integrity</h2>
+<p><em>Asset (crown jewel #4):</em> <code>AUDIT_EVENT</code> stream / <code>AUDIT_LOG.md</code> — authoritative accountability record (Art. VI: "AUDIT_LOG is authoritative"; Q6 footer; RESPONSIBLE_DATA <a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#5-tb4--external-data-source-adapters-poisonedcompromised-feed-supply-chain">§5</a>/<a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#6-tb5--the-llm-prompt-injection-hallucination-data-exfiltration">§6</a>).</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>STRIDE</th>
+<th>Attack</th>
+<th>Impact</th>
+<th>L</th>
+<th>Mitigation → mapping</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T9.1</td>
+<td><strong>T</strong></td>
+<td>Attacker/insider edits or deletes audit entries to hide a false-alert approval</td>
+<td>High</td>
+<td>Med</td>
+<td><strong>Append-only</strong> store; tamper-evidence via <strong>hash-chained</strong> entries (each row hashes prev) / WORM; periodic integrity check. <strong>NIST AU-9 (Protection of Audit Info)</strong>, <strong>OWASP A09 (Logging/Monitoring Failures)</strong>.</td>
+</tr>
+<tr class="even">
+<td>T9.2</td>
+<td><strong>R</strong></td>
+<td>Missing entry for a state change → action unattributable</td>
+<td>High</td>
+<td>Med</td>
+<td><strong>Every</strong> state-changing action writes <code>AUDIT_EVENT(actor, action, target, time)</code> — contract-tested (Q6 footer; Art. XIII). No write path bypasses audit.</td>
+</tr>
+<tr class="odd">
+<td>T9.3</td>
+<td><strong>I</strong></td>
+<td>Audit log itself stores PII (free text, precise coords)</td>
+<td>Med</td>
+<td>Med</td>
+<td>Audit records reference UUIDs + generalized fields only — <strong>never</strong> raw PII (Art. IV; <a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#11-pii-handling-no-retention--responder-only-precise-location--image-pii-screen">§11</a>).</td>
+</tr>
+<tr class="even">
+<td>T9.4</td>
+<td><strong>D</strong></td>
+<td>Audit write failure silently drops events</td>
+<td>Med</td>
+<td>Low</td>
+<td>Audit write in same transaction as state change (fail-closed: no audit ⇒ no commit); alert on audit-pipeline failure.</td>
+</tr>
+<tr class="odd">
+<td>T9.5</td>
+<td><strong>E</strong></td>
+<td>Unauthorized read of audit log</td>
+<td>Med</td>
+<td>Low</td>
+<td>Read restricted to VERIFIER/EM (Q6); see T7.7.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="10-input-validation--anti-prompt-injection-ingested-text--images--owasp-llm-top-10">10. Input validation &amp; anti-prompt-injection (ingested text + images) — OWASP LLM Top 10</h2>
+<blockquote>
+<p>This section satisfies the PRD <a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#11-pii-handling-no-retention--responder-only-precise-location--image-pii-screen">§11</a> / Art. V "input validation at all boundaries" requirement for the <em>AI ingestion</em> boundary specifically, and the Art. VI mandatory input-guardrails requirement.</p>
+</blockquote>
+<h3 id="101-trust-posture">10.1 Trust posture</h3>
+<p><strong>All ingested natural language (news, social, SOS free-text) and all images are UNTRUSTED DATA, never instructions.</strong> They are content to <em>analyze</em>, never commands to <em>obey</em>.</p>
+<h3 id="102-controls-mapped-to-owasp-llm-top-10-2025">10.2 Controls (mapped to OWASP LLM Top 10 2025)</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Control</th>
+<th>Defends</th>
+<th>OWASP LLM</th>
+<th>Constitution / EARS</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Structural separation</strong> — ingested text passed as delimited data fields in a fixed template; system instructions never concatenated with raw user/source text</td>
+<td>Prompt injection</td>
+<td><strong>LLM01</strong></td>
+<td>Art. XII</td>
+</tr>
+<tr class="even">
+<td><strong>No tools / no actions on the LLM</strong> — model only emits a JSON narrative; it cannot fetch, write, alert, or task</td>
+<td>Excessive agency, exfiltration</td>
+<td><strong>LLM01/LLM06</strong></td>
+<td>Art. XII/XIII</td>
+</tr>
+<tr class="odd">
+<td><strong>Schema-bound output + validation</strong> — response must match SitRep JSON-Schema with <code>citations[]</code>; on parse/contract/citation failure → <strong>reject + deterministic fallback</strong></td>
+<td>Injection result, hallucination</td>
+<td><strong>LLM01/LLM09</strong></td>
+<td><strong>U2, U3, UW3</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Grounded-only generation</strong> — model sees only pre-computed, pre-screened, cited facts; numbers come from the deterministic core</td>
+<td>Hallucination, exfiltration</td>
+<td><strong>LLM09/LLM02</strong></td>
+<td><strong>U2, U3</strong>, Art. XII</td>
+</tr>
+<tr class="odd">
+<td><strong>Output egress constraints</strong> — no free-form URLs / markdown image links in output (blocks data-beacon exfiltration)</td>
+<td>Exfiltration</td>
+<td><strong>LLM02</strong></td>
+<td>Art. IV</td>
+</tr>
+<tr class="even">
+<td><strong>Input sanitation &amp; size limits</strong> — strip control/zero-width/bidi chars, normalize unicode, cap length/token budget</td>
+<td>Hidden-instruction smuggling, DoW</td>
+<td><strong>LLM01/LLM10</strong></td>
+<td>Art. V, CLARIF Q10</td>
+</tr>
+<tr class="odd">
+<td><strong>Image pipeline</strong> — consent + PII-screen + re-encode + size/type allow-list <em>before</em> vision model; vision is advisory/cited/confidence-scored only</td>
+<td>Malicious/adversarial image, PII</td>
+<td><strong>LLM01</strong>, OWASP A05</td>
+<td>Art. XIV, OP1/Q11</td>
+</tr>
+<tr class="even">
+<td><strong>PII never in context</strong> — grounding context carries generalized fields only</td>
+<td>Disclosure</td>
+<td><strong>LLM06/LLM02</strong></td>
+<td>Art. IV, ST3</td>
+</tr>
+<tr class="odd">
+<td><strong>Provider fallback incl. local</strong> — Groq→OpenRouter→Ollama→deterministic-only</td>
+<td>Compromised model, egress</td>
+<td><strong>LLM03/LLM05</strong></td>
+<td>Art. XVI, UW1/UW4</td>
+</tr>
+<tr class="even">
+<td><strong>Misinformation flagging</strong> — conflicting/low-authority signals flagged, not merged</td>
+<td>Poisoned content</td>
+<td>LLM-adjacent</td>
+<td>Art. XI/XIV</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="103-detection">10.3 Detection</h3>
+<p>Heuristic injection-pattern screen on ingested text ("ignore previous", role-play, instruction verbs near delimiters) → flag + lower confidence, never auto-act. Log injection attempts (content redacted) for monitoring (OWASP A09).</p>
+<hr />
+<h2 id="11-pii-handling-no-retention--responder-only-precise-location--image-pii-screen">11. PII handling (no retention · responder-only precise location · image PII screen)</h2>
+<blockquote>
+<p>Satisfies PRD <a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#11-pii-handling-no-retention--responder-only-precise-location--image-pii-screen">§11</a>, <strong>UW6</strong>, <strong>ST3</strong>, CONSTITUTION <strong>Art. IV &amp; XIV</strong>, RESPONSIBLE_DATA <a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#3-tb2--verify--capedxl-alert-path-false-alert-liability-authz">§3</a>.</p>
+</blockquote>
+<h3 id="111-data-minimization--retention">11.1 Data-minimization &amp; retention</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Data</th>
+<th>Policy</th>
+<th>Mapping</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Reporter contact (phone/email)</td>
+<td>Active-incident follow-up <strong>only</strong>; <strong>not retained beyond incident lifecycle</strong>; never displayed publicly; <strong>purged at incident close</strong></td>
+<td>UW6, Art. IV/XIV</td>
+</tr>
+<tr class="even">
+<td>Precise personal location</td>
+<td><strong>Responder-authenticated view only</strong>; public view generalized (cell/area)</td>
+<td><strong>ST3</strong>, Q6</td>
+</tr>
+<tr class="odd">
+<td>Free-text report body</td>
+<td>Scrubbed of incidental PII before storage; raw text <strong>not retained after triage</strong></td>
+<td>RESPONSIBLE_DATA <a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#3-tb2--verify--capedxl-alert-path-false-alert-liability-authz">§3</a>, Art. IV</td>
+</tr>
+<tr class="even">
+<td>SOS image</td>
+<td>Consent + PII-screen + metadata strip <strong>before</strong> storage; <strong>only derived non-identifying classification persists</strong></td>
+<td>Art. XIV, OP1</td>
+</tr>
+<tr class="odd">
+<td>Telecom (CAMARA)</td>
+<td>Aggregate density/connectivity only — <strong>no individual tracking</strong>; demo-mocked</td>
+<td>RESPONSIBLE_DATA <a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#3-tb2--verify--capedxl-alert-path-false-alert-liability-authz">§3</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="112-cross-cutting-pii-rules">11.2 Cross-cutting PII rules</h3>
+<ul>
+<li><strong>Never</strong> log PII (Art. IV): logs carry <code>PUBLIC_REPORT</code> UUID, generalized cell, status, deterministic confidence components — <em>not</em> contact/coords/free-text.</li>
+<li>Encryption: <strong>at rest AES-256, in transit TLS 1.3</strong> (Art. IV; NFR <a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#10-input-validation--anti-prompt-injection-ingested-text--images--owasp-llm-top-10">§10</a>). <strong>NIST SC-8/SC-13/SC-28</strong>.</li>
+<li>Right-to-deletion + explicit retention period (Art. IV); incident-close purge job.</li>
+<li>Consent recorded before collection (EV4); no secondary use / no profiling / no advertising (RESPONSIBLE_DATA <a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#3-tb2--verify--capedxl-alert-path-false-alert-liability-authz">§3</a>).</li>
+</ul>
+<h3 id="113-image-pii-screen-pipeline">11.3 Image PII-screen pipeline</h3>
+<p><code>upload → consent check → type/size allow-list → strip EXIF/geotag → PII/face screen → re-encode → vision classify (advisory) → persist ONLY derived classification</code>. The original identifying image is not retained beyond the screen unless an active responder action requires it within the incident lifecycle.</p>
+<hr />
+<h2 id="12-alert-liability--human-in-the-loop-hitl">12. Alert liability &amp; Human-in-the-Loop (HITL)</h2>
+<blockquote>
+<p>The single most safety-critical control set. CONSTITUTION <strong>Art. XIII</strong>; EARS <strong>EV5, EV6, ST1, UW5</strong>; CLARIF <strong>Q5, Q6</strong>.</p>
+</blockquote>
+<ol type="1">
+<li><strong>No unverified input acts on the world.</strong> <code>PUBLIC_REPORT</code> is <code>UNVERIFIED</code> until a VERIFIER/EM approves; only <code>VERIFIED</code> may emit CAP or task a resource (Art. XIII; <strong>EV5/ST1/UW5</strong>).</li>
+<li><strong>Threshold rules create DRAFT alerts only.</strong> Promotion to outbound CAP requires human approval (EV6; CLARIF Q5 — <em>"no CAP is emitted until a VERIFIER approves"</em>).</li>
+<li><strong>No live IPAWS origination.</strong> BEACON <em>produces + validates</em> CAP v1.2 ready for IPAWS; a credentialed human authority disseminates (PRD <a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#11-pii-handling-no-retention--responder-only-precise-location--image-pii-screen">§11</a>/<a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#12-alert-liability--human-in-the-loop-hitl">§12</a>, CLARIF C6). This bounds BEACON's liability surface: it is a decision-support + draft tool, not an autonomous alerting authority.</li>
+<li><strong>Deterministic + corroboration cross-check</strong> before approval: geometry from the deterministic core, not the LLM (Art. XII); confidence components surfaced (Q4) so the human approves on evidence.</li>
+<li><strong>Full attribution on approval:</strong> approver, report id, evidence/provenance chain → <code>AUDIT_EVENT</code> (Art. XIII; <a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#9-tb7--audit-log-integrity">§9</a>) — defensible, auditable decisions (Art. VI manager-not-operator: Purpose/ Transparency/Control).</li>
+<li><strong>Fail toward safety, not silence:</strong> an alert-path failure is surfaced loudly (T2.7) — a <em>suppressed</em> real alert is as dangerous as a false one.</li>
+</ol>
+<hr />
+<h2 id="13-tb9--multi-tenant--multi-region-isolation">13. TB9 — Multi-tenant / multi-region isolation</h2>
+<p><em>Asset:</em> cross-region/cross-org data separation. Demo = CA (LIVE) + EU flood (CACHED) (U4/Q9).</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>STRIDE</th>
+<th>Attack</th>
+<th>Impact</th>
+<th>L</th>
+<th>Mitigation → mapping</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T13.1</td>
+<td><strong>E</strong></td>
+<td>Cross-region/cross-org data access (one agency reads another's reports/resources)</td>
+<td>High</td>
+<td>Med</td>
+<td>Region/org scoping on every query; SSE stream <strong>keyed by region</strong> (PRD <a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#8-tb8--secrets--keys">§8</a>); per-object authz (BOLA, T7.1). Region registry defines <code>{id, scope, bbox, enabled_adapters}</code> (Q9).</td>
+</tr>
+<tr class="even">
+<td>T13.2</td>
+<td><strong>I</strong></td>
+<td>A region's PII/precise data bleeds into another region's view</td>
+<td>High</td>
+<td>Low</td>
+<td>Tenant filter enforced in repository layer, deny-by-default; tested (Art. I).</td>
+</tr>
+<tr class="odd">
+<td>T13.3</td>
+<td><strong>T</strong></td>
+<td>Config of one region's adapters/thresholds affects another</td>
+<td>Med</td>
+<td>Low</td>
+<td>EM-only config (Q6), scoped to <code>region_id</code>; <code>scope</code> field on threshold rules (CLARIF Q5).</td>
+</tr>
+<tr class="even">
+<td>T13.4</td>
+<td><strong>D</strong></td>
+<td>One region's load/abuse starves another</td>
+<td>Med</td>
+<td>Low</td>
+<td>Per-region debounce/backpressure on SSE (Q7); per-region rate limits.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="14-tb10--offline--local--air-gapped-deployment">14. TB10 — Offline / local / air-gapped deployment</h2>
+<p><em>Asset:</em> the local-first security posture (Art. XVI). Offline mode is also a <em>mitigation</em> (no egress) but introduces its own threats.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>STRIDE</th>
+<th>Attack</th>
+<th>Impact</th>
+<th>L</th>
+<th>Mitigation → mapping</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T14.1</td>
+<td><strong>I</strong></td>
+<td>Local <code>.env</code> / DB / cached PII left unprotected on an operator laptop</td>
+<td>High</td>
+<td>Med</td>
+<td>At-rest encryption (Art. IV); <code>.env</code> gitignored + filesystem perms; incident-close purge applies offline too (UW6).</td>
+</tr>
+<tr class="even">
+<td>T14.2</td>
+<td><strong>I</strong></td>
+<td>Unexpected outbound egress in "air-gapped" mode (telemetry, cloud LLM)</td>
+<td>High</td>
+<td>Low</td>
+<td><strong>No outbound egress</strong> guarantee: local Ollama, cached layers, AI-off path (Art. XVI; <strong>UW4</strong>); egress-blocked acceptance test (mandatory test (a), CLARIF Q12).</td>
+</tr>
+<tr class="odd">
+<td>T14.3</td>
+<td><strong>D</strong></td>
+<td>Stale cache silently presented as fresh during offline op</td>
+<td>Med</td>
+<td>Med</td>
+<td>Freshness label on every layer; stale/unavailable marked explicitly (<strong>U1/U4</strong>); never a silent stale map (RESPONSIBLE_DATA <a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#6-tb5--the-llm-prompt-injection-hallucination-data-exfiltration">§6</a>).</td>
+</tr>
+<tr class="even">
+<td>T14.4</td>
+<td><strong>S/E</strong></td>
+<td>Local deployment ships with default/weak creds</td>
+<td>Med</td>
+<td>Med</td>
+<td>Fail-fast config validation at boot (U5); no default secrets; first-run setup forces credential set.</td>
+</tr>
+<tr class="odd">
+<td>T14.5</td>
+<td><strong>T</strong></td>
+<td>Tampered local image/artifact (no integrity check offline)</td>
+<td>Med</td>
+<td>Low</td>
+<td>Signed images / SBOM verification at install; identical artifacts cloud↔︎local (Art. XVI).</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="14a-tb11--ai-compliance-proxy-the-mandatory-llmvision-chokepoint">14a. TB11 — AI Compliance Proxy (the mandatory LLM/Vision chokepoint)</h2>
+<p><em>Asset:</em> decision/alert integrity, reporter PII, and the AI cost budget — defended <strong>structurally</strong> rather than by per-adapter goodwill. The <code>AICompliancePort</code> reverse-proxy gateway (<strong><a href="../../../repo/docs/architecture/decisions/ADR-017-ai-compliance-proxy.md.html" title="ADR-017: AICompliancePort — mandatory reverse-proxy compliance gateway in front of every LLM + Vision call">ADR-017</a></strong>) is the single in-process chokepoint in front of every <code>LLMPort</code>/<code>VisionPort</code> call, running the fixed pipeline <code>JWT/role-scope → circuit-breaker → semantic firewall (prompt-injection / instruction-override / destructive-command / SSRF / secret-file-access) → policy-as-code (</code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/policies.yml" title="open on GitHub" rel="noopener">config/policies.yml</a><code>) → PII detect+redact → cost guardrails (<a href="../../../repo/docs/architecture/decisions/ADR-018-cost-guardrails-budget.md.html" title="ADR-018: Cost guardrails + budget posture (5 minimum-viable guardrails, pre-step reservation, soft-within-budget / hard-block-on-cap)">ADR-018</a>) → hash-chained append-only audit + OTel GenAI spans (<a href="../../../repo/docs/architecture/decisions/ADR-022-observability-cost-attribution.md.html" title="ADR-022: Observability + cost attribution — OTel GenAI span hierarchy, per-step token/cost, verifier-agent, privacy sampling">ADR-022</a>) → upstream</code>. <strong>Safety controls fail closed</strong> (a control error short-circuits <code>403</code>); <strong>availability degrades gracefully</strong> down the <a href="../../../repo/docs/architecture/decisions/ADR-007-ai-litellm-provider-ladder.md.html" title="ADR-007: AI — LiteLLM Provider-Agnostic Ladder (Groq → OpenRouter/Claude Haiku → Ollama → Deterministic)">ADR-007</a>/008 ladder (breaker-open → local/deterministic-only, never a dead-end — Art. XVI). Provider adapters refuse any request not stamped by the gateway, so the chokepoint cannot be bypassed.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>STRIDE</th>
+<th>Attack</th>
+<th>Impact</th>
+<th>L</th>
+<th>Mitigation → mapping</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T11.1</td>
+<td><strong>T/E</strong></td>
+<td>A code path reaches the LLM/Vision provider without screening/audit (per-adapter drift, bypass shim)</td>
+<td>High</td>
+<td>Med</td>
+<td>Gateway is the <strong>only</strong> route to a provider; adapters reject un-stamped calls (structural, unbypassable). This is the chokepoint that binds the <a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#10-input-validation--anti-prompt-injection-ingested-text--images--owasp-llm-top-10">§10</a> anti-injection + <a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#11-pii-handling-no-retention--responder-only-precise-location--image-pii-screen">§11</a> PII + <a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#9-tb7--audit-log-integrity">§9</a> audit controls in one place. <strong>OWASP LLM01/06; ASI01/02/03</strong>.</td>
+</tr>
+<tr class="even">
+<td>T11.2</td>
+<td><strong>T</strong></td>
+<td>Prompt-injection / instruction-override / SSRF / destructive-command rides ingested NL/image into the model</td>
+<td>High</td>
+<td>Med</td>
+<td>Semantic firewall stage (regex + classifier pre-filter) + structural separation (<a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#102-controls-mapped-to-owasp-llm-top-10-2025">§10.2</a>); fail-closed; logged + confidence-lowered (defense-in-depth — structural controls stay authoritative). <strong>LLM01/05; ASI01; AML.T0051</strong>.</td>
+</tr>
+<tr class="odd">
+<td>T11.3</td>
+<td><strong>I</strong></td>
+<td>PII / secrets egress to a provider in the prompt context</td>
+<td><strong>Critical</strong></td>
+<td>Med</td>
+<td>PII detect+redact stage <strong>before</strong> egress, fail-closed; no PII/secrets ever placed in context (Art. IV; <a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#11-pii-handling-no-retention--responder-only-precise-location--image-pii-screen">§11</a>; ST3). <strong>LLM02/06; ASI06; AML.T0057</strong>.</td>
+</tr>
+<tr class="even">
+<td>T11.4</td>
+<td><strong>E</strong></td>
+<td>A caller invokes the model outside its role scope (e.g. PUBLIC drives a privileged synthesis)</td>
+<td>Med</td>
+<td>Med</td>
+<td>JWT/role-scope stage, deny-by-default per <code>policies.yml roles</code> (TB6). <strong>LLM06; ASI03/ASI09/ASI10; EU AI Act Art.14</strong>.</td>
+</tr>
+<tr class="odd">
+<td>T11.5</td>
+<td><strong>D/Cost</strong></td>
+<td>Token-flood / recursive plan drives "denial of wallet" through the model</td>
+<td>Med</td>
+<td>Med</td>
+<td>Cost-guardrail stage — 5 deterministic counters + pre-step reservation + degrade→escalate→terminate breaker (<a href="../../../repo/docs/architecture/decisions/ADR-018-cost-guardrails-budget.md.html" title="ADR-018: Cost guardrails + budget posture (5 minimum-viable guardrails, pre-step reservation, soft-within-budget / hard-block-on-cap)">ADR-018</a>); hard-block + HITL above threshold/cap. <strong>LLM10; ASI04; AML.T0029</strong> (Denial of ML Service; T0046 is "Spamming ML System with Chaff Data").</td>
+</tr>
+<tr class="even">
+<td>T11.6</td>
+<td><strong>R</strong></td>
+<td>An AI call escapes the audit/trace record (repudiation, no cost attribution)</td>
+<td>High</td>
+<td>Low</td>
+<td>Audit stage writes a hash-chained <code>AUDIT_EVENT</code> (+ <code>cost_tokens_in/out</code>, <code>cost_usd</code>, <code>model_tier</code>, <a href="../../../repo/docs/architecture/decisions/ADR-022-observability-cost-attribution.md.html" title="ADR-022: Observability + cost attribution — OTel GenAI span hierarchy, per-step token/cost, verifier-agent, privacy sampling">ADR-022</a>) and trace-links firewall/breaker/reservation/HITL events; fail-closed (no audit ⇒ no upstream). <strong>ASI08; EU AI Act Art.12</strong>.</td>
+</tr>
+<tr class="odd">
+<td>T11.7</td>
+<td><strong>T/D</strong></td>
+<td>The gateway itself is the new single point of compromise/outage</td>
+<td>High</td>
+<td>Low</td>
+<td>No secrets in the gateway; provenance-pinned; fail-closed for safety + breaker-degrade for availability; covered by fitness function <strong>F16</strong> (proxy-enforced).</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Cross-walk, not duplication.</strong> The full control→standard matrix (C1–C33 mapped to OWASP LLM Top-10 2025 / ASI01–ASI10, NIST AI RMF, ISO/IEC 42001, EU AI Act, MITRE ATLAS) lives in <strong><code>COMPLIANCE_MATRIX.md</code></strong>; this TB11 names only the proxy-specific threats and that the gateway is the chokepoint binding the <a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#9-tb7--audit-log-integrity">§9</a>/<a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#10-input-validation--anti-prompt-injection-ingested-text--images--owasp-llm-top-10">§10</a>/<a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#11-pii-handling-no-retention--responder-only-precise-location--image-pii-screen">§11</a> controls. New AI-governance controls slot into existing boundaries there (TB5 → C1–C11/C16/C26/C28; TB6 → C2/C19–C21; TB7 → C23–C25/C27/C29; resource/budget → C12–C15).</p>
+</blockquote>
+<h3 id="14a1-tiered-autonomy-a--b--c-governance-note">14a.1 Tiered Autonomy (A / B / C) governance note</h3>
+<p>BEACON actions are governed by <strong>three autonomy tiers</strong>, enforced by the gateway (<a href="../../../repo/docs/architecture/decisions/ADR-017-ai-compliance-proxy.md.html" title="ADR-017: AICompliancePort — mandatory reverse-proxy compliance gateway in front of every LLM + Vision call">ADR-017</a>) + RBAC (TB6) + HITL (Art. XIII) + the budget posture (<a href="../../../repo/docs/architecture/decisions/ADR-018-cost-guardrails-budget.md.html" title="ADR-018: Cost guardrails + budget posture (5 minimum-viable guardrails, pre-step reservation, soft-within-budget / hard-block-on-cap)">ADR-018</a>). The tier is fixed by an action's <strong>blast radius</strong>, never by convenience, and can never be silently demoted (NIST GOVERN; EU AI Act Art.14; OWASP <strong>ASI10</strong> human-oversight-bypass):</p>
+<ul>
+<li><strong>Tier A — human-only:</strong> the system never acts; a human originates (promote CAP to <code>ACTUAL</code> / disseminate; live IPAWS origination — out of scope; amend <code>CONSTITUTION.md</code>; change CI/CD).</li>
+<li><strong>Tier B — human-approval-before-execute:</strong> the system proposes, a human approves before execution (approve an <code>UNVERIFIED</code> report → DRAFT CAP/EDXL or task a resource (F8); <strong>any AI call whose reserved cost ≥ <code>escalation_threshold_usd</code> or that exceeds a per-incident/region/org cap</strong> — <a href="../../../repo/docs/architecture/decisions/ADR-018-cost-guardrails-budget.md.html" title="ADR-018: Cost guardrails + budget posture (5 minimum-viable guardrails, pre-step reservation, soft-within-budget / hard-block-on-cap)">ADR-018</a>; adopting a SOTA/expensive model).</li>
+<li><strong>Tier C — autonomous within policy:</strong> the system acts automatically inside <code>policies.yml</code>, fully audited (cited SitRep synthesis + NL triage within budget; threshold eval → <strong>DRAFT</strong> alert only; deterministic exposure/ranking/routing; ingestion + cache/mock fallback).</li>
+</ul>
+<p><strong>Tier rules:</strong> (1) <strong>safety is fail-closed in every tier</strong> — a PII-egress or prompt-injection control failure blocks the action regardless of tier or budget; (2) the deterministic→AI→human handshake is never collapsed — threshold fires are Tier C only up to DRAFT, promotion to outbound CAP is Tier B, dissemination is Tier A; (3) <strong>budget crossing escalates tier</strong> — a Tier-C call that reserves ≥ the configured threshold/cap is automatically held as Tier B (autonomy contracts as spend rises); (4) <strong>every tier writes an <code>AUDIT_EVENT</code></strong> (actor, action, target, time + cost fields) — no write path bypasses audit (TB7, fail-closed). The full tier table + control mapping is in <code>COMPLIANCE_MATRIX.md <a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#3-tb2--verify--capedxl-alert-path-false-alert-liability-authz">§3</a></code>.</p>
+<hr />
+<h2 id="15-residual-risks--assumptions">15. Residual risks &amp; assumptions</h2>
+<ul>
+<li><strong>Insider threat (malicious VERIFIER/EM)</strong> — partially mitigated by tamper-evident audit (<a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#9-tb7--audit-log-integrity">§9</a>) + least privilege; <em>not</em> fully eliminated (single approver can approve a false alert). Mitigation: log makes it <em>detectable &amp; attributable</em>; optional dual-approval for high-impact alerts is a documented future control.</li>
+<li><strong>Determined geolocation spoofer with multiple consented channels</strong> — corroboration weighting lowers but cannot zero the risk; the HITL + deterministic cross-check is the backstop.</li>
+<li><strong>Zero-day in a pinned dependency</strong> — npm audit catches <em>known</em> CVEs only; SBOM + 7-day patch SLA (Art. VII) bound exposure.</li>
+<li><strong>Assumptions:</strong> TLS terminates at a trusted edge; GitHub Secrets / host secret store is trustworthy; the human authority operating the IPAWS dissemination step is themselves authorized.</li>
+</ul>
+<hr />
+<h2 id="16-security-checklist--s07-gate">16. Security checklist — S07 gate</h2>
+<blockquote>
+<p>The S07 gate (Loki SDLC hard gate) MUST verify every item. Maps to CONSTITUTION Art. V "Security Checklist before every production release" + AGENTS <a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#6-tb5--the-llm-prompt-injection-hallucination-data-exfiltration">§6</a> Quality Gates 1–7.</p>
+</blockquote>
+<h3 id="161-authn--authz-tb6">16.1 AuthN / AuthZ (TB6)</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />RBAC matrix (CLARIF §B.Q6) enforced <strong>server-side</strong> on every route AND every object (BOLA/BFLA).</label></li>
+<li><label><input type="checkbox" />Approve-CAP, configure-adapter/threshold/region = VERIFIER/EM (EM for config) only — tested.</label></li>
+<li><label><input type="checkbox" />"own org" scoping on resource/shelter/EDXL-RM mutations.</label></li>
+<li><label><input type="checkbox" />Short-lived tokens, session expiry, <strong>MFA for EM/admin</strong> ops.</label></li>
+<li><label><input type="checkbox" />Deny-by-default; least privilege; precise-PII fields gated to RESPONDER+ (ST3).</label></li>
+</ul>
+<h3 id="162-pii--privacy-tb1-11">16.2 PII / privacy (TB1, §11)</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />No PII in logs/errors/analytics (UUID + generalized fields only) — contract-tested (UW6).</label></li>
+<li><label><input type="checkbox" />Precise location/contact in responder-authenticated view only (ST3).</label></li>
+<li><label><input type="checkbox" />Consent enforced before intake (EV4); incident-close purge job exists + tested.</label></li>
+<li><label><input type="checkbox" />Free-text scrubbed; raw text not retained post-triage; image PII-screen + metadata strip + derived-only persistence.</label></li>
+<li><label><input type="checkbox" />AES-256 at rest, TLS 1.3 in transit.</label></li>
+</ul>
+<h3 id="163-alert--hitl-integrity-tb2-12">16.3 Alert / HITL integrity (TB2, §12)</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />UNVERIFIED/TRIAGED cannot emit CAP/EDXL or task resources (ST1/UW5) — tested.</label></li>
+<li><label><input type="checkbox" />Threshold fires = DRAFT only; human approval required to emit (EV6).</label></li>
+<li><label><input type="checkbox" />No live IPAWS origination (produce+validate only).</label></li>
+<li><label><input type="checkbox" />Every CAP/EDXL validated against JSON-Schema before send; XXE disabled.</label></li>
+<li><label><input type="checkbox" />Alert carries <code>provenance[]</code>; approval writes <code>AUDIT_EVENT</code>.</label></li>
+</ul>
+<h3 id="164-llm--ingestion-tb5-tb11-10-14a">16.4 LLM / ingestion (TB5, TB11, §10, §14a)</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />Ingested text/images treated as data; structural separation; no LLM tools/actions.</label></li>
+<li><label><input type="checkbox" />Output schema-validated with <code>citations[]</code>; reject → deterministic fallback (U3/UW3).</label></li>
+<li><label><input type="checkbox" /><strong>0 LLM-invented numbers</strong> (Art. XII) — contract-tested.</label></li>
+<li><label><input type="checkbox" />No PII/secrets in prompt context; output egress constrained (no free URLs/image beacons).</label></li>
+<li><label><input type="checkbox" />Input sanitation (control/bidi/zero-width strip), size + token budget caps; injection-pattern screen logs attempts.</label></li>
+<li><label><input type="checkbox" />Local Ollama / deterministic-only fallback works (UW1/UW4).</label></li>
+<li><label><input type="checkbox" /><strong>AI Compliance Proxy is the only route to a provider</strong> (<a href="../../../repo/docs/architecture/decisions/ADR-017-ai-compliance-proxy.md.html" title="ADR-017: AICompliancePort — mandatory reverse-proxy compliance gateway in front of every LLM + Vision call">ADR-017</a>, TB11): every LLM/Vision call traverses JWT→breaker→firewall→policy→PII→cost→audit; adapters reject un-stamped calls; safety stages <strong>fail closed</strong> — contract-tested (<strong>F16</strong>).</label></li>
+<li><label><input type="checkbox" /><strong>Cost guardrails</strong> (<a href="../../../repo/docs/architecture/decisions/ADR-018-cost-guardrails-budget.md.html" title="ADR-018: Cost guardrails + budget posture (5 minimum-viable guardrails, pre-step reservation, soft-within-budget / hard-block-on-cap)">ADR-018</a>): 5 deterministic counters + pre-step reservation; <strong>hard-block + human approval above <code>escalation_threshold_usd</code>/cap</strong> (Tier B), soft within budget; safety never weakened to save cost (<strong>F17</strong>).</label></li>
+<li><label><input type="checkbox" />Tiered Autonomy (A/B/C) enforced — blast-radius-fixed tier, no silent demotion; budget crossing escalates to Tier B (<a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#14a-tb11--ai-compliance-proxy-the-mandatory-llmvision-chokepoint">§14a</a>.1; COMPLIANCE_MATRIX <a href="../../../repo/docs/architecture/THREAT_MODEL.md.html#3-tb2--verify--capedxl-alert-path-false-alert-liability-authz">§3</a>).</label></li>
+<li><label><input type="checkbox" />Full control→standard cross-walk verified against <code>COMPLIANCE_MATRIX.md</code> (OWASP LLM/ASI, NIST AI RMF, EU AI Act, MITRE ATLAS).</label></li>
+</ul>
+<h3 id="165-adapters--supply-chain-tb4">16.5 Adapters / supply chain (TB4)</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />Anti-corruption layer validates every feed; XML XXE/entity-expansion disabled; CSV sanitized.</label></li>
+<li><label><input type="checkbox" /><code>npm audit --audit-level=high</code> — <strong>no critical/high CVEs</strong> (Gate 5); lockfile pinned + integrity hashes; SBOM produced.</label></li>
+<li><label><input type="checkbox" />TLS + cert validation on all egress; bases via config (no hardcoded endpoints/keys).</label></li>
+<li><label><input type="checkbox" />Circuit breaker + last-known-good cache + mock fallback per adapter (UW2).</label></li>
+</ul>
+<h3 id="166-secrets-tb8">16.6 Secrets (TB8)</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />No secrets in code/git/images/logs; secret-scanning in CI; <code>.env</code> gitignored, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.env.example" title="open on GitHub" rel="noopener">.env.example</a></code> documented.</label></li>
+<li><label><input type="checkbox" />Least-privilege, per-env keys; rotation runbook; no secret in any client bundle/API envelope.</label></li>
+</ul>
+<h3 id="167-audit--observability-tb7-tb11-art-vi">16.7 Audit &amp; observability (TB7, TB11, Art. VI)</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />Append-only, hash-chained (tamper-evident) audit log; read = VERIFIER/EM only.</label></li>
+<li><label><input type="checkbox" />Every state change → <code>AUDIT_EVENT(actor, action, target, time)</code>; audit write fail-closed.</label></li>
+<li><label><input type="checkbox" />OTel GenAI <strong>5-level span hierarchy</strong> (L0 execute→L1 plan→L2 discover→L3 execute→L4 retrieve) with <code>gen_ai.usage.*</code> + derived <code>cost.usd</code>; firewall/breaker/reservation/HITL events trace-linked (<a href="../../../repo/docs/architecture/decisions/ADR-022-observability-cost-attribution.md.html" title="ADR-022: Observability + cost attribution — OTel GenAI span hierarchy, per-step token/cost, verifier-agent, privacy sampling">ADR-022</a>).</label></li>
+<li><label><input type="checkbox" /><strong>Cost-extended <code>AUDIT_EVENT</code></strong> — every LLM/vision/adapter event carries <code>cost_tokens_in/out</code>, <code>cost_usd</code>, <code>model_tier</code> (deterministic math); <strong>per-step cost attribution present</strong> (<strong>F19</strong>).</label></li>
+<li><label><input type="checkbox" /><strong>Privacy sampling</strong> — prompt/response content capture <strong>off in prod</strong> (token counts/model/cost/decision metadata only; no PII/raw text — §9.3); content capture is a dev-only opt-in.</label></li>
+<li><label><input type="checkbox" />Verifier-agent (different model family) on critical outputs is advisory only — never overrides the deterministic engine or the human (<a href="../../../repo/docs/architecture/decisions/ADR-022-observability-cost-attribution.md.html" title="ADR-022: Observability + cost attribution — OTel GenAI span hierarchy, per-step token/cost, verifier-agent, privacy sampling">ADR-022</a>); OTLP export optional, Markdown/<code>AUDIT_EVENT</code> trail authoritative without it.</label></li>
+</ul>
+<h3 id="168-isolation--deployment-tb9-tb10">16.8 Isolation &amp; deployment (TB9, TB10)</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />Region/org scoping on all queries; SSE keyed by region; cross-region access tests pass.</label></li>
+<li><label><input type="checkbox" />Air-gapped acceptance test: <strong>no outbound egress</strong> (UW4); freshness labels on every layer.</label></li>
+<li><label><input type="checkbox" />Fail-fast config validation at boot (U5); no default/weak creds; signed artifacts/SBOM verified.</label></li>
+</ul>
+<h3 id="169-standards-traceability">16.9 Standards traceability</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />OWASP Top 10 2021 (A01/A03/A05/A06/A08/A09), API Security Top 10 2023 (API1/4/5/6), LLM Top 10 2025 (LLM01/02/03/06/09/10) — each addressed by ≥1 control above.</label></li>
+<li><label><input type="checkbox" />NIST SP 800-53 (AC-3/4, AU-2/3/9/10, IA-2/5, SC-8/13/28, SR-3/11, CM-3) and AI RMF 1.0 mapped.</label></li>
+<li><label><input type="checkbox" />Threat-model rows trace to a CONSTITUTION article and/or an EARS requirement (golden thread, Art. I).</label></li>
+</ul>
+<hr />
+<p><em>Threat model owner: <code>ops-security</code> persona. Phase S02. Living document — revisit at S07 gate and on any new trust boundary (new adapter, new role, new external integration) per Art. V.</em> <em>BEACON — IEEE Response Quest 2026, Phase 3 · GABBE Kit 1.1.0 · 2026-06-27</em></p>
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>

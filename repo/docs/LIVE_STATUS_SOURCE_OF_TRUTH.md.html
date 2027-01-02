@@ -1,0 +1,315 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BEACON — Live status: the single source of truth (2026-09-15) · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../../index.html">Start</a><a href="../../repo/index.html">Documents</a><a href="../../pictures.html">Pictures</a><a href="../../phase2/index.html">Phase 2</a><a href="../../ref/reference.html">How it runs today</a><a href="../../ref/reference-2.html">Questions and answers</a><a href="../../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta"><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/LIVE_STATUS_SOURCE_OF_TRUTH.md" rel="noopener">open on GitHub</a><code>docs/LIVE_STATUS_SOURCE_OF_TRUTH.md</code></p><details class="toc" open><summary>On this page (7)</summary><ul><li class="l2"><a href="#1-the-reference-deployment">1. The reference deployment</a></li><li class="l2"><a href="#2-per-source-truth-on-the-deployment-region-us-ca-and-ro-38-sources-consulted">2. Per-source truth on the deployment (region us-ca and ro, 38 sources consulted)</a></li><li class="l2"><a href="#3-verified-capabilities-each-executed-against-the-deployment">3. Verified capabilities (each executed against the deployment)</a></li><li class="l2"><a href="#4-operator-actions-that-change-the-tiers-above">4. Operator actions that change the tiers above</a></li><li class="l2"><a href="#5-how-to-run-it--three-lanes">5. How to run it — three lanes</a></li><li class="l2"><a href="#6-update-2026-12-07--source-states-and-what-each-source-that-is-not-live-needs">6. Update 2026-12-07 — source states, and what each source that is not live needs</a></li><li class="l3"><a href="#what-each-source-that-is-not-live-needs">What each source that is not live needs</a></li></ul></details><h1 id="beacon--live-status-the-single-source-of-truth-2026-09-15">BEACON — Live status: the single source of truth (2026-09-15)</h1>
+<p><strong>Every line below was produced by running <code>npm run check:live</code>, reading the deployment log and the adapter registry on 2026-09-15.</strong> It supersedes any live/mock claim in any other document. Re-run before quoting: the deployment changes as its variables do.</p>
+<h2 id="1-the-reference-deployment">1. The reference deployment</h2>
+<p><a href="https://quest-beacon.up.railway.app" rel="noopener">https://quest-beacon.up.railway.app</a> — production posture (<code>DEPLOY_MODE=cloud</code>, dev seams hard-off), <code>DATA_SOURCE_COMPOSITION=adapters</code>, re-ingest every 300 s, <code>FEATURE_STORE=postgres</code> (migrated, seeded by the app when it finds the database unseeded — <a href="../../repo/docs/architecture/decisions/ADR-046-self-seeding.md.html" title="ADR-046 — The app seeds its own database when it finds it unseeded">ADR-046</a>), named-account sign-in, live posture chip, CSP + HSTS on every route, boot warm-up so the first request never waits for the composition.</p>
+<p><code>npm run check:live --region us-ca</code> → <strong>12 pass / 2 warn / 0 fail</strong>; <code>--region ro</code> → <strong>11 / 2 / 0</strong> (anonymous). The two warnings are the same on both: some sources are not live (below), and the signed-in checks are skipped without an account. Signed in, the checker also proves the SitRep with cited fields, the resource roster, an evacuation route with its distance and shelters, a public report landing in the verification queue, and every served layer inside the region outline.</p>
+<h2 id="2-per-source-truth-on-the-deployment-region-us-ca-and-ro-38-sources-consulted">2. Per-source truth on the deployment (region us-ca and ro, 38 sources consulted)</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Tier</th>
+<th>Sources</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>LIVE now</strong> (26)</td>
+<td>FIRMS · NIFC · NWS · NWPS · Open-Meteo · GDACS · EONET · agency RSS · ReliefWeb · Mastodon · Bluesky · MeteoAlarm (ES/GR) · met.no · WMO SWIC · NFHL · NRI · OpenFEMA · CAP hub · LANCE flood · HDX population · OpenCelliD (metered) · Caltrans CCTV · ALERTWildfire · Windy webcams · OpenAQ · Sensor.Community · FEMA shelters · CEMS-RM</td>
+<td>fetched every cycle; each stamped with its own <code>fetchedAt</code></td>
+</tr>
+<tr class="even">
+<td><strong>CACHED by configuration</strong></td>
+<td>ANM (RO), CNADNR (RO), Census (needs a free key), EAGLE-I (entitled endpoint), EFFIS (no queryable service), and the Sentinel-2/GWIS/InciWeb mode variables, which have no adapter of their own (<code>NOT WIRED</code> in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.env.example" title="open on GitHub" rel="noopener">.env.example</a></code>; GWIS ships inside <code>effis</code>, InciWeb inside <code>agency-rss</code>)</td>
+<td><code>cached</code> on a platform with an in-memory cache is MOCK after every restart until the mode is <code>live</code></td>
+</tr>
+<tr class="odd">
+<td><strong>CACHED → MOCK by reachability</strong></td>
+<td><strong>OSM Overpass</strong> — <code>overpass-api.de</code> answers <code>fetch failed</code> from the Railway host every cycle (and <code>406</code> to any client without a User-Agent — fixed 2026-09-15); <strong>GloFAS</strong> for regions with no configured reporting point (the log now says so); <strong>GDELT</strong> rate-limits by IP</td>
+<td>mirror ladder + User-Agent (see <a href="../../repo/docs/LIVE_STATUS_SOURCE_OF_TRUTH.md.html#4-operator-actions-that-change-the-tiers-above">§4</a>); <code>SOURCE_GLOFAS_POINTS</code> per region</td>
+</tr>
+<tr class="even">
+<td><strong>MOCK by design</strong></td>
+<td>ITU · CAMARA/GSMA (operator-gated) · USGS Water (partial OGC migration; NWPS is the live US gauge rung) · WorldPop (regional sync unsupported upstream)</td>
+<td>documented limitations</td>
+</tr>
+<tr class="odd">
+<td><strong>Not consulted</strong></td>
+<td><code>hifld</code> (held out of every region), <code>dot511</code> (covers Georgia only; removed from California)</td>
+<td>coverage, not failure</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Incidents.</strong> Live-only picture (<code>LIVE_PICTURE=auto</code>): California shows the wildfires discovered from FIRMS/NIFC/NWS; Romania shows <strong>no incident while no live fire or flood is published there</strong>, and says so on screen. <code>LIVE_PICTURE=hybrid</code> draws the seeded demo scenario beside the live picture, labelled.</p>
+<h2 id="3-verified-capabilities-each-executed-against-the-deployment">3. Verified capabilities (each executed against the deployment)</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Capability</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Live composition, five regions, 300 s re-ingest</td>
+<td><code>check:live</code> freshness ≤ 5 min; <code>/api/v1/health</code> <code>startedAtMs</code> vs <code>fetchedAt</code></td>
+</tr>
+<tr class="even">
+<td>Named-account sign-in, fail-closed roles</td>
+<td>wrong password → 401; spoofed <code>x-beacon-role</code> → PUBLIC; <code>/me</code> shows the verified role</td>
+</tr>
+<tr class="odd">
+<td>Full persona chain</td>
+<td>PUBLIC report 201 → VERIFIER queue → verify → EM approve → CAP DRAFT→ACTUAL, audited</td>
+</tr>
+<tr class="even">
+<td>Precision gating</td>
+<td>PUBLIC gets <code>position</code>; RESPONDER+ additionally <code>precisePosition</code></td>
+</tr>
+<tr class="odd">
+<td>Routing</td>
+<td><code>POST /routes</code> 200 with distance/duration and nearest shelters (ORS with heuristic fallback logged)</td>
+</tr>
+<tr class="even">
+<td>Threshold rules from the table</td>
+<td><code>GET /threshold-rules</code> (EM) lists the seeded rules; live signals evaluate them every cycle (<a href="../../repo/docs/architecture/decisions/ADR-044-live-threshold-alerting.md.html" title="ADR-044 — Threshold alerting evaluates the live picture">ADR-044</a>)</td>
+</tr>
+<tr class="odd">
+<td>Security headers</td>
+<td><code>Content-Security-Policy</code>, <code>Strict-Transport-Security</code> on page and API routes (<code>x-powered-by</code> still appears on page routes on this platform — cosmetic)</td>
+</tr>
+<tr class="even">
+<td>Self-seed</td>
+<td>deploy log <code>[beacon] seeded 5 regions, 43 resources, 3 shelters, 3 threshold rules, 4 users</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-operator-actions-that-change-the-tiers-above">4. Operator actions that change the tiers above</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Change</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>SOURCE_OSM_OVERPASS_MIRRORS=https://lz4.overpass-api.de/api/interpreter,https://overpass-api.de/api/interpreter,https://maps.mail.ru/osm/tools/overpass/api/interpreter</code> + <code>SOURCE_OSM_OVERPASS_TIMEOUT_MS=30000</code></td>
+<td>Overpass tries a second and third instance when the first is unreachable from the host; the deployment build after 2026-09-15 also sends a User-Agent</td>
+</tr>
+<tr class="even">
+<td><code>SOURCE_GLOFAS_POINTS</code> with one reporting point per region (Romania: <code>27.512,45.556</code>)</td>
+<td>GloFAS LIVE for that region</td>
+</tr>
+<tr class="odd">
+<td><code>AIRNOW_API_KEY</code> (free)</td>
+<td>AirNow live instead of excluded</td>
+</tr>
+<tr class="even">
+<td><code>CENSUS_API_KEY</code> (free)</td>
+<td>Census live</td>
+</tr>
+<tr class="odd">
+<td><code>LIVE_PICTURE=hybrid</code> + redeploy</td>
+<td>demo scenario shown beside live</td>
+</tr>
+<tr class="even">
+<td><code>LOG_LEVEL=info</code></td>
+<td>one degraded line per source per cycle stops</td>
+</tr>
+<tr class="odd">
+<td><code>NEXT_PUBLIC_PWA=on</code> (build)</td>
+<td>installable, offline-capable COP</td>
+</tr>
+</tbody>
+</table></div>
+<p>A variable change is applied only by a redeploy; the give-away that it was not is a source whose mode differs from the store — compare with <code>railway ssh --service Quest-BEACON -- sh -c 'env | grep ^SOURCE_'</code>.</p>
+<h2 id="5-how-to-run-it--three-lanes">5. How to run it — three lanes</h2>
+<pre class="bash"><code># A) AIR-GAPPED (no keys, no egress, ≈ $0) — the reproducibility floor
+docker compose -f infra/docker-compose.yml up -d --build   # or: nvm use &amp;&amp; npm ci &amp;&amp; npm run dev
+
+# B) FULL LIVE, LOCAL (.env) — docs/LIVE_PRODUCTION_GUIDE.md profile
+npm run docker:up                    # renders .env for compose, builds, runs
+BEACON_DEBUG_LIVE=1 npm run live:probe
+
+# C) CLOUD (Railway) — docs/CLOUD_DEPLOY_RAILWAY.md; docs/RELEASE_GUIDE.md §3 lists what must be set
+npm run demo:on &amp;&amp; npm run check:live</code></pre>
+<p>The gates stay immune to <code>.env</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/playwright.config.ts" title="open on GitHub" rel="noopener">playwright.config.ts</a></code> pins the offline profile), so <code>npm test</code> and <code>playwright test</code> mean the same thing on every machine and a test can never message real humans.</p>
+<h2 id="6-update-2026-12-07--source-states-and-what-each-source-that-is-not-live-needs">6. Update 2026-12-07 — source states, and what each source that is not live needs</h2>
+<p>Measured on the reference deployment on 2026-12-07 with <code>LIVE_PICTURE=auto</code> (live data only). <a href="../../repo/docs/LIVE_STATUS_SOURCE_OF_TRUTH.md.html#2-per-source-truth-on-the-deployment-region-us-ca-and-ro-38-sources-consulted">§2</a> above is the record of 2026-09-15; this section is the later one.</p>
+<p><strong>38 source rows listed per region: 27 live, 3 cached, 8 labelled sample; the same in all five regions.</strong> Four of the 38 are source records that the database has held since it was first filled in September ("NASA FIRMS" marked live; "Copernicus GloFAS", "Copernicus EFFIS" and "MeteoAlarm (Romania)" marked cached); the other 34 are adapters, of which 26 were live and 8 labelled sample. No incident was discovered in any region that day, so the map showed the layers that had data (shelters, cameras, river points, weather, air quality) and no situation report, route or alert.</p>
+<p>Two settings changed that day, both after a trial on a local Docker copy:</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>SOURCE_ANM_MODE=live</code></td>
+<td>The Romanian weather service (ANM) is read live; no key. It was <code>cached</code> since September because its host did not answer when the adapter was built</td>
+</tr>
+<tr class="even">
+<td><code>SOURCE_GLOFAS_POINTS</code> with 13 reporting points</td>
+<td>GloFAS is live in all five regions: Romania 1 (Siret), Spain 3 (Ebro at Zaragoza and at Castejón, Minho), Greece 2 on rivers that enter Greece (Struma, Maritsa/Evros), the Philippines 3 (Cagayan at Tuguegarao and at its mouth, Tineg), California 4 (Sacramento, San Joaquin, Klamath twice). Live coverage is exactly these points; each was confirmed with the adapter's own request</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="what-each-source-that-is-not-live-needs">What each source that is not live needs</h3>
+<p>Every row below falls back to recorded sample data, labelled as such on the screen. "Works for" names who can run the source live with the code as it is.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>State on 2026-12-07</th>
+<th>What it needs</th>
+<th>Works today for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Census (US population)</td>
+<td>sample; FEMA's county table serves population live</td>
+<td>a free key: <code>CENSUS_API_KEY</code>, then <code>SOURCE_CENSUS_MODE=live</code></td>
+<td>anyone with a Census key. The live path is covered by tests on recorded answers; it was not run on this deployment</td>
+</tr>
+<tr class="even">
+<td>EAGLE-I (US power outages)</td>
+<td>sample; outages are inferred per county and marked "assumed"</td>
+<td>an agency's access to the operational service: its address in <code>SOURCE_EAGLE_I_URL</code>, then mode <code>live</code></td>
+<td>an agency that holds that access. The public data is a historical download</td>
+</tr>
+<tr class="odd">
+<td>ITU, CAMARA/GSMA (mobile-network data)</td>
+<td>sample only, used by no region</td>
+<td>an agreement with a network operator, and an adapter for that operator's interface</td>
+<td>nobody on a public route; <code>live</code> is refused at start, by design</td>
+</tr>
+<tr class="even">
+<td>CNADNR (Romanian road cameras)</td>
+<td>a hand-checked list of links</td>
+<td>nothing to set: the agency publishes no machine-readable feed</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>OpenCelliD (cell towers)</td>
+<td>sample on a quiet map</td>
+<td>nothing: the service answers 4 km² at a time, so it is asked only around an incident. Key present</td>
+<td>anyone with a free key, around an incident</td>
+</tr>
+<tr class="even">
+<td>OSM Overpass (hospitals, substations, masts)</td>
+<td>sample on a quiet map</td>
+<td>nothing to set: a region-sized request does not return on the public mirrors, so the source is asked for the small areas around incidents. Two further public mirrors were tried on 2026-12-07 and did not serve region-sized requests either</td>
+<td>anyone around an incident; an operator with its own Overpass server sets <code>SOURCE_OSM_OVERPASS_URL</code></td>
+</tr>
+<tr class="odd">
+<td>EFFIS (EU fires)</td>
+<td>sample</td>
+<td>a code change. An open feature service exists (<code>maps.effis.emergency.copernicus.eu</code>, WFS layer <code>ms:modis.ba.poly</code>, GeoJSON, no key; found 2026-12-07), but its field names differ from the ones the adapter reads, so a burnt area of any year would be stamped as observed now. It stays <code>cached</code> until the mapping and a date filter are written</td>
+<td>nobody yet</td>
+</tr>
+<tr class="even">
+<td>USGS Water (US river gauges)</td>
+<td>sample; NOAA's gauges (NWPS) serve live</td>
+<td>a code change: the older service refuses an area as large as a state, and the adapter does not speak the newer interface yet</td>
+<td>nobody yet</td>
+</tr>
+<tr class="odd">
+<td>WMO SWIC (Philippine warnings)</td>
+<td>sample</td>
+<td>a code change: WMO removed the per-source feed the adapter reads (it answers 404 for every source checked on 2026-12-07); its combined list has another shape</td>
+<td>nobody yet</td>
+</tr>
+<tr class="even">
+<td>WorldPop (population)</td>
+<td>sample; HDX and FEMA's table serve population live</td>
+<td>the provider: its service address redirected to a missing page on 2026-12-07</td>
+<td>nobody while the provider's service is down</td>
+</tr>
+<tr class="odd">
+<td>GDELT (news)</td>
+<td>sample on that day</td>
+<td>nothing to buy: a free service that limits requests per address; it returns by itself</td>
+<td>anyone, when the provider allows</td>
+</tr>
+<tr class="even">
+<td><code>hifld</code>, <code>dot511</code></td>
+<td>not consulted</td>
+<td><code>hifld</code> is a 2019 list held out of every region; <code>dot511</code> needs the host and key of the state in question</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Not set on the reference deployment, optional: <code>CENSUS_API_KEY</code> (a free registration with the US Census Bureau). AirNow is read from its keyless file product and needs no key.</p>
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>

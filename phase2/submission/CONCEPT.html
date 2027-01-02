@@ -1,0 +1,234 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BEACON — Concept Submission · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../../index.html">Start</a><a href="../../repo/index.html">Documents</a><a href="../../pictures.html">Pictures</a><a href="../../phase2/index.html">Phase 2</a><a href="../../ref/reference.html">How it runs today</a><a href="../../ref/reference-2.html">Questions and answers</a><a href="../../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta">Phase 2 document as submitted · <code>submission/CONCEPT.md</code></p><details class="toc" open><summary>On this page (18)</summary><ul><li class="l3"><a href="#ieee-response-quest-challenge-2026--phase-2-concept">IEEE Response Quest™ Challenge 2026 · Phase 2 (Concept)</a></li><li class="l2"><a href="#0-one-paragraph-summary">0. One-paragraph summary</a></li><li class="l2"><a href="#1-scenario--problem">1. Scenario &amp; problem</a></li><li class="l2"><a href="#2-how-beacon-addresses-the-six-sub-problems">2. How BEACON addresses the six sub-problems</a></li><li class="l2"><a href="#3-concept-evaluated-against-the-five-rubric-categories">3. Concept evaluated against the five rubric categories</a></li><li class="l3"><a href="#31-timeliness-real-time-responsiveness--technical-reliability">3.1 Timeliness, Real-Time Responsiveness &amp; Technical Reliability</a></li><li class="l3"><a href="#32-comprehensiveness-use-of-available-data--novel-data-discovery">3.2 Comprehensiveness, Use of Available Data &amp; Novel Data Discovery</a></li><li class="l3"><a href="#33-integration-synthesis-quality--responsible-data-handling">3.3 Integration, Synthesis Quality &amp; Responsible Data Handling</a></li><li class="l3"><a href="#34-usability-clarity--operational-readiness-for-emergency-responders">3.4 Usability, Clarity &amp; Operational Readiness for Emergency Responders</a></li><li class="l3"><a href="#35-scenario-fit-insightfulness-innovation--technicaldata-creativity">3.5 Scenario Fit, Insightfulness, Innovation &amp; Technical/Data Creativity</a></li><li class="l2"><a href="#4-the-solution--what-it-does-flagship-capabilities">4. The solution — what it does (flagship capabilities)</a></li><li class="l3"><a href="#42-predictive--modeling-layer-the-early-warning-engine">4.2 Predictive &amp; modeling layer (the early-warning engine)</a></li><li class="l3"><a href="#43-related-work--and-how-beacon-differs">4.3 Related work — and how BEACON differs</a></li><li class="l3"><a href="#44-decision-making--information-intelligence-classic--ai">4.4 Decision-making &amp; information intelligence (classic + AI)</a></li><li class="l2"><a href="#5-how-its-built-concept-level-architecture">5. How it&#x27;s built (concept-level architecture)</a></li><li class="l3"><a href="#51-the-pluginadapter-philosophy-true-extensibility">5.1 The Plugin/Adapter Philosophy (True Extensibility)</a></li><li class="l2"><a href="#6-engineering-approach-for-phase-3-operational-readiness">6. Engineering approach for Phase 3 (operational readiness)</a></li><li class="l2"><a href="#7-why-beacon-wins">7. Why BEACON wins</a></li></ul></details><h1 id="beacon--concept-submission">BEACON — Concept Submission</h1>
+<h3 id="ieee-response-quest-challenge-2026--phase-2-concept">IEEE Response Quest™ Challenge 2026 · Phase 2 (Concept)</h3>
+<p><strong>Browser-based Emergency Awareness &amp; Coordination Open Network</strong> <em>Near-real-time situational awareness for wildfires and floods — open-source, local-first, globally applicable.</em></p>
+<hr />
+<h2 id="0-one-paragraph-summary">0. One-paragraph summary</h2>
+<p>During a wildfire or flood, an emergency manager today juggles half a dozen websites — NASA fire feeds, river gauges, the weather service, power-outage maps, agency news, and social media — and stitches the picture together in their head while minutes matter. <strong>BEACON</strong> replaces that scramble with a single browser-based <strong>common operating picture (COP)</strong> that continuously ingests official authoritative data through pluggable adapters, fuses it with AI into a <strong>source-cited situational report</strong>, and ties it directly to <strong>responder logistics</strong> (who and what is where, and what needs to move). It runs 100% on open-source software and free/open data, works on a single laptop, and scales to the cloud unchanged — covering both <strong>early-warning/prediction</strong> and <strong>active emergency</strong> phases.</p>
+<hr />
+<h2 id="1-scenario--problem">1. Scenario &amp; problem</h2>
+<p><strong>Chosen scenario: Wildfires and Floods</strong> (globally applicable; demonstrated on US data, which is the richest free source). These two hazards are chosen because they are (a) frequent and high-impact, (b) backed by excellent <em>free, authoritative, near-real-time</em> data, and (c) complementary — one is a spreading thermal front, the other a rising water level — letting us show breadth of modeling without diluting focus.</p>
+<p><strong>The operational problem.</strong> Responders and emergency managers need to <em>decide and act</em> under time pressure: where is the hazard now, where is it going, who is in its path, which infrastructure is exposed, and what resources should move where. The data exists but is fragmented across agencies, formats (CSV, XML, GeoJSON, ArcGIS, RSS), and latencies. <strong>The bottleneck is integration and synthesis, not raw data.</strong> BEACON targets exactly that bottleneck.</p>
+<p><strong>Users.</strong></p>
+<ul>
+<li><strong>Emergency Manager (EOC):</strong> needs high-level, synthesized awareness, predictions, and resource posture.</li>
+<li><strong>First Responder / Incident Commander:</strong> needs precise hazard geometry, exposed assets, evacuation routes, and tasking.</li>
+</ul>
+<hr />
+<h2 id="2-how-beacon-addresses-the-six-sub-problems">2. How BEACON addresses the six sub-problems</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Sub-problem</th>
+<th>BEACON approach</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Access</strong></td>
+<td>Pluggable <strong>adapters</strong> retrieve data from authoritative free APIs (NASA FIRMS, NOAA NWPS, USGS, NWS, NIFC, EAGLE-I, Overpass, ReliefWeb, GDELT…). New sources drop in without core changes.</td>
+</tr>
+<tr class="even">
+<td><strong>Storage</strong></td>
+<td><strong>PostGIS</strong> (or client-side <strong>Turf.js</strong> where lighter) for incidents, geometries, and exposure; <strong>Redis</strong> (or in-memory) for cache/queue/transient state; raw archives stay at source to minimize cost.</td>
+</tr>
+<tr class="odd">
+<td><strong>Integration</strong></td>
+<td>An <strong>anti-corruption layer</strong> normalizes every format into one canonical domain model; <strong>OASIS CAP v1.2</strong> and <strong>EDXL</strong> are the interchange protocols.</td>
+</tr>
+<tr class="even">
+<td><strong>User Interface</strong></td>
+<td>One responsive, browser-based <strong>MapLibre</strong> COP — toggleable layers, AI intelligence panel, logistics board — intuitive enough to need no training.</td>
+</tr>
+<tr class="odd">
+<td><strong>Decision-making</strong></td>
+<td>A first-class <strong>Decision-Support</strong> engine pairs <strong>classic decision intelligence</strong> (deterministic risk-intersection, weighted priority ranking, threshold rules, constraint-based routing, capacity/resource matching) with <strong>AI information intelligence</strong> (grounded, cited SitRep synthesis + triage) → ranked, source-cited actions, human-approved. "3 nursing homes within 2 mi of the fire line; 1 already without power." See <a href="../../phase2/submission/CONCEPT.html#44-decision-making--information-intelligence-classic--ai">§4.4</a> + ARCH §13.</td>
+</tr>
+<tr class="even">
+<td><strong>Modeling</strong></td>
+<td>A dedicated <strong>prediction layer</strong> (<a href="../../phase2/submission/CONCEPT.html#42-predictive--modeling-layer-the-early-warning-engine">§4.2</a>): authoritative forecasts + first-order projections + escalation trend — the early-warning engine.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The two capabilities we treat as <strong>most important</strong> — per the challenge's emphasis on informational <em>and</em> logistics use of resources — are the <strong>AI situational-intelligence fusion</strong> and the <strong>responder comms/logistics/resource module</strong>, both first-class on the frontend across warning and response phases.</p>
+<hr />
+<h2 id="3-concept-evaluated-against-the-five-rubric-categories">3. Concept evaluated against the five rubric categories</h2>
+<blockquote>
+<p>The rubric is applied to both phases; below is how the <em>concept</em> targets a <strong>5 ("Exceeding")</strong> in each, and how Phase 3 will prove it.</p>
+</blockquote>
+<h3 id="31-timeliness-real-time-responsiveness--technical-reliability">3.1 Timeliness, Real-Time Responsiveness &amp; Technical Reliability</h3>
+<ul>
+<li><strong>Push, don't poll the user.</strong> Background workers poll each source at its native cadence; deltas are pushed to the browser over <strong>WebSocket/SSE</strong>. The UI never blocks on a slow upstream API.</li>
+<li><strong>Honest latency.</strong> Every layer shows a <strong>data-freshness timestamp</strong>. We quote real source latencies: NASA FIRMS is near-real-time (US/Canada real-time, global ≤ 3 h); NWS alerts publish on issuance; USGS/NWPS gauges update on their gauge cadence.</li>
+<li><strong>Reliability by construction.</strong> Typed adapters with retries, circuit breakers, and <strong>cached last-known-good</strong> so a single source outage degrades gracefully instead of breaking the picture. Health checks per adapter.</li>
+</ul>
+<h3 id="32-comprehensiveness-use-of-available-data--novel-data-discovery">3.2 Comprehensiveness, Use of Available Data &amp; Novel Data Discovery</h3>
+<ul>
+<li><strong>Breadth:</strong> fire, flood, weather, critical infrastructure, power, telecom, population, official news, and crowdsourced reports — a committed baseline catalog (<a href="../../phase2/submission/DATA_SOURCES.html">DATA_SOURCES.md</a>), each adapter declaring its region coverage so the platform works anywhere.</li>
+<li><strong>Novel / underutilized data:</strong> NOAA <strong>NWPS crest forecasts</strong>, DOE <strong>EAGLE-I</strong> outages, <strong>Sentinel-2 burn-area (NBR)</strong>, <strong>GDELT</strong> global news event stream, and <strong>CAMARA/GSMA Open Gateway</strong> telecom signals (population density, connectivity) — plus <strong>derived layers</strong> (risk intersections) that no single source publishes.</li>
+<li><strong>Limitations stated plainly</strong> (rubric language): e.g. FIRMS gives hotspots not perimeters; EAGLE-I is county-granular and its <em>live</em> feed is government-operational (we use its public data and derive live status); HIFLD Open's public portal closed in 2025 (we use OSM + archived/provider layers); satellite burn-area has ~5-day revisit and cloud gaps. Stating gaps <em>is</em> part of scoring 5.</li>
+</ul>
+<h3 id="33-integration-synthesis-quality--responsible-data-handling">3.3 Integration, Synthesis Quality &amp; Responsible Data Handling</h3>
+<ul>
+<li><strong>Seamless synthesis:</strong> PostGIS/Turf compute exposures (infrastructure inside a hazard polygon; areas losing power/cell/road; population impacted) and the AI composes a coherent, <strong>source-cited</strong> SitRep — every claim links back to the data that produced it (anti-hallucination).</li>
+<li><strong>Responsible handling (our differentiator):</strong> crowdsourced and social inputs are <strong>consented, provenance-tagged, confidence-scored, and badged "Unverified"</strong> with a human-in-the-loop before they influence action. <strong>No PII retention.</strong> This deliberately avoids the legal/ethical pitfalls of social-media scraping and directly answers the rubric's "strong ethical safeguards and transparent data handling." See <a href="../../phase2/submission/RESPONSIBLE_DATA.html">RESPONSIBLE_DATA.md</a>.</li>
+</ul>
+<h3 id="34-usability-clarity--operational-readiness-for-emergency-responders">3.4 Usability, Clarity &amp; Operational Readiness for Emergency Responders</h3>
+<ul>
+<li><strong>Crisis-first UX:</strong> low cognitive load, high-contrast dark mode, unambiguous hazard colors, contextual layers (show only what the active hazard needs), responsive desktop/tablet/phone, WCAG 2.1 AA.</li>
+<li><strong>Aligned to responder workflow:</strong> <em>monitor → assess → decide → act</em>. The logistics board makes the "act" step native, not an afterthought.</li>
+<li><strong>Safe &amp; documented:</strong> unverified data is always visually distinct; the system ships with a runbook and is designed for graceful, low-bandwidth operation common in disaster zones. See <a href="../../phase2/submission/DESIGN.html">DESIGN.md</a>.</li>
+</ul>
+<h3 id="35-scenario-fit-insightfulness-innovation--technicaldata-creativity">3.5 Scenario Fit, Insightfulness, Innovation &amp; Technical/Data Creativity</h3>
+<ul>
+<li><strong>Tight scenario fit:</strong> hazard-specific fields are modeled explicitly — fire: track, location, direction, speed, intensity; flood: stage vs. flood levels, rate of rise/fall, expected crest &amp; time, expected-damage areas.</li>
+<li><strong>High-value insight:</strong> ranked "areas needing immediate attention," escalation trend, evacuation routing that <strong>avoids the hazard polygon</strong>, shelter capacity vs. demand, and weather-impact-on-operations.</li>
+<li><strong>Innovation:</strong> the combination of (a) a <strong>modular adapter/plugin/protocol</strong> core that makes the system extensible to any region or hazard, (b) <strong>AI intelligence fusion</strong> of authoritative + social signals with provenance, and (c) a <strong>local-first, 100% open-source</strong> deployment that a real agency could run on-premise with zero licensing cost.</li>
+</ul>
+<hr />
+<h2 id="4-the-solution--what-it-does-flagship-capabilities">4. The solution — what it does (flagship capabilities)</h2>
+<ol type="1">
+<li><strong>Unified Live Geospatial COP</strong> — region selector (community / state / country); toggleable layers for active fires + perimeters, flood gauges &amp; forecasts, weather &amp; warnings, critical infrastructure, power outages, and cell coverage, each timestamped.</li>
+<li><strong>AI Situational-Intelligence Fusion + Insight Engine</strong> ⭐ — fuses authoritative news/info + population comms + vetted social feeds with the geospatial risk-intersection layer into a ranked, source-cited SitRep and prediction trend; misinformation flagged, never auto-trusted. Includes <strong>threshold-triggered automated alerts</strong> (e.g. gauge crossing a flood category, fire perimeter entering an infrastructure buffer) for early warning — a pattern proven by WFP PRISM.</li>
+<li><strong>Responsible Crowdsourced SOS Intake + Evacuation Routing</strong> — consented web/SMS reports → AI geocode/triage/confidence → human verify → CAP alert; hazard-avoidance evacuation routes and shelter suggestions.</li>
+<li><strong>Responder Comms, Logistics &amp; Resource Management</strong> ⭐ — live resource registry (crews, apparatus, aircraft, medical, shelters, supplies) with status and location, tasking to incident areas, shelter capacity vs. demand, and dispatch — spanning <strong>pre-positioning from predictions</strong> and <strong>real-time reallocation</strong> during response. <em>Resource data is <strong>agency-owned</strong> (entered in-app or imported via <strong>EDXL-RM</strong>), not external/scraped — appropriate for operational logistics; outputs interoperate via EDXL-SitRep + CAP.</em></li>
+</ol>
+<blockquote>
+<p><strong>Feature priority (avoiding scope bloat).</strong> The COP (1) is the substrate; the three <em>differentiating</em> killers are <strong>Intelligence Fusion (2)</strong>, <strong>SOS Intake/Routing (3)</strong>, and <strong>Logistics (4)</strong>. The Phase-3 demo perfects the golden path through all four; logistics ships lighter (agency-entered + EDXL import) than the data-driven layers.</p>
+</blockquote>
+<blockquote>
+<p><strong>Logistics inclusions.</strong> The logistics/resource module explicitly includes: <strong>resource registry</strong> (crews, engines, aircraft, medical, shelters, supplies — status + location) · <strong>tasking &amp; dispatch</strong> with a full <code>RESOURCE_TASK</code> lifecycle · <strong>pre-positioning from predictions</strong> <em>and</em> <strong>real-time reallocation</strong> · <strong>shelter capacity-vs-demand</strong> matching · <strong>mutual-aid / inter-agency exchange</strong> via <strong>EDXL-RM</strong> + <strong>EDXL-SitRep</strong> + <strong>CAP</strong>. Data is <strong>agency-owned</strong> (in-app or EDXL-RM import), never scraped — correct for operational logistics. This is the <em>"logistics use of resources"</em> half of the challenge's emphasis, first-class alongside the informational half (<a href="../../phase2/submission/CONCEPT.html#44-decision-making--information-intelligence-classic--ai">§4.4</a> decision intelligence). See <a href="../../phase2/submission/PRD.html">PRD.md</a> <a href="../../phase2/submission/PRD.html#41-in-scope-flagship-features">§4.1</a> + <a href="../../phase2/submission/DESIGN.html">DESIGN.md</a> logistics board.</p>
+</blockquote>
+<h3 id="42-predictive--modeling-layer-the-early-warning-engine">4.2 Predictive &amp; modeling layer (the early-warning engine)</h3>
+<p>Early warning means saying something <strong>before</strong> impact, so prediction is a first-class capability — not just re-displaying alerts. BEACON predicts at three honest, implementable levels:</p>
+<ol type="1">
+<li><strong>Authoritative forecasts (ingested):</strong> NOAA NWPS <strong>crest stage &amp; time</strong>, NWS warnings, GloFAS, fire-danger indices — the trusted backbone, shown with lead time.</li>
+<li><strong>First-order projections (computed, explainable):</strong>
+<ul>
+<li><em>Fire:</em> project a near-term <strong>spread cone</strong> from the current perimeter/hotspots using NWS <strong>wind direction/speed</strong> (directional buffer) — a transparent first-order estimate, clearly labeled as a projection (not a physics-grade FARSITE/Rothermel run; those are a documented Phase-3+ extension via the same adapter).</li>
+<li><em>Flood:</em> intersect the <strong>NWPS forecast crest</strong> with <strong>FEMA NFHL</strong> flood zones + terrain to estimate <strong>expected-damage / inundation areas</strong>.</li>
+<li><em>Impact over time:</em> overlay projected hazard extent on <strong>population</strong> (WorldPop/Census) → people impacted, and on infrastructure → assets at risk, as the event evolves.</li>
+</ul></li>
+<li><strong>Escalation &amp; timing signals:</strong> time-series of hotspots/gauge stage → <strong>escalating / steady / de-escalating</strong> trend; projected hazard arrival vs. route clearance time → <strong>suggested evacuation start time</strong>.</li>
+</ol>
+<p>Every prediction carries its <strong>method, inputs, and uncertainty</strong>, and deterministic computation (not the LLM) produces the numbers — the AI narrates them. This keeps the EWS trustworthy (rubric Cat-3) while satisfying the <em>Modeling</em> sub-problem.</p>
+<h3 id="43-related-work--and-how-beacon-differs">4.3 Related work — and how BEACON differs</h3>
+<p>We build on lessons from existing platforms rather than ignoring them:</p>
+<ul>
+<li><strong>Ushahidi</strong> (crisis crowdmapping) — BEACON modernizes its citizen-report model with AI triage, confidence scoring, and a verification gate instead of manual form review.</li>
+<li><strong>WFP PRISM</strong> (Digital Public Good; Earth-observation + vulnerability with threshold alerts) — we adopt its <strong>threshold-triggered alerting</strong> for early warning.</li>
+<li><strong>Sahana Eden</strong> (disaster-management schemas/logistics) — informs our resource/logistics domain model, but we present a far simpler, AI-summarized interface focused on immediate awareness.</li>
+<li><strong>Genasys/Zonehaven</strong> (commercial, zone-based evacuation) and <strong>Esri ArcGIS COP</strong> (commercial) — BEACON's differentiators are <strong>open-source, free-data, local-first, and region-portable</strong>: an agency can self-host at near-zero cost with no licensing or vendor lock-in.</li>
+<li><strong>UN OCHA HDX / ReliefWeb + GLIDE</strong> and <strong>ITU Disaster Connectivity Maps</strong> — global standards and feeds we ingest so the platform is interoperable beyond the US.</li>
+</ul>
+<h3 id="44-decision-making--information-intelligence-classic--ai">4.4 Decision-making &amp; information intelligence (classic + AI)</h3>
+<p>The product exists to make <strong>better decisions faster</strong>, so decision support is an explicit capability with <strong>two cooperating engines</strong> and a strict division of labour (full diagram: <a href="../../phase2/submission/ARCHITECTURE.html">ARCHITECTURE.md</a> <a href="../../phase2/submission/ARCHITECTURE.html#13-decision-making--information-intelligence-classic--ai">§13</a>):</p>
+<ul>
+<li><strong>Classic decision intelligence (deterministic, explainable, reproducible):</strong> PostGIS/Turf <strong>risk-intersection</strong> (who/what is in the hazard), a <strong>weighted priority ranking</strong> of "areas needing immediate attention" (proximity × asset criticality × population × vulnerability × outage), <strong>threshold rules</strong> (FR-11), <strong>constraint-based hazard-avoidance routing</strong>, <strong>shelter capacity-vs-demand matching</strong>, <strong>resource assignment</strong>, and <strong>escalation-trend</strong> detection with a suggested evacuation start time. These produce every number and ranking — the LLM never invents figures.</li>
+<li><strong>AI information intelligence (grounded, cited):</strong> fuses authoritative news + vetted social + the geospatial layer; performs <strong>NL triage/classification</strong> of public reports; <strong>synthesizes a cited SitRep</strong> that <em>quotes the deterministic engine's numbers</em> and explains the ranking rationale; and <strong>flags misinformation/conflicts</strong> rather than merging them as fact.</li>
+<li><strong>The handshake — classic → AI → human:</strong> deterministic computation is the source of truth; the AI explains and communicates it with citations; nothing acts without human approval. If the LLM is unavailable, the deterministic layer still yields ranked, usable decisions — the AI is an <em>amplifier</em>, never a single point of failure. This is how BEACON satisfies the <strong>Decision-making</strong> sub-problem with both classic and AI methods, transparently.</li>
+</ul>
+<hr />
+<h2 id="5-how-its-built-concept-level-architecture">5. How it's built (concept-level architecture)</h2>
+<p>BEACON is a decoupled web application with an explicitly layered, modular design (full diagrams in <a href="../../phase2/submission/ARCHITECTURE.html">ARCHITECTURE.md</a>):</p>
+<ul>
+<li><strong>Frontend:</strong> Next.js (React) + MapLibre GL JS + deck.gl, Tailwind, real-time over WebSocket/SSE — one responsive browser UI.</li>
+<li><strong>Backend (flexible):</strong> TypeScript — Next.js API routes <em>or</em> a lightweight modular backend; modular endpoints per domain, clean separation of concerns. <em>(Final choice made at build time.)</em></li>
+<li><strong>Messaging (flexible):</strong> async task queues (e.g. BullMQ) <em>or</em> simple CRON; real-time push over WebSocket/SSE — easily simplified to polling if timelines tighten.</li>
+<li><strong>Storage (flexible):</strong> <strong>PostGIS</strong> for spatial synthesis <em>or</em> client-side <strong>Turf.js</strong> where lighter — whichever best fits the deployment; Redis (or in-memory) for cache/transient state.</li>
+<li><strong>Modularity (the spine):</strong> <strong>hexagonal ports-and-adapters</strong> — every data source is a port-conforming <strong>adapter/plugin</strong> discovered via a registry/manifest; protocols are <strong>GeoJSON, CAP, EDXL, OGC, CAMARA</strong>. New or equivalent sources are added on demand as configuration, with zero core change.</li>
+<li><strong>AI:</strong> provider-agnostic <code>LLMPort</code> via <strong>LiteLLM</strong> — Llama 3 via Groq → OpenRouter → Claude Haiku fallback → local Ollama (offline), structured JSON output, grounded and cited.</li>
+</ul>
+<h3 id="51-the-pluginadapter-philosophy-true-extensibility">5.1 The Plugin/Adapter Philosophy (True Extensibility)</h3>
+<p>To strongly satisfy the "Innovation" and "Comprehensiveness" rubric criteria, BEACON rejects hardcoded data feeds. Instead, the entire architecture acts as an <strong>integration spine</strong> for swappable plugins:</p>
+<ul>
+<li><strong>Future-Proofing:</strong> If a primary API (like NASA or X/Twitter) depreciates, changes terms, or goes offline, the core platform does not break. We simply swap or update the single adapter plugin.</li>
+<li><strong>Global Adaptability:</strong> A county in California might plug in USGS gauges, while an agency in Germany plugs in local European water data. Because the adapter normalizes the incoming data to our canonical model, the UI and AI SitRep engine continue working seamlessly without a single line of core code changing.</li>
+<li><strong>Pragmatic Implementation:</strong> This modularity lets us build the core engine first and dynamically plug in (or safely mock) secondary APIs — a golden-path MVP in the first sprint of the Phase 3 window, hardened across the window to 100% functional completeness.</li>
+</ul>
+<p><strong>Deployment:</strong> 100% open-source; the whole stack runs <strong>on one machine</strong> via <code>docker-compose up</code> (works in disconnected field conditions) and deploys to <strong>cloud/remote</strong> unchanged. Cost model ≈ <span class="math inline">0<em>l</em><em>o</em><em>c</em><em>a</em><em>l</em>, <em>n</em><em>e</em><em>a</em><em>r</em>−</span>0 on free cloud tiers — directly answering "most current data at minimum cost."</p>
+<hr />
+<h2 id="6-engineering-approach-for-phase-3-operational-readiness">6. Engineering approach for Phase 3 (operational readiness)</h2>
+<p>To guarantee a 100% functional, polished project across the Phase 3 window, the engineering approach prioritizes a <strong>Golden Path first</strong> on the architecture-of-record:</p>
+<ul>
+<li><strong>Golden path first:</strong> build the core engine and the four flagship capabilities end-to-end early, then broaden coverage — the demo perfects one scenario through all four features.</li>
+<li><strong>Mocking for reliability:</strong> complex or slow <strong>secondary</strong> adapters may be cached or mocked for the demo (the modular adapter spine makes this swap-in/swap-out trivial) while the <strong>primary</strong> sources run live.</li>
+<li><strong>Outcome-weighted effort:</strong> time is concentrated on the AI SitRep and crisis UX (the differentiators) on top of a lightweight, swappable backend, not on bespoke infrastructure. See <a href="../../phase2/submission/ARCHITECTURE.html">ARCHITECTURE.md</a> <a href="../../phase2/submission/ARCHITECTURE.html#10-development-strategy--rapid-golden-path">§10</a> for the CI quality gates that enforce this.</li>
+</ul>
+<hr />
+<h2 id="7-why-beacon-wins">7. Why BEACON wins</h2>
+<ul>
+<li>It attacks the <strong>real bottleneck</strong> (integration + synthesis + logistics), not just "dots on a map."</li>
+<li>It is <strong>comprehensive yet focused</strong> — two hazards, four flagship capabilities, perfected on one golden-path scenario.</li>
+<li>It is <strong>responsible by design</strong> — provenance, confidence, verification, no PII — which most social-data entries are not.</li>
+<li>It is <strong>genuinely deployable</strong> — open-source, local-first, free-data, region-portable — so a real agency could adopt it.</li>
+<li>Every design choice maps to a rubric category, and the spec-first/test-first methodology is designed to ensure the Phase 3 product can demonstrate it. Self-scored <strong>5/5 across all five categories</strong> in AUDIT.md.</li>
+</ul>
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>

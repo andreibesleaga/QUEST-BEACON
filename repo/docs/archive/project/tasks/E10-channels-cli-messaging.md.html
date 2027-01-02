@@ -1,0 +1,244 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Epic E10 — Multi-channel interaction (CLI + messaging comm adapters) · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../../../../../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../../../../../index.html">Start</a><a href="../../../../../repo/index.html">Documents</a><a href="../../../../../pictures.html">Pictures</a><a href="../../../../../phase2/index.html">Phase 2</a><a href="../../../../../ref/reference.html">How it runs today</a><a href="../../../../../ref/reference-2.html">Questions and answers</a><a href="../../../../../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta"><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/archive/project/tasks/E10-channels-cli-messaging.md" rel="noopener">open on GitHub</a><code>docs/archive/project/tasks/E10-channels-cli-messaging.md</code></p><h1 id="epic-e10--multi-channel-interaction-cli--messaging-comm-adapters">Epic E10 — Multi-channel interaction (CLI + messaging comm adapters)</h1>
+<blockquote>
+<p><strong>Archived record.</strong> Correct on its own date; not maintained since. The current documents are listed in <a href="../../../../../repo/docs/README.md.html"><code>docs/README.md</code></a>; what to read instead of this one is in <a href="../../../../../repo/docs/archive/README.md.html"><code>docs/archive/README.md</code></a>.</p>
+</blockquote>
+<blockquote>
+<p>Owner personas: <strong>eng-backend · eng-api</strong> (channels), <strong>ops-security</strong> (inbound trust), tests <strong>eng-qa</strong> · Waves W3-b–W4 · IDs <code>E10·T-450…T-479</code> · Source: <strong><a href="../../../../../repo/docs/architecture/decisions/ADR-023-multi-channel-interaction.md.html" title="ADR-023 — Multi-channel interaction: CLI + messaging comm adapters (channel-agnostic core)">ADR-023</a></strong> (channel-agnostic core). User-directed (2026-07-06): the system must be operable <strong>independently of the web frontend</strong> via CLI + messaging (WhatsApp/Telegram), same guarantees, with e2e per channel.</p>
+<p>Hexagonal: these are DRIVING (inbound) + DRIVEN (outbound) adapters over the EXISTING use-cases — zero core change. All channel input is UNTRUSTED → firewall/validate/auth before the core (<a href="../../../../../repo/docs/architecture/decisions/ADR-017-ai-compliance-proxy.md.html" title="ADR-017: AICompliancePort — mandatory reverse-proxy compliance gateway in front of every LLM + Vision call">ADR-017</a>, SECURITY_BASELINE). Provenance/citations + HITL + responsible-data hold on every channel.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Task</th>
+<th>Persona</th>
+<th>Deps</th>
+<th>Wave</th>
+<th>Tags</th>
+<th>Trace</th>
+<th>Acceptance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T-450</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/ports/interaction.ts" title="open on GitHub" rel="noopener">src/ports/interaction.ts</a></code> — <code>InteractionPort</code>, <code>InteractionRequest/Result</code> (envelope-parity with API), <code>NotificationPort</code>, <code>MessagingPort</code></td>
+<td>eng-backend</td>
+<td>E1,E7</td>
+<td>W3-b</td>
+<td>[PARALLEL]{secure-coding}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-023-multi-channel-interaction.md.html" title="ADR-023 — Multi-channel interaction: CLI + messaging comm adapters (channel-agnostic core)">ADR-023</a>/<a href="../../../../../repo/docs/architecture/decisions/ADR-001-hexagonal-ports-and-adapters.md.html" title="ADR-001: Hexagonal Ports-and-Adapters + Anti-Corruption Layer as the Core">ADR-001</a></td>
+<td>interfaces only; Result-returning; <code>import type</code>; tsc clean</td>
+</tr>
+<tr class="even">
+<td>T-451</td>
+<td>Failing test: command-router dispatches a canonical command → the right use-case (ports only)</td>
+<td>eng-qa</td>
+<td>T-450</td>
+<td>W3-b</td>
+<td>[PARALLEL]{tdd-cycle}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-023-multi-channel-interaction.md.html" title="ADR-023 — Multi-channel interaction: CLI + messaging comm adapters (channel-agnostic core)">ADR-023</a></td>
+<td>Red: <code>sitrep</code>/<code>status</code>/<code>report</code>/<code>verify</code>/<code>alert:draft</code> routed; unknown ⇒ typed error</td>
+</tr>
+<tr class="odd">
+<td>T-452</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/interaction/command-router.ts" title="open on GitHub" rel="noopener">src/application/interaction/command-router.ts</a></code> to green T-451 (imports ports only)</td>
+<td>eng-backend</td>
+<td>T-451</td>
+<td>W3-b</td>
+<td>{tdd-cycle}{arch-lint}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-023-multi-channel-interaction.md.html" title="ADR-023 — Multi-channel interaction: CLI + messaging comm adapters (channel-agnostic core)">ADR-023</a>/§4</td>
+<td>deterministic; no adapter import; envelope out</td>
+</tr>
+<tr class="even">
+<td>T-453</td>
+<td>CLI adapter <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/channels/cli" title="open on GitHub" rel="noopener">src/adapters/channels/cli/</a></code> (<code>beacon</code> bin; argv/stdin→InteractionPort; human + <code>--json</code> renderers)</td>
+<td>eng-backend</td>
+<td>T-452,E-main</td>
+<td>W3-b</td>
+<td>{tdd-cycle}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-023-multi-channel-interaction.md.html" title="ADR-023 — Multi-channel interaction: CLI + messaging comm adapters (channel-agnostic core)">ADR-023</a></td>
+<td><code>beacon status</code>/<code>sitrep</code>/<code>sources</code> run offline vs seeded data; citations shown</td>
+</tr>
+<tr class="odd">
+<td>T-454</td>
+<td>CLI <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/package.json" title="open on GitHub" rel="noopener">package.json</a>#bin</code> + never-<code>alert:send</code>-without-approval command surface</td>
+<td>eng-backend</td>
+<td>T-453</td>
+<td>W3-b</td>
+<td>[SEC]{secure-coding}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-023-multi-channel-interaction.md.html" title="ADR-023 — Multi-channel interaction: CLI + messaging comm adapters (channel-agnostic core)">ADR-023</a>/ArtXIII</td>
+<td><code>alert:draft</code> only; approval is a separate authenticated command</td>
+</tr>
+<tr class="even">
+<td>T-455</td>
+<td><code>MessagingPort</code> + inbound webhook→InteractionPort mapping + <strong>signature/allow-list auth</strong> (sender→role)</td>
+<td>ops-security</td>
+<td>T-450</td>
+<td>W4</td>
+<td>[SEC]{tdd-cycle}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-023-multi-channel-interaction.md.html" title="ADR-023 — Multi-channel interaction: CLI + messaging comm adapters (channel-agnostic core)">ADR-023</a>/SECURITY_BASELINE</td>
+<td>unsigned/unknown sender rejected; rate-limited; replay-guarded</td>
+</tr>
+<tr class="odd">
+<td>T-456</td>
+<td>Telegram adapter (Bot API) — MOCK default, config-flag-to-live (<code>TELEGRAM_BOT_TOKEN</code>) + recorded-mock transport fixture</td>
+<td>eng-api</td>
+<td>T-455</td>
+<td>W4</td>
+<td>{tdd-cycle}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-023-multi-channel-interaction.md.html" title="ADR-023 — Multi-channel interaction: CLI + messaging comm adapters (channel-agnostic core)">ADR-023</a>/<a href="../../../../../repo/docs/architecture/decisions/ADR-021-camara-telecom-adapter.md.html" title="ADR-021: CAMARA / GSMA Open Gateway as a Future TelecomPort (P13) Plugin — Mock in Demo">ADR-021</a></td>
+<td>round-trip works vs recorded mock, no network; live behind flag</td>
+</tr>
+<tr class="even">
+<td>T-457</td>
+<td>WhatsApp adapter (Cloud API/bridge) — MOCK default, config-flagged, recorded-mock fixture</td>
+<td>eng-api</td>
+<td>T-455</td>
+<td>W4</td>
+<td>{tdd-cycle}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-023-multi-channel-interaction.md.html" title="ADR-023 — Multi-channel interaction: CLI + messaging comm adapters (channel-agnostic core)">ADR-023</a>/<a href="../../../../../repo/docs/architecture/decisions/ADR-021-camara-telecom-adapter.md.html" title="ADR-021: CAMARA / GSMA Open Gateway as a Future TelecomPort (P13) Plugin — Mock in Demo">ADR-021</a></td>
+<td>same envelope; MOCK by default; documented token path</td>
+</tr>
+<tr class="odd">
+<td>T-458</td>
+<td>Outbound <code>NotificationPort</code> send: generalized geometry to public channels (no precise PII, ArtXIV); audited</td>
+<td>ops-security</td>
+<td>T-455</td>
+<td>W4</td>
+<td>[SEC]{tdd-cycle}</td>
+<td>ArtXIV/SECURITY_BASELINE</td>
+<td>precise location only to authenticated responder; every send audited</td>
+</tr>
+<tr class="even">
+<td>T-459</td>
+<td>Input firewall on channel NL (<a href="../../../../../repo/docs/architecture/decisions/ADR-017-ai-compliance-proxy.md.html" title="ADR-017: AICompliancePort — mandatory reverse-proxy compliance gateway in front of every LLM + Vision call">ADR-017</a>) before LLM; output firewall on channel replies</td>
+<td>ops-security</td>
+<td>T-452,E6</td>
+<td>W4</td>
+<td>[SEC]{tdd-cycle}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-017-ai-compliance-proxy.md.html" title="ADR-017: AICompliancePort — mandatory reverse-proxy compliance gateway in front of every LLM + Vision call">ADR-017</a>/Art XII</td>
+<td>injection/PII blocked; NL never computes numbers</td>
+</tr>
+<tr class="odd">
+<td>T-460</td>
+<td>Wire CLI + messaging adapters in composition root (same core as API)</td>
+<td>eng-backend</td>
+<td>T-453,T-456,E-main</td>
+<td>W4</td>
+<td>{tdd-cycle}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-023-multi-channel-interaction.md.html" title="ADR-023 — Multi-channel interaction: CLI + messaging comm adapters (channel-agnostic core)">ADR-023</a>/§main</td>
+<td>one wired core; channel = config</td>
+</tr>
+<tr class="even">
+<td>T-461</td>
+<td><strong>Channel e2e (CLI):</strong> monitor→assess→report→verify→act(DRAFT) offline, US + RO; assert envelope+citations+HITL parity with HTTP e2e</td>
+<td>eng-qa</td>
+<td>T-460</td>
+<td>W4</td>
+<td>{browser-tdd→cli-e2e}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-023-multi-channel-interaction.md.html" title="ADR-023 — Multi-channel interaction: CLI + messaging comm adapters (channel-agnostic core)">ADR-023</a>/DEMO_SCRIPT</td>
+<td>golden+error+edge; deterministic (no wall-clock/live-net flakiness)</td>
+</tr>
+<tr class="odd">
+<td>T-462</td>
+<td><strong>Channel e2e (messaging MOCK):</strong> inbound report + outbound SitRep digest over recorded transport</td>
+<td>eng-qa</td>
+<td>T-460</td>
+<td>W4</td>
+<td>{tdd-cycle}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-023-multi-channel-interaction.md.html" title="ADR-023 — Multi-channel interaction: CLI + messaging comm adapters (channel-agnostic core)">ADR-023</a></td>
+<td>same guarantees; MOCK; deterministic</td>
+</tr>
+<tr class="even">
+<td>T-463</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.env.example" title="open on GitHub" rel="noopener">.env.example</a></code> + CONFIGURATION: <code>CHANNEL_CLI_ENABLED</code>, <code>CHANNEL_TELEGRAM_MODE</code>, <code>CHANNEL_WHATSAPP_MODE</code>, tokens</td>
+<td>eng-backend</td>
+<td>T-456,T-457</td>
+<td>W4</td>
+<td>{config-for-everything}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-012-config-for-everything.md.html" title="ADR-012: Config-for-Everything — 12-Factor, Env-Driven Models/Providers/Keys/Flags, Fail-Fast Validation">ADR-012</a>/<a href="../../../../../repo/docs/architecture/decisions/ADR-023-multi-channel-interaction.md.html" title="ADR-023 — Multi-channel interaction: CLI + messaging comm adapters (channel-agnostic core)">ADR-023</a></td>
+<td>12-factor; MOCK defaults; documented</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Notes.</strong> Envelope parity with the HTTP API is the DRY anchor (one <code>InteractionResult</code>). CLI is the reference channel + primary e2e (fully offline/air-gapped). Messaging is an out-of-core plugin (<a href="../../../../../repo/docs/architecture/decisions/ADR-021-camara-telecom-adapter.md.html" title="ADR-021: CAMARA / GSMA Open Gateway as a Future TelecomPort (P13) Plugin — Mock in Demo">ADR-021</a> pattern), MOCK in the demo. All new tests must be <strong>deterministic</strong> (fixed injected clocks safely in the past, recorded-mock transports) — no dependence on wall-clock or live network (flaky-test rule).</p>
+<hr />
+<h2 id="implementation-status--2026-07-07-s05-headless-channels-wave--done-gate-green">IMPLEMENTATION STATUS — 2026-07-07 (S05, headless-channels wave) ✅ DONE, gate green</h2>
+<p><strong>Spine (T-450…T-452):</strong> <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/ports/interaction.ts" title="open on GitHub" rel="noopener">src/ports/interaction.ts</a></code> (<code>InteractionPort</code> + <code>Envelope</code> DRY-anchor + closed <code>Command</code> union + <code>Messaging</code>/<code>NotificationPort</code>) · <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/interaction/command-router.ts" title="open on GitHub" rel="noopener">src/application/interaction/command-router.ts</a></code> (thin RBAC-gated dispatcher over existing use-cases/ports, one envelope per verb; <code>errorEnvelope</code> helper) · composition root <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/main" title="open on GitHub" rel="noopener">src/main/</a>{build-core,seed}.ts</code> + offline-first <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/memory/memory-core.ts" title="open on GitHub" rel="noopener">src/adapters/memory/memory-core.ts</a></code> (memory read-models + <code>MemoryReportStore</code>, seeded CA+RO demo; Postgres/live behind flags).</p>
+<ul>
+<li><strong>CLI (T-453/454/461):</strong> <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/channels/cli" title="open on GitHub" rel="noopener">src/adapters/channels/cli/</a></code> — argv→Command parser, human + <code>--json</code> renderers (provenance + citations always shown), <code>bin.ts</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/package.json" title="open on GitHub" rel="noopener">package.json</a>#bin</code> documented, file NOT edited), command surface exposes <strong>only <code>alert:draft</code></strong> (no emit; Art. XIII). CLI golden-path e2e monitor→assess→report→ verify→act(DRAFT) offline for US + RO. <strong>36 tests.</strong></li>
+<li><strong>HTTP API (T-460 partial):</strong> <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/channels/http" title="open on GitHub" rel="noopener">src/adapters/channels/http/</a></code> — framework-agnostic <code>handleHttp</code> dispatcher over <code>buildInteraction</code>, envelope serializer, security middleware (header→role stub, token-bucket rate-limit→429, body validation), DomainError→HTTP status <strong>+ domain→SPEC §196 public API-code translation</strong> (UNAUTHORIZED→FORBIDDEN, PARSE_ERROR/INVARIANT→VALIDATION_ERROR, CONFLICT/INVALID_TRANSITION →STATE_CONFLICT). Thin <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/app/api/v1" title="open on GitHub" rel="noopener">app/api/v1/</a>**</code> + <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/app/.well-known/sustainability" title="open on GitHub" rel="noopener">app/.well-known/sustainability</a></code> Next delegators. Routes: status, regions/:id/incidents, incidents/:id/sitrep, sources, reports (POST), reports/:id (PATCH verify), alerts (POST draft), health, me, <code>/.well-known/sustainability</code> (Ajv-2020 schema-valid). <strong>28 tests.</strong></li>
+<li><strong>Messaging (T-455…T-459/462):</strong> <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/channels/messaging" title="open on GitHub" rel="noopener">src/adapters/channels/messaging/</a></code> — NL-lite <code>parseMessageToCommand</code>, inbound trust (<code>mapInbound</code>: HMAC-SHA256 timing-safe verify → allow-list role → replay guard → per-sender rate-limit → <code>scanInput</code> firewall), Telegram + WhatsApp <code>RecordedTransport</code> MOCK adapters (live behind <code>CHANNEL_*_MODE</code>+token), <code>NotificationPort</code> (geometry generalization ~0.1°, output firewall, hash-chained audit), <code>handleInbound</code> orchestration. Messaging e2e (report→UNVERIFIED, sitrep digest, no PII leak). <strong>17 tests.</strong></li>
+</ul>
+<p><strong>All channels are DRIVING/DRIVEN adapters over the SAME core — zero core change; identical envelope + provenance/citations + RBAC + HITL guarantees on every channel (<a href="../../../../../repo/docs/architecture/decisions/ADR-023-multi-channel-interaction.md.html" title="ADR-023 — Multi-channel interaction: CLI + messaging comm adapters (channel-agnostic core)">ADR-023</a>).</strong> Gate: tsc 0 · eslint 0 · vitest 689 · depcruise 254 modules 0 violations + no-circular · coverage (domain+application) 100/99.23/100/100.</p>
+<p><strong>DEFERRED to the post-reset frontend batch:</strong> T-458 live messaging transports (real HTTP), full JWT auth (currently header-stub, TODO→<a href="../../../../../repo/docs/architecture/decisions/ADR-017-ai-compliance-proxy.md.html" title="ADR-017: AICompliancePort — mandatory reverse-proxy compliance gateway in front of every LLM + Vision call">ADR-017</a>), and any UI surfacing. Routing/logistics/EDXL-emit/SSE routes are E7/E8 post-reset (they need driven adapters + the frontend delta channel).</p>
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>

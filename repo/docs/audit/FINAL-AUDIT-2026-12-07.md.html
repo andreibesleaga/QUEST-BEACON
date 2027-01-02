@@ -1,0 +1,507 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BEACON — Final audit and state of the product (2026-12-07) · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../../../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../../../index.html">Start</a><a href="../../../repo/index.html">Documents</a><a href="../../../pictures.html">Pictures</a><a href="../../../phase2/index.html">Phase 2</a><a href="../../../ref/reference.html">How it runs today</a><a href="../../../ref/reference-2.html">Questions and answers</a><a href="../../../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta"><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/audit/FINAL-AUDIT-2026-12-07.md" rel="noopener">open on GitHub</a><code>docs/audit/FINAL-AUDIT-2026-12-07.md</code></p><details class="toc" open><summary>On this page (14)</summary><ul><li class="l2"><a href="#1-verdict">1. Verdict</a></li><li class="l2"><a href="#2-what-was-checked-and-how">2. What was checked, and how</a></li><li class="l2"><a href="#3-what-this-audit-improved">3. What this audit improved</a></li><li class="l2"><a href="#4-what-is-built-and-working">4. What is built and working</a></li><li class="l3"><a href="#41-product-surfaces">4.1 Product surfaces</a></li><li class="l3"><a href="#42-counts-derived-from-the-tree-on-2026-12-07">4.2 Counts, derived from the tree on 2026-12-07</a></li><li class="l3"><a href="#43-quality-gates-and-scanners">4.3 Quality gates and scanners</a></li><li class="l2"><a href="#5-data-sources">5. Data sources</a></li><li class="l3"><a href="#51-the-45-adapters">5.1 The 45 adapters</a></li><li class="l3"><a href="#52-on-the-reference-deployment-2026-12-07">5.2 On the reference deployment, 2026-12-07</a></li><li class="l2"><a href="#6-against-the-five-judging-criteria-and-the-phase-2-concept">6. Against the five judging criteria and the Phase-2 concept</a></li><li class="l2"><a href="#7-where-the-scope-ends-and-what-would-extend-it">7. Where the scope ends, and what would extend it</a></li><li class="l2"><a href="#8-the-reference-deployment-on-2026-12-07">8. The reference deployment on 2026-12-07</a></li><li class="l2"><a href="#9-produce-these-figures-again">9. Produce these figures again</a></li></ul></details><h1 id="beacon--final-audit-and-state-of-the-product-2026-12-07">BEACON — Final audit and state of the product (2026-12-07)</h1>
+<blockquote>
+<p><strong>What this is.</strong> The latest audit of the product, and the one page that states everything as it is on <code>main</code> on 7 December 2026: what is built and working (<a href="../../../repo/docs/audit/FINAL-AUDIT-2026-12-07.md.html#4-what-is-built-and-working">§4</a>), every data source and what the ones that are not live need (<a href="../../../repo/docs/audit/FINAL-AUDIT-2026-12-07.md.html#5-data-sources">§5</a>), how the delivery stands against the five judging criteria and the Phase-2 concept (<a href="../../../repo/docs/audit/FINAL-AUDIT-2026-12-07.md.html#6-against-the-five-judging-criteria-and-the-phase-2-concept">§6</a>), where its scope ends and what would extend it (<a href="../../../repo/docs/audit/FINAL-AUDIT-2026-12-07.md.html#7-where-the-scope-ends-and-what-would-extend-it">§7</a>), and the state of the reference deployment (<a href="../../../repo/docs/audit/FINAL-AUDIT-2026-12-07.md.html#8-the-reference-deployment-on-2026-12-07">§8</a>). It replaces the audit of 16 September 2026, which is kept in <a href="../../../repo/docs/archive/audit/FINAL-AUDIT-2026-09-16.md.html"><code>../archive/audit/</code></a>. Every figure was produced on that day from the repository, from the CI run on this tree, or from the running deployment; nothing is quoted from memory. <a href="../../../repo/docs/audit/FINAL-AUDIT-2026-12-07.md.html#9-produce-these-figures-again">§9</a> says how to produce each one again.</p>
+</blockquote>
+<h2 id="1-verdict">1. Verdict</h2>
+<p><strong>The product is complete, gated, live and consistent with its documents.</strong> The audit read the Phase-2 concept, the Phase-3 entry, every current document and the code against each other, and checked the running deployment. The whole path works: map and layers, cited report, prediction, public report, human verification, alert approval, delivery, routing and logistics.</p>
+<p>On the same day the product gained a resizable layout, a tab that now shows on every build, two more live sources, a header whose data age follows the newest live read, and documents that say exactly what the code does (<a href="../../../repo/docs/audit/FINAL-AUDIT-2026-12-07.md.html#3-what-this-audit-improved">§3</a>). Where the scope ends, and what would extend it, is in <a href="../../../repo/docs/audit/FINAL-AUDIT-2026-12-07.md.html#7-where-the-scope-ends-and-what-would-extend-it">§7</a>.</p>
+<p>Gates on this tree (CI on the same tree as <code>main</code>, 2026-12-07): type check 0 errors · lint 0 · format clean · <strong>0 boundary violations in 929 modules</strong> · <strong>5,517 tests passed, 6 skipped</strong> (411 test files passed and 1 skipped, of 412), every coverage floor met · production build OK · integration against a real PostgreSQL, 23 of 23 tables · <strong>220 browser tests passed, 32 skipped, 0 failed</strong> · 0 known vulnerabilities in production dependencies · 0 open code-scanning findings · 0 open secret-scanning findings.</p>
+<p><strong>Update of 2026-12-08.</strong> A click-through of the running page in a browser, as each of the four roles, found five faults that the server-side checks had not shown. All five were fixed that day, with 19 new tests (<code><a href="../../../repo/CHANGELOG.md.html">CHANGELOG.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/CHANGELOG.md" title="open on GitHub" rel="noopener">↗</a></code>, Unreleased, "Fixed" and "Changed"): a report sent with no incident selected was stored but did not appear in the queue on screen until a reload; the Verify tab said "Queue clear" to a reader the server had refused; the damage and needs panel refused a table that holds two incidents, which the shipped reference data does; tasking a resource was refused on a deployment with a database, because the store wrote the incident's domain id into a uuid column; and the "no live incident" notice took a full-width block of the toolbar. The test count in this document is the one of 8 December (5,517; it was 5,498 on 7 December). Nothing else in the audit changed.</p>
+<h2 id="2-what-was-checked-and-how">2. What was checked, and how</h2>
+<ol type="1">
+<li><strong>Promised against built.</strong> The Phase-2 documents (concept, requirements, architecture, data sources, responsible data, form answers), the Phase-3 entry, the front page, the judge matrix, the guides and the configuration reference were read against the code and the settings of the reference deployment. Each promise was classed as built, built and switched off, partly built, or not built, with the file that shows it.</li>
+<li><strong>Counts</strong> were derived again from the tree: adapters (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/adapters.json" title="open on GitHub" rel="noopener">config/adapters.json</a></code>), adapters used by a region (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/regions.json" title="open on GitHub" rel="noopener">config/regions.json</a></code>), regions, languages (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/messages" title="open on GitHub" rel="noopener">messages/</a></code>), map layers (<code>LAYER_IDS</code>), API paths (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/api/openapi.yaml" title="open on GitHub" rel="noopener">docs/api/openapi.yaml</a></code>), tables (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/schemas/schema.sql" title="open on GitHub" rel="noopener">schemas/schema.sql</a></code>), decision records, tests, modules.</li>
+<li><strong>The reference deployment</strong> was started from "off", checked with live data only, switched once to the labelled exercise incident to walk the whole alert path, and switched back (<a href="../../../repo/docs/audit/FINAL-AUDIT-2026-12-07.md.html#8-the-reference-deployment-on-2026-12-07">§8</a>).</li>
+<li><strong>Every data source that was not live</strong> was looked at one by one: its setting, the provider's current address, and what would make it live (<a href="../../../repo/docs/audit/FINAL-AUDIT-2026-12-07.md.html#5-data-sources">§5</a>).</li>
+<li><strong>Recorded issues.</strong> Every open, known, residual or deferred item in the register, the specification's limits section, the security baseline, the changelog and the code comments was checked for whether it is still true.</li>
+<li><strong>Links.</strong> Every relative link in every Markdown file was resolved by script. Two do not resolve; both are inside the archived build backlog and point to working files that were never part of the repository.</li>
+</ol>
+<h2 id="3-what-this-audit-improved">3. What this audit improved</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Improvement</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A divider between the map and the panels</td>
+<td>Drag it, or move it with the arrow keys, to give the panels more room on a desktop screen; a double click sets it back. 20 unit tests and a browser spec; right-to-left covered (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/dock-resizer.tsx" title="open on GitHub" rel="noopener">app/_components/dock-resizer.tsx</a></code>)</td>
+</tr>
+<tr class="even">
+<td>The Anticipatory tab shows on every Docker build</td>
+<td>Its flag is now a build argument (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/infra/Dockerfile" title="open on GitHub" rel="noopener">infra/Dockerfile</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/infra/docker-compose.yml" title="open on GitHub" rel="noopener">infra/docker-compose.yml</a></code>); before, the browser removed the tab the server had drawn</td>
+</tr>
+<tr class="odd">
+<td>Two more sources live</td>
+<td>The Romanian weather service (ANM), and GloFAS river points in all five regions (<a href="../../../repo/docs/audit/FINAL-AUDIT-2026-12-07.md.html#52-on-the-reference-deployment-2026-12-07">§5.2</a>)</td>
+</tr>
+<tr class="even">
+<td>The header's data age follows the newest live read</td>
+<td>On a quiet map the header now shows how many minutes ago a source last answered live; before, it counted from the oldest stored source record. Four unit tests (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/status-strip.tsx" title="open on GitHub" rel="noopener">app/_components/status-strip.tsx</a></code>)</td>
+</tr>
+<tr class="odd">
+<td>The documents say exactly what the code does</td>
+<td>Three statements made precise: the Phase-2 sentence on the front page now names its exceptions; the drill composition is described as tested code without a screen; <code>FEATURE_SPATIAL</code> is documented as <code>turf</code></td>
+</tr>
+<tr class="even">
+<td>One list of what is open</td>
+<td>The <a href="../../../repo/docs/audit/UNIMPLEMENTED_REGISTER.md.html">register</a> now shows open items first and everything closed since as done; ten scope boundaries of the Phase-2 concept were added to it</td>
+</tr>
+<tr class="odd">
+<td>Only current documents in place</td>
+<td><code><a href="../../../repo/docs/README.md.html">docs/README.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/README.md" title="open on GitHub" rel="noopener">↗</a></code> lists them by purpose; the earlier records are in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/docs/archive" title="open on GitHub" rel="noopener">docs/archive/</a></code>, each marked at its top and listed in <a href="../../../repo/docs/archive/README.md.html"><code>../archive/README.md</code></a></td>
+</tr>
+<tr class="even">
+<td>Current figures everywhere</td>
+<td>Test, module and source counts in the front page, the judge matrix, the summary and <code><a href="../../../repo/llms.txt.html">llms.txt</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/llms.txt" title="open on GitHub" rel="noopener">↗</a></code> are those of <a href="../../../repo/docs/audit/FINAL-AUDIT-2026-12-07.md.html#1-verdict">§1</a> and <a href="../../../repo/docs/audit/FINAL-AUDIT-2026-12-07.md.html#5-data-sources">§5</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>The repository as it was before that day is the tag <a href="https://github.com/andreibesleaga/QUEST-BEACON/tree/snapshot-2026-12-07" rel="noopener"><code>snapshot-2026-12-07</code></a>; the contest entry is the tag `v1.0.0-submission`. Every change is dated in <a href="../../../repo/CHANGELOG.md.html"><code>../../CHANGELOG.md</code></a>.</p>
+<h2 id="4-what-is-built-and-working">4. What is built and working</h2>
+<h3 id="41-product-surfaces">4.1 Product surfaces</h3>
+<p>"On" means switched on and seen working on the reference deployment on 2026-12-07.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Surface</th>
+<th>State</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Common operating picture: 15 map layers (fire, flood, storm, flood zones, infrastructure, outage, cell, weather, cameras, exposure, reports, prediction, route, shelters, and a satellite precipitation overlay), each with its own LIVE / CACHED / MOCK / DB badge, plus an accessible list that carries the same features</td>
+<td>on</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/app/_components/map" title="open on GitHub" rel="noopener">app/_components/map</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_lib/types.ts" title="open on GitHub" rel="noopener">app/_lib/types.ts</a></code></td>
+</tr>
+<tr class="even">
+<td>Resizable layout: a divider between the map and the panels; light and dark; phone, tablet and desktop</td>
+<td>on</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/cop-layout.tsx" title="open on GitHub" rel="noopener">app/_components/cop-layout.tsx</a></code>, <code>dock-resizer.tsx</code></td>
+</tr>
+<tr class="odd">
+<td>Situation report: figures computed before the model writes, every claim cited, news fusion ranked by authority, escalation trend; the same report with AI off</td>
+<td>on</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/application/sitrep-synthesis" title="open on GitHub" rel="noopener">src/application/sitrep-synthesis</a></code></td>
+</tr>
+<tr class="even">
+<td>Prediction: fire spread cone, flood zone ∩ forecast crest, likelihood and lead time, predicted impact (population, shelter demand), each with method, inputs and uncertainty</td>
+<td>on</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/application/prediction-projection" title="open on GitHub" rel="noopener">src/application/prediction-projection</a></code>, <code>impact</code></td>
+</tr>
+<tr class="odd">
+<td>Public report (SOS): consent, human verification, position visible by role, deletion on the retention date</td>
+<td>on</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/public-report.ts" title="open on GitHub" rel="noopener">src/domain/public-report.ts</a></code>, <code>routes/queue.ts</code></td>
+</tr>
+<tr class="even">
+<td>Alerting: threshold rules raise drafts only; CAP v1.2 (JSON and XML), all-clear, approval by a signed-in person only; Telegram broadcast after approval</td>
+<td>on</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/interop" title="open on GitHub" rel="noopener">src/adapters/interop</a></code>, <code>alerting</code>, <code>channels/messaging</code></td>
+</tr>
+<tr class="odd">
+<td>Evacuation routing: road routes from OpenRouteService that avoid hazard polygons; a labelled straight-line fallback</td>
+<td>on</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/routing" title="open on GitHub" rel="noopener">src/adapters/routing</a></code></td>
+</tr>
+<tr class="even">
+<td>Logistics: resource roster, tasking, shelter capacity against demand, pre-positioning from predictions, EDXL-RM exchange through the API, EDXL-SitRep</td>
+<td>on</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/logistics" title="open on GitHub" rel="noopener">src/adapters/logistics</a></code>, <code>routes/logistics.ts</code></td>
+</tr>
+<tr class="odd">
+<td>Operator panels: supplies, volunteer teams, shelter status, damage reports, EMS overlay; incident summary export; casualty tally</td>
+<td>on; they show the operator's records when the database holds them and labelled samples otherwise</td>
+<td><code>routes/panels.ts</code></td>
+</tr>
+<tr class="even">
+<td>Anticipatory action: five illustrative early-action protocols as data, a deterministic trigger engine, a governance ledger</td>
+<td>on (tab shown since 2026-12-07)</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/config/eap" title="open on GitHub" rel="noopener">config/eap</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/application/anticipatory" title="open on GitHub" rel="noopener">src/application/anticipatory</a></code></td>
+</tr>
+<tr class="odd">
+<td>Live views: camera layers that link out, external context links, the citizen live-view link</td>
+<td>on</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/sources" title="open on GitHub" rel="noopener">src/adapters/sources</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/app/_components/panels" title="open on GitHub" rel="noopener">app/_components/panels</a></code></td>
+</tr>
+<tr class="even">
+<td>AI compliance gateway in front of every model call: role scope, rate limit, breaker, firewall, policy, redaction, cost limits, hash-chained audit; fails closed</td>
+<td>on</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/compliance" title="open on GitHub" rel="noopener">src/adapters/compliance</a></code></td>
+</tr>
+<tr class="odd">
+<td>Image analysis (advisory, with consent, screened for personal details)</td>
+<td>on</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/ai/vision" title="open on GitHub" rel="noopener">src/adapters/ai/vision</a></code></td>
+</tr>
+<tr class="even">
+<td>Sign-in and roles: named accounts, session token, a role check on every route (public, responder, verifier, emergency manager)</td>
+<td>on</td>
+<td><code>rbac.ts</code>, <code>credentials.ts</code></td>
+</tr>
+<tr class="odd">
+<td>Persistence: 23 tables; reports, audit trail, logistics, report history, citations and routes survive a restart</td>
+<td>on</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/persistence" title="open on GitHub" rel="noopener">src/adapters/persistence</a></code></td>
+</tr>
+<tr class="even">
+<td>Live updates: server-sent events with a polling fallback; all sources read again every 300 s; a half-built picture is never shown</td>
+<td>on</td>
+<td><code>routes/stream.ts</code>, <code>live-composition.ts</code></td>
+</tr>
+<tr class="odd">
+<td>14 languages, right-to-left for Arabic and Urdu; official texts stay in their original language</td>
+<td>on</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/messages" title="open on GitHub" rel="noopener">messages/</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_lib/i18n.tsx" title="open on GitHub" rel="noopener">app/_lib/i18n.tsx</a></code></td>
+</tr>
+<tr class="even">
+<td>Channels: HTTP API (36 paths), command line, Telegram</td>
+<td>on</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/channels" title="open on GitHub" rel="noopener">src/adapters/channels</a></code></td>
+</tr>
+<tr class="odd">
+<td>Sustainability disclosure</td>
+<td>on</td>
+<td><code>GET /.well-known/sustainability</code></td>
+</tr>
+<tr class="even">
+<td>Installable app that keeps the last public picture offline and says when it was saved</td>
+<td>built and tested; a build option, off on the reference deployment</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/public/sw.js" title="open on GitHub" rel="noopener">public/sw.js</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/app/_lib/pwa" title="open on GitHub" rel="noopener">app/_lib/pwa</a></code></td>
+</tr>
+<tr class="odd">
+<td>Ranked outlook section in the report panel</td>
+<td>built and tested; a build option, off</td>
+<td><code>outlook-panel.tsx</code></td>
+</tr>
+<tr class="even">
+<td>Stricter CAP profile for IPAWS (<code>CAP_PROFILE=ipaws</code>)</td>
+<td>built and tested; off</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/config/cap-profiles.ts" title="open on GitHub" rel="noopener">src/config/cap-profiles.ts</a></code></td>
+</tr>
+<tr class="odd">
+<td>Database editor for the operator's own records (Directus)</td>
+<td>deployed; started on request</td>
+<td><code><a href="../../../repo/docs/OPERATOR_GUIDE.md.html">docs/OPERATOR_GUIDE.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/OPERATOR_GUIDE.md" title="open on GitHub" rel="noopener">↗</a></code></td>
+</tr>
+<tr class="even">
+<td>Deployment: Docker, Compose, Kubernetes manifests, and the Railway reference</td>
+<td>Railway in use; the others provided and documented</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/infra" title="open on GitHub" rel="noopener">infra/</a></code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="42-counts-derived-from-the-tree-on-2026-12-07">4.2 Counts, derived from the tree on 2026-12-07</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>What</th>
+<th>Count</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Source adapters registered · used by at least one region</td>
+<td>45 · 41</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/adapters.json" title="open on GitHub" rel="noopener">config/adapters.json</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/regions.json" title="open on GitHub" rel="noopener">config/regions.json</a></code></td>
+</tr>
+<tr class="even">
+<td>Regions · languages</td>
+<td>5 · 14</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/regions.json" title="open on GitHub" rel="noopener">config/regions.json</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/messages" title="open on GitHub" rel="noopener">messages/</a></code></td>
+</tr>
+<tr class="odd">
+<td>Map layers</td>
+<td>15</td>
+<td><code>LAYER_IDS</code> in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_lib/types.ts" title="open on GitHub" rel="noopener">app/_lib/types.ts</a></code></td>
+</tr>
+<tr class="even">
+<td>API paths</td>
+<td>36</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/api/openapi.yaml" title="open on GitHub" rel="noopener">docs/api/openapi.yaml</a></code></td>
+</tr>
+<tr class="odd">
+<td>Database tables</td>
+<td>23</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/schemas/schema.sql" title="open on GitHub" rel="noopener">schemas/schema.sql</a></code></td>
+</tr>
+<tr class="even">
+<td>Decision records</td>
+<td>50 files (001–048, 008a, and two that share 036)</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/docs/architecture/decisions" title="open on GitHub" rel="noopener">docs/architecture/decisions/</a></code></td>
+</tr>
+<tr class="odd">
+<td>Tests · test files</td>
+<td>5,517 passed, 6 skipped (2026-12-08) · 411 passed, 1 skipped, of 412</td>
+<td>CI, <code>npm test</code></td>
+</tr>
+<tr class="even">
+<td>Browser tests</td>
+<td>220 passed, 32 skipped</td>
+<td>CI, Playwright, 4 device sizes × 5 regions</td>
+</tr>
+<tr class="odd">
+<td>Modules under the boundary rules</td>
+<td>929, 0 violations</td>
+<td><code>./node_modules/.bin/depcruise src app</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="43-quality-gates-and-scanners">4.3 Quality gates and scanners</h3>
+<ul>
+<li><strong>CI, six lanes, all green on this tree:</strong> static (type check, lint, format, boundaries), unit with coverage floors (99% on domain and application), build, integration (migrations against a real PostgreSQL; 23 tables asserted), browser (Playwright with axe for WCAG 2.2 AA, visual baselines, live push, a real offline reload), security (dependency audit, secret scan, OSV; non-blocking).</li>
+<li><strong>Production dependencies:</strong> <code>npm audit --omit=dev</code> reports 0 vulnerabilities.</li>
+<li><strong>Development tooling:</strong> GitHub lists four open advisories, two each in <code>happy-dom</code> and <code>tinypool</code> (test tooling). None is in the code that runs; the updates are scheduled with the next tooling update.</li>
+<li><strong>GitHub scanners:</strong> 0 open code-scanning findings, 0 open secret-scanning findings.</li>
+<li><strong>Browsers:</strong> the automated tests run in Chromium, in four device sizes. Other browsers were tried by hand, not by the gates.</li>
+</ul>
+<h2 id="5-data-sources">5. Data sources</h2>
+<h3 id="51-the-45-adapters">5.1 The 45 adapters</h3>
+<p>38 can serve live data on free credentials: 29 with no key and 9 with a free key. The other 7 cannot on a free public route: ITU and CAMARA/GSMA (operator access only), EAGLE-I (agency access only), USGS Water and EFFIS (each needs a change in its adapter, see below), CNADNR (the agency publishes no machine-readable feed) and HIFLD (a 2019 list, held out of every region). 41 are used by at least one region; <code>itu</code>, <code>camara-gsma</code>, <code>hifld</code> and <code>dot511</code> are used by none. Every adapter can run in four modes (live, cached, sample, failing) and each mode is covered by tests on recorded answers. Per-source verdicts and licences: <a href="../../../repo/docs/audit/DATA_SOURCE_VERIFICATION.md.html"><code>DATA_SOURCE_VERIFICATION.md</code></a>.</p>
+<h3 id="52-on-the-reference-deployment-2026-12-07">5.2 On the reference deployment, 2026-12-07</h3>
+<p>Each region lists 38 source rows: 34 adapters and 4 source records that the database has held since it was first filled in September. <strong>27 rows were live, 3 cached, 8 labelled sample; the same in all five regions.</strong> Counting adapters only: <strong>26 live, 8 labelled sample.</strong></p>
+<p><strong>Live (27):</strong> <code>agency-rss</code>, <code>airnow</code>, <code>anm</code>, <code>bluesky</code>, <code>caphub</code>, <code>cemsrm</code>, <code>eonet</code>, <code>firms</code> (listed twice: the adapter, and the stored record "NASA FIRMS"), <code>gdacs</code>, <code>glofas</code>, <code>hdxpop</code>, <code>lanceflood</code>, <code>mastodon</code>, <code>meteoalarm-es</code>, <code>meteoalarm-gr</code>, <code>meteoalarm-ro</code>, <code>metno</code>, <code>nifc</code>, <code>nri</code>, <code>nwps</code>, <code>nws</code>, <code>open-meteo</code>, <code>openaq</code>, <code>openfema</code>, <code>reliefweb</code>, <code>sensorcommunity</code>. The camera and shelter layers are counted on the map, not in this list: 193 shelters and 369 cameras in California that day, 33 cameras in Romania.</p>
+<p><strong>Cached (3):</strong> the stored records "Copernicus EFFIS", "Copernicus GloFAS" and "MeteoAlarm (Romania)", marked cached and dated September. They are records in the database, not adapters; the adapters <code>glofas</code> and <code>meteoalarm-ro</code> are in the live list above, and <code>effis</code> is in the table below.</p>
+<p><strong>Labelled sample (8), and what each needs.</strong> "Works today for" names who can run it live with the code as it is.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>What it needs</th>
+<th>Works today for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>census</code> (US population)</td>
+<td>a free key: <code>CENSUS_API_KEY</code>, then <code>SOURCE_CENSUS_MODE=live</code>. FEMA's county table already serves population live</td>
+<td>anyone with a Census key</td>
+</tr>
+<tr class="even">
+<td><code>eagle-i</code> (US power outages)</td>
+<td>an agency's access to the operational service: <code>SOURCE_EAGLE_I_URL</code>, then mode <code>live</code>. Until then outages are inferred per county and marked "assumed"</td>
+<td>an agency that holds that access</td>
+</tr>
+<tr class="odd">
+<td><code>osm-overpass</code> (hospitals, substations, masts)</td>
+<td>nothing to set: a region-sized request does not return on the public mirrors, so the source is asked only for the small areas around incidents</td>
+<td>anyone, around an incident; an operator with its own Overpass server sets <code>SOURCE_OSM_OVERPASS_URL</code></td>
+</tr>
+<tr class="even">
+<td><code>gdelt</code> (news)</td>
+<td>nothing to buy: a free service that limits requests per address; it returns by itself</td>
+<td>anyone, when the provider allows</td>
+</tr>
+<tr class="odd">
+<td><code>effis</code> (EU fires)</td>
+<td>a change in the adapter: an open feature service exists (found 2026-12-07), but its field names differ, and wiring it without its dates would stamp old burnt areas as current</td>
+<td>nobody yet</td>
+</tr>
+<tr class="even">
+<td><code>usgs-water</code> (US river gauges)</td>
+<td>a change in the adapter for the provider's newer interface. NOAA's gauges (<code>nwps</code>) serve live</td>
+<td>nobody yet</td>
+</tr>
+<tr class="odd">
+<td><code>wmo-swic</code> (Philippine warnings)</td>
+<td>a change in the adapter: WMO removed the per-source feed it reads</td>
+<td>nobody yet</td>
+</tr>
+<tr class="even">
+<td><code>worldpop</code> (population)</td>
+<td>the provider: its service address led to a missing page on 2026-12-07. HDX and FEMA's table serve population live</td>
+<td>nobody while the provider's service is down</td>
+</tr>
+</tbody>
+</table></div>
+<p>Not in the list of a quiet day: <code>opencellid</code> (asked only around an incident; key present), <code>cnadnr-ro</code> (a hand-checked list of camera links), <code>itu</code> and <code>camara-gsma</code> (sample only, used by no region; a live mode is refused at start, by design, until an operator agreement and its adapter exist).</p>
+<p>Two settings were changed on 2026-12-07, each after a trial on a local copy: <code>SOURCE_ANM_MODE=live</code>, and <code>SOURCE_GLOFAS_POINTS</code> with 13 river points (Romania 1, Spain 3, Greece 2, the Philippines 3, California 4). The full record is <a href="../../../repo/docs/LIVE_STATUS_SOURCE_OF_TRUTH.md.html"><code>../LIVE_STATUS_SOURCE_OF_TRUTH.md</code></a> <a href="../../../repo/docs/LIVE_STATUS_SOURCE_OF_TRUTH.md.html#6-update-2026-12-07--source-states-and-what-each-source-that-is-not-live-needs">§6</a>.</p>
+<h2 id="6-against-the-five-judging-criteria-and-the-phase-2-concept">6. Against the five judging criteria and the Phase-2 concept</h2>
+<p>The evidence for each line, claim by claim, is in <a href="../../../repo/JUDGE_MATRIX.md.html"><code>../../JUDGE_MATRIX.md</code></a> <a href="../../../repo/JUDGE_MATRIX.md.html#2-the-five-official-judging-criteria--phase-2-promise--phase-3-delivery--evidence">§2</a>.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Criterion</th>
+<th>The Phase-2 concept promised</th>
+<th>Delivered</th>
+<th>More than the concept</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Timeliness, real-time responsiveness, technical reliability</td>
+<td>near-real-time data, push to the browser, fallbacks</td>
+<td>all sources read again every 300 s; server-sent events with a polling fallback; the map and the cited report within 2 s on seed data in CI; every source steps down live → cached → sample, labelled on the screen</td>
+<td>a picture that is never shown half-built; the same product with no network and no keys, in one command</td>
+</tr>
+<tr class="even">
+<td>Comprehensiveness, use of available data, novel data discovery</td>
+<td>some live sources for a US demonstration</td>
+<td>45 adapters, 38 able to serve live on free credentials, 27 live on the reference deployment on a quiet day</td>
+<td>5 regions on 3 continents added by configuration; camera layers and outside context links without scraping; a cell-coverage layer beside the hazard layers</td>
+</tr>
+<tr class="odd">
+<td>Integration, synthesis quality, responsible data handling</td>
+<td>a cited AI report with a person in the loop</td>
+<td>figures are computed first and the model only narrates; citations are required by the types; approval of an alert is possible only for a signed-in person; consent at the type level; retention with deletion</td>
+<td>a compliance gateway in front of every model call that fails closed; the same report with AI switched off</td>
+</tr>
+<tr class="even">
+<td>Usability, clarity, operational readiness</td>
+<td>WCAG 2.1 AA, a web interface</td>
+<td>WCAG 2.2 AA checked in CI; 14 languages with right-to-left; four roles; operator, user and developer guides; a reference deployment</td>
+<td>an installable offline copy (build option); a resizable layout; a database editor for the operator's own records</td>
+</tr>
+<tr class="odd">
+<td>Scenario fit, insight, innovation, technical and data creativity</td>
+<td>wildfire and flood, early warning to logistics</td>
+<td>one model from early warning through the operating picture and the report to logistics; prediction with method and uncertainty on every figure</td>
+<td>anticipatory-action protocols as replaceable configuration; corroboration between independent physical signals; a sustainability disclosure endpoint</td>
+</tr>
+</tbody>
+</table></div>
+<p>Where a source needs a key, an account or an agency's access to run live, <a href="../../../repo/docs/audit/FINAL-AUDIT-2026-12-07.md.html#52-on-the-reference-deployment-2026-12-07">§5.2</a> names who it works for today. Where the scope ends, <a href="../../../repo/docs/audit/FINAL-AUDIT-2026-12-07.md.html#7-where-the-scope-ends-and-what-would-extend-it">§7</a> says what would extend it.</p>
+<h2 id="7-where-the-scope-ends-and-what-would-extend-it">7. Where the scope ends, and what would extend it</h2>
+<p>The complete list is the <a href="../../../repo/docs/audit/UNIMPLEMENTED_REGISTER.md.html">register</a>. The core does not change for any of these.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>To add</th>
+<th>What it needs</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Alert drafts kept through a restart; a request rhythm and a counted budget per source; a confidence score for a new public report; cleaning of a report's text before storage; reports queued while offline; spoken alerts; a screen for the drill composition; boards for mutual aid, rumors and reunification links (their logic is built and tested)</td>
+<td>time only</td>
+</tr>
+<tr class="even">
+<td>SMS intake; several servers (Redis, a queue); PostGIS; a self-hosted routing engine; terrain in the flood estimate; a fire-danger index; GLIDE disaster numbers; automated tests in more browsers than Chromium</td>
+<td>an account, a server or a further adapter</td>
+</tr>
+<tr class="odd">
+<td>Live US outages (EAGLE-I), mobile-network data (CAMARA, ITU), sending to a national alerting system, cell broadcast, the agency's own identity system, resources and evacuation zones</td>
+<td>an agreement that only an agency or an operator can sign</td>
+</tr>
+<tr class="even">
+<td>EFFIS, USGS Water and WMO warnings live</td>
+<td>a change in each adapter for the provider's current interface (<a href="../../../repo/docs/audit/FINAL-AUDIT-2026-12-07.md.html#52-on-the-reference-deployment-2026-12-07">§5.2</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Today a report's text is stored as typed, up to 2,000 characters, and deleted on its retention date; the form asks for no name and no phone number. Alert drafts and approvals are held in memory, so the service is not restarted between a draft and its approval. A region is a configuration entry. The product has not been used in an exercise or an incident, is not certified, and its projections and machine translations are not independently validated; it makes none of these claims.</p>
+<h2 id="8-the-reference-deployment-on-2026-12-07">8. The reference deployment on 2026-12-07</h2>
+<p><code>https://quest-beacon.up.railway.app</code>, production posture, named-account sign-in, started from "off" that morning. It answers about two minutes after a start; the first complete picture is ready about five minutes after the first request.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Live data only (<code>LIVE_PICTURE=auto</code>), after the last deploy of the day</td>
+<td>0 failed. The repository's own check (<code>npm run check:live</code>) passed 13 of 13 for California and 13 of 13 for Romania, with one note each on the sources that were not live. The operator's wider check passed 28 of 28: the pages and their speed, sign-in for the three roles, the security headers, the live push stream, the precipitation tiles, the sources against their baseline, the settings, the deployed commit</td>
+</tr>
+<tr class="even">
+<td>Incidents</td>
+<td>none in any of the five regions that day. An incident is declared from live readings only, so the map showed the layers that had data and no report, route or alert. That is the correct picture of a quiet day</td>
+</tr>
+<tr class="odd">
+<td>The labelled exercise incident beside live data (<code>LIVE_PICTURE=hybrid</code>), run once that morning</td>
+<td>the cited report was written, a road route was returned, and an alert was drafted, approved by a signed-in emergency manager and delivered to Telegram. The setting was then put back to <code>auto</code></td>
+</tr>
+<tr class="even">
+<td>In a browser, after the last deploy</td>
+<td>the Anticipatory tab is shown; the divider moves the panel from 384 to 588 px and a double click sets it back; the header's data age shows the minutes since the newest live read; no browser error</td>
+</tr>
+<tr class="odd">
+<td>Roles</td>
+<td>a signed-out request for the resource list is refused (403); each of the three roles signs in and gets its own view</td>
+</tr>
+</tbody>
+</table></div>
+<p>The deployment is switched off by the operator between demonstration windows; the address then shows an offline page. The product does not depend on it: the repository runs locally with one command, with no keys and no network (<code><a href="../../../repo/README.md.html">README.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/README.md" title="open on GitHub" rel="noopener">↗</a></code>, "Run it").</p>
+<h2 id="9-produce-these-figures-again">9. Produce these figures again</h2>
+<pre class="bash"><code>npm ci
+npm run typecheck &amp;&amp; npm run lint            # 0 and 0
+./node_modules/.bin/depcruise src app         # 0 violations, 929 modules
+npm test                                      # 5,517 passed, 6 skipped
+./node_modules/.bin/playwright test           # 220 passed, 32 skipped
+npm audit --omit=dev                          # 0 vulnerabilities
+npm run check:live -- --base &lt;address&gt;        # the repository&#39;s deployment check of §8, against any running copy</code></pre>
+<p>The source states of <a href="../../../repo/docs/audit/FINAL-AUDIT-2026-12-07.md.html#52-on-the-reference-deployment-2026-12-07">§5.2</a> are what <code>GET /api/v1/sources?regionId=&lt;region&gt;</code> answered on that day; they change from day to day, and the screen always shows the current ones.</p>
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>

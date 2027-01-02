@@ -1,0 +1,315 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BEACON — Final Live Audit (S00→S09 multi-lens) · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../../../../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../../../../index.html">Start</a><a href="../../../../repo/index.html">Documents</a><a href="../../../../pictures.html">Pictures</a><a href="../../../../phase2/index.html">Phase 2</a><a href="../../../../ref/reference.html">How it runs today</a><a href="../../../../ref/reference-2.html">Questions and answers</a><a href="../../../../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta"><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/archive/audit/FINAL_LIVE_AUDIT-2026-08.md" rel="noopener">open on GitHub</a><code>docs/archive/audit/FINAL_LIVE_AUDIT-2026-08.md</code></p><details class="toc" open><summary>On this page (11)</summary><ul><li class="l2"><a href="#1-gate-state-verified">1. Gate state (verified)</a></li><li class="l2"><a href="#2-verified-strong-spine---proven-from-import-graph--tests--live">2. Verified-strong spine (🟢 — proven from import-graph + tests + live)</a></li><li class="l2"><a href="#3-findings--resolutions">3. Findings → resolutions</a></li><li class="l3"><a href="#security-s07--strong-no-critical-default-vuln">Security (S07) — strong; no critical default vuln</a></li><li class="l3"><a href="#architecture--contract-parity-s02s03">Architecture / contract parity (S02/S03)</a></li><li class="l3"><a href="#test-quality-s06">Test quality (S06)</a></li><li class="l3"><a href="#data-source-fit--honesty">Data-source fit + honesty</a></li><li class="l3"><a href="#requirements--rubric-traceability--phase-2-consistency">Requirements / rubric traceability + Phase-2 consistency</a></li><li class="l2"><a href="#4-honest-limitations-a-graded-rubric-item--stated-not-hidden">4. Honest limitations (a graded rubric item — stated, not hidden)</a></li><li class="l2"><a href="#5-rubric-55-argument">5. Rubric 5/5 argument</a></li><li class="l2"><a href="#6-phase-d-addendum--deliver-the-over-claims-2026-07-15">6. Phase-D addendum — &quot;Deliver the Over-Claims&quot; (2026-07-15)</a></li></ul></details><h1 id="beacon--final-live-audit-s00s09-multi-lens">BEACON — Final Live Audit (S00→S09 multi-lens)</h1>
+<blockquote>
+<p><strong>Archived record.</strong> Correct on its own date; not maintained since. The current documents are listed in <a href="../../../../repo/docs/README.md.html"><code>docs/README.md</code></a>; what to read instead of this one is in <a href="../../../../repo/docs/archive/README.md.html"><code>docs/archive/README.md</code></a>.</p>
+</blockquote>
+<p><em>IEEE Response Quest 2026 · Phase 3 · Phase-C re-sweep after go-live. This is the authoritative, independently-audited record of what is <strong>built + live</strong> vs <strong>planned</strong>, the findings from a 6-lens adversarial audit, their resolutions, and the honest limitations. Companion to <a href="../../../../repo/docs/audit/LIVE_VERIFICATION.md.html"><code>LIVE_VERIFICATION.md</code></a> (captured live evidence) and <a href="../../../../repo/docs/E2E_TESTING_PLAYBOOK.md.html"><code>../../E2E_TESTING_PLAYBOOK.md</code></a> (reproduce it all).</em></p>
+<p><strong>Method.</strong> Six independent read-only adversarial audit lenses — requirements/traceability, architecture/ contract-parity, security, test-quality, data-source-fit, docs/Phase-2-consistency — each producing a 🔴/🟡/🟢 findings list, cross-checked against the import graph and the running app (not just docs). Then fixes, then re-green. Nothing was taken on faith.</p>
+<hr />
+<blockquote>
+<p><strong>⚠️ ERA STAMP — 2026-08-02 (lens-7 machine recount).</strong> Every count in this file, INCLUDING the "current state (2026-07-17)" pointers in <a href="../../../../repo/docs/archive/audit/FINAL_LIVE_AUDIT-2026-08.md.html#4-honest-limitations-a-graded-rubric-item--stated-not-hidden">§4</a> and <a href="../../../../repo/docs/archive/audit/FINAL_LIVE_AUDIT-2026-08.md.html#6-phase-d-addendum--deliver-the-over-claims-2026-07-15">§6</a> that were themselves written as corrections, is stale. Machine truth on 2026-08-02, with how to re-derive each:</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Claim in this file</th>
+<th>Measured 2026-08-02</th>
+<th>How counted</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>27 adapters registered / 24 consumed</td>
+<td><strong>30 / 28</strong></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/adapters.json" title="open on GitHub" rel="noopener">config/adapters.json</a> → adapters.length</code>; <code>ADAPTER_FACTORIES</code> entries (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/adapter-registry.ts#L56-L94" title="open on GitHub" rel="noopener">src/main/adapter-registry.ts:56-94</a></code>); consumed = union of <code>enabled_adapters</code> over the 5 zones in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/regions.json" title="open on GitHub" rel="noopener">config/regions.json</a></code></td>
+</tr>
+<tr class="even">
+<td><code>usgs-water</code>/<code>itu</code>/<code>camara-gsma</code> not consumed</td>
+<td><strong>only <code>itu</code> + <code>camara-gsma</code></strong></td>
+<td><code>usgs-water</code> is in <code>us-ca</code>'s <code>enabled_adapters</code></td>
+</tr>
+<tr class="odd">
+<td>vitest 1055+ pass / depcruise 302 modules</td>
+<td><strong>304 files / 3742 tests — 3 FAILING</strong> · <strong>730 modules</strong> (<code>src app</code>) / <strong>570</strong> (<code>src</code>)</td>
+<td><code>vitest run</code>; <code>depcruise src app</code> and <code>depcruise src</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The three failures are in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_lib/hooks.mutations.e2e.test.tsx" title="open on GitHub" rel="noopener">app/_lib/hooks.mutations.e2e.test.tsx</a></code> (Art. XIII approve-with-CAP) — see <code><a href="../../../../repo/docs/SPEC.md.html">docs/SPEC.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/SPEC.md" title="open on GitHub" rel="noopener">↗</a></code> <a href="../../../../repo/docs/SPEC.md.html#1313--resolved--the-unit-gate-was-red-three-art-xiii-approve-with-cap-tests-found-2026-08-02-lens-7-fixed-same-day-as-f-417">§13.13</a>. <strong>This file is a historical record; re-derive before quoting any figure from it.</strong></p>
+</blockquote>
+<h2 id="1-gate-state-verified">1. Gate state (verified)</h2>
+<p><code>tsc 0 · eslint 0 · vitest 1055+ pass / 2 env-gated skip · coverage ≥99% domain+application · depcruise 302 modules 0 violations · madge 0 circular · next build ✅ · Playwright golden-path US+RO + axe WCAG 2.2 AA (0 serious/critical) + TTTP&lt;10s + visual · npm audit 0 high/critical</code>. <strong>Live-proven</strong> (LIVE_VERIFICATION.md): docker compose full stack (19 tables), keyless-live sources (nwps/open-meteo over real egress), durable Postgres (round-trip + hash chain), real per-user JWT, and <strong>cloud AI narration</strong> via OpenRouter (<code>anthropic/claude-haiku-4-5</code>) passing F3.</p>
+<h2 id="2-verified-strong-spine---proven-from-import-graph--tests--live">2. Verified-strong spine (🟢 — proven from import-graph + tests + live)</h2>
+<ul>
+<li><strong>AI-compliance proxy in-path, fail-closed, no bypass.</strong> Every LLM/vision call routes through the <code>ComplianceGateway</code> (role-scope → rate-limit → breaker → semantic firewall → policy → PII-redact → hash-chained audit → sealed upstream → output firewall). The LLM ladder refuses any un-sealed call; the only seal minter is the gateway. <code>COMPLIANCE_PROXY_ENABLED=off</code> → 503.</li>
+<li><strong>Deterministic→AI→human / F3.</strong> The LLM never emits a number absent from the cited facts — enforced at the validator, re-checked at synthesis grounding, and proven on a <strong>real</strong> OpenRouter model (numbers in the prose are all cited; a hallucinated figure is rejected → deterministic fallback).</li>
+<li><strong>Real per-user JWT.</strong> jose HS256, pinned-alg allow-list (rejects alg=none/confusion), <code>exp</code> enforced, fail-closed to PUBLIC, empty-<code>sub</code> → role-key; the audit records the true user. Body-<code>actorId</code> rejected; every mutation's actor is server-derived (verify/approve/report/route).</li>
+<li><strong>HITL + provenance + citations structural</strong>; CAP/EDXL only from a VERIFIED/ACTUAL state; precise PII responder-gated on every path incl. the pg store; consent at intake.</li>
+<li><strong>FR-10 adapter registry</strong> genuinely wired (manifest load+validate, 8 typed factories, one shared RedundancyEngine, env&gt;region&gt;manifest mode precedence, fail-open into offline seed), reachable from the Next dispatcher. <strong>3 redundancy acceptance tests</strong> + golden-path e2e assert F1/F2 on the app-as-shipped.</li>
+<li><strong>Durable Postgres</strong> behind <code>FEATURE_STORE=postgres</code> (public reports + hash-chained triage audit + regions/sources); the incident COP derives per-read in memory by design.</li>
+</ul>
+<h2 id="3-findings--resolutions">3. Findings → resolutions</h2>
+<h3 id="security-s07--strong-no-critical-default-vuln">Security (S07) — strong; no critical default vuln</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Finding</th>
+<th>Resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S1</td>
+<td>PII redaction token was a reversible unkeyed FNV hash (brute-forceable by the upstream LLM)</td>
+<td><strong>FIXED</strong> — <code>pii.ts</code> no longer leaks an offline-reversible value-derived token</td>
+</tr>
+<tr class="even">
+<td>S2</td>
+<td><code>/auth/dev-login</code> could mint an arbitrary-role bearer when enabled</td>
+<td><strong>FIXED</strong> — double-gated (AUTH_SECRET + AUTH_DEV_LOGIN=on) <strong>and</strong> hard-off in NODE_ENV=production / DEPLOY_MODE=cloud (regression-tested)</td>
+</tr>
+<tr class="odd">
+<td>S3</td>
+<td>Adapter fetch followed redirects (theoretical SSRF-via-redirect)</td>
+<td><strong>FIXED</strong> — <code>redirect:'manual'</code> in <code>resilient-http.ts</code></td>
+</tr>
+<tr class="even">
+<td>S4</td>
+<td>PUBLIC shares one rate-limit bucket (anonymous DoS)</td>
+<td><strong>Documented limitation</strong> — role-keyed bucket is spoof-proof; per-IP fallback needs the edge layer (roadmap)</td>
+</tr>
+<tr class="odd">
+<td>—</td>
+<td>SSRF not request-driven; JWT fail-closed; AI proxy role-scoped/F3; secrets clean; npm audit 0 high/crit</td>
+<td><strong>Confirmed 🟢</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="architecture--contract-parity-s02s03">Architecture / contract parity (S02/S03)</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Finding</th>
+<th>Resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A1</td>
+<td>No ADR covered the Phase-B seams; Art. V wants a threat model for new auth</td>
+<td><strong><a href="../../../../repo/docs/architecture/decisions/ADR-024-phase-b-live-composition-durable-store.md.html" title="ADR-024 — Phase-B live composition + durable Postgres store">ADR-024</a></strong> (live composition + durable store) + <strong><a href="../../../../repo/docs/architecture/decisions/ADR-025-jwt-identity-dev-login.md.html" title="ADR-025 — Real per-user JWT identity + opt-in dev-login IdP">ADR-025</a></strong> (JWT identity + dev-login) + THREAT_MODEL auth rows — <em>pending (next pass)</em></td>
+</tr>
+<tr class="even">
+<td>A2</td>
+<td>OpenAPI drift: <code>/status</code> + <code>/auth/dev-login</code> undocumented; 6 documented-but-unserved paths</td>
+<td><em>pending</em> — add served routes; mark unserved <code>x-status: planned</code></td>
+</tr>
+<tr class="odd">
+<td>A3</td>
+<td>Stale <a href="../../../../repo/docs/architecture/decisions/ADR-023-multi-channel-interaction.md.html" title="ADR-023 — Multi-channel interaction: CLI + messaging comm adapters (channel-agnostic core)">ADR-023</a> addendum / http README "STUB RBAC" / ADR footers "spec phase"</td>
+<td><em>pending</em></td>
+</tr>
+<tr class="even">
+<td>—</td>
+<td>Boundaries clean (depcruise 0, madge 0), DDL 19/19, schemas all used, JWT hardened</td>
+<td><strong>Confirmed 🟢</strong></td>
+</tr>
+<tr class="odd">
+<td>A4</td>
+<td><code>DATA_SOURCE_COMPOSITION</code>/<code>AUTH_SECRET</code>/<code>AUTH_DEV_LOGIN</code> bypassed fail-fast; <code>AI_MODE</code> default mismatched</td>
+<td><strong>FIXED</strong> — added to <code>EnvSchema</code>; <code>AI_MODE</code> default → <code>off</code> (matches offline-first wiring)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="test-quality-s06">Test quality (S06)</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Finding</th>
+<th>Resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T1</td>
+<td>Phase-B composition seam (<code>assembleLiveSeeds</code>, <code>buildCoreLive</code>, <code>createHttpDepsLive</code>) 0% covered; floor scoped only to domain+application</td>
+<td><em>pending</em> — add composition tests + a second enforced floor over <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/main" title="open on GitHub" rel="noopener">src/main</a></code>+<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters" title="open on GitHub" rel="noopener">src/adapters</a></code></td>
+</tr>
+<tr class="even">
+<td>T2</td>
+<td>No explicit AI-on == AI-off numeric-equality test</td>
+<td><em>pending</em> (the guarantee holds by construction + the 999-casualties rejection)</td>
+</tr>
+<tr class="odd">
+<td>—</td>
+<td>Assertion quality high; redundancy triad, JWT, AI ladder, pg round-trip are real input→output proofs; deterministic (fixed clock)</td>
+<td><strong>Confirmed 🟢</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="data-source-fit--honesty">Data-source fit + honesty</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Finding</th>
+<th>Resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D1</td>
+<td>NWS/GDACS set LIVE but not consumed; LIVE_VERIFICATION over-claimed</td>
+<td><strong>FIXED</strong> — corrected to the consumed set (firms/open-meteo/nwps/glofas/meteoalarm-ro); NWS/GDACS marked built-but-not-consumed</td>
+</tr>
+<tr class="even">
+<td>D2</td>
+<td>GloFAS manifest port mislabeled (HazardSource vs FloodGauge); NWS entity (Alert vs WeatherObservation)</td>
+<td><strong>FIXED</strong> in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/adapters.json" title="open on GitHub" rel="noopener">config/adapters.json</a></code></td>
+</tr>
+<tr class="odd">
+<td>D3</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.env.example" title="open on GitHub" rel="noopener">.env.example</a></code> advertised ~25 unbuilt sources; NOTICE over-listed + claimed a nonexistent CI check; usgs <code>.env</code> live vs manifest MOCK</td>
+<td><strong>FIXED</strong> — flags marked "NOT WIRED"; NOTICE split wired/planned + CI claim removed; usgs → mock</td>
+</tr>
+<tr class="even">
+<td>—</td>
+<td>Licensing/attribution of the 8 adapters clean; planned sources honestly excluded; most limitations accurate</td>
+<td><strong>Confirmed 🟢</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="requirements--rubric-traceability--phase-2-consistency">Requirements / rubric traceability + Phase-2 consistency</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Finding</th>
+<th>Resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R1</td>
+<td>Docs said "paused/spec-only/S05 next"; COMPLIANCE_MATRIX "planned-S05"</td>
+<td><strong>FIXED</strong> — README/SUMMARY/COMPLIANCE_MATRIX updated to built+live</td>
+</tr>
+<tr class="even">
+<td>R2</td>
+<td>Flagship-2 "news+social fusion" + "misinformation flagged" not built; flagship-3 "ORS routing" is heuristic</td>
+<td><strong>Scoped honestly</strong> (roadmap) in README/PRD — <em>rubric/judge/demo docs pending</em></td>
+</tr>
+<tr class="odd">
+<td>R3</td>
+<td><code>JUDGE_SCORE_PREDICTION.md</code> "22 sources implemented / EAGLE-I-Sentinel2-GDELT on camera"</td>
+<td><em>pending</em> — rewrite to 8-adapter reality</td>
+</tr>
+<tr class="even">
+<td>R4</td>
+<td>Outage/cell/weather COP toggles exist but not data-populated; vision unwired; CAMARA port-only</td>
+<td><strong>Documented as roadmap</strong> (honest limitations)</td>
+</tr>
+<tr class="odd">
+<td>R5</td>
+<td>docker-compose didn't set FEATURE_STORE (demo ran in-memory)</td>
+<td><strong>FIXED</strong> — <code>FEATURE_STORE: postgres</code> added</td>
+</tr>
+<tr class="even">
+<td>R6</td>
+<td>Cited-AI SitRep never run on a real model</td>
+<td><strong>FIXED</strong> — proven live on OpenRouter (<code>.env</code> wired; <code>npm run ai:probe</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Items marked "pending" are captured in <code>agents/memory/RESUME_POINTER.md</code> (resume-11) for completion; the tree is green with them outstanding — they are additive quality/traceability, not correctness defects.</em></p>
+<h2 id="4-honest-limitations-a-graded-rubric-item--stated-not-hidden">4. Honest limitations (a graded rubric item — stated, not hidden)</h2>
+<blockquote>
+<p>⚠️ <strong>Superseded 2026-07-15 by <a href="../../../../repo/docs/archive/audit/FINAL_LIVE_AUDIT-2026-08.md.html#6-phase-d-addendum--deliver-the-over-claims-2026-07-15">§6</a> below, further updated 2026-07-17</strong> — kept here verbatim for the historical Phase-C record (this was the accurate state on 2026-07-13/14, before the Phase-D "deliver the over-claims" program). Current state (2026-07-17): <strong>27 adapters registered, 24 consumed</strong> by the live composition (19 data sources on the COP/status pipeline + 5 E11 camera sources on the <code>cameras</code> layer); <code>usgs-water</code>/<code>itu</code>/<code>camara-gsma</code> remain registered-but-not-consumed by design; news/social fusion, outage/cell/weather/floodzone COP layers, NFHL∩crest prediction, ORS routing, Telegram broadcast, advisory vision, and logistics pre-positioning are all now real end-to-end. See <a href="../../../../repo/docs/archive/audit/FINAL_LIVE_AUDIT-2026-08.md.html#6-phase-d-addendum--deliver-the-over-claims-2026-07-15">§6</a>.</p>
+</blockquote>
+<p>8 of ~22 portal-named sources are wired as adapters (rest planned). NWS/GDACS built but not yet consumed by the derivation bridge. News/social fusion, misinformation-flagging, ORS road-routing, WorldPop population, NFHL zones, and the outage/cell/weather COP layers run on seed data or are roadmap — not claimed as live. Vision is advisory + off by default. CAMARA is a wireable port (mock). PUBLIC rate-limit is role-bucketed. FIRMS≠perimeters; predictions are labeled first-order. The production fixture-fallback path resolves from <code>.next</code> (a dev/docker affordance); the offline seed + live network rungs are unaffected.</p>
+<h2 id="5-rubric-55-argument">5. Rubric 5/5 argument</h2>
+<p>The security/governance/determinism spine is a legitimate 5/5 story and genuinely live: cited AI through a fail-closed compliance proxy, deterministic→AI→human, real JWT, HITL, hash-chained audit, CAP/EDXL round-trip, durable Postgres, offline-first redundancy, WCAG 2.2 AA, ~$0 free-data — reproducible by a judge via <code>docker compose up</code> + <code><a href="../../../../repo/docs/E2E_TESTING_PLAYBOOK.md.html">docs/E2E_TESTING_PLAYBOOK.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/E2E_TESTING_PLAYBOOK.md" title="open on GitHub" rel="noopener">↗</a></code>. The path to exceed on every category is to keep the claims <strong>honestly scoped to the 8-adapter build</strong> (this audit's corrections) so the filmed narrative matches reality — honest limitations score; caught over-claims penalize.</p>
+<hr />
+<h2 id="6-phase-d-addendum--deliver-the-over-claims-2026-07-15">6. Phase-D addendum — "Deliver the Over-Claims" (2026-07-15)</h2>
+<p>Everything <a href="../../../../repo/docs/archive/audit/FINAL_LIVE_AUDIT-2026-08.md.html#4-honest-limitations-a-graded-rubric-item--stated-not-hidden">§4</a> honestly scoped down as roadmap has now been <strong>delivered end-to-end and re-verified</strong> (program: <code>docs/audit/PHASE3-FULL-DELIVERY-PLAN.md</code> — implemented, archived from repo root 2026-07-18; 15 single-owner lanes + main-loop integration):</p>
+<ul>
+<li><strong>Source catalog complete (updated 2026-07-17 with E11):</strong> <strong>27 adapters registered; 24 consumed by the live composition</strong> — 19 data sources on the COP/status pipeline by the live seed (incl. nifc + effis fire <strong>perimeters</strong> merged beside FIRMS hotspots, closing the "FIRMS ≠ perimeters" gap — gdelt, reliefweb, agency-rss, bluesky, osm-overpass, worldpop, census, nfhl, eagle-i, opencellid also consumed) + 5 camera sources on the E11 <code>cameras</code> map layer. The 3 remaining (<code>usgs-water</code>, a wired gauge-redundancy alternative not threaded into the default composition, and <code>itu</code>/<code>camara-gsma</code>, operator-gated <strong>MOCK-only plugins</strong>, wired + mock-consumable <strong>by design</strong>) are not fused onto the COP. Honest tiers kept: effis CACHED-only, census/nfhl/eagle-i US-only, bluesky vetted-social corroboration-only.</li>
+<li><strong>News/social→SitRep fusion + misinformation flagging (deterministic, pre-LLM):</strong> <code>news-grounding.ts</code> — authority ranking, distinct-outlet corroboration, flag-not-merge; verifier queue shows confidence components + misinfo-reject. AI-on==AI-off parity is now a TEST (<code>ai-parity.test.ts</code>).</li>
+<li><strong>COP layers end-to-end:</strong> outage ("ASSUMED offline"), cell, weather wind-glyph, NFHL floodzone — server derivation → wire → deck.gl builders → tooltips + <strong>per-layer freshness</strong> badges (layerSources→provenance, shared-stamp fallback rung).</li>
+<li><strong>NFHL∩crest predicted impact</strong> (<code>projectFloodZoneImpact</code>, labeled method/inputs/uncertainty, ladder fallback) — flagship-3 prediction claim now TRUE. WorldPop/census-blended exposure.</li>
+<li><strong>Real ORS road routing</strong> (avoid_polygons; <code>FEATURE_ROUTING=ors</code> + key; heuristic fallback; UI does not yet label ORS vs heuristic — EvacRoute has no method field, stated honestly).</li>
+<li><strong>Real Telegram channel</strong> (<a href="../../../../repo/docs/architecture/decisions/ADR-026-telegram-alert-broadcast-subscriber-registry.md.html" title="ADR-026 — Telegram alert broadcast &amp; subscriber registry">ADR-026</a>): live sendMessage transport, subscriber registry, HITL broadcast strictly after approved-ACTUAL emit (audited-not-fatal), secret-verified webhook + poller (mutually exclusive). Mock default. <strong>Vision</strong> composed (advisory VisionFinding in verify flow, consent+PII gated, Sentinel-2 burn-area task; chip UI in verifier queue). <strong>Pre-positioning</strong> suggestions (<code>GET /pre-positioning</code>, advisory, human decides).</li>
+<li><strong>Audit debt closed:</strong> openapi.yaml valid incl. all served paths + <code>x-status: planned</code> ×6; THREAT_MODEL +7 rows; 19 ADR footers code-verified-flipped + <a href="../../../../repo/docs/architecture/decisions/ADR-023-multi-channel-interaction.md.html" title="ADR-023 — Multi-channel interaction: CLI + messaging comm adapters (channel-agnostic core)">ADR-023</a> addendum + <a href="../../../../repo/docs/architecture/decisions/ADR-026-telegram-alert-broadcast-subscriber-registry.md.html" title="ADR-026 — Telegram alert broadcast &amp; subscriber registry">ADR-026</a>; docs claims-flip code-verified across README/PRD/rubric/judge/demo/DSV/playbook; two-tier coverage floor (domain+application 99×4 · <a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/main" title="open on GitHub" rel="noopener">src/main</a> 97/79/96/97 · <a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters" title="open on GitHub" rel="noopener">src/adapters</a> 90/83/93/90).</li>
+<li><strong>New live proofs this pass:</strong> GDACS <strong>LIVE rung restored</strong> — live audit found GDACS now serves Polygon/MultiPolygon footprints which the ACL rejected, silently degrading every live fetch to MOCK; fixed (bbox-centre representative point, regression-tested). gdelt live returns HTTP 429 at probe time — ladder degrades honestly to MOCK (Art. XVI proof, visible in the probe label). Cloud AI re-proven (OpenRouter narration, F3 PASS, per-call cost attribution).</li>
+</ul>
+<p><strong>Final gate (this addendum, re-verified 2026-07-17):</strong> <code>tsc 0 · eslint 0 · vitest 206 files / 1832 pass / 2 env-gated skip · coverage floors pass (exit 0) · depcruise 499 modules 0 violations · next build ✅ · Playwright 53 pass / 0 fail / 3 designed-skip · axe 0 serious/critical (WCAG 2.2 AA) · TTTP ~0.83 s (budget 10 s) · npm audit 0 high/critical · visual baseline regenerated once (4 snapshots)</code>. All work uncommitted on <code>phase-d-deliver</code> for user review.</p>
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>

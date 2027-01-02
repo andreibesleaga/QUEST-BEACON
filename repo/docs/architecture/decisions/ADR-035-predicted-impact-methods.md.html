@@ -1,0 +1,538 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ADR-035 — Predicted-impact methods: four reproducible quantifications + the D6 basic-aggregate tier · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../../../../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../../../../index.html">Start</a><a href="../../../../repo/index.html">Documents</a><a href="../../../../pictures.html">Pictures</a><a href="../../../../phase2/index.html">Phase 2</a><a href="../../../../ref/reference.html">How it runs today</a><a href="../../../../ref/reference-2.html">Questions and answers</a><a href="../../../../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta"><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/decisions/ADR-035-predicted-impact-methods.md" rel="noopener">open on GitHub</a><code>docs/architecture/decisions/ADR-035-predicted-impact-methods.md</code></p><details class="toc" open><summary>On this page (13)</summary><ul><li class="l2"><a href="#context">Context</a></li><li class="l3"><a href="#what-is-being-added-and-why-it-is-the-sharpest-differentiator">What is being added, and why it is the sharpest differentiator</a></li><li class="l3"><a href="#findings-from-the-codebase--several-plan-assumptions-are-wrong-and-change-the-design">Findings from the codebase — several plan assumptions are wrong and change the design</a></li><li class="l2"><a href="#decision">Decision</a></li><li class="l3"><a href="#1-four-quantifications-each-a-method-spec-inputs--algorithm--output--uncertainty--citation">1. Four quantifications, each a METHOD SPEC (inputs → algorithm → output → uncertainty → citation)</a></li><li class="l3"><a href="#2-determinism-and-the-llms-exact-role-fr-pap-5--fu-16--fuw-5-art-xii">2. Determinism, and the LLM&#x27;s exact role (FR-PAP-5 / FU-16 / FUW-5, Art. XII)</a></li><li class="l3"><a href="#3-aggregate-only-privacy-posture-and-how-it-is-enforced-art-xiv--fuw-5">3. Aggregate-only privacy posture, and how it is enforced (Art. XIV / FUW-5)</a></li><li class="l3"><a href="#4-the-d6-basic-aggregate-tier-five-thin-extensions--one-hard-boundary">4. The D6 basic-aggregate tier: five thin extensions + one hard boundary</a></li><li class="l2"><a href="#verification">Verification</a></li><li class="l2"><a href="#consequences">Consequences</a></li><li class="l2"><a href="#alternatives-considered">Alternatives considered</a></li><li class="l2"><a href="#implementation-status">Implementation status</a></li><li class="l2"><a href="#resolution-note--2026-07-31-the-five-feature_d6_-flags-default-on-f-170">Resolution note — 2026-07-31: the five FEATURE_D6_* flags default on (F-170)</a></li></ul></details><h1 id="adr-035--predicted-impact-methods-four-reproducible-quantifications--the-d6-basic-aggregate-tier">ADR-035 — Predicted-impact methods: four reproducible quantifications + the D6 basic-aggregate tier</h1>
+<ul>
+<li><strong>Status:</strong> Accepted (2026-07-26)</li>
+<li><strong>As built (2026-09-16):</strong> no <code>FEATURE_PREDICTION_IMPACT</code> variable exists — the quantifications are always computed; the D6 surfaces are the five independent <code>FEATURE_D6_*</code> flags (<a href="../../../../repo/docs/architecture/decisions/ADR-035-predicted-impact-methods.md.html#4-the-d6-basic-aggregate-tier-five-thin-extensions--one-hard-boundary">§4</a>) with <code>NEXT_PUBLIC_</code> mirrors.</li>
+<li><strong>Deciders:</strong> Entrant + prod-architect + ops-security (master-plan wave MW-D)</li>
+<li><strong>Relates to:</strong> <a href="../../../../repo/docs/architecture/decisions/ADR-001-hexagonal-ports-and-adapters.md.html" title="ADR-001: Hexagonal Ports-and-Adapters + Anti-Corruption Layer as the Core">ADR-001</a> (hexagonal — population/telecom stay behind ports), <a href="../../../../repo/docs/architecture/decisions/ADR-005-persistence-postgres-turf-postgis-flag.md.html" title="ADR-005: Persistence + Geo-compute — Postgres + Turf.js Default, PostGIS Behind a SpatialPort Flag">ADR-005</a> (Turf/PostGIS spatial flag), <a href="../../../../repo/docs/architecture/decisions/ADR-009-total-redundancy-offline-first.md.html" title="ADR-009: Total Redundancy &amp; Offline-First — Feature-Flagged Fallback Ladders on Every Layer">ADR-009</a>/<a href="../../../../repo/docs/architecture/decisions/ADR-024-phase-b-live-composition-durable-store.md.html" title="ADR-024 — Phase-B live composition + durable Postgres store">ADR-024</a> (total redundancy — the population ladder), <a href="../../../../repo/docs/architecture/decisions/ADR-012-config-for-everything.md.html" title="ADR-012: Config-for-Everything — 12-Factor, Env-Driven Models/Providers/Keys/Flags, Fail-Fast Validation">ADR-012</a> (config-for-everything — every literature parameter is config), <a href="../../../../repo/docs/architecture/decisions/ADR-015-confidence-scoring.md.html" title="ADR-015: Deterministic confidence-scoring for public reports">ADR-015</a> (confidence scoring — uncertainty labeling precedent), <a href="../../../../repo/docs/architecture/decisions/ADR-021-camara-telecom-adapter.md.html" title="ADR-021: CAMARA / GSMA Open Gateway as a Future TelecomPort (P13) Plugin — Mock in Demo">ADR-021</a> (CAMARA telecom adapter — the other telecom source), <a href="../../../../repo/docs/architecture/decisions/ADR-022-observability-cost-attribution.md.html" title="ADR-022: Observability + cost attribution — OTel GenAI span hierarchy, per-step token/cost, verifier-agent, privacy sampling">ADR-022</a> (observability), <a href="../../../../repo/docs/architecture/decisions/ADR-032-storm-hazard-family.md.html" title="ADR-032 — Storm hazard family: STORM incident type + TRACK/CONE/STORMSURGE geometry kinds">ADR-032</a> (STORM geometry — new extents these methods consume), <a href="../../../../repo/docs/architecture/decisions/ADR-033-forecast-likelihood-and-outlook.md.html" title="ADR-033 — Forecast likelihood classes, plural predictions, and the ranked Outlook">ADR-033</a> (likelihood/Outlook — where the figures are ranked), <a href="../../../../repo/docs/architecture/decisions/ADR-034-anticipatory-action-engine.md.html" title="ADR-034 — Anticipatory action engine: EAP-as-validated-data + deterministic ensemble trigger + governance ledger + drill mode">ADR-034</a> (anticipatory action — an activation shows these figures), <a href="../../../../repo/docs/architecture/decisions/ADR-036-response-coordination-tier.md.html" title="docs/architecture/decisions/ADR-036-response-coordination-tier.md">ADR-036</a> (warning excellence — the D4 modules' sibling record), CONSTITUTION Art. XII (deterministic source of truth — <strong>the LLM never produces a number</strong>), Art. XIII (HITL), Art. XIV (responsible data / aggregate-only / honest limitations), Art. XV (adapter discipline + labeled predictions), Art. XVI (fallback ladder, never a dead-end)</li>
+<li><strong>FR refs:</strong> FR-PAP-1…FR-PAP-5 (<code><a href="../../../../repo/docs/requirements/EARS_FINAL_VERSION.md.html">docs/requirements/EARS_FINAL_VERSION.md:193-197</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/requirements/EARS_FINAL_VERSION.md#L193-L197" title="open on GitHub" rel="noopener">↗</a></code>; FU-15, FU-16, FEV-12, FEV-13, FEV-14, FUW-5 at <code>:199-212</code>) and FR-D6-1…FR-D6-6 (<code><a href="../../../../repo/docs/requirements/EARS_FINAL_VERSION.md.html">docs/requirements/EARS_FINAL_VERSION.md:292-297</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/requirements/EARS_FINAL_VERSION.md#L292-L297" title="open on GitHub" rel="noopener">↗</a></code>; FU-18, FEV-25…FEV-29, FUW-8 at <code>:299-316</code>)</li>
+<li><strong>Threat model:</strong> new rows required at S03 — <strong>population-grid supply chain</strong> (a shipped grid file is a build-time artifact: integrity hash verified at load, per master plan §5.8 <code>CURRENT-MASTER-PLAN.md:218-219</code>), new egress host <code>api.worldpop.org</code> (extends TB4), and a <strong>statistical-disclosure</strong> row under §11 (small-count suppression on every aggregate figure)</li>
+</ul>
+<h2 id="context">Context</h2>
+<h3 id="what-is-being-added-and-why-it-is-the-sharpest-differentiator">What is being added, and why it is the sharpest differentiator</h3>
+<p><code>CURRENT-MASTER-PLAN.md:100-104</code> locks <strong>D2 Predicted-impact quantification</strong>: predicted-affected people, predicted comms-blackout + alert-reach, hazard-clipped current population, predicted shelter demand + evacuation-clearance flag — "All aggregate-only, no PII." <code>CURRENT-MASTER-PLAN.md:119-131</code> locks the <strong>D6 basic-aggregate tier</strong> with a <strong>HARD BOUNDARY</strong>: "no person-identifying field may exist on any D6 entity", enforced by a structural test "like the no-LLM-numbers contract". Both land in wave MW-D (<code>CURRENT-MASTER-PLAN.md:154-158</code>).</p>
+<p>The annex's gap-audit conclusion is the design premise: all four quantifications are "one deterministic use-case away from data already ingested" because <strong>neither pending plan computes exposure against PREDICTED extents</strong> (<code>CURRENT-PLAN-3-DIFFERENTIATORS.md:59-60</code>). And the second one — cell sites ∩ predicted extent → towers likely lost → <strong>estimated residents who cannot be reached by phone-based warnings</strong> → flagged "needs sirens/door-to-door" zones — is called out as having no published turnkey equivalent (<code>CURRENT-PLAN-3-DIFFERENTIATORS.md:68-71</code>). That is the novel claim of this ADR, and <a href="../../../../repo/docs/architecture/decisions/ADR-035-predicted-impact-methods.md.html#1-four-quantifications-each-a-method-spec-inputs--algorithm--output--uncertainty--citation">§1</a>(b) is deliberately blunt about its limits, because an overclaimed novel number is worse than no number.</p>
+<h3 id="findings-from-the-codebase--several-plan-assumptions-are-wrong-and-change-the-design">Findings from the codebase — several plan assumptions are wrong and change the design</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Assumption</th>
+<th>Verified reality</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>F1</td>
+<td>WorldPop does a local zonal sum / a raster ships in-repo</td>
+<td><strong>False.</strong> <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/sources/worldpop/worldpop-adapter.ts#L55" title="open on GitHub" rel="noopener">src/adapters/sources/worldpop/worldpop-adapter.ts:55</a></code> — <code>DEFAULT_BASE_URL = 'https://api.worldpop.org/v1/services/stats'</code>; dataset <code>wpgppop</code> <code>:56</code>, year <code>2020</code> <code>:57</code>, default mode CACHED <code>:194</code>. A repo-wide search for <code>*.tif/*.tiff/*.asc/*.vrt/*.nc/*.mbtiles</code> outside <code>node_modules</code> returns <strong>zero files</strong>. There is no raster reader dependency and no zonal-statistics code.</td>
+</tr>
+<tr class="even">
+<td>F2</td>
+<td>WorldPop is already queried with a polygon</td>
+<td><strong>False in effect.</strong> The adapter does send a GeoJSON polygon (<code>worldpop-adapter.ts:158</code>) but it manufactures a <strong>rectangle</strong> from the bbox first — <code>bboxToPolygonGeoJson</code> (<code>worldpop-adapter.ts:170</code>, 5-point closed ring <code>:171-183</code>). The API itself accepts an arbitrary polygon; only our call site forces the rectangle.</td>
+</tr>
+<tr class="odd">
+<td>F3</td>
+<td>"<code>PopulationPort.estimatePopulation</code> is today only ever called with the region bbox at <code>live-seed.ts:214</code>"</td>
+<td><strong>False on both counts.</strong> <code>estimatePopulation</code> has <strong>zero production call sites</strong> — only its two implementations (<code>worldpop-adapter.ts:120</code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/sources/census/census-adapter.ts#L110" title="open on GitHub" rel="noopener">src/adapters/sources/census/census-adapter.ts:110</a></code>) and tests. <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/live-seed.ts#L214" title="open on GitHub" rel="noopener">src/main/live-seed.ts:214</a></code> is the declaration of <code>choosePopulation</code>, not a call. Production instead goes through the generic framework path <code>fetchSlice(registry,'worldpop',region)</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/live-seed.ts#L325" title="open on GitHub" rel="noopener">src/main/live-seed.ts:325</a></code>, <code>:358</code>), consumed at <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/live-seed.ts#L306" title="open on GitHub" rel="noopener">src/main/live-seed.ts:306</a></code>.</td>
+</tr>
+<tr class="even">
+<td>F4</td>
+<td>A bbox approximation exists in the exposure math</td>
+<td><strong>True — and worse than the plan says.</strong> <code>blendPopulation</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/derivation/derive-cop.ts#L329-L336" title="open on GitHub" rel="noopener">src/application/derivation/derive-cop.ts:329-336</a></code>) sums <code>e.count</code> and <strong>discards <code>e.area</code> entirely</strong> — there is no clipping <em>at all</em>, so the figure is a whole-region rectangle total. The rendered claim string at <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/derivation/derive-cop.ts#L343" title="open on GitHub" rel="noopener">src/application/derivation/derive-cop.ts:343</a></code> nevertheless reads <em>"Approximately N residents within the exposed area"</em>. <strong>That sentence is not currently true, which makes FU-15 (<code><a href="../../../../repo/docs/requirements/EARS_FINAL_VERSION.md.html">docs/requirements/EARS_FINAL_VERSION.md:199-200</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/requirements/EARS_FINAL_VERSION.md#L199-L200" title="open on GitHub" rel="noopener">↗</a></code>) a correctness fix, not an enhancement.</strong></td>
+</tr>
+<tr class="odd">
+<td>F5</td>
+<td><code>PopulationPort</code> can take a polygon</td>
+<td><strong>False.</strong> <code>estimatePopulation(area: BBox)</code> — <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/ports/infrastructure-sources.ts#L46" title="open on GitHub" rel="noopener">src/ports/infrastructure-sources.ts:46</a></code>; DTO <code>PopulationEstimate {area: BBox; count: number}</code> <code>:24-27</code>. A port widening is required.</td>
+</tr>
+<tr class="even">
+<td>F6</td>
+<td><code>Exposure</code> can carry a population figure</td>
+<td><strong>False.</strong> <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/exposure.ts#L10-L17" title="open on GitHub" rel="noopener">src/domain/exposure.ts:10-17</a></code> is strictly <code>{incidentId, nodeId, reason, insideHazard, computedAt, distanceM?}</code>. No population/area/geometry field. A polygon-precise population figure has no home in the domain model today.</td>
+</tr>
+<tr class="odd">
+<td>F7</td>
+<td><code>SpatialPort</code> can clip or measure area</td>
+<td><strong>False.</strong> Exactly three methods — <code>pointInPolygon</code>, <code>buffer</code>, <code>intersect</code> — <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/ports/infra.ts#L49-L53" title="open on GitHub" rel="noopener">src/ports/infra.ts:49-53</a></code>, and <strong><code>intersect</code> returns a <code>boolean</code> predicate, not a geometry</strong>. <code>TurfSpatialPort</code> imports only <code>booleanIntersects, booleanPointInPolygon, buffer, point</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/spatial/turf-spatial.ts#L5" title="open on GitHub" rel="noopener">src/adapters/spatial/turf-spatial.ts:5</a></code>); <code>PostgisSpatialPort</code> is a documented <strong>stub</strong> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/spatial/postgis-spatial.ts#L26-L41" title="open on GitHub" rel="noopener">src/adapters/spatial/postgis-spatial.ts:26-41</a></code>). The only clipping in the codebase is <code>clipRingToRect</code> (Sutherland–Hodgman, <strong>axis-aligned rect only</strong>) at <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/shared/map-geometry.ts#L95" title="open on GitHub" rel="noopener">src/application/shared/map-geometry.ts:95</a></code>, used by <code>projectFloodZoneImpact</code> and honestly labeled <code>'convex-window clip'</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/prediction-projection/prediction-projection.ts#L150-L165" title="open on GitHub" rel="noopener">src/application/prediction-projection/prediction-projection.ts:150-165</a></code>, <code>:188</code>). True polygon∩polygon clipping is <strong>missing</strong>.</td>
+</tr>
+<tr class="even">
+<td>F8</td>
+<td>OpenCelliD yields <code>InfrastructureNode{kind:'CELL'}</code></td>
+<td><strong>False.</strong> It yields the port DTO <code>TelecomCoverage</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/sources/opencellid/opencellid-acl.ts#L83-L87" title="open on GitHub" rel="noopener">src/adapters/sources/opencellid/opencellid-acl.ts:83-87</a></code>; DTO at <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/ports/infrastructure-sources.ts#L18-L22" title="open on GitHub" rel="noopener">src/ports/infrastructure-sources.ts:18-22</a></code>) — no id, no kind, no status. <code>'CELL'</code> <code>InfraNodeType</code> values come only from OSM (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/sources/osm-overpass/osm-overpass-acl.ts#L46-L48" title="open on GitHub" rel="noopener">src/adapters/sources/osm-overpass/osm-overpass-acl.ts:46-48</a></code>). Critically, <strong><code>online</code> is hardcoded <code>true</code></strong> (<code>opencellid-acl.ts:82-86</code>).</td>
+</tr>
+<tr class="odd">
+<td>F9</td>
+<td>Cell sites are ingested but never intersected</td>
+<td><strong>True, both cited lines exact.</strong> <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/derivation/derive-cop.ts#L103" title="open on GitHub" rel="noopener">src/application/derivation/derive-cop.ts:103</a></code> declares <code>cellSites?: readonly TelecomCoverage[]</code>; <code>deriveCellSites</code> at <code>:193-201</code> only re-shapes them for the map layer (<code>:223</code>). They never enter <code>ExposureQuery.nodes</code> and are never passed to a <code>SpatialPort</code> method.</td>
+</tr>
+<tr class="even">
+<td>F10</td>
+<td><code>Prediction</code> has what we need</td>
+<td>Partly. <code>geom?: Geometry</code> <strong>exists</strong> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/prediction.ts#L18" title="open on GitHub" rel="noopener">src/domain/prediction.ts:18</a></code>), and <code>method</code>/<code>inputs</code>/<code>uncertainty</code> are <strong>required</strong> (<code>:15-17</code>) — the labeling contract is already structural. <code>likelihoodClass</code> and <code>etaHours</code> are <strong>missing</strong> (<a href="../../../../repo/docs/architecture/decisions/ADR-033-forecast-likelihood-and-outlook.md.html" title="ADR-033 — Forecast likelihood classes, plural predictions, and the ranked Outlook">ADR-033</a>'s job); <code>horizon?</code> is an absolute ISO instant (<code>:19</code>), not a relative hour count.</td>
+</tr>
+<tr class="odd">
+<td>F11</td>
+<td><code>PublicReport</code> has a <code>category</code></td>
+<td><strong>Missing.</strong> Only <code>source: 'WEB'|'SMS'|'SOCIAL'</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/public-report.ts#L9" title="open on GitHub" rel="noopener">src/domain/public-report.ts:9</a></code>) — a channel, not a category. <code>consent: true</code> <strong>is</strong> a literal-typed field (<code>:32</code>), the triage machine is <code>:62-67</code>, <code>transitionPublicReport</code> <code>:138-146</code>.</td>
+</tr>
+<tr class="even">
+<td>F12</td>
+<td>Shelter data has a source</td>
+<td><strong>Missing.</strong> No shelter adapter exists among the 30 source directories; shelters are hardcoded (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/persistence/seed.ts#L66" title="open on GitHub" rel="noopener">src/adapters/persistence/seed.ts:66</a></code>) and served in-memory (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/logistics/memory-logistics.ts#L19" title="open on GitHub" rel="noopener">src/adapters/logistics/memory-logistics.ts:19</a></code>, <code>:40</code>, <code>:94</code>). <code>Shelter</code> has <code>capacity</code>/<code>occupancy</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/shelter.ts#L15-L16" title="open on GitHub" rel="noopener">src/domain/shelter.ts:15-16</a></code>) but <strong>no <code>demand</code></strong> — <code>demand</code> exists only on the wire type <code>ProjectedShelter</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/map-projection/map-projection.ts#L59-L62" title="open on GitHub" rel="noopener">src/application/map-projection/map-projection.ts:59-62</a></code>).</td>
+</tr>
+<tr class="odd">
+<td>F13</td>
+<td>A CSV/JSON export precedent exists</td>
+<td><strong>Missing.</strong> Zero <code>Content-Disposition</code>, zero <code>text/csv</code> anywhere outbound; every CSV mention is <em>inbound</em> parsing (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/sources/firms/firms-acl.ts#L25" title="open on GitHub" rel="noopener">src/adapters/sources/firms/firms-acl.ts:25</a></code>). Nearest precedents: <code>handleEdxlRmGet</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/channels/http/routes/interop.ts#L219" title="open on GitHub" rel="noopener">src/adapters/channels/http/routes/interop.ts:219</a></code>) and <code>geometriesToFeatureCollection</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/interop/geojson-mapper.ts#L77" title="open on GitHub" rel="noopener">src/adapters/interop/geojson-mapper.ts:77</a></code>).</td>
+</tr>
+<tr class="even">
+<td>F14</td>
+<td><code>Resource</code> kinds are extensible cheaply</td>
+<td><strong>True, and two of the D6 kinds partly exist.</strong> <code>RESOURCE_KINDS = ['CREW','ENGINE','AIRCRAFT','MEDICAL','SUPPLY']</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/resource.ts#L9" title="open on GitHub" rel="noopener">src/domain/resource.ts:9</a></code>) — <code>SUPPLY</code> already exists; the DB mirror is <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/persistence/schema/logistics-tables.ts#L32" title="open on GitHub" rel="noopener">src/adapters/persistence/schema/logistics-tables.ts:32</a></code>. <strong><code>Resource.kind</code> is never switched on anywhere</strong> — a new kind renders as its raw token with a hardcoded <code>Truck</code> icon (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/panels/logistics-board.tsx#L70-L71" title="open on GitHub" rel="noopener">app/_components/panels/logistics-board.tsx:70-71</a></code>).</td>
+</tr>
+<tr class="odd">
+<td>F15</td>
+<td>The logistics board can task a new kind today</td>
+<td><strong>Pre-existing defect.</strong> <code>TRANSITIONS</code> at <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/panels/logistics-board.tsx#L25" title="open on GitHub" rel="noopener">app/_components/panels/logistics-board.tsx:25</a></code> is <code>['PROPOSED','ASSIGNED','EN_ROUTE','ON_SCENE','CLEARED']</code>, which <strong>drifts from the domain machine</strong> <code>['PROPOSED','TASKED','ENROUTE','ONSCENE','CLEARED']</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/resource-task.ts#L9" title="open on GitHub" rel="noopener">src/domain/resource-task.ts:9</a></code>). Three of the five values are rejected by <code>makeResourceTask</code> (<code>:39-43</code>). Any "taskable via the existing logistics board" claim is false until this is fixed.</td>
+</tr>
+<tr class="even">
+<td>F16</td>
+<td>Retention/purge is implemented</td>
+<td><strong>Partly.</strong> <code>purgeAfter</code> is stamped (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/memory/memory-core.ts#L187" title="open on GitHub" rel="noopener">src/adapters/memory/memory-core.ts:187</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/persistence/read-models.ts#L174-L177" title="open on GitHub" rel="noopener">src/adapters/persistence/read-models.ts:174-177</a></code>) and indexed (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/persistence/schema/intel-tables.ts#L42" title="open on GitHub" rel="noopener">src/adapters/persistence/schema/intel-tables.ts:42</a></code>), but <strong>no sweep executor exists</strong> — nothing deletes or filters on it. Relevant here because D6's privacy posture must not lean on a purge that does not run.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="decision">Decision</h2>
+<h3 id="1-four-quantifications-each-a-method-spec-inputs--algorithm--output--uncertainty--citation">1. Four quantifications, each a METHOD SPEC (inputs → algorithm → output → uncertainty → citation)</h3>
+<p>All four live in one new pure use-case directory <code>src/application/predicted-impact/</code> (no clock, no I/O, no adapter imports — <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.dependency-cruiser.cjs" title="open on GitHub" rel="noopener">.dependency-cruiser.cjs</a>:8-10</code>). (a) and (c) are <strong>the same function with a different input geometry</strong>, which is the whole point of F4: one zonal-sum implementation, two call sites.</p>
+<h4 id="the-zonal-sum-engine-both-a-and-c-use">The zonal-sum engine both (a) and (c) use</h4>
+<p>Given F1/F2/F5/F7, a polygon-precise count needs a source of gridded population that works <strong>offline</strong>. The decision is a <strong>shipped, pre-clipped, integrity-hashed population GRID plus a live polygon rung</strong>, as a four-rung Art. XVI ladder — every figure reports which rung served it:</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Rung</th>
+<th>Source</th>
+<th>Geometry precision</th>
+<th>Availability</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R1</td>
+<td>WorldPop <code>services/stats</code> with the <strong>actual polygon</strong> as <code>geojson</code> (removing the <code>bboxToPolygonGeoJson</code> rectangle at <code>worldpop-adapter.ts:170</code>)</td>
+<td>exact polygon, server-side zonal sum</td>
+<td>LIVE only (egress <code>api.worldpop.org</code>)</td>
+</tr>
+<tr class="even">
+<td>R2</td>
+<td><strong>shipped population grid</strong>, in-process area-weighted zonal sum</td>
+<td>grid-cell precision, labeled</td>
+<td>always, incl. air-gapped</td>
+</tr>
+<tr class="odd">
+<td>R3</td>
+<td>region-bbox estimate (today's behaviour)</td>
+<td>none — labeled <strong>"region total, not clipped"</strong></td>
+<td>always</td>
+</tr>
+<tr class="even">
+<td>R4</td>
+<td>seeded planning estimate (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/derivation/derive-cop.ts#L260" title="open on GitHub" rel="noopener">src/application/derivation/derive-cop.ts:260</a></code>)</td>
+<td>none — labeled "planning seed"</td>
+<td>always</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Grid format: a quantized integer grid in JSON/NDJSON, not a GeoTIFF.</strong> Rationale: no raster reader exists in the repo (F1) and adding one costs bundle budget (NFR-F2, <code><a href="../../../../repo/docs/requirements/EARS_FINAL_VERSION.md.html">docs/requirements/EARS_FINAL_VERSION.md:325</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/requirements/EARS_FINAL_VERSION.md#L325" title="open on GitHub" rel="noopener">↗</a></code>), a license review, and a native-dependency risk in the air-gapped image — for a job that is a sum over cells. One file per shipped zone bbox (US, RO, PH, ES, GR), produced by a committed, re-runnable <code>scripts/build-population-grid.ts</code> that documents the clip step, exactly as master plan §5.2 requires (<code>CURRENT-MASTER-PLAN.md:200-202</code>), with cell size chosen so all five fit well inside the &lt;~50 MB repo budget. Each file's SHA-256 is recorded in a manifest and <strong>verified at load, fail-closed</strong> (master plan §5.8, <code>CURRENT-MASTER-PLAN.md:218-219</code>). Provenance (WorldPop/GHS-POP, vintage, resolution, licence) rides the manifest and lands in <code>provenance[]</code> on every response.</p>
+<p><strong>Algorithm (pure).</strong> For polygon <code>P</code> and grid <code>G</code>: for each cell <code>c</code> whose bbox intersects <code>bounds(P)</code> (<code>boundsOf</code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/shared/map-geometry.ts#L27" title="open on GitHub" rel="noopener">src/application/shared/map-geometry.ts:27</a></code>), compute the overlap fraction <code>f(c,P)</code> and accumulate <code>count(c) × f(c,P)</code>. Overlap uses the existing rect-clip primitive in the honest direction — the cell is the rectangle, <code>clipRingToRect</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/shared/map-geometry.ts#L95" title="open on GitHub" rel="noopener">src/application/shared/map-geometry.ts:95</a></code>) clips <code>P</code>'s ring to it, and <code>ringArea</code> (<code>:42</code>) gives the fraction — so <strong>no new polygon∩polygon engine and no <code>SpatialPort</code> extension is needed</strong> (F7). Iteration order is grid order and accumulation is in a fixed sequence, so the float result is bit-reproducible; the reported figure is rounded and, per <a href="../../../../repo/docs/architecture/decisions/ADR-035-predicted-impact-methods.md.html#3-aggregate-only-privacy-posture-and-how-it-is-enforced-art-xiv--fuw-5">§3</a>, suppressed below a threshold.</p>
+<p><strong>Port widening (F5):</strong> <code>PopulationPort.estimatePopulation(area: BBox | PolygonGeometry)</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/ports/infrastructure-sources.ts#L46" title="open on GitHub" rel="noopener">src/ports/infrastructure-sources.ts:46</a></code>) — additive union, both implementations updated. <code>WorldPopAdapter</code> (<code>worldpop-adapter.ts:120</code>) serves polygons; <code>CensusAdapter</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/sources/census/census-adapter.ts#L110" title="open on GitHub" rel="noopener">src/adapters/sources/census/census-adapter.ts:110</a></code>) stays bbox-only and returns a typed error for a polygon, because it sums whole counties from centroid membership (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/sources/census/census-acl.ts#L10" title="open on GitHub" rel="noopener">src/adapters/sources/census/census-acl.ts:10</a></code>) and a polygon would imply a precision it does not have. Honest degradation, not a silent lie.</p>
+<h4 id="a-predicted-affected-people--fr-pap-1--fev-12">(a) Predicted-affected people — FR-PAP-1 / FEV-12</h4>
+<div class="tw"><table>
+<tbody>
+<tr class="odd">
+<td><strong>Inputs</strong></td>
+<td><code>Prediction.geom</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/prediction.ts#L18" title="open on GitHub" rel="noopener">src/domain/prediction.ts:18</a></code>) for a <code>FIRE_CONE</code>/<code>FLOOD_INUNDATION</code>/storm extent; the population source (rung R1–R4)</td>
+</tr>
+<tr class="even">
+<td><strong>Algorithm</strong></td>
+<td>zonal sum of population over the prediction polygon (engine above)</td>
+</tr>
+<tr class="odd">
+<td><strong>Output</strong></td>
+<td><code>{ count, method: 'zonal-sum/polygon', populationSource, vintage, resolutionMeters, rung, suppressed? }</code></td>
+</tr>
+<tr class="even">
+<td><strong>Uncertainty</strong></td>
+<td>reported as a band from (i) grid resolution — a cell straddling the boundary contributes area-weighted, not all-or-nothing; (ii) population vintage (2020 for <code>wpgppop</code>, <code>worldpop-adapter.ts:57</code>); (iii) the rung that served. Never a single unqualified integer</td>
+</tr>
+<tr class="odd">
+<td><strong>Citation</strong></td>
+<td>the GDACS/GloFAS/PDC operational recipe — hazard ∩ open population grid, GHS-POP cross-check — as recorded at <code>CURRENT-PLAN-3-DIFFERENTIATORS.md:62-66</code>; sources listed at <code>:170</code></td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="b-predicted-comms-blackout--alert-reach--fr-pap-2--fev-13--the-novel-one">(b) Predicted comms blackout / alert-reach — FR-PAP-2 / FEV-13 — <strong>the novel one</strong></h4>
+<div class="tw"><table>
+<tbody>
+<tr class="odd">
+<td><strong>Inputs</strong></td>
+<td>cell sites as <code>TelecomCoverage[]</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/derivation/derive-cop.ts#L103" title="open on GitHub" rel="noopener">src/application/derivation/derive-cop.ts:103</a></code>; produced by <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/sources/opencellid/opencellid-acl.ts#L83-L87" title="open on GitHub" rel="noopener">src/adapters/sources/opencellid/opencellid-acl.ts:83-87</a></code>), the prediction polygon, the population grid, and <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/impact-params.json" title="open on GitHub" rel="noopener">config/impact-params.json</a></code></td>
+</tr>
+<tr class="even">
+<td><strong>Algorithm</strong></td>
+<td>(1) <code>sitesInExtent</code> = sites whose position is inside the polygon via the <strong>existing</strong> <code>SpatialPort.pointInPolygon</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/ports/infra.ts#L50" title="open on GitHub" rel="noopener">src/ports/infra.ts:50</a></code>) — this is the intersection F9 says has never been performed; (2) assign every population grid cell to its <strong>nearest</strong> cell site within <code>maxAssignmentRadiusKm</code> (cells with no site inside that radius are counted separately as <code>residentsAlreadyUnserved</code>, never as a loss we caused); (3) <code>residentsLosingCellularReach</code> = Σ population of cells whose nearest site is in <code>sitesInExtent</code>; (4) raise <code>requiresNonCellularDissemination</code> when <code>residentsLosingCellularReach ≥ minResidentsForSirenFlag</code> <strong>or</strong> <code>sitesInExtent / sitesTotal ≥ minSiteLossFraction</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Output</strong></td>
+<td><code>{ sitesTotal, sitesInExtent, residentsLosingCellularReach, residentsAlreadyUnserved, requiresNonCellularDissemination, method: 'nearest-site-assignment', assumptions: […param ids] }</code></td>
+</tr>
+<tr class="even">
+<td><strong>Uncertainty</strong></td>
+<td>nearest-site assignment is a <strong>coverage proxy</strong>, not coverage. The uncertainty is dominated by OpenCelliD completeness, not by arithmetic, and is reported qualitatively ("proxy — lower bound on sites, direction of error unknown") rather than as a false numeric interval</td>
+</tr>
+<tr class="odd">
+<td><strong>Citation</strong></td>
+<td>concept validated via FCC DIRS reporting and the CRS wildfire cell-site analysis as recorded at <code>CURRENT-PLAN-3-DIFFERENTIATORS.md:68-71</code>, sources <code>:170</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What this is NOT — stated in the UI caption, the SitRep fact and SPEC, not only here.</strong> It is <strong>not an RF propagation model</strong> (no terrain, no antenna pattern, no frequency, no link budget). It is <strong>not per-operator coverage truth</strong> — OpenCelliD is a crowdsourced, incomplete, mixed-vintage observation database, not an operator's coverage map, and BEACON has no operator feed except the MOCK-only CAMARA adapter (<a href="../../../../repo/docs/architecture/decisions/ADR-021-camara-telecom-adapter.md.html" title="ADR-021: CAMARA / GSMA Open Gateway as a Future TelecomPort (P13) Plugin — Mock in Demo">ADR-021</a>). It is <strong>not a network model</strong> — no backhaul, no core, no capacity, no roaming, no generator runtime. It is <strong>not an outage prediction and cannot become one</strong>: <code>TelecomCoverage.online</code> is hardcoded <code>true</code> at the ACL (<code>opencellid-acl.ts:82-86</code>), so BEACON provably does not know any site's real state; "sites in the predicted extent" is a <strong>geometric</strong> statement about which sites are inside a hazard footprint, not a claim that they will fail. And it is <strong>not a substitute for the operator's or regulator's own status reporting</strong>. The value is triage: it tells an EM <em>where phone-based warning is the wrong plan</em>.</p>
+<h4 id="c-hazard-clipped-current-population--fr-pap-3--fu-15">(c) Hazard-clipped current population — FR-PAP-3 / FU-15</h4>
+<p>Same engine, input geometry = the <strong>current</strong> <code>HazardGeometry</code>. This replaces <code>blendPopulation</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/derivation/derive-cop.ts#L329-L336" title="open on GitHub" rel="noopener">src/application/derivation/derive-cop.ts:329-336</a></code>) and makes the existing claim string at <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/derivation/derive-cop.ts#L343" title="open on GitHub" rel="noopener">src/application/derivation/derive-cop.ts:343</a></code> true for the first time (F4). Method label changes from a silent region total to <code>'zonal-sum/polygon'</code> + rung, and when only R3/R4 can serve, the claim text itself changes to say "region-wide estimate" rather than "within the exposed area". <strong>The figure does not go on <code>Exposure</code></strong> (F6): <code>Exposure</code> is per-node and adding a population field would corrupt it. It is returned by the use-case, surfaced as a <code>GroundedFact</code> with citations through the existing SitRep path (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/sitrep-synthesis/sitrep-synthesis.ts#L17" title="open on GitHub" rel="noopener">src/application/sitrep-synthesis/sitrep-synthesis.ts:17</a></code>) and as a <code>DecisionFigure</code> in the decision panel (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/panels/index.ts#L32" title="open on GitHub" rel="noopener">app/_components/panels/index.ts:32</a></code>).</p>
+<h4 id="d-predicted-shelter-demand--evacuation-clearance-feasibility--fr-pap-4--fev-14">(d) Predicted shelter demand + evacuation-clearance feasibility — FR-PAP-4 / FEV-14</h4>
+<div class="tw"><table>
+<tbody>
+<tr class="odd">
+<td><strong>Inputs</strong></td>
+<td>(a)'s <code>count</code>; shelters' <code>capacity</code>/<code>occupancy</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/shelter.ts#L15-L16" title="open on GitHub" rel="noopener">src/domain/shelter.ts:15-16</a></code>) for shelters in or near the extent; the lead time (from the prediction/<a href="../../../../repo/docs/architecture/decisions/ADR-034-anticipatory-action-engine.md.html" title="ADR-034 — Anticipatory action engine: EAP-as-validated-data + deterministic ensemble trigger + governance ledger + drill mode">ADR-034</a> EAP); parameters from <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/impact-params.json" title="open on GitHub" rel="noopener">config/impact-params.json</a></code></td>
+</tr>
+<tr class="even">
+<td><strong>Algorithm</strong></td>
+<td><code>shelterSeeking = affected × shelterSeekingFraction</code>; <code>spareCapacity = Σ(capacity − occupancy)</code>; <code>shelterDeficit = max(0, shelterSeeking − spareCapacity)</code>. Clearance: <code>vehicles = affected × participationFraction / occupantsPerVehicle</code>; <code>clearanceHours = loadingTimeHours + vehicles / egressCapacityVehPerHour</code>; <code>evacuationFeasible = clearanceHours ≤ leadTimeHours</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Output</strong></td>
+<td><code>{ shelterSeeking, spareCapacity, shelterDeficit, clearanceHours, leadTimeHours, evacuationFeasible, parameterSetId, assumptions[] }</code></td>
+</tr>
+<tr class="even">
+<td><strong>Uncertainty</strong></td>
+<td>dominated entirely by the parameters, so the output carries <code>parameterSetId</code> and every figure renders with its parameter values visible — the reader can see what was assumed</td>
+</tr>
+<tr class="odd">
+<td><strong>Citation</strong></td>
+<td>trigger-buffer / clearance-time research (Cova &amp; Dennison 2005; Li/Cova/Dennison 2019; Kuligowski 2020) as recorded at <code>CURRENT-PLAN-3-DIFFERENTIATORS.md:74-78</code> and <code>:171</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Every parameter is labeled config, never a literal in code</strong> (Art. XV / <a href="../../../../repo/docs/architecture/decisions/ADR-012-config-for-everything.md.html" title="ADR-012: Config-for-Everything — 12-Factor, Env-Driven Models/Providers/Keys/Flags, Fail-Fast Validation">ADR-012</a>): <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/impact-params.json" title="open on GitHub" rel="noopener">config/impact-params.json</a></code>, schema-validated at load like <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/policies.yml" title="open on GitHub" rel="noopener">config/policies.yml</a></code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/compliance/policy-loader.ts#L34-L47" title="open on GitHub" rel="noopener">src/adapters/compliance/policy-loader.ts:34-47</a></code>), each entry carrying <code>{ value, unit, label, citation, verified: boolean }</code>. Note the annex flags <strong>exact evacuation-participation percentages as UNVERIFIED</strong> (<code>CURRENT-PLAN-3-DIFFERENTIATORS.md:174-175</code>) — so <code>participationFraction</code> ships with <code>verified:false</code> and a <code>label</code> that says "operator assumption, not a literature value", and the UI renders it distinctly from the cited parameters. This feeds <code>suggestPrePositioning</code>, whose own code comment records that "no demand-projection source exists in the current logistics model" (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/pre-positioning/pre-positioning.ts#L59-L60" title="open on GitHub" rel="noopener">src/application/pre-positioning/pre-positioning.ts:59-60</a></code>); demand rides the projection/wire type (<code>ProjectedShelter.demand</code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/map-projection/map-projection.ts#L59-L62" title="open on GitHub" rel="noopener">src/application/map-projection/map-projection.ts:59-62</a></code>), <strong>not</strong> the <code>Shelter</code> domain entity (F12) — an estimate is not a shelter attribute.</p>
+<h3 id="2-determinism-and-the-llms-exact-role-fr-pap-5--fu-16--fuw-5-art-xii">2. Determinism, and the LLM's exact role (FR-PAP-5 / FU-16 / FUW-5, Art. XII)</h3>
+<p>All four are <strong>pure functions</strong> in <code>src/application/predicted-impact/</code>: no clock read, no I/O, no randomness, no <code>Date.now()</code>, fixed iteration order. Identical inputs ⇒ identical output, asserted as a hard test (acceptance test 5, <code><a href="../../../../repo/docs/requirements/EARS_FINAL_VERSION.md.html">docs/requirements/EARS_FINAL_VERSION.md:341</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/requirements/EARS_FINAL_VERSION.md#L341" title="open on GitHub" rel="noopener">↗</a></code>). Every result carries <code>method</code>, <code>inputs</code>, population-source vintage and uncertainty — which is why the numbers ride the existing labeled-prediction contract rather than a new one: <code>Prediction</code> already <strong>requires</strong> <code>method</code>, <code>inputs</code> and <code>uncertainty</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/prediction.ts#L15-L17" title="open on GitHub" rel="noopener">src/domain/prediction.ts:15-17</a></code>).</p>
+<p><strong>The LLM narrates and never produces.</strong> The figures reach the narrator only as already-computed <code>GroundedFact</code>s with citations (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/sitrep-synthesis/sitrep-synthesis.ts#L17" title="open on GitHub" rel="noopener">src/application/sitrep-synthesis/sitrep-synthesis.ts:17</a></code>, merged at <code>:80</code>), exactly as every other engine number does today. FUW-5 forbids the LLM producing any impact number (<code><a href="../../../../repo/docs/requirements/EARS_FINAL_VERSION.md.html">docs/requirements/EARS_FINAL_VERSION.md:211-212</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/requirements/EARS_FINAL_VERSION.md#L211-L212" title="open on GitHub" rel="noopener">↗</a></code>); the structural guarantee is the same one the project already relies on — the impact use-cases sit in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/application" title="open on GitHub" rel="noopener">src/application/</a></code>, the LLM sits behind the compliance gateway in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters" title="open on GitHub" rel="noopener">src/adapters/</a></code>, and <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.dependency-cruiser.cjs" title="open on GitHub" rel="noopener">.dependency-cruiser.cjs</a>:8-10</code> forbids the former importing the latter, so there is no code path by which a model output could become an impact figure.</p>
+<h3 id="3-aggregate-only-privacy-posture-and-how-it-is-enforced-art-xiv--fuw-5">3. Aggregate-only privacy posture, and how it is enforced (Art. XIV / FUW-5)</h3>
+<p>Four layers, each independently checkable:</p>
+<ol type="1">
+<li><strong>No individual data can enter.</strong> The four use-cases' input types name only geometries, grid cells, <code>TelecomCoverage</code>, <code>Shelter</code> and config. There is no <code>PublicReport</code> in any signature — and that is made structural with a new <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.dependency-cruiser.cjs" title="open on GitHub" rel="noopener">.dependency-cruiser.cjs</a></code> forbidden rule beside the existing three (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.dependency-cruiser.cjs" title="open on GitHub" rel="noopener">.dependency-cruiser.cjs</a>:4-10</code>): <code>from ^src/application/predicted-impact</code> → <code>to ^src/domain/public-report</code> is an <strong>error</strong>, so a future edit that reaches for report data fails <code>npm run boundaries</code>, not review.</li>
+<li><strong>The source data is already aggregate.</strong> A population grid cell is a count, not a person; the grid's cell size is never finer than the upstream product's resolution, so no sub-cell precision is implied or implementable.</li>
+<li><strong>Small-count suppression.</strong> Any zonal figure below <code>minReportableCount</code> (config, default 10) renders as <code>"&lt;10"</code> and exports as a bucket, never an exact small number — standard statistical-disclosure control, applied at the use-case boundary so it cannot be bypassed by a different renderer.</li>
+<li><strong>No new retention.</strong> These methods store nothing about people; they read geometry and grids. This matters because F16 shows <code>purgeAfter</code> has no sweep executor — the privacy posture here deliberately does <strong>not</strong> depend on a purge that does not run. (The missing sweep is a separate pre-existing defect and is recorded as such, not fixed by this ADR.)</li>
+</ol>
+<h3 id="4-the-d6-basic-aggregate-tier-five-thin-extensions--one-hard-boundary">4. The D6 basic-aggregate tier: five thin extensions + one hard boundary</h3>
+<p>Each module is a thin extension of a <strong>named existing seam</strong>, behind its <strong>own</strong> flag (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/config/index.ts" title="open on GitHub" rel="noopener">src/config/index.ts</a></code> + a <code>NEXT_PUBLIC_</code> mirror per the finding that no <code>FEATURE_*</code> currently reaches the browser — <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/config/index.ts#L89-L90" title="open on GitHub" rel="noopener">src/config/index.ts:89-90</a></code> are declared and never read; only <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/page.tsx#L54" title="open on GitHub" rel="noopener">app/page.tsx:54</a></code>, <code>:60</code> cross).</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>FR</th>
+<th>Module</th>
+<th>Existing seam it extends (<code>file:line</code>)</th>
+<th>Delta</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>FR-D6-1 <code>FEATURE_D6_VOLUNTEER_TEAMS</code></td>
+<td>volunteer <strong>TEAMS</strong> as a <code>Resource</code> kind</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/resource.ts#L9" title="open on GitHub" rel="noopener">src/domain/resource.ts:9</a></code> (<code>RESOURCE_KINDS</code>), DB mirror <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/persistence/schema/logistics-tables.ts#L32" title="open on GitHub" rel="noopener">src/adapters/persistence/schema/logistics-tables.ts:32</a></code>, task lifecycle <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/resource-task.ts#L9" title="open on GitHub" rel="noopener">src/domain/resource-task.ts:9</a></code>/<code>:56-69</code>, port <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/ports/logistics.ts#L32" title="open on GitHub" rel="noopener">src/ports/logistics.ts:32</a></code>, board rows <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/panels/logistics-board.tsx#L66-L81" title="open on GitHub" rel="noopener">app/_components/panels/logistics-board.tsx:66-81</a></code> (label <code>:71</code>)</td>
+<td>add <code>'TEAM'</code> to the kind union + DB CHECK; optional aggregate fields <code>callsign?</code>, <code>headcount?</code>, <code>skills?</code>, <code>availability?</code> on <code>Resource</code>. <strong>Never individual names</strong> (<a href="../../../../repo/docs/architecture/decisions/ADR-035-predicted-impact-methods.md.html#4-the-d6-basic-aggregate-tier-five-thin-extensions--one-hard-boundary">§4</a> boundary). Per F14 <code>kind</code> is never switched on, so the only UI work is an icon-map entry beside <code>logistics-board.tsx:70</code>. <strong>Blocked on fixing F15</strong> (<code>logistics-board.tsx:25</code> state drift) — otherwise "taskable via the existing board" is false</td>
+</tr>
+<tr class="even">
+<td>FR-D6-2 <code>FEATURE_D6_SUPPLIES</code></td>
+<td><strong>supplies</strong> as a <code>Resource</code> kind</td>
+<td>same seams; <code>SUPPLY</code> <strong>already exists</strong> at <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/resource.ts#L9" title="open on GitHub" rel="noopener">src/domain/resource.ts:9</a></code></td>
+<td>add optional <code>quantity?</code>, <code>unit?</code>, <code>expiresAt?</code>; include in the existing distance ranking <code>rankByExtent</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/pre-positioning/pre-positioning.ts#L118" title="open on GitHub" rel="noopener">src/application/pre-positioning/pre-positioning.ts:118</a></code>). <strong>Honest scope note:</strong> there is no generic resource "capacity-vs-demand matcher" in the codebase — matching today is distance ranking plus (d)'s shelter arithmetic. <strong>No donor field, no payment field, ever</strong></td>
+</tr>
+<tr class="odd">
+<td>FR-D6-3 <code>FEATURE_D6_REUNIFICATION_LINKS</code></td>
+<td>family-reunification <strong>LINK-OUT</strong></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/external-views/external-views.ts#L39" title="open on GitHub" rel="noopener">src/application/external-views/external-views.ts:39</a></code> (<code>buildExternalViews</code>), kinds <code>:10</code>, label pattern <code>:52-70</code>; region metadata <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/regions.json" title="open on GitHub" rel="noopener">config/regions.json</a></code></td>
+<td>a new pure link builder returning <code>{label, provider, url}</code> for the region's official ICRC RFL / national society service. <strong>Zero data handled</strong>: the panel has no input, no form, no POST, no fetch — link-only doctrine (<a href="../../../../repo/docs/architecture/decisions/ADR-028-external-view-links.md.html" title="ADR-028 — External view links as a pure deterministic link builder (no adapter)">ADR-028</a>). Handling zero data is what makes it constitutional; a registry would not be (<a href="../../../../repo/docs/architecture/decisions/ADR-035-predicted-impact-methods.md.html#4-the-d6-basic-aggregate-tier-five-thin-extensions--one-hard-boundary">§4</a> PERMANENTLY-OUT)</td>
+</tr>
+<tr class="even">
+<td>FR-D6-4 <code>FEATURE_D6_INCIDENT_EXPORT</code></td>
+<td><strong>incident summary export</strong> at close</td>
+<td>nearest precedents <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/channels/http/routes/interop.ts#L219" title="open on GitHub" rel="noopener">src/adapters/channels/http/routes/interop.ts:219</a></code> (<code>handleEdxlRmGet</code>), <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/interop/geojson-mapper.ts#L77" title="open on GitHub" rel="noopener">src/adapters/interop/geojson-mapper.ts:77</a></code></td>
+<td>per F13 there is <strong>no export precedent at all</strong> — this is a new pure <code>buildIncidentSummary</code> in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/application" title="open on GitHub" rel="noopener">src/application/</a></code> + one route returning CSV/JSON with <code>Content-Disposition</code>. It reads <strong>only already-held aggregates</strong> (alerts issued, tasks completed, shelter usage, affected-area figures) with <code>provenance[]</code>; it collects nothing new (FEV-28, <code><a href="../../../../repo/docs/requirements/EARS_FINAL_VERSION.md.html">docs/requirements/EARS_FINAL_VERSION.md:308-310</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/requirements/EARS_FINAL_VERSION.md#L308-L310" title="open on GitHub" rel="noopener">↗</a></code>)</td>
+</tr>
+<tr class="odd">
+<td>FR-D6-5 <code>FEATURE_D6_CASUALTY_TALLY</code></td>
+<td>aggregate <strong>casualty tally</strong> on the D4 damage report</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/public-report.ts#L23-L42" title="open on GitHub" rel="noopener">src/domain/public-report.ts:23-42</a></code> + the <code>category</code> field <a href="../../../../repo/docs/architecture/decisions/ADR-036-response-coordination-tier.md.html" title="docs/architecture/decisions/ADR-036-response-coordination-tier.md">ADR-036</a> §7 adds for FR-D4-4</td>
+<td>one optional non-negative integer, <strong>site-level aggregate</strong>, labeled <code>"unverified — not authoritative"</code> at <strong>every</strong> render and export site (asserted by a test that enumerates those sites). No names, no ages, no medical detail — a count</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="the-hard-boundary-no-person-identifying-field-on-any-d6-entity-fr-d6-6--fu-18--fuw-8">The HARD BOUNDARY: no person-identifying field on any D6 entity (FR-D6-6 / FU-18 / FUW-8)</h4>
+<p><code>CURRENT-MASTER-PLAN.md:128-129</code> demands a structural test "like the no-LLM-numbers contract". Four enforcement layers, concretely:</p>
+<p><strong>Layer A — type-level, fails <code>tsc --noEmit</code> (Gate 2).</strong> In <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/shared/aggregate-only.ts" title="open on GitHub" rel="noopener">src/domain/shared/aggregate-only.ts</a></code>:</p>
+<pre class="ts"><code>export const PERSON_IDENTIFYING_KEYS = [
+  &#39;name&#39;,&#39;firstName&#39;,&#39;lastName&#39;,&#39;fullName&#39;,&#39;givenName&#39;,&#39;familyName&#39;,&#39;initials&#39;,
+  &#39;email&#39;,&#39;phone&#39;,&#39;phoneNumber&#39;,&#39;mobile&#39;,&#39;contact&#39;,&#39;contactName&#39;,&#39;address&#39;,&#39;street&#39;,&#39;postcode&#39;,
+  &#39;dob&#39;,&#39;dateOfBirth&#39;,&#39;age&#39;,&#39;gender&#39;,&#39;nationalId&#39;,&#39;ssn&#39;,&#39;passport&#39;,&#39;driverLicence&#39;,
+  &#39;patientId&#39;,&#39;medicalRecord&#39;,&#39;diagnosis&#39;,&#39;triageTag&#39;,&#39;injuries&#39;,&#39;bloodType&#39;,
+  &#39;donor&#39;,&#39;donorId&#39;,&#39;payment&#39;,&#39;amount&#39;,&#39;cardNumber&#39;,&#39;iban&#39;,&#39;account&#39;,
+  &#39;photoUrl&#39;,&#39;faceId&#39;,&#39;biometric&#39;,&#39;deviceId&#39;,&#39;imei&#39;,&#39;ipAddress&#39;,&#39;userId&#39;,&#39;personId&#39;,&#39;reporterId&#39;,
+] as const;
+type PersonIdentifyingKey = (typeof PERSON_IDENTIFYING_KEYS)[number];
+
+/** Resolves to T only when T has NO person-identifying key; otherwise to an error-carrying type. */
+export type AggregateOnly&lt;T&gt; =
+  Extract&lt;keyof T, PersonIdentifyingKey&gt; extends never
+    ? T
+    : { readonly __PII_FIELD_FOUND__: Extract&lt;keyof T, PersonIdentifyingKey&gt; };</code></pre>
+<p>Each D6 entity/DTO then carries a compile-time assertion (<code>const _check: AggregateOnly&lt;VolunteerTeamFields&gt; = …</code>). Adding <code>contactName</code> to a D6 type turns the assertion into a type error naming the offending key. This is the same trick the project already uses to make an invariant a compile error rather than a convention — <code>EmittableAlert</code>'s <code>capStatus:'ACTUAL'</code> literal (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/ports/logistics.ts#L41-L44" title="open on GitHub" rel="noopener">src/ports/logistics.ts:41-44</a></code>).</p>
+<p><strong>Layer B — schema-level, catches nesting and near-misses.</strong> Every D6 entity gets <code>schemas/d6-*.schema.json</code> with <code>additionalProperties:false</code> (the posture <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/schemas/cap-v1.2.schema.json" title="open on GitHub" rel="noopener">schemas/cap-v1.2.schema.json</a></code> already takes). A test walks each schema's <code>properties</code> <strong>recursively</strong> and fails if any property name (a) matches <code>PERSON_IDENTIFYING_KEYS</code> exactly, or (b) matches the case-insensitive substring set <code>/name|mail|phone|contact|addr|ssn|dob|birth|patient|medical|diagnos|donor| pay|card|iban|account|passport|nationalid|person|reporter/</code>, <strong>unless</strong> it appears in a small <code>JUSTIFIED_COLLISIONS</code> allowlist whose every entry carries a written reason in the test file. This is the layer that stops <code>contactName</code>/<code>reporterPhone</code> from ever being added, and the allowlist is where a benign collision (e.g. <code>orgId</code> — an organisation, not a person) is argued in the open rather than assumed.</p>
+<p><strong>Layer C — runtime key enumeration.</strong> A test constructs each D6 factory's output with <strong>every</strong> optional field supplied, walks the resulting object graph with <code>Object.keys()</code> recursively, and asserts the same denylist. This catches a key that exists at runtime but not in the declared type (a spread, a mapper, a DB row) — the failure mode Layer A cannot see.</p>
+<p><strong>Layer D — export-time fail-closed guard.</strong> <code>buildIncidentSummary</code> (FR-D6-4) runs the same denylist walk over its output object before serializing and returns a typed error rather than emitting an unknown key. The one place D6 data physically leaves the system is guarded independently of the three build-time layers.</p>
+<p><strong>Honest residual risk, stated because structure cannot fix it:</strong> field-level structure cannot stop a human typing a person's name into a free-text <code>callsign</code>. Mitigation is a schema <code>pattern</code> constraining <code>callsign</code> to an uppercase unit designator (<code>^[A-Z0-9][A-Z0-9 \-/]{1,23}$</code>) plus a <code>maxLength</code>, and the UI's placeholder/help text ("unit designator, e.g. <code>TEAM ALPHA 3</code> — never a person's name"). The residual risk is accepted and recorded rather than papered over.</p>
+<h4 id="permanently-out--and-why-each-one">PERMANENTLY OUT — and why each one</h4>
+<p>Restated from <code>CURRENT-MASTER-PLAN.md:130-131</code> and FUW-8 (<code><a href="../../../../repo/docs/requirements/EARS_FINAL_VERSION.md.html">docs/requirements/EARS_FINAL_VERSION.md:313-316</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/requirements/EARS_FINAL_VERSION.md#L313-L316" title="open on GitHub" rel="noopener">↗</a></code>), with the reason, so it cannot creep back as "we already have most of it":</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Out of scope</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Individual medical / triage data</td>
+<td>Directly person-identifying and health-category; would demand a lawful basis, clinical governance and a retention regime BEACON has none of, and Art. XIV forbids the retention. A COP does not need it to coordinate</td>
+</tr>
+<tr class="even">
+<td>Safe-and-well / reunification <strong>registries</strong></td>
+<td>The single highest-harm dataset in disaster response: family-linkage data whose leak endangers the people it lists. The annex's own audit found it conflicts with the no-PII-retention constitution and recommended deferral (<code>CURRENT-PLAN-3-DIFFERENTIATORS.md:134-137</code>). D6-3 ships the <strong>link-out</strong>, which is the useful 90% at 0% of the data risk</td>
+</tr>
+<tr class="odd">
+<td>Donor / payment handling</td>
+<td>Financial PII plus PCI-class obligations plus a fraud-target surface, for zero coordination value. <code>CURRENT-MASTER-PLAN.md:123-124</code> says "NO payments ever". The <code>resourceCeiling</code> in an <a href="../../../../repo/docs/architecture/decisions/ADR-034-anticipatory-action-engine.md.html" title="ADR-034 — Anticipatory action engine: EAP-as-validated-data + deterministic ensemble trigger + governance ledger + drill mode">ADR-034</a> EAP is deliberately unit-count-only, with no currency field</td>
+</tr>
+<tr class="even">
+<td>Full RECOVER-stage accounting</td>
+<td>A different domain (loss assessment, entitlement, audit) on a different timescale, needing individual-level records. D6-4's aggregate incident summary is the honest "after-action seed" instead (<code>CURRENT-MASTER-PLAN.md:125-127</code>)</td>
+</tr>
+<tr class="odd">
+<td>Public information portal</td>
+<td>A public-facing authoritative publishing surface implies 24/7 editorial ownership and legal responsibility for public messaging that BEACON explicitly does not claim (no IPAWS origination, <a href="../../../../repo/docs/architecture/decisions/ADR-010-interop-cap-edxl-geojson.md.html" title="ADR-010: Interop Standards — CAP v1.2 + Full EDXL-RM Round-Trip + EDXL-SitRep + GeoJSON/OGC">ADR-010</a>; not a CBE, <a href="../../../../repo/docs/architecture/decisions/ADR-036-response-coordination-tier.md.html" title="docs/architecture/decisions/ADR-036-response-coordination-tier.md">ADR-036</a> §6). CAP/EDXL output feeds the authorities who <em>do</em> own it</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="verification">Verification</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>What is verified</th>
+<th>Concrete test / gate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>V1</td>
+<td><strong>Reproducibility</strong> (acceptance test 5, <code><a href="../../../../repo/docs/requirements/EARS_FINAL_VERSION.md.html">docs/requirements/EARS_FINAL_VERSION.md:341</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/requirements/EARS_FINAL_VERSION.md#L341" title="open on GitHub" rel="noopener">↗</a></code>)</td>
+<td><code>tests/redundancy/predicted-affected-reproducibility.test.ts</code> (beside <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/tests/redundancy/redundancy-acceptance.test.ts" title="open on GitHub" rel="noopener">tests/redundancy/redundancy-acceptance.test.ts</a></code>) — identical polygon + grid ⇒ identical count across runs and across iteration-order permutations of the input cell list</td>
+</tr>
+<tr class="even">
+<td>V2</td>
+<td>Zonal sum is correct, not merely stable</td>
+<td><code>src/application/predicted-impact/*.test.ts</code> — analytic fixtures: polygon exactly covering N whole cells ⇒ Σ; a half-covered cell ⇒ half its count; a polygon entirely inside one cell; a polygon outside the grid ⇒ 0 with a <code>rung</code>/<code>served:false</code> label; degenerate/self-touching ring ⇒ typed error, never <code>NaN</code></td>
+</tr>
+<tr class="odd">
+<td>V3</td>
+<td>Polygon-precise ≠ bbox (the F4 fix)</td>
+<td>a test asserting the clipped count is <strong>strictly less</strong> than the region-bbox count for a hazard smaller than its region, and that when only R3/R4 serves, the claim text says "region-wide estimate" rather than "within the exposed area" (guarding <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/derivation/derive-cop.ts#L343" title="open on GitHub" rel="noopener">src/application/derivation/derive-cop.ts:343</a></code>)</td>
+</tr>
+<tr class="even">
+<td>V4</td>
+<td>Grid integrity</td>
+<td>load-time SHA-256 mismatch ⇒ fail-closed typed error and the R3 rung is used with an honest label; manifest-vs-file drift test</td>
+</tr>
+<tr class="odd">
+<td>V5</td>
+<td>Alert-reach arithmetic</td>
+<td>table-driven <code>(sites, extent, grid) → (sitesInExtent, residentsLosingCellularReach, flag)</code>; a site exactly on the boundary; zero sites ⇒ no flag and an explicit "no cell-site data" label, never a silent 0; <code>residentsAlreadyUnserved</code> never double-counted into the loss figure</td>
+</tr>
+<tr class="even">
+<td>V6</td>
+<td>The blackout figure cannot be read as an outage claim</td>
+<td>a test asserting every emitted alert-reach fact carries the "geometric proxy / not an outage prediction" caveat string, and that no code path reads <code>TelecomCoverage.online</code> as evidence (it is hardcoded <code>true</code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/sources/opencellid/opencellid-acl.ts#L82-L86" title="open on GitHub" rel="noopener">src/adapters/sources/opencellid/opencellid-acl.ts:82-86</a></code>)</td>
+</tr>
+<tr class="odd">
+<td>V7</td>
+<td>Clearance/shelter parameters are config and labeled</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/impact-params.json" title="open on GitHub" rel="noopener">config/impact-params.json</a></code> schema test: every parameter has <code>unit</code>, <code>label</code>, <code>citation</code>, <code>verified</code>; a test asserting <code>participationFraction.verified === false</code> and that unverified parameters render distinctly; a grep test asserting no numeric literal for these parameters exists in <code>src/application/predicted-impact/</code></td>
+</tr>
+<tr class="even">
+<td>V8</td>
+<td>Determinism / Art. XII</td>
+<td><code>npm run boundaries</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.dependency-cruiser.cjs" title="open on GitHub" rel="noopener">.dependency-cruiser.cjs</a>:8-10</code>) plus a test asserting the four use-cases read no clock and perform no I/O (no <code>Date</code>, no <code>fetch</code>, no <code>fs</code> in the module graph)</td>
+</tr>
+<tr class="odd">
+<td>V9</td>
+<td>No PII can enter the impact path</td>
+<td>the new <code>predicted-impact-never-imports-public-report</code> depcruise rule failing <code>npm run boundaries</code> if violated</td>
+</tr>
+<tr class="even">
+<td>V10</td>
+<td>Small-count suppression</td>
+<td>figures below <code>minReportableCount</code> render/export as a bucket in <strong>every</strong> surface (API envelope, SitRep fact, decision figure, CSV export) — one test per surface</td>
+</tr>
+<tr class="odd">
+<td>V11</td>
+<td><strong>No person-identifying field on any D6 entity</strong> (acceptance test 6, <code><a href="../../../../repo/docs/requirements/EARS_FINAL_VERSION.md.html">docs/requirements/EARS_FINAL_VERSION.md:342</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/requirements/EARS_FINAL_VERSION.md#L342" title="open on GitHub" rel="noopener">↗</a></code>)</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/tests/architecture/d6-no-pii.test.ts" title="open on GitHub" rel="noopener">tests/architecture/d6-no-pii.test.ts</a></code> (beside the existing structural test <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/tests/architecture/f9-domain-purity.test.ts" title="open on GitHub" rel="noopener">tests/architecture/f9-domain-purity.test.ts</a></code>) — Layer A: a <code>@ts-expect-error</code> fixture proving a type with <code>contactName</code> fails <code>AggregateOnly&lt;&gt;</code>; Layer B: recursive schema-property walk against the exact + substring denylists with the justified-collision allowlist; Layer C: runtime <code>Object.keys()</code> walk over maximal factory output; Layer D: <code>buildIncidentSummary</code> rejects an injected unknown key</td>
+</tr>
+<tr class="even">
+<td>V12</td>
+<td>Callsign residual risk is mitigated as claimed</td>
+<td>schema <code>pattern</code>/<code>maxLength</code> unit test rejecting <code>"John Smith"</code> as a callsign</td>
+</tr>
+<tr class="odd">
+<td>V13</td>
+<td>Each D6/impact surface is flag-isolated</td>
+<td>with every <code>FEATURE_D6_*</code> and <code>FEATURE_PREDICTION_IMPACT</code> off, all gates stay green and no surface renders (NFR-F5, <code><a href="../../../../repo/docs/requirements/EARS_FINAL_VERSION.md.html">docs/requirements/EARS_FINAL_VERSION.md:328</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/requirements/EARS_FINAL_VERSION.md#L328" title="open on GitHub" rel="noopener">↗</a></code>)</td>
+</tr>
+<tr class="even">
+<td>V14</td>
+<td>Perf budget holds with the grid</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/e2e/perf.spec.ts" title="open on GitHub" rel="noopener">e2e/perf.spec.ts</a></code> — TTTP &lt; 10 s with the impact layers on (NFR-F1, <code>:324</code>); zonal sums precomputed/tiled so map interaction stays 60 fps (master plan §5.1, <code>CURRENT-MASTER-PLAN.md:196-199</code>)</td>
+</tr>
+<tr class="odd">
+<td>V15</td>
+<td>Repo/data budget</td>
+<td>documented MW-E check that the five grid files plus fonts and catalogs keep repo growth under ~50 MB (NFR-F3, <code>:326</code>; master plan §5.2, <code>CURRENT-MASTER-PLAN.md:200-202</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="consequences">Consequences</h2>
+<p><strong>Positive.</strong> The headline number every EM asks first becomes real and reproducible, and the existing "within the exposed area" claim stops being false (F4). One zonal-sum implementation serves both the predicted and the current-hazard case. The novel alert-reach figure needs <strong>no new spatial primitive</strong> — it rides <code>pointInPolygon</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/ports/infra.ts#L50" title="open on GitHub" rel="noopener">src/ports/infra.ts:50</a></code>), which is why it is cheap despite being the differentiator. The whole set works air-gapped from a shipped grid, and the D6 tier costs five thin deltas on seams that already exist, four of which are a single enum value or an optional field.</p>
+<p><strong>Negative / accepted.</strong> (a) A shipped population grid is the first substantial binary-ish data asset in the repo, with a build script, an integrity manifest and a budget to police at MW-E; (b) <code>PopulationPort</code> widens, touching both implementations, and <code>CensusAdapter</code> gains an honest "polygon unsupported" path; (c) grid-resolution error is real — a coarse grid over a small hazard is a weak estimate, which is why the uncertainty band and the rung label are mandatory rather than decorative; (d) the alert-reach figure is the most likely to be over-read by an audience, so it carries the heaviest caveat load in the product; (e) <code>logistics-board.tsx:25</code>'s state drift (F15) must be fixed before D6-1 can honestly claim taskability — a pre-existing defect that this wave inherits; (f) the missing purge executor (F16) remains unfixed and must be tracked separately, because a privacy story with a dormant retention sweep is only as good as its "we store nothing new" claim.</p>
+<p><strong>Honest limitations (all must appear in the consolidated SPEC "Known limitations" index, <code>CURRENT-MASTER-PLAN.md:223-226</code>).</strong></p>
+<ol type="1">
+<li><strong>Population vintage and resolution.</strong> The wired dataset is <code>wpgppop</code> for <strong>2020</strong> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/sources/worldpop/worldpop-adapter.ts#L56-L57" title="open on GitHub" rel="noopener">src/adapters/sources/worldpop/worldpop-adapter.ts:56-57</a></code>). Every figure is a modelled, years-old estimate of <em>residential</em> population — not present population, not daytime population, not tourists, not commuters. GHS-POP is a cross-check, not an independent truth.</li>
+<li><strong>Grid-cell precision.</strong> Below one cell the number is meaningless; area-weighted partial cells assume population is uniform <strong>within</strong> a cell, which it is not.</li>
+<li><strong>OpenCelliD completeness.</strong> Crowdsourced, unevenly complete by country and operator, mixed vintage, and <code>online</code> is stamped <code>true</code> at the ACL (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/sources/opencellid/opencellid-acl.ts#L82-L86" title="open on GitHub" rel="noopener">src/adapters/sources/opencellid/opencellid-acl.ts:82-86</a></code>). <code>sitesInExtent</code> is therefore a lower bound on sites and says nothing about whether a site will fail.</li>
+<li><strong>Nearest-site assignment is a proxy.</strong> Real coverage depends on terrain, antenna pattern, frequency, sector orientation and capacity — none of which BEACON has. Residents assigned to a site inside the extent may retain service from a site outside it, and vice versa.</li>
+<li><strong>Clearance-time parameters are literature, not local truth</strong> (already named at <code>CURRENT-MASTER-PLAN.md:225</code>). Road capacity, loading time, occupants per vehicle and especially participation are population- and place-specific; the shipped values are defaults to be replaced by local study, and <code>participationFraction</code> is explicitly <strong>not</strong> a literature value (<code>CURRENT-PLAN-3-DIFFERENTIATORS.md:174-175</code>).</li>
+<li><strong>Shelter data is seeded, not sourced</strong> (F12). Until a shelter feed exists (<a href="../../../../repo/docs/architecture/decisions/ADR-036-response-coordination-tier.md.html" title="docs/architecture/decisions/ADR-036-response-coordination-tier.md">ADR-036</a> §7, FR-D4-3), demand is compared against hand-seeded capacity — an illustrative comparison, not an operational one.</li>
+<li><strong>No calibration or verification.</strong> BEACON does not validate any of these figures against observed outcomes; "calibrated probabilistic modelling of our own" is explicitly out of scope (<code><a href="../../../../repo/docs/requirements/EARS_FINAL_VERSION.md.html">docs/requirements/EARS_FINAL_VERSION.md:348</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/requirements/EARS_FINAL_VERSION.md#L348" title="open on GitHub" rel="noopener">↗</a></code>).</li>
+<li><strong>Aggregate means aggregate.</strong> These numbers can never answer "who" or "which household", by design, and no amount of zooming will make them.</li>
+</ol>
+<h2 id="alternatives-considered">Alternatives considered</h2>
+<ul>
+<li><strong>Ship GeoTIFF rasters + a raster reader</strong> — rejected: no raster dependency exists today (F1), it would cost bundle budget (NFR-F2), a licence review and a native-dependency risk in the air-gapped image, for a task that is a weighted sum over cells. A quantized integer grid is inspectable, diffable and dependency-free.</li>
+<li><strong>Call the live WorldPop polygon API only</strong> — rejected: it makes the flagship figure disappear in the air-gapped/offline path that Art. XVI makes a required acceptance test, and puts the headline number behind a third-party uptime. It is kept as rung R1 where egress exists.</li>
+<li><strong>Extend <code>SpatialPort</code> with <code>clip</code>/<code>area</code> and do true polygon∩polygon</strong> — considered, not chosen for v1: <code>intersect</code> currently returns a boolean (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/ports/infra.ts#L52" title="open on GitHub" rel="noopener">src/ports/infra.ts:52</a></code>) and the PostGIS implementation is a stub (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/spatial/postgis-spatial.ts#L26-L41" title="open on GitHub" rel="noopener">src/adapters/spatial/postgis-spatial.ts:26-41</a></code>), so the extension would have to be implemented twice, one of them properly, for a precision gain that grid-cell resolution dominates anyway. The cell-as-rectangle formulation reuses <code>clipRingToRect</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/shared/map-geometry.ts#L95" title="open on GitHub" rel="noopener">src/application/shared/map-geometry.ts:95</a></code>) exactly as <code>projectFloodZoneImpact</code> already does (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/prediction-projection/prediction-projection.ts#L150-L165" title="open on GitHub" rel="noopener">src/application/prediction-projection/prediction-projection.ts:150-165</a></code>). Recorded as the extension point if a finer grid ever makes it the dominant error term.</li>
+<li><strong>Put the population figure on <code>Exposure</code></strong> — rejected (F6): <code>Exposure</code> is an incident↔︎node relation (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/exposure.ts#L10-L17" title="open on GitHub" rel="noopener">src/domain/exposure.ts:10-17</a></code>); a polygon-level aggregate is a different concept and would make every existing consumer of <code>Exposure</code> carry a field it cannot fill.</li>
+<li><strong>Derive comms blackout from <code>TelecomCoverage.online</code></strong> — rejected: that field is hardcoded <code>true</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/sources/opencellid/opencellid-acl.ts#L82-L86" title="open on GitHub" rel="noopener">src/adapters/sources/opencellid/opencellid-acl.ts:82-86</a></code>), so any "offline sites" figure built on it would be fabricated (Art. XII). The geometric formulation is honest about being geometric.</li>
+<li><strong>Proportional blackout estimate (<code>affected × sitesInExtent/sitesTotal</code>)</strong> — rejected: a plausible-looking number with no defensible mechanism. Nearest-site assignment is explainable cell-by-cell, which is what makes the figure auditable rather than merely presentable.</li>
+<li><strong>Hardcode clearance parameters in the use-case</strong> — rejected (Art. XV / <a href="../../../../repo/docs/architecture/decisions/ADR-012-config-for-everything.md.html" title="ADR-012: Config-for-Everything — 12-Factor, Env-Driven Models/Providers/Keys/Flags, Fail-Fast Validation">ADR-012</a>). If the assumption is not visible and swappable, the figure is not honest.</li>
+<li><strong>A full volunteer-management module (individual sign-up, credentials, shifts)</strong> — rejected: it is the rejected-outright scope the annex records (<code>CURRENT-PLAN-3-DIFFERENTIATORS.md:138-140</code>) and it necessarily holds person-level data. The TEAM-as-<code>Resource</code> form keeps every coordination benefit with a headcount instead of a roster.</li>
+<li><strong>A single <code>FEATURE_D6</code> flag for all five modules</strong> — rejected: master plan §5.4 requires per-surface flags so one misbehaving module can be switched off without reverting the merge (<code>CURRENT-MASTER-PLAN.md:206-208</code>), and EARS assigns each module its own flag (<code><a href="../../../../repo/docs/requirements/EARS_FINAL_VERSION.md.html">docs/requirements/EARS_FINAL_VERSION.md:292-296</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/requirements/EARS_FINAL_VERSION.md#L292-L296" title="open on GitHub" rel="noopener">↗</a></code>).</li>
+<li><strong>Enforce the no-PII boundary with a lint rule only</strong> — rejected: an ESLint rule is per-file and easy to disable inline. Layers A–D make the boundary a type error, a schema test, a runtime enumeration and a fail-closed export guard, and only Layer B is a text-matching heuristic.</li>
+</ul>
+<h2 id="implementation-status">Implementation status</h2>
+<p><strong>SHIPPED.</strong> Corrected 2026-09-11.</p>
+<p>This section said "Not started" while the predicted-impact methods was fully built and running — <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/impact-params.json" title="open on GitHub" rel="noopener">config/impact-params.json</a></code>, the <code>FEATURE_D6_*</code> flags, and the panels they drive are in the repository and covered by the test suite. The sentence was written at S02, when it was true, and was never revisited as the work landed.</p>
+<p>It is recorded here rather than deleted because the failure mode matters: a reviewer reading these four ADRs in order would have concluded that BEACON's flagship anticipatory capability was never delivered, and would have been reading the project's own architecture record to reach that conclusion. A decision record that lags the code is not a neutral omission; it actively misinforms the one audience it exists for.</p>
+<p>The original S02 planning text follows, unaltered, as the historical record:</p>
+<blockquote>
+<p>Not started — this ADR is the S02 architecture record for wave MW-D (<code>CURRENT-MASTER-PLAN.md:154-158</code>). S03 delivers <code>schemas/d6-*.schema.json</code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/impact-params.json" title="open on GitHub" rel="noopener">config/impact-params.json</a></code> + its schema, the population-grid manifest format, the <code>PopulationPort</code> polygon widening, <code>CONFIGURATION.md</code>/<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.env.example" title="open on GitHub" rel="noopener">.env.example</a></code> rows for <code>FEATURE_PREDICTION_IMPACT</code> and the five <code>FEATURE_D6_*</code> flags (plus <code>NEXT_PUBLIC_</code> mirrors), and the new THREAT_MODEL rows. S04/S05+ implement under the golden-thread requirement→spec→test→code discipline. Sibling records: <a href="../../../../repo/docs/architecture/decisions/ADR-034-anticipatory-action-engine.md.html" title="ADR-034 — Anticipatory action engine: EAP-as-validated-data + deterministic ensemble trigger + governance ledger + drill mode">ADR-034</a> (the activation these figures accompany), <a href="../../../../repo/docs/architecture/decisions/ADR-036-response-coordination-tier.md.html" title="docs/architecture/decisions/ADR-036-response-coordination-tier.md">ADR-036</a> (the D4 tier, including the <code>PublicReport.category</code> field FR-D6-5 depends on and the shelter feed FR-PAP-4 needs).</p>
+</blockquote>
+<hr />
+<h2 id="resolution-note--2026-07-31-the-five-feature_d6_-flags-default-on-f-170">Resolution note — 2026-07-31: the five <code>FEATURE_D6_*</code> flags default <code>on</code> (F-170)</h2>
+<p><strong>Appended, not rewritten.</strong> Everything above stands as originally decided; this records a later entrant decision and the reasoning behind it.</p>
+<p><strong>The conflict.</strong> <code><a href="../../../../repo/docs/SPEC-FINAL-VERSION-DELTA.md.html">docs/SPEC-FINAL-VERSION-DELTA.md:131</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/SPEC-FINAL-VERSION-DELTA.md#L131" title="open on GitHub" rel="noopener">↗</a></code> stated the five <code>FEATURE_D6_*</code> flags default <code>on</code>; the D6 build brief stated <code>off</code>. The implementing lane shipped <code>off</code> — the safe reading when two authorities disagree — and raised it as finding <strong>F-170</strong> rather than picking silently. That was the right call: when two surfaces disagree, find ground truth, do not let the majority or the convenient reading win (the lesson of F-58, where two aspirational surfaces outvoted one true one).</p>
+<p><strong>The decision.</strong> The entrant resolved it to <strong><code>on</code></strong>, on 2026-07-31. These five modules are the demonstrable coordination surfaces of a contest entry, and a capability nobody can see scores nothing.</p>
+<p><strong>Why this is defensible rather than merely convenient.</strong> The argument for <code>off</code> was that each module is a new surface carrying a new privacy boundary (Art. XIV aggregate-only). That argument is <strong>answered structurally, not waived</strong>: no D6 entity can carry a person-identifying field at all, enforced at four independent layers — (A) <code>AggregateOnly&lt;T&gt;</code> at <code>tsc</code>, (B) a recursive walk of every <code>schemas/d6-*.schema.json</code>, (C) a runtime key walk over maximal factory output, (D) <code>guardAggregateOnly</code> fail-closed at the export boundary. Each layer was proven by planting a violation and observing the failure, not by inspection. <strong>A flag default cannot leak what the type system cannot express.</strong> Had the guarantee been a runtime filter rather than a structural one, <code>off</code> would have remained the correct default and this note would say so.</p>
+<p><strong>What did NOT change.</strong> Acceptance criterion <strong>V13 still binds</strong>: with every <code>FEATURE_D6_*</code> explicitly set <code>off</code>, all gates stay green and no surface renders. That is a property of the off state, not a statement about the default, and its test must keep passing. Operators wanting the most conservative deployment set all five to <code>off</code>.</p>
+<p><strong>Known, accepted, documented risk (F-177 — still open).</strong> <code>FEATURE_D6_REUNIFICATION_LINKS</code> defaulting <code>on</code> means the link-out ships with two curated URLs whose liveness is <strong>unconfirmed</strong>: <code>familylinks.icrc.org</code> and the American Red Cross RFL page both answer automated requests with HTTP 403 bot protection. They are unverified, <strong>not disproven</strong> — and the Red Cross entry has no positive evidence at all. The module handles zero data and always emits the GLOBAL rung, so an unreachable link degrades-and-labels rather than dead-ending. <strong>The entrant verifies both by hand before submission.</strong> Until then this is an accepted risk recorded in the open, not an oversight. A 403 is never a pass.</p>
+<p><strong>Carried forward.</strong> The identical conflict exists for the five <code>FEATURE_D4_*</code> flags (<code>SPEC-FINAL-VERSION-DELTA.md:130</code> says <code>on</code>; they currently ship <code>off</code>). It was NOT resolved here only because the owning lane held those files at the time — see F-193.</p>
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>

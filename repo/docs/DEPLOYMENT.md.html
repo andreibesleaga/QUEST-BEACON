@@ -1,0 +1,189 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BEACON — Deployment Guide (every target, one page) · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../../index.html">Start</a><a href="../../repo/index.html">Documents</a><a href="../../pictures.html">Pictures</a><a href="../../phase2/index.html">Phase 2</a><a href="../../ref/reference.html">How it runs today</a><a href="../../ref/reference-2.html">Questions and answers</a><a href="../../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta"><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/DEPLOYMENT.md" rel="noopener">open on GitHub</a><code>docs/DEPLOYMENT.md</code></p><details class="toc" open><summary>On this page (8)</summary><ul><li class="l2"><a href="#0-the-one-thing-to-understand-first--postures">0. The one thing to understand first — postures</a></li><li class="l2"><a href="#1-local--one-command-zero-keys-the-judges-path">1. Local — one command, zero keys (the judges&#x27; path)</a></li><li class="l2"><a href="#2-any-single-docker-host-vps-on-prem-box-edge-device">2. Any single Docker host (VPS, on-prem box, edge device)</a></li><li class="l2"><a href="#3-railway--the-reference-cloud-deployment">3. Railway — the reference cloud deployment</a></li><li class="l2"><a href="#4-kubernetes--infrak8s-kustomize">4. Kubernetes — infra/k8s/ (kustomize)</a></li><li class="l2"><a href="#5-other-platforms">5. Other platforms</a></li><li class="l2"><a href="#6-build-time-vs-runtime-variables--the-one-trap-on-every-platform">6. Build-time vs runtime variables — the one trap on every platform</a></li><li class="l2"><a href="#7-verify-any-deployment-in-30-seconds">7. Verify any deployment in 30 seconds</a></li></ul></details><h1 id="beacon--deployment-guide-every-target-one-page">BEACON — Deployment Guide (every target, one page)</h1>
+<blockquote>
+<p>How to run BEACON anywhere: your laptop, one Docker host, Railway (the reference deployment judges can open), Kubernetes, or any container platform. One image, one configuration surface, four postures. For <em>using</em> it once it runs, see <a href="../../repo/docs/OPERATOR_GUIDE.md.html"><code>OPERATOR_GUIDE.md</code></a>; for turning every data source live, <a href="../../repo/docs/LIVE_PRODUCTION_GUIDE.md.html"><code>LIVE_PRODUCTION_GUIDE.md</code></a>.</p>
+</blockquote>
+<h2 id="0-the-one-thing-to-understand-first--postures">0. The one thing to understand first — postures</h2>
+<p>BEACON is the <strong>same artifact</strong> in every posture; only environment variables differ.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Posture</th>
+<th><code>FEATURE_STORE</code></th>
+<th><code>AI_MODE</code></th>
+<th>Sources</th>
+<th>Needs</th>
+<th>Use for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Air-gapped</strong></td>
+<td><code>memory</code></td>
+<td><code>off</code></td>
+<td>cached/mock</td>
+<td>nothing — no keys, no egress</td>
+<td>judges' one-command reproduction, field laptops</td>
+</tr>
+<tr class="even">
+<td><strong>Demo, in-memory</strong></td>
+<td><code>memory</code></td>
+<td><code>off</code></td>
+<td>live where keyless/keyed</td>
+<td>free keys</td>
+<td>a fast hosted demo — every feature works, fresh seed each boot (the reference deployment runs the <em>durable</em> row)</td>
+</tr>
+<tr class="odd">
+<td><strong>Durable</strong></td>
+<td><code>postgres</code></td>
+<td><code>off</code></td>
+<td>live</td>
+<td>Postgres + keys</td>
+<td>an agency pilot: logistics/reports/audit survive restarts</td>
+</tr>
+<tr class="even">
+<td><strong>Full production</strong></td>
+<td><code>postgres</code></td>
+<td><code>cloud</code>/<code>local</code></td>
+<td>all live-capable</td>
+<td>+ LLM key or Ollama</td>
+<td>see the latency note in <a href="../../repo/docs/DEPLOYMENT.md.html#6-build-time-vs-runtime-variables--the-one-trap-on-every-platform">§6</a> (narration deadline)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every number is deterministic in all four; <code>AI_MODE=off</code> only removes the narrated prose and labels the SitRep <code>deterministic-only</code>. That label is honest, not a failure.</p>
+<h2 id="1-local--one-command-zero-keys-the-judges-path">1. Local — one command, zero keys (the judges' path)</h2>
+<pre class="bash"><code>docker compose -f infra/docker-compose.yml up -d --build   # Postgres → migrations → app
+open http://localhost:3000
+docker compose -f infra/docker-compose.yml down -v          # tear down</code></pre>
+<p><code>-f</code> is required (the compose file lives in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/infra" title="open on GitHub" rel="noopener">infra/</a></code>). No <code>.env</code> is needed — every value has a safe air-gapped default. To run the <strong>live</strong> profile from a local <code>.env</code>, use <code>npm run docker:up</code> instead: it renders <code>.env</code> into a comment-free <code>infra/.env.docker</code> first (Docker's env-file parser does not strip inline comments; Next.js's does — two parsers, one file, and the render is the bridge).</p>
+<p>Without Docker: <code>nvm use &amp;&amp; npm ci &amp;&amp; npm run dev</code>.</p>
+<h2 id="2-any-single-docker-host-vps-on-prem-box-edge-device">2. Any single Docker host (VPS, on-prem box, edge device)</h2>
+<pre class="bash"><code>docker build -f infra/Dockerfile --target runner -t beacon:1.0 \
+  --build-arg NEXT_PUBLIC_AUTH_TOKEN_LOGIN=on \
+  --build-arg NEXT_PUBLIC_DEPLOY_POSTURE=live .
+docker run -d --name beacon -p 3000:3000 --env-file /etc/beacon/env beacon:1.0</code></pre>
+<p>The image is multi-stage, non-root, digest-pinned, with a built-in <code>HEALTHCHECK</code> on <code>GET /api/v1/health</code>. Put a reverse proxy with TLS in front (Caddy/nginx); for SSE push, disable proxy buffering and raise the read timeout (see the Ingress annotations in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/infra/k8s/50-app.yaml" title="open on GitHub" rel="noopener">infra/k8s/50-app.yaml</a></code>). With <code>FEATURE_STORE=postgres</code>, run <code>node <a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/scripts/migrate.mjs" title="open on GitHub" rel="noopener">scripts/migrate.mjs</a></code> once against <code>DATABASE_URL</code> before start.</p>
+<h2 id="3-railway--the-reference-cloud-deployment">3. Railway — the reference cloud deployment</h2>
+<p>This is exactly how the reference deployment runs. Its public address, <a href="https://quest-beacon.up.railway.app" rel="noopener">https://quest-beacon.up.railway.app</a>, is answered by a separate always-on front service that passes requests through to the app when it is up and shows a status page when it is off (<a href="../../repo/homepage-offline/README.md.html"><code>homepage-offline/README.md</code></a>); the app service has its own domain behind it. Full runbook, judge accounts and the posture hard-offs: <a href="../../repo/docs/CLOUD_DEPLOY_RAILWAY.md.html"><code>CLOUD_DEPLOY_RAILWAY.md</code></a>. The admin-UI companion (Directus over the same Postgres) and the three gotchas that cost real time: <a href="../../repo/docs/DEMO_INFRA_RAILWAY.md.html"><code>DEMO_INFRA_RAILWAY.md</code></a>.</p>
+<p>The four settings that matter, in order:</p>
+<ol type="1">
+<li>Builder = Dockerfile at <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/infra/Dockerfile" title="open on GitHub" rel="noopener">infra/Dockerfile</a></code>; set every <code>NEXT_PUBLIC_*</code> variable <strong>before</strong> the first build.</li>
+<li>Pre-deploy command = <code>node <a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/scripts/migrate.mjs" title="open on GitHub" rel="noopener">scripts/migrate.mjs</a></code> (the runtime image has no <code>drizzle-kit</code>).</li>
+<li><code>DATABASE_URL=${{Postgres.DATABASE_URL}}</code> — a service reference, never a copied secret.</li>
+<li>Leave <code>AUTH_DEV_TRUST_HEADER</code>, <code>AUTH_DEV_LOGIN</code> unset — cloud must never trust the spoofable role header.</li>
+</ol>
+<h2 id="4-kubernetes--infrak8s-kustomize">4. Kubernetes — <code>infra/k8s/</code> (kustomize)</h2>
+<pre class="bash"><code>cp infra/k8s/20-secrets.example.yaml infra/k8s/20-secrets.yaml   # fill in; gitignored
+kubectl apply -k infra/k8s
+kubectl -n beacon get pods,job,ingress</code></pre>
+<p>What it gives you: namespace · ConfigMap (all non-secret config) · Secret template · Postgres StatefulSet (evaluation only — point <code>DATABASE_URL</code> at a managed database for production and drop <code>30-postgres.yaml</code>) · a <strong>migration Job</strong> the app waits for via an initContainer · a 2-replica Deployment with liveness/readiness on <code>/api/v1/health</code>, non-root, resource limits · Service · Ingress with the <strong>SSE-friendly</strong> timeout/buffering annotations · HPA (2–6 pods on CPU).</p>
+<p>Build and push the image first (<code>docker build … --target runner</code>), then set <code>images:</code> in <code>kustomization.yaml</code>. The manifests are plain YAML — they translate 1:1 into a Helm chart or Terraform if your platform team prefers.</p>
+<p><strong>Scaling beyond one instance:</strong> the shared-state rungs are not built in this release. <code>FEATURE_QUEUE=bullmq</code> has no adapter (there is no <code>src/adapters/queue/</code>), <code>FEATURE_EVENTBUS=redis</code> has none either (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/eventbus" title="open on GitHub" rel="noopener">src/adapters/eventbus/</a></code> holds only the in-memory bus), and <code>FEATURE_CACHE=redis</code> selects a stub whose every call returns an error (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/cache/redis-cache.ts" title="open on GitHub" rel="noopener">src/adapters/cache/redis-cache.ts</a></code>). Each replica therefore runs its own ingest loop, keeps its own in-memory picture and pushes SSE deltas only to its own browsers; with <code>FEATURE_STORE=postgres</code> the durable records (reports, audit, logistics, panels) are shared. Keep those three flags at their defaults.</p>
+<h2 id="5-other-platforms">5. Other platforms</h2>
+<p>The image runs unchanged anywhere that runs a container and injects environment variables:</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Platform</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Fly.io / Render / Koyeb</strong></td>
+<td>Dockerfile deploy; add a release/pre-deploy command <code>node <a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/scripts/migrate.mjs" title="open on GitHub" rel="noopener">scripts/migrate.mjs</a></code>; attach managed Postgres</td>
+</tr>
+<tr class="even">
+<td><strong>Google Cloud Run</strong></td>
+<td>set request timeout ≥ 300 s and min-instances ≥ 1 for SSE; Cloud SQL via <code>DATABASE_URL</code></td>
+</tr>
+<tr class="odd">
+<td><strong>AWS ECS/Fargate · Azure Container Apps</strong></td>
+<td>task/app definition from the same image; run the migration as a one-off task before rollout</td>
+</tr>
+<tr class="even">
+<td><strong>Bare <code>docker compose</code> on a server</strong></td>
+<td><a href="../../repo/docs/DEPLOYMENT.md.html#1-local--one-command-zero-keys-the-judges-path">§1</a> as-is, plus a TLS proxy</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-build-time-vs-runtime-variables--the-one-trap-on-every-platform">6. Build-time vs runtime variables — the one trap on every platform</h2>
+<p><code>NEXT_PUBLIC_*</code> flags are <strong>inlined by <code>next build</code></strong>, so they must reach the <em>build</em> (Docker <code>--build-arg</code>, or the platform's build-time variables), and changing one requires a rebuild. Everything else is read at runtime. <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/infra/Dockerfile" title="open on GitHub" rel="noopener">infra/Dockerfile</a></code> declares eight of them as an <code>ARG</code>: <code>NEXT_PUBLIC_AUTH_TOKEN_LOGIN</code>, <code>NEXT_PUBLIC_DEPLOY_POSTURE</code>, <code>NEXT_PUBLIC_FEATURE_OUTLOOK_PANEL</code>, <code>NEXT_PUBLIC_FEATURE_CITIZEN_STREAM</code>, <code>NEXT_PUBLIC_FEATURE_VISION</code>, <code>NEXT_PUBLIC_FEATURE_EXTERNAL_VIEWS</code>, <code>NEXT_PUBLIC_PWA</code> and, since 2026-12-07, <code>NEXT_PUBLIC_FEATURE_ANTICIPATORY_PANEL</code> (without it a Docker build never showed the anticipatory tab, and a deployment that set the variable at run time logged a hydration mismatch on every page load). Any other <code>NEXT_PUBLIC_*</code> flag (for example <code>NEXT_PUBLIC_DRILL_MODE</code>, the <code>NEXT_PUBLIC_BASEMAP_*</code> settings or the D4/D6 panel mirrors) does not reach a Docker build until an <code>ARG</code> and <code>ENV</code> line for it is added there.</p>
+<p><strong>Installable / offline COP (<a href="../../repo/docs/architecture/decisions/ADR-047-installable-offline-cop.md.html" title="ADR-047 — An installable, offline-capable COP behind a default-off flag">ADR-047</a>).</strong> <code>NEXT_PUBLIC_PWA=on</code> (build-time, default off) links the web-app manifest and registers the service worker, so a browser keeps the app shell and the last public picture when the network drops and says when that picture was saved. It needs HTTPS (or <code>localhost</code>) — a browser refuses a worker on a plain-http origin — and a rebuild to change. Off builds retire a previously registered worker on the next visit. Details: <code><a href="../../repo/docs/architecture/CONFIGURATION.md.html">docs/architecture/CONFIGURATION.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/CONFIGURATION.md" title="open on GitHub" rel="noopener">↗</a></code> <a href="../../repo/docs/architecture/CONFIGURATION.md.html#10-security--auth">§10</a>.</p>
+<p><strong>AI narration latency.</strong> With <code>AI_MODE=cloud</code> or <code>local</code>, a large-context model call can take 30–90 s, and an edge with a hard request timeout (Railway: 60 s) would cut a read that waited for it. Since <a href="../../repo/docs/architecture/decisions/ADR-038-async-sitrep-narration.md.html" title="ADR-038 — Asynchronous SitRep narration: the read path never waits for a model">ADR-038</a> the SitRep read waits at most <code>AI_NARRATION_DEADLINE_MS</code> (default 1500 ms) for the model: past that it returns the deterministic report, labelled <code>deterministic-only</code>, and the narration finishes in the background, so a later read gets the prose from the narration memo (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/compliance/narration-memo.ts" title="open on GitHub" rel="noopener">src/adapters/compliance/narration-memo.ts</a></code>). <code>AI_NARRATION_DEADLINE_MS=0</code> restores the synchronous behaviour; do not use it behind a short-timeout edge.</p>
+<h2 id="7-verify-any-deployment-in-30-seconds">7. Verify any deployment in 30 seconds</h2>
+<pre class="bash"><code>B=https://&lt;your-host&gt;
+curl -s $B/api/v1/health                                          # {&quot;status&quot;:&quot;ok&quot;}
+curl -s &quot;$B/api/v1/sources?regionId=us-ca&quot; | jq &#39;.data.sources[] | {sourceId, mode}&#39;   # effective modes
+curl -s -H &#39;x-beacon-role: EM&#39; -o /dev/null -w &#39;%{http_code}\n&#39; $B/api/v1/reports      # 403 — spoof dead
+curl -s $B/.well-known/sustainability | head -c 200                # the disclosure endpoint</code></pre>
+<p>First request per region after a cold start performs real upstream fetches (~30–60 s); everything after is sub-second. Warm both regions once before a demo.</p>
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>

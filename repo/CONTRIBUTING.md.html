@@ -1,0 +1,131 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contributing to BEACON · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../index.html">Start</a><a href="../repo/index.html">Documents</a><a href="../pictures.html">Pictures</a><a href="../phase2/index.html">Phase 2</a><a href="../ref/reference.html">How it runs today</a><a href="../ref/reference-2.html">Questions and answers</a><a href="../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta"><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/CONTRIBUTING.md" rel="noopener">open on GitHub</a><code>CONTRIBUTING.md</code></p><details class="toc" open><summary>On this page (7)</summary><ul><li class="l2"><a href="#1-setup">1. Setup</a></li><li class="l2"><a href="#2-the-gate-commands-run-all-before-opening-a-pr">2. The gate commands (run all before opening a PR)</a></li><li class="l2"><a href="#3-definition-of-done">3. Definition of Done</a></li><li class="l2"><a href="#4-commit--pr-conventions">4. Commit &amp; PR conventions</a></li><li class="l2"><a href="#5-secrets--data-policy">5. Secrets &amp; data policy</a></li><li class="l2"><a href="#6-local-pre-commit-hook-optional-follow-up">6. Local pre-commit hook (optional, follow-up)</a></li><li class="l2"><a href="#7-cicd">7. CI/CD</a></li></ul></details><h1 id="contributing-to-beacon">Contributing to BEACON</h1>
+<p>BEACON — Browser-based Emergency Awareness &amp; Coordination Open Network (IEEE Response Quest 2026, Phase 3). Thanks for helping. This project follows a <strong>spec-driven, test-first, review-driven</strong> flow. Please read the two governing documents before your first change:</p>
+<ul>
+<li><strong><code>agents/AGENTS.md</code></strong> — the single source of truth for engineering rules (commands, the 7 Quality Gates, architecture boundaries, secrets policy, Conventional Commits).</li>
+<li><strong><code>agents/CONSTITUTION.md</code></strong> — project law (≥99% coverage / test-first, deterministic→AI→human, provenance &amp; citations, security-by-default). These are non-negotiable.</li>
+</ul>
+<blockquote>
+<p>Both files live in the maintainer's <code>agents/</code> governance folder, which is gitignored and is <strong>not in this repository</strong> (<code><a href="../repo/SECURITY.md.html">SECURITY.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/SECURITY.md" title="open on GitHub" rel="noopener">↗</a></code>, Scope). In a clone, the same rules are in this file, <code><a href="../repo/docs/ENGINEERING_PRINCIPLES.md.html">docs/ENGINEERING_PRINCIPLES.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/ENGINEERING_PRINCIPLES.md" title="open on GitHub" rel="noopener">↗</a></code> (quality bar and Definition of Done) and <code><a href="../repo/llms.txt.html">llms.txt</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/llms.txt" title="open on GitHub" rel="noopener">↗</a></code> ("Absolute rules"); <code><a href="../repo/AGENTS.md.html">AGENTS.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/AGENTS.md" title="open on GitHub" rel="noopener">↗</a></code> at the root points coding agents to them.</p>
+</blockquote>
+<h2 id="1-setup">1. Setup</h2>
+<pre class="sh"><code># Node is pinned via .nvmrc (Node 24.x).
+nvm use            # or: nvm install &amp;&amp; nvm use
+npm ci             # clean, lockfile-exact install (preferred over `npm install` for reproducibility)
+
+cp .env.example .env   # fill any keys you need; ALL defaults run fully offline / air-gapped</code></pre>
+<p><code>.env</code> is gitignored and must <strong>never</strong> be committed. <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.env.example" title="open on GitHub" rel="noopener">.env.example</a></code> is the committed, secret-free template — if you add a new config value, document it there (see the secrets policy below).</p>
+<h2 id="2-the-gate-commands-run-all-before-opening-a-pr">2. The gate commands (run all before opening a PR)</h2>
+<p>These are the exact commands CI runs. Green locally ⇒ green in <code>ci.yml</code>.</p>
+<pre class="sh"><code>npm run typecheck        # Gate 2 — tsc --noEmit, 0 errors
+npm run lint             # Gate 1 — eslint ., 0 errors (incl. complexity rule → Gate 6)
+npm run format:check     # Gate 1 — prettier --check .
+npm run boundaries       # Gate 6 — depcruise src &amp;&amp; madge --circular src (no cycles / no layer violation)
+npm run test:coverage    # Gate 3 — vitest run --coverage; FAILS under 99% on domain + application
+npm run build            # next build
+npm run migrate          # Gate 4 — drizzle-kit migrate (needs a Postgres 16 + DATABASE_URL)
+npx playwright test      # Browser — golden-path e2e + axe WCAG 2.2 AA + TTTP budget (builds+starts prod itself)
+npm audit --audit-level=high   # Gate 5 — no high/critical CVEs (CI adds --omit=dev: runtime deps only)</code></pre>
+<blockquote>
+<p>The security lane (<code>npm audit</code>, gitleaks, OSV-Scanner) is currently <strong>non-blocking</strong> in CI ("earn the right to block") — it graduates to blocking once calibrated. Do not introduce a high/critical CVE or a committed secret regardless.</p>
+</blockquote>
+<h2 id="3-definition-of-done">3. Definition of Done</h2>
+<p>A change is done only when <strong>all</strong> hold (see <code><a href="../repo/docs/ENGINEERING_PRINCIPLES.md.html">docs/ENGINEERING_PRINCIPLES.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/ENGINEERING_PRINCIPLES.md" title="open on GitHub" rel="noopener">↗</a></code>):</p>
+<ul>
+<li>All gate commands above pass; no skipped tests; coverage floor held.</li>
+<li>The change is covered by a test written <strong>before</strong> the implementation (TDD red → green → refactor).</li>
+<li>Non-trivial features start from an <strong>EARS</strong> spec; the golden thread stays intact (requirement → spec → test → code → audit).</li>
+<li>No architecture boundary crossed (domain imports no framework/HTTP/DB; adapters never leak raw source formats upward; routes delegate to use-cases). See <code>agents/AGENTS.md</code> <a href="../repo/CONTRIBUTING.md.html#3-definition-of-done">§3</a>.</li>
+<li>Constitutional invariants preserved: the LLM never emits a number/ranking/distance; every SitRep field carries <code>citations[]</code>; every data response carries <code>provenance[]</code> + <code>freshness</code>; no <code>UNVERIFIED</code> report emits a CAP/EDXL alert (human-in-the-loop before public action).</li>
+<li>Docs/memory updated where relevant; limitations stated honestly.</li>
+</ul>
+<h2 id="4-commit--pr-conventions">4. Commit &amp; PR conventions</h2>
+<p><strong>Conventional Commits</strong> (<code>agents/AGENTS.md</code> <a href="../repo/CONTRIBUTING.md.html#6-local-pre-commit-hook-optional-follow-up">§6</a>):</p>
+<pre><code>&lt;type&gt;(&lt;scope&gt;): &lt;subject&gt;
+
+type ∈ feat | fix | docs | style | refactor | test | chore | perf | sec | deps
+scope = module or layer (optional)</code></pre>
+<p>Examples: <code>feat(routing): add Valhalla fallback adapter</code>, <code>fix(api): server-derive audit actor</code>, <code>sec(deps): bump jose to patch CVE</code>.</p>
+<p>Open a PR using the template (<code><a href="../repo/.github/pull_request_template.md.html">.github/pull_request_template.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.github/pull_request_template.md" title="open on GitHub" rel="noopener">↗</a></code>): what changed &amp; why, test coverage, breaking changes, security implications, plus the gate checklist. Keep commits scoped and reviewable.</p>
+<h2 id="5-secrets--data-policy">5. Secrets &amp; data policy</h2>
+<ul>
+<li>All secrets via environment variables only — <strong>never</strong> hardcode keys, tokens, or connection strings.</li>
+<li>Local: <code>.env</code> (gitignored). CI: GitHub Secrets. Add every new var to <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.env.example" title="open on GitHub" rel="noopener">.env.example</a></code> (secret-free).</li>
+<li>Only <strong>free/open</strong> data sources with compatible licensing (tracked in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/NOTICE" title="open on GitHub" rel="noopener">NOTICE</a></code>); no scraping of ToS-protected platforms. See <code>agents/AGENTS.md</code> §14 and <code><a href="../repo/docs/RESPONSIBLE_DATA.md.html">docs/RESPONSIBLE_DATA.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/RESPONSIBLE_DATA.md" title="open on GitHub" rel="noopener">↗</a></code>.</li>
+</ul>
+<h2 id="6-local-pre-commit-hook-optional-follow-up">6. Local pre-commit hook (optional, follow-up)</h2>
+<p><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.husky/pre-commit" title="open on GitHub" rel="noopener">.husky/pre-commit</a></code> runs a fast staged-safe subset (<code>format:check → lint → typecheck</code>). Enabling husky needs a one-time setup that edits <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/package.json" title="open on GitHub" rel="noopener">package.json</a></code> (a protected file — do it deliberately, not via an agent):</p>
+<pre class="sh"><code>npm i -D husky lint-staged
+npm pkg set scripts.prepare=&quot;husky&quot;
+npm run prepare        # installs the git hooks</code></pre>
+<p>Until then the hook script exists but is not wired by git. This, plus the Phase-2 scripts/tools, are tracked in <code><a href="../repo/.github/PINNING_CHECKLIST.md.html">.github/PINNING_CHECKLIST.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.github/PINNING_CHECKLIST.md" title="open on GitHub" rel="noopener">↗</a></code> ("Follow-ups deferred").</p>
+<h2 id="7-cicd">7. CI/CD</h2>
+<p>What is actually wired is <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/.github/workflows" title="open on GitHub" rel="noopener">.github/workflows/</a></code> (<code>ci.yml</code> PR-blocking, <code>nightly.yml</code> non-blocking, <code>release.yml</code> tag-driven; on 2026-10-29 <code>nightly.yml</code> and <code>release.yml</code> are both disabled on GitHub, and <code>ci.yml</code> runs on pull requests and on pushes to branches other than <code>main</code>); <code><a href="../repo/docs/CI_CD.md.html">docs/CI_CD.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/CI_CD.md" title="open on GitHub" rel="noopener">↗</a></code> is the CI/CD <em>standard</em> — the target lane design, with an as-built note stating which parts the workflows implement today. Every third-party action is pinned to a major tag with a <code># TODO(pin)</code> — resolve to full SHAs before enabling protection (checklist: <code><a href="../repo/.github/PINNING_CHECKLIST.md.html">.github/PINNING_CHECKLIST.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.github/PINNING_CHECKLIST.md" title="open on GitHub" rel="noopener">↗</a></code>). Changing CI/CD is a governance-gated action requiring human approval.</p>
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>

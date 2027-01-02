@@ -1,0 +1,308 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BEACON — Opportunity Assessment (S00 Discovery) · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../../../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../../../index.html">Start</a><a href="../../../repo/index.html">Documents</a><a href="../../../pictures.html">Pictures</a><a href="../../../phase2/index.html">Phase 2</a><a href="../../../ref/reference.html">How it runs today</a><a href="../../../ref/reference-2.html">Questions and answers</a><a href="../../../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta"><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/discovery/OPPORTUNITY_ASSESSMENT.md" rel="noopener">open on GitHub</a><code>docs/discovery/OPPORTUNITY_ASSESSMENT.md</code></p><details class="toc" open><summary>On this page (8)</summary><ul><li class="l2"><a href="#1-opportunity--size-in-challenge-terms">1. Opportunity &amp; &quot;size&quot; (in challenge terms)</a></li><li class="l2"><a href="#1b-evidence-base-primary-sourced">1b. Evidence base (primary-sourced)</a></li><li class="l2"><a href="#2-north-star-metric">2. North-Star metric</a></li><li class="l2"><a href="#3-heart-supporting-metrics">3. HEART supporting metrics</a></li><li class="l2"><a href="#4-rice-prioritized-bets-what-to-build-in-what-order">4. RICE-prioritized bets (what to build, in what order)</a></li><li class="l2"><a href="#5-rubric-traceability-the-prize-is-the-opportunity">5. Rubric traceability (the prize is the opportunity)</a></li><li class="l2"><a href="#6-key-risks--mitigations">6. Key risks &amp; mitigations</a></li><li class="l2"><a href="#7-gono-go-recommendation">7. Go/No-Go recommendation</a></li></ul></details><h1 id="beacon--opportunity-assessment-s00-discovery">BEACON — Opportunity Assessment (S00 Discovery)</h1>
+<p><em>North-Star + HEART metrics, RICE-prioritized bets, risks, and the go/no-go frame for the Phase-3 build. Pairs with <code>PROBLEM_STATEMENT.md</code> + <code>MARKET_SCAN.md</code>.</em></p>
+<hr />
+<h2 id="1-opportunity--size-in-challenge-terms">1. Opportunity &amp; "size" (in challenge terms)</h2>
+<p>BEACON's "market" for Phase 3 is <strong>the IEEE Response Quest rubric</strong> (the prize) and, beyond it, the <strong>real, underserved population of small/rural/non-US/low-budget emergency operators</strong> that commercial COP suites price out. The opportunity is to be the <strong>only</strong> solution that is simultaneously: open-source · free-world-data · local-first (~$0, air-gapped) · AI-cited-synthesis · responder-logistics · region-portable · fully redundant. (See <code>MARKET_SCAN.md</code> for the white-space proof.)</p>
+<p><strong>Value created:</strong> minutes saved per decision in the window where minutes = lives/property; a defensible, audited decision trail; situational awareness for operators who currently have none.</p>
+<h2 id="1b-evidence-base-primary-sourced">1b. Evidence base (primary-sourced)</h2>
+<p><strong>The underserved market is real and documented:</strong></p>
+<ul>
+<li>Rural EMS/fire/health departments "operate on tight budgets … shortages in equipment, training, and staffing" (Rural Health Information Hub). Volunteer/rural fire departments specifically lack "access to technology" (USDA). A rural emergency-response "digital divide" affects ~42M Americans without broadband (IAFC).</li>
+<li>Incumbent cost is a named barrier: Esri ArcGIS criticized for "high licensing cost … every critical extension behind an extra paywall"; Genasys is quote-based/enterprise-tier. Cost is explicitly cited as an adoption barrier for EM software for "smaller organizations with limited budgets" (RHIhub).</li>
+<li><strong>Free-COP precedent validates the niche:</strong> MIT Lincoln Laboratory's NICS is offered "worldwide at no cost to first responder and emergency management agencies" (MIT News, 2025).</li>
+<li><strong>Global South gap:</strong> only ~60% of countries have multi-hazard early warning; lowest in the Americas/ Caribbean (51%) and Least Developed Countries (UNDRR MHEWS 2025). DRR benefit–cost ratios "regularly exceed 10:1" in high-risk low-income countries.</li>
+</ul>
+<p><strong>JTBD grounded in doctrine:</strong> EOC core functions are "communications, information management, situational awareness, and resource management," producing a shared situational picture (FEMA EOC Quick Reference / NIMS). Information overload is shown to degrade emergency-manager cognition (ScienceDirect); defensible, documented decisions are a codified legal-liability requirement (FEMA legal-issues materials). Field responders face comms outages in <strong>&gt;50% of recent US wildfires within 24h</strong> (CRS R48776; deadzones.com) — making offline-first a necessity, not a gimmick.</p>
+<h2 id="2-north-star-metric">2. North-Star metric</h2>
+<blockquote>
+<p><strong>Time-to-Trustworthy-Picture (TTTP):</strong> elapsed time from "open BEACON on a region" to "operator has a cited situational report + ranked priorities they can act on."** Target in demo: <strong>&lt; 10 seconds</strong> on live primary sources (vs. the status-quo "6 tabs stitched by hand" measured in many minutes).</p>
+</blockquote>
+<p>Why this metric: it directly encodes the core problem (integration/synthesis bottleneck) and is demonstrable in the Phase-3 video.</p>
+<h2 id="3-heart-supporting-metrics">3. HEART supporting metrics</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>HEART</th>
+<th>Metric (demo-measurable)</th>
+<th>Target</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Happiness</strong></td>
+<td>Crisis-UX clarity: operator can find each flagship action ≤1 click from the map</td>
+<td>yes</td>
+</tr>
+<tr class="even">
+<td><strong>Engagement</strong></td>
+<td>A full golden-path session exercises all 4 flagship features end-to-end</td>
+<td>4/4</td>
+</tr>
+<tr class="odd">
+<td><strong>Adoption</strong></td>
+<td>One-command local start (<code>docker compose up</code>) to working COP, no training</td>
+<td>&lt; 5 min</td>
+</tr>
+<tr class="even">
+<td><strong>Retention</strong></td>
+<td>System stays usable across degraded conditions (offline / API-down / AI-off)</td>
+<td>3/3 acceptance tests pass</td>
+</tr>
+<tr class="odd">
+<td><strong>Task success</strong></td>
+<td>Every SITREP claim is cited; every alert traces provenance; 0 ungrounded numbers</td>
+<td>100% / 100% / 0</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-rice-prioritized-bets-what-to-build-in-what-order">4. RICE-prioritized bets (what to build, in what order)</h2>
+<p>RICE = Reach × Impact × Confidence ÷ Effort (relative scores, 1–5; higher = do sooner). Reach = how central to the golden-path demo + rubric.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Bet</th>
+<th style="text-align: center;">R</th>
+<th style="text-align: center;">I</th>
+<th style="text-align: center;">C</th>
+<th style="text-align: center;">E</th>
+<th style="text-align: center;">RICE</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Unified live COP</strong> (map + toggleable cited layers + freshness)</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">41.7</td>
+<td><strong>P0 — substrate</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Deterministic decision engine</strong> (risk-intersection, priority ranking, threshold rules, routing, capacity)</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">33.3</td>
+<td><strong>P0 — reliable core</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>Adapter spine + redundancy ladders</strong> (primary live, secondary cached/mock, fallback)</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">33.3</td>
+<td><strong>P0 — enables everything</strong></td>
+</tr>
+<tr class="even">
+<td><strong>AI SitRep fusion</strong> (grounded, cited; misinformation flagging)</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">25.0</td>
+<td><strong>P1 — differentiator</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>SOS intake + verify + evac routing</strong> (consent → AI triage → human verify → CAP)</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">20.0</td>
+<td><strong>P1</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Responder logistics</strong> (registry, tasking lifecycle, shelters, <strong>full EDXL-RM mutual-aid</strong> + CAP)</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">16.0</td>
+<td><strong>P1 — challenge emphasis</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>Prediction layer</strong> (wind-buffer fire cone; NWPS-crest ∩ NFHL; impact-over-time)</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">9.0</td>
+<td><strong>P2 — labeled first-order</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Multi-region</strong> (CA live + 1 non-US cached)</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">16.0</td>
+<td><strong>P2 — portability proof</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>Multi-modal / vision</strong> (Sentinel-2 burn area; SOS photo classify)</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">4.5</td>
+<td><strong>P3 — stretch, advisory</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Build sequence (Golden Path first):</strong> P0 substrate+engine+spine → P1 differentiators → P2 prediction+portability → P3 vision stretch. Mirrors CONCEPT <a href="../../../repo/docs/discovery/OPPORTUNITY_ASSESSMENT.md.html#6-key-risks--mitigations">§6</a> and is refined into tasks at S04.</p>
+<h2 id="5-rubric-traceability-the-prize-is-the-opportunity">5. Rubric traceability (the prize is the opportunity)</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>IEEE rubric category</th>
+<th>BEACON evidence</th>
+<th>Primary bets</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 — Timeliness, Real-Time &amp; Reliability</td>
+<td>push/SSE, freshness, redundancy ladders, TTTP &lt;10s</td>
+<td>COP, spine</td>
+</tr>
+<tr class="even">
+<td>2 — Comprehensiveness, Data Use &amp; Novelty</td>
+<td>broad free-world catalog; NWPS crest, EAGLE-I, Sentinel NBR, GDELT</td>
+<td>spine, vision</td>
+</tr>
+<tr class="odd">
+<td>3 — Integration, Synthesis &amp; Responsible Data</td>
+<td>canonical model + cited AI + consent/provenance/verify/no-PII</td>
+<td>engine, AI SitRep, SOS</td>
+</tr>
+<tr class="even">
+<td>4 — Usability, Clarity &amp; Operational Readiness</td>
+<td>crisis-first COP, offline-capable, runbook</td>
+<td>COP, redundancy</td>
+</tr>
+<tr class="odd">
+<td>5 — Scenario Fit, Insight &amp; Innovation</td>
+<td>prediction layer + decision-intelligence + logistics + local-first OSS</td>
+<td>engine, prediction, logistics</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-key-risks--mitigations">6. Key risks &amp; mitigations</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Risk</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>External API deprecation — <strong>now-verified churn</strong>: NOAA Billion-Dollar Disasters DB shut down (May 2025); <strong>OpenFEMA API v1 EOL (Aug 18 2025)</strong>; HIFLD Open portal closed 2025; proposed ~24% NOAA cut</td>
+<td>Adapter spine + last-known-good cache + recorded mock; multi-source + resilient <strong>global</strong> feeds (Copernicus, FIRMS, FloodHub) so no single shutdown is fatal; live verdicts in <code><a href="../../../repo/docs/audit/DATA_SOURCE_VERIFICATION.md.html">docs/audit/DATA_SOURCE_VERIFICATION.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/audit/DATA_SOURCE_VERIFICATION.md" title="open on GitHub" rel="noopener">↗</a></code></td>
+</tr>
+<tr class="even">
+<td>AI hallucination in a life-safety tool — <strong>real incidents:</strong> Grok falsely said <strong>tsunami alerts were canceled</strong> (Jul 2025 8.8 quake); AI wildfire <strong>deepfakes</strong> in 2025 LA &amp; BC fires</td>
+<td>Deterministic source of truth; LLM cites or is bypassed; JSON-schema validation; visible confidence/uncertainty (Constitution XII); misinformation flagged not merged</td>
+</tr>
+<tr class="odd">
+<td>Automated false alerts (liability) — <strong>active litigation:</strong> 2025 LA-wildfire suits allege delayed/failed evacuation warnings</td>
+<td>Human-in-the-loop before any CAP/EDXL; DRAFT-only auto-fires; BEACON <strong>informs</strong>, the agency decides/issues (Constitution XIII); audit trail for defensibility</td>
+</tr>
+<tr class="even">
+<td>Incumbent lock-in (NIST IR 8255: proprietary formats discourage interoperability)</td>
+<td>Open standards first (GeoJSON, CAP, OGC, EDXL); interoperate with Genasys/CrisisCleanup rather than rip-and-replace</td>
+</tr>
+<tr class="odd">
+<td>Scope creep (all-hazards, physics models)</td>
+<td>Locked scope: 2 hazards, 4 flagship features, labeled first-order predictions</td>
+</tr>
+<tr class="even">
+<td>Demo fragility under live data</td>
+<td>One fully-live flagship region + cached/mock elsewhere; 3 redundancy acceptance tests</td>
+</tr>
+<tr class="odd">
+<td>Cost overrun</td>
+<td>Cheap open-weight LLM default; local Ollama; budgets in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/gabbe.config.json" title="open on GitHub" rel="noopener">gabbe.config.json</a></code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="7-gono-go-recommendation">7. Go/No-Go recommendation</h2>
+<p><strong>Recommendation: GO into S01.</strong> The problem is real and sharply framed, the white-space is genuine (<code>MARKET_SCAN.md</code>), the data exists and is mostly verified free/open, the architecture is already proven at concept stage and de-risked by the audit, and the metrics are demo-measurable. Effort is bounded by the Golden-Path-first sequence and the locked scope.</p>
+<p><strong>Success criteria to carry into S01:</strong> TTTP &lt; 10s on live primary sources; all 4 flagship features exercised; 100% citation/provenance coverage with 0 LLM-invented numbers; all 3 redundancy acceptance tests (offline, primary-down, AI-off) pass; one live + one cached region.</p>
+<hr />
+<blockquote>
+<p><strong>Gate (HUMAN GO/NO-GO):</strong> Approve GO into S01 (Requirements/PRD), or adjust the problem framing, metrics, scope, or RICE priorities first?</p>
+</blockquote>
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>

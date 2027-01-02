@@ -1,0 +1,633 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Epic E1 — Domain Core (19 entities + value objects) · Port interfaces (~20) · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../../../../../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../../../../../index.html">Start</a><a href="../../../../../repo/index.html">Documents</a><a href="../../../../../pictures.html">Pictures</a><a href="../../../../../phase2/index.html">Phase 2</a><a href="../../../../../ref/reference.html">How it runs today</a><a href="../../../../../ref/reference-2.html">Questions and answers</a><a href="../../../../../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta"><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/archive/project/tasks/E1-domain-ports.md" rel="noopener">open on GitHub</a><code>docs/archive/project/tasks/E1-domain-ports.md</code></p><h1 id="epic-e1--domain-core-19-entities--value-objects--port-interfaces-20">Epic E1 — Domain Core (19 entities + value objects) · Port interfaces (~20)</h1>
+<blockquote>
+<p><strong>Archived record.</strong> Correct on its own date; not maintained since. The current documents are listed in <a href="../../../../../repo/docs/README.md.html"><code>docs/README.md</code></a>; what to read instead of this one is in <a href="../../../../../repo/docs/archive/README.md.html"><code>docs/archive/README.md</code></a>.</p>
+</blockquote>
+<blockquote>
+<p>Owner persona: <strong>eng-backend</strong> (tests <strong>eng-qa</strong>) · Wave W1 · IDs <code>E1·T-040…T-093</code> <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/domain" title="open on GitHub" rel="noopener">src/domain</a></code> is PURE TS (no framework/HTTP/DB imports — fitness fn <strong>F9</strong>). Every entity task is TDD-first (invariant test → type). Change rule: keep each task's <strong>Trace</strong> on its entity/ADR so a DOMAIN_MODEL/schema change propagates here.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Task</th>
+<th>Persona</th>
+<th>Deps</th>
+<th>Wave</th>
+<th>Tags</th>
+<th>Trace</th>
+<th>Acceptance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>T-040</td>
+<td>Create <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/value-objects/geo.ts" title="open on GitHub" rel="noopener">src/domain/value-objects/geo.ts</a></code> (GeoJson, BBox, Coordinate branded types)</td>
+<td>eng-backend</td>
+<td>—</td>
+<td>W1</td>
+<td>[PARALLEL] {secure-coding}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-001-hexagonal-ports-and-adapters.md.html" title="ADR-001: Hexagonal Ports-and-Adapters + Anti-Corruption Layer as the Core">ADR-001</a></td>
+<td>tsc compiles; GeoJson rejects a non-GeoJSON literal</td>
+</tr>
+<tr class="even">
+<td>T-041</td>
+<td>Create <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/value-objects/ids.ts" title="open on GitHub" rel="noopener">src/domain/value-objects/ids.ts</a></code> branded UUID types (RegionId, IncidentId, SourceId…)</td>
+<td>eng-backend</td>
+<td>—</td>
+<td>W1</td>
+<td>[PARALLEL] {secure-coding}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-001-hexagonal-ports-and-adapters.md.html" title="ADR-001: Hexagonal Ports-and-Adapters + Anti-Corruption Layer as the Core">ADR-001</a></td>
+<td>assigning a raw string to a branded Id fails typecheck</td>
+</tr>
+<tr class="odd">
+<td>T-042</td>
+<td>Create <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/value-objects/freshness.ts" title="open on GitHub" rel="noopener">src/domain/value-objects/freshness.ts</a></code> (Timestamp/Freshness VO with fetchedAt)</td>
+<td>eng-backend</td>
+<td>—</td>
+<td>W1</td>
+<td>[PARALLEL] {tdd-cycle}</td>
+<td>SOURCE_RECORD/<a href="../../../../../repo/docs/architecture/decisions/ADR-001-hexagonal-ports-and-adapters.md.html" title="ADR-001: Hexagonal Ports-and-Adapters + Anti-Corruption Layer as the Core">ADR-001</a></td>
+<td>Freshness rejects a future/NaN timestamp</td>
+</tr>
+<tr class="even">
+<td>T-043</td>
+<td>Write domain error taxonomy test (DomainError base, InvariantViolation subtypes)</td>
+<td>eng-qa</td>
+<td>—</td>
+<td>W1</td>
+<td>[PARALLEL] {tdd-cycle}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-001-hexagonal-ports-and-adapters.md.html" title="ADR-001: Hexagonal Ports-and-Adapters + Anti-Corruption Layer as the Core">ADR-001</a></td>
+<td>asserts each error carries typed <code>code</code>; Red</td>
+</tr>
+<tr class="odd">
+<td>T-044</td>
+<td>Create <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/errors.ts" title="open on GitHub" rel="noopener">src/domain/errors.ts</a></code> typed DomainError hierarchy to green T-043</td>
+<td>eng-backend</td>
+<td>T-043</td>
+<td>W1</td>
+<td>{tdd-cycle}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-001-hexagonal-ports-and-adapters.md.html" title="ADR-001: Hexagonal Ports-and-Adapters + Anti-Corruption Layer as the Core">ADR-001</a></td>
+<td>T-043 passes; errors discriminated by <code>code</code></td>
+</tr>
+<tr class="even">
+<td>T-045</td>
+<td>Create <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/shared/result.ts" title="open on GitHub" rel="noopener">src/domain/shared/result.ts</a></code> Result&lt;T,E&gt; (ok/err, last-known-good marker)</td>
+<td>eng-backend</td>
+<td>T-044</td>
+<td>W1</td>
+<td>{secure-coding}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-001-hexagonal-ports-and-adapters.md.html" title="ADR-001: Hexagonal Ports-and-Adapters + Anti-Corruption Layer as the Core">ADR-001</a></td>
+<td>Result.err carries DomainError; exhaustive match compiles</td>
+</tr>
+<tr class="odd">
+<td>T-046</td>
+<td>Write REGION invariant test (scope enum COMMUNITY/STATE/COUNTRY)</td>
+<td>eng-qa</td>
+<td>T-041</td>
+<td>W1</td>
+<td>[PARALLEL] {tdd-cycle}</td>
+<td>REGION</td>
+<td>rejects scope outside enum; Red</td>
+</tr>
+<tr class="even">
+<td>T-047</td>
+<td>Create <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/region.ts" title="open on GitHub" rel="noopener">src/domain/region.ts</a></code> + factory to green T-046</td>
+<td>eng-backend</td>
+<td>T-046</td>
+<td>W1</td>
+<td>{tdd-cycle}</td>
+<td>REGION</td>
+<td>scope constrained to union</td>
+</tr>
+<tr class="odd">
+<td>T-048</td>
+<td>Write INCIDENT invariant test (type WILDFIRE/FLOOD, status ACTIVE/CONTAINED/CLOSED)</td>
+<td>eng-qa</td>
+<td>T-041</td>
+<td>W1</td>
+<td>[PARALLEL] {tdd-cycle}</td>
+<td>INCIDENT</td>
+<td>rejects invalid status; asserts allowed transitions; Red</td>
+</tr>
+<tr class="even">
+<td>T-049</td>
+<td>Create <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/incident.ts" title="open on GitHub" rel="noopener">src/domain/incident.ts</a></code> + status transition guard to green T-048</td>
+<td>eng-backend</td>
+<td>T-048</td>
+<td>W1</td>
+<td>{tdd-cycle}</td>
+<td>INCIDENT</td>
+<td>CLOSED→ACTIVE rejected</td>
+</tr>
+<tr class="odd">
+<td>T-050</td>
+<td>Write HAZARD_GEOMETRY invariant test (kind enum, observedAt, provenance required)</td>
+<td>eng-qa</td>
+<td>T-040</td>
+<td>W1</td>
+<td>[PARALLEL] {tdd-cycle}</td>
+<td>HAZARD_GEOMETRY</td>
+<td>rejects kind outside HOTSPOT/PERIMETER/FLOOD_REACH/SPREAD_CONE; Red</td>
+</tr>
+<tr class="even">
+<td>T-051</td>
+<td>Create <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/hazard-geometry.ts" title="open on GitHub" rel="noopener">src/domain/hazard-geometry.ts</a></code> + factory to green T-050</td>
+<td>eng-backend</td>
+<td>T-050</td>
+<td>W1</td>
+<td>{tdd-cycle}</td>
+<td>HAZARD_GEOMETRY</td>
+<td>sourceId + observedAt mandatory</td>
+</tr>
+<tr class="odd">
+<td>T-052</td>
+<td>Write GAUGE invariant test (floodCategory ordered enum NONE..MAJOR)</td>
+<td>eng-qa</td>
+<td>T-040</td>
+<td>W1</td>
+<td>[PARALLEL] {tdd-cycle}</td>
+<td>GAUGE</td>
+<td>rejects category outside enum; ordering helper correct; Red</td>
+</tr>
+<tr class="even">
+<td>T-053</td>
+<td>Create <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/gauge.ts" title="open on GitHub" rel="noopener">src/domain/gauge.ts</a></code> + floodCategory VO to green T-052</td>
+<td>eng-backend</td>
+<td>T-052</td>
+<td>W1</td>
+<td>{tdd-cycle}</td>
+<td>GAUGE</td>
+<td>category comparable by severity</td>
+</tr>
+<tr class="odd">
+<td>T-054</td>
+<td>Write INFRASTRUCTURE_NODE invariant test (status machine ONLINE/AT_RISK/OFFLINE)</td>
+<td>eng-qa</td>
+<td>T-040</td>
+<td>W1</td>
+<td>[PARALLEL] {tdd-cycle}</td>
+<td>INFRASTRUCTURE_NODE</td>
+<td>asserts legal transitions per DOMAIN_MODEL §4; Red</td>
+</tr>
+<tr class="even">
+<td>T-055</td>
+<td>Create <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/infrastructure-node.ts" title="open on GitHub" rel="noopener">src/domain/infrastructure-node.ts</a></code> + transition guard to green T-054</td>
+<td>eng-backend</td>
+<td>T-054</td>
+<td>W1</td>
+<td>{tdd-cycle}</td>
+<td>INFRASTRUCTURE_NODE</td>
+<td>illegal ONLINE→OFFLINE direct hop rejected</td>
+</tr>
+<tr class="odd">
+<td>T-056</td>
+<td>Write EXPOSURE invariant test (reason enum, computedAt deterministic, distance ≥0)</td>
+<td>eng-qa</td>
+<td>T-041</td>
+<td>W1</td>
+<td>[PARALLEL] {tdd-cycle}</td>
+<td>EXPOSURE</td>
+<td>rejects negative distance_m; requires computedAt; Red</td>
+</tr>
+<tr class="even">
+<td>T-057</td>
+<td>Create <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/exposure.ts" title="open on GitHub" rel="noopener">src/domain/exposure.ts</a></code> + factory to green T-056</td>
+<td>eng-backend</td>
+<td>T-056</td>
+<td>W1</td>
+<td>{tdd-cycle}</td>
+<td>EXPOSURE</td>
+<td>reason ∈ IN_POLYGON/IN_BUFFER/OUTAGE</td>
+</tr>
+<tr class="odd">
+<td>T-058</td>
+<td>Write PREDICTION invariant test (labeled: method+inputs+uncertainty required)</td>
+<td>eng-qa</td>
+<td>T-040</td>
+<td>W1</td>
+<td>[PARALLEL] {tdd-cycle}</td>
+<td>PREDICTION</td>
+<td>rejects prediction missing method or uncertainty; Red</td>
+</tr>
+<tr class="even">
+<td>T-059</td>
+<td>Create <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/prediction.ts" title="open on GitHub" rel="noopener">src/domain/prediction.ts</a></code> + factory to green T-058</td>
+<td>eng-backend</td>
+<td>T-058</td>
+<td>W1</td>
+<td>{tdd-cycle}</td>
+<td>PREDICTION</td>
+<td>kind enum enforced; uncertainty in [0,1]</td>
+</tr>
+<tr class="odd">
+<td>T-060</td>
+<td>Write PUBLIC_REPORT invariant test (consent required, status machine, confidence 0..1)</td>
+<td>eng-qa</td>
+<td>T-040</td>
+<td>W1</td>
+<td>[PARALLEL] {tdd-cycle}</td>
+<td>PUBLIC_REPORT</td>
+<td>rejects consent=false; confidence&gt;1; UNVERIFIED→VERIFIED direct hop; Red</td>
+</tr>
+<tr class="even">
+<td>T-061</td>
+<td>Create <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/public-report.ts" title="open on GitHub" rel="noopener">src/domain/public-report.ts</a></code> + geomGeneralized/geomPrecise split to green T-060</td>
+<td>eng-backend</td>
+<td>T-060</td>
+<td>W1</td>
+<td>{tdd-cycle}{secure-coding}</td>
+<td>PUBLIC_REPORT/ArtXIV</td>
+<td>geomPrecise typed responder-only; purgeAfter present</td>
+</tr>
+<tr class="odd">
+<td>T-062</td>
+<td>Write SITREP invariant test (non-empty citations[] required per field, trend enum)</td>
+<td>eng-qa</td>
+<td>T-041</td>
+<td>W1</td>
+<td>[PARALLEL] {tdd-cycle}</td>
+<td>SITREP/ArtXI</td>
+<td>rejects SitRep field with empty citations; Red</td>
+</tr>
+<tr class="even">
+<td>T-063</td>
+<td>Create <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/sitrep.ts" title="open on GitHub" rel="noopener">src/domain/sitrep.ts</a></code> requiring citations[] to green T-062</td>
+<td>eng-backend</td>
+<td>T-062</td>
+<td>W1</td>
+<td>{tdd-cycle}</td>
+<td>SITREP</td>
+<td>each cited field carries ≥1 CitationRef</td>
+</tr>
+<tr class="odd">
+<td>T-064</td>
+<td>Write CITATION invariant test (field + claim + sourceId all required)</td>
+<td>eng-qa</td>
+<td>T-041</td>
+<td>W1</td>
+<td>[PARALLEL] {tdd-cycle}</td>
+<td>CITATION</td>
+<td>rejects citation missing field/claim/sourceId; Red</td>
+</tr>
+<tr class="even">
+<td>T-065</td>
+<td>Create <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/citation.ts" title="open on GitHub" rel="noopener">src/domain/citation.ts</a></code> + factory to green T-064</td>
+<td>eng-backend</td>
+<td>T-064</td>
+<td>W1</td>
+<td>{tdd-cycle}</td>
+<td>CITATION</td>
+<td>sitrepId + sourceId mandatory</td>
+</tr>
+<tr class="odd">
+<td>T-066</td>
+<td>Write SOURCE_RECORD invariant test (license, fetchedAt, mode LIVE/CACHED/MOCK)</td>
+<td>eng-qa</td>
+<td>T-042</td>
+<td>W1</td>
+<td>[PARALLEL] {tdd-cycle}</td>
+<td>SOURCE_RECORD/ArtXI</td>
+<td>rejects mode outside enum; requires fetchedAt; Red</td>
+</tr>
+<tr class="even">
+<td>T-067</td>
+<td>Create <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/source-record.ts" title="open on GitHub" rel="noopener">src/domain/source-record.ts</a></code> + factory to green T-066</td>
+<td>eng-backend</td>
+<td>T-066</td>
+<td>W1</td>
+<td>{tdd-cycle}</td>
+<td>SOURCE_RECORD</td>
+<td>source+adapter+mode mandatory</td>
+</tr>
+<tr class="odd">
+<td>T-068</td>
+<td>Write ALERT invariant test (no ACTUAL without approvedBy; severity/category enums)</td>
+<td>eng-qa</td>
+<td>T-041</td>
+<td>W1</td>
+<td>[PARALLEL] {tdd-cycle}</td>
+<td>ALERT/ArtXIII</td>
+<td>rejects capStatus=ACTUAL when approvedBy null; Red</td>
+</tr>
+<tr class="even">
+<td>T-069</td>
+<td>Create <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/alert.ts" title="open on GitHub" rel="noopener">src/domain/alert.ts</a></code> + approval guard to green T-068</td>
+<td>eng-backend</td>
+<td>T-068</td>
+<td>W1</td>
+<td>{tdd-cycle}{secure-coding}</td>
+<td>ALERT</td>
+<td>DRAFT→ACTUAL requires approvedBy</td>
+</tr>
+<tr class="odd">
+<td>T-070</td>
+<td>Write THRESHOLD_RULE invariant test (hysteresis + cooldown non-negative, operator enum)</td>
+<td>eng-qa</td>
+<td>T-041</td>
+<td>W1</td>
+<td>[PARALLEL] {tdd-cycle}</td>
+<td>THRESHOLD_RULE/<a href="../../../../../repo/docs/architecture/decisions/ADR-014-threshold-rule-engine.md.html" title="ADR-014: Declarative JSON threshold-rule engine (early-warning)">ADR-014</a></td>
+<td>rejects negative hysteresis; operator ∈ crosses/gte/enters; Red</td>
+</tr>
+<tr class="even">
+<td>T-071</td>
+<td>Create <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/threshold-rule.ts" title="open on GitHub" rel="noopener">src/domain/threshold-rule.ts</a></code> + hysteresis VO to green T-070</td>
+<td>eng-backend</td>
+<td>T-070</td>
+<td>W1</td>
+<td>{tdd-cycle}</td>
+<td>THRESHOLD_RULE</td>
+<td>target enum + hysteresis parsed</td>
+</tr>
+<tr class="odd">
+<td>T-072</td>
+<td>Write RESOURCE invariant test (kind enum, status AVAILABLE/ASSIGNED/OOS)</td>
+<td>eng-qa</td>
+<td>T-041</td>
+<td>W1</td>
+<td>[PARALLEL] {tdd-cycle}</td>
+<td>RESOURCE</td>
+<td>rejects kind/status outside enum; Red</td>
+</tr>
+<tr class="even">
+<td>T-073</td>
+<td>Create <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/resource.ts" title="open on GitHub" rel="noopener">src/domain/resource.ts</a></code> + factory to green T-072</td>
+<td>eng-backend</td>
+<td>T-072</td>
+<td>W1</td>
+<td>{tdd-cycle}</td>
+<td>RESOURCE</td>
+<td>kind ∈ CREW/ENGINE/AIRCRAFT/MEDICAL/SUPPLY</td>
+</tr>
+<tr class="odd">
+<td>T-074</td>
+<td>Write RESOURCE_TASK invariant test (status machine PROPOSED..CLEARED)</td>
+<td>eng-qa</td>
+<td>T-041</td>
+<td>W1</td>
+<td>[PARALLEL] {tdd-cycle}</td>
+<td>RESOURCE_TASK</td>
+<td>forward-only transitions; PROPOSED→CLEARED skip rejected; Red</td>
+</tr>
+<tr class="even">
+<td>T-075</td>
+<td>Create <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/resource-task.ts" title="open on GitHub" rel="noopener">src/domain/resource-task.ts</a></code> + transition guard to green T-074</td>
+<td>eng-backend</td>
+<td>T-074</td>
+<td>W1</td>
+<td>{tdd-cycle}</td>
+<td>RESOURCE_TASK</td>
+<td>edxlRmRef optional; status guarded</td>
+</tr>
+<tr class="odd">
+<td>T-076</td>
+<td>Write SHELTER invariant test (occupancy ≤ capacity; status OPEN/FULL/CLOSED)</td>
+<td>eng-qa</td>
+<td>T-040</td>
+<td>W1</td>
+<td>[PARALLEL] {tdd-cycle}</td>
+<td>SHELTER</td>
+<td>rejects occupancy&gt;capacity; negative occupancy; Red</td>
+</tr>
+<tr class="even">
+<td>T-077</td>
+<td>Create <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/shelter.ts" title="open on GitHub" rel="noopener">src/domain/shelter.ts</a></code> + capacity invariant to green T-076</td>
+<td>eng-backend</td>
+<td>T-076</td>
+<td>W1</td>
+<td>{tdd-cycle}</td>
+<td>SHELTER</td>
+<td>FULL implies occupancy==capacity</td>
+</tr>
+<tr class="odd">
+<td>T-078</td>
+<td>Write EVAC_ROUTE invariant test (avoidsHazard flag, geom LineString)</td>
+<td>eng-qa</td>
+<td>T-040</td>
+<td>W1</td>
+<td>[PARALLEL] {tdd-cycle}</td>
+<td>EVAC_ROUTE</td>
+<td>rejects non-LineString geom; requires incidentId; Red</td>
+</tr>
+<tr class="even">
+<td>T-079</td>
+<td>Create <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/evac-route.ts" title="open on GitHub" rel="noopener">src/domain/evac-route.ts</a></code> + factory to green T-078</td>
+<td>eng-backend</td>
+<td>T-078</td>
+<td>W1</td>
+<td>{tdd-cycle}</td>
+<td>EVAC_ROUTE</td>
+<td>avoidsHazard defaults true</td>
+</tr>
+<tr class="odd">
+<td>T-080</td>
+<td>Write APP_USER invariant test (role PUBLIC/RESPONDER/VERIFIER/EM)</td>
+<td>eng-qa</td>
+<td>T-041</td>
+<td>W1</td>
+<td>[PARALLEL] {tdd-cycle}</td>
+<td>APP_USER</td>
+<td>rejects role outside enum; Red</td>
+</tr>
+<tr class="even">
+<td>T-081</td>
+<td>Create <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/app-user.ts" title="open on GitHub" rel="noopener">src/domain/app-user.ts</a></code> + role VO to green T-080</td>
+<td>eng-backend</td>
+<td>T-080</td>
+<td>W1</td>
+<td>{tdd-cycle}{secure-coding}</td>
+<td>APP_USER</td>
+<td>role drives RBAC helper isResponder()</td>
+</tr>
+<tr class="odd">
+<td>T-082</td>
+<td>Write AUDIT_EVENT hash-chain invariant test (prevHash/hash chain, cost fields nullable)</td>
+<td>eng-qa</td>
+<td>T-042</td>
+<td>W1</td>
+<td>[PARALLEL] {tdd-cycle}{secure-coding}</td>
+<td>AUDIT_EVENT/<a href="../../../../../repo/docs/architecture/decisions/ADR-022-observability-cost-attribution.md.html" title="ADR-022: Observability + cost attribution — OTel GenAI span hierarchy, per-step token/cost, verifier-agent, privacy sampling">ADR-022</a></td>
+<td>rejects event whose hash breaks chain; modelTier enum; Red</td>
+</tr>
+<tr class="even">
+<td>T-083</td>
+<td>Create <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/audit-event.ts" title="open on GitHub" rel="noopener">src/domain/audit-event.ts</a></code> + hash-chain link helper to green T-082</td>
+<td>eng-backend</td>
+<td>T-082</td>
+<td>W1</td>
+<td>{tdd-cycle}{secure-coding}</td>
+<td>AUDIT_EVENT</td>
+<td>hash derived deterministically from prevHash+payload</td>
+</tr>
+<tr class="odd">
+<td>T-084</td>
+<td>Create <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/index.ts" title="open on GitHub" rel="noopener">src/domain/index.ts</a></code> barrel re-exporting all 19 entities + value objects</td>
+<td>eng-backend</td>
+<td>T-047,T-049,T-051,T-053,T-055,T-057,T-059,T-061,T-063,T-065,T-067,T-069,T-071,T-073,T-075,T-077,T-079,T-081,T-083</td>
+<td>W1</td>
+<td>{secure-coding}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-001-hexagonal-ports-and-adapters.md.html" title="ADR-001: Hexagonal Ports-and-Adapters + Anti-Corruption Layer as the Core">ADR-001</a></td>
+<td>all entity types importable via <code>@/domain</code></td>
+</tr>
+<tr class="even">
+<td>T-085</td>
+<td>Create <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/ports/data-sources.ts" title="open on GitHub" rel="noopener">src/ports/data-sources.ts</a></code> (HazardSourcePort, WeatherSourcePort, FloodGaugePort)</td>
+<td>eng-backend</td>
+<td>T-045,T-051,T-053</td>
+<td>W1</td>
+<td>[PARALLEL] {secure-coding}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-001-hexagonal-ports-and-adapters.md.html" title="ADR-001: Hexagonal Ports-and-Adapters + Anti-Corruption Layer as the Core">ADR-001</a> P1–P3</td>
+<td><code>&lt;Name&gt;Port</code> methods return Result&lt;T,DomainError&gt;; tsc clean</td>
+</tr>
+<tr class="odd">
+<td>T-086</td>
+<td>Create <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/ports/infrastructure-sources.ts" title="open on GitHub" rel="noopener">src/ports/infrastructure-sources.ts</a></code> (Infrastructure, Outage, Telecom, Population)</td>
+<td>eng-backend</td>
+<td>T-045,T-055,T-057</td>
+<td>W1</td>
+<td>[PARALLEL] {secure-coding}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-001-hexagonal-ports-and-adapters.md.html" title="ADR-001: Hexagonal Ports-and-Adapters + Anti-Corruption Layer as the Core">ADR-001</a> P4/P5/P12/P13</td>
+<td>signatures return Result with freshness; no framework import</td>
+</tr>
+<tr class="even">
+<td>T-087</td>
+<td>Create <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/ports/intel.ts" title="open on GitHub" rel="noopener">src/ports/intel.ts</a></code> (NewsIntelPort, LLMPort, VisionPort, AICompliancePort)</td>
+<td>eng-backend</td>
+<td>T-045,T-063,T-065</td>
+<td>W1</td>
+<td>[PARALLEL] {secure-coding}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-001-hexagonal-ports-and-adapters.md.html" title="ADR-001: Hexagonal Ports-and-Adapters + Anti-Corruption Layer as the Core">ADR-001</a> P6/P11/Vision/<a href="../../../../../repo/docs/architecture/decisions/ADR-017-ai-compliance-proxy.md.html" title="ADR-017: AICompliancePort — mandatory reverse-proxy compliance gateway in front of every LLM + Vision call">ADR-017</a></td>
+<td>LLMPort exposes narrate-only (no number-producing) signature; tsc clean</td>
+</tr>
+<tr class="odd">
+<td>T-088</td>
+<td>Create <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/ports/public-report.ts" title="open on GitHub" rel="noopener">src/ports/public-report.ts</a></code> (PublicReportPort intake/triage)</td>
+<td>eng-backend</td>
+<td>T-045,T-061</td>
+<td>W1</td>
+<td>[PARALLEL] {secure-coding}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-001-hexagonal-ports-and-adapters.md.html" title="ADR-001: Hexagonal Ports-and-Adapters + Anti-Corruption Layer as the Core">ADR-001</a> P7</td>
+<td>intake signature requires consent flag; returns Result</td>
+</tr>
+<tr class="even">
+<td>T-089</td>
+<td>Create <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/ports/logistics.ts" title="open on GitHub" rel="noopener">src/ports/logistics.ts</a></code> (RoutingPort, ResourceLogisticsPort, AlertSinkPort[Edxl])</td>
+<td>eng-backend</td>
+<td>T-045,T-069,T-075,T-079</td>
+<td>W1</td>
+<td>[PARALLEL] {secure-coding}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-001-hexagonal-ports-and-adapters.md.html" title="ADR-001: Hexagonal Ports-and-Adapters + Anti-Corruption Layer as the Core">ADR-001</a> P8/P9/P10</td>
+<td>AlertSinkPort emit rejects non-ACTUAL at type level; tsc clean</td>
+</tr>
+<tr class="odd">
+<td>T-090</td>
+<td>Create <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/ports/infra.ts" title="open on GitHub" rel="noopener">src/ports/infra.ts</a></code> (RepositoryPort, EventBusPort, QueuePort, SpatialPort, CachePort)</td>
+<td>eng-backend</td>
+<td>T-045,T-084</td>
+<td>W1</td>
+<td>[PARALLEL] {secure-coding}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-001-hexagonal-ports-and-adapters.md.html" title="ADR-001: Hexagonal Ports-and-Adapters + Anti-Corruption Layer as the Core">ADR-001</a> Infra</td>
+<td>generic RepositoryPort<T> typed to domain entities; no DB import</td>
+</tr>
+<tr class="even">
+<td>T-091</td>
+<td>Create <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/ports/index.ts" title="open on GitHub" rel="noopener">src/ports/index.ts</a></code> barrel re-exporting all ~20 port interfaces</td>
+<td>eng-backend</td>
+<td>T-085,T-086,T-087,T-088,T-089,T-090</td>
+<td>W1</td>
+<td>{secure-coding}</td>
+<td><a href="../../../../../repo/docs/architecture/decisions/ADR-001-hexagonal-ports-and-adapters.md.html" title="ADR-001: Hexagonal Ports-and-Adapters + Anti-Corruption Layer as the Core">ADR-001</a></td>
+<td>every port importable via <code>@/ports</code>; tsc clean</td>
+</tr>
+<tr class="odd">
+<td>T-092</td>
+<td>Add F9 fitness test (domain imports no framework/HTTP/DB)</td>
+<td>eng-qa</td>
+<td>T-084</td>
+<td>W1</td>
+<td>{tdd-cycle}{secure-coding}</td>
+<td>F9/ArtVIII</td>
+<td>fails if any <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/domain" title="open on GitHub" rel="noopener">src/domain/</a>**</code> imports next/drizzle/http/adapters</td>
+</tr>
+<tr class="even">
+<td>T-093</td>
+<td>Add madge no-circular test for <a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/domain" title="open on GitHub" rel="noopener">src/domain</a> + <a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/ports" title="open on GitHub" rel="noopener">src/ports</a></td>
+<td>eng-qa</td>
+<td>T-091,T-092</td>
+<td>W1</td>
+<td>{secure-coding}</td>
+<td>F9/ArtVIII</td>
+<td><code>madge --circular <a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/domain" title="open on GitHub" rel="noopener">src/domain</a> <a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/ports" title="open on GitHub" rel="noopener">src/ports</a></code> clean; test green</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Cross-epic:</strong> E3 needs the entity types + <code>RepositoryPort&lt;T&gt;</code> (T-090); E4 needs the source ports (T-085…T-089); E5 needs factories/guards + consumes ports as interfaces only. <strong>Open items (S05):</strong> (a) ✅ RESOLVED (D-27): AUDIT_EVENT <code>prev_hash/hash</code> are now <strong>persisted</strong> in <code>schema.sql</code> (append-only tamper-evident chain, verified on read) — E1 domain hash-chain (T-082/T-083) maps to the DDL columns; E3 mirrors them in Drizzle (T-104). (b) <code>geom_precise</code> responder-only is app-layer RBAC (enforced in E7/E8), not a domain/DB constraint. (c) THRESHOLD_RULE hysteresis/cooldown string grammar — align with <a href="../../../../../repo/docs/architecture/decisions/ADR-014-threshold-rule-engine.md.html" title="ADR-014: Declarative JSON threshold-rule engine (early-warning)">ADR-014</a>/E5.</p>
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>

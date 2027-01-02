@@ -1,0 +1,262 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BEACON — Railway demo infrastructure (app · database · Directus admin) · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../../index.html">Start</a><a href="../../repo/index.html">Documents</a><a href="../../pictures.html">Pictures</a><a href="../../phase2/index.html">Phase 2</a><a href="../../ref/reference.html">How it runs today</a><a href="../../ref/reference-2.html">Questions and answers</a><a href="../../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta"><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/DEMO_INFRA_RAILWAY.md" rel="noopener">open on GitHub</a><code>docs/DEMO_INFRA_RAILWAY.md</code></p><details class="toc" open><summary>On this page (10)</summary><ul><li class="l2"><a href="#the-three-services">The three services</a></li><li class="l2"><a href="#directus--database-administration-ui">Directus — database administration UI</a></li><li class="l3"><a href="#configuration-railway-variables-on-the-directus-service">Configuration (Railway variables on the directus service)</a></li><li class="l3"><a href="#three-gotchas-that-cost-real-time--all-fixed-recorded-so-they-are-not-re-hit">Three gotchas that cost real time — all fixed, recorded so they are not re-hit</a></li><li class="l3"><a href="#making-beacons-tables-visible-in-directus">Making BEACON&#x27;s tables visible in Directus</a></li><li class="l3"><a href="#the-five-operator-maintained-panel-tables-adr-041-migration-0010">The five OPERATOR-MAINTAINED panel tables (ADR-041; migration 0010)</a></li><li class="l3"><a href="#what-a-seeding-agent-must-populate-the-exact-columns-the-panels-read">What a seeding agent must populate (the exact columns the panels read)</a></li><li class="l2"><a href="#database">Database</a></li><li class="l2"><a href="#persistence-posture--as-currently-deployed">Persistence posture — as currently deployed</a></li><li class="l2"><a href="#recording-order-that-tells-the-clearest-story">Recording order that tells the clearest story</a></li></ul></details><h1 id="beacon--railway-demo-infrastructure-app--database--directus-admin">BEACON — Railway demo infrastructure (app · database · Directus admin)</h1>
+<blockquote>
+<p>The three things shown in the demo video and how to reach each one. Project: <strong>sunny-stillness</strong> (Railway, <code>production</code> environment). Secrets live only in Railway variables and the entrant's local <code>.env</code> — never in this repository.</p>
+</blockquote>
+<h2 id="the-three-services">The three services</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Service</th>
+<th>What it is</th>
+<th>URL</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Quest-BEACON</strong></td>
+<td>The product — the live COP</td>
+<td><a href="https://quest-beacon-live.up.railway.app" rel="noopener">https://quest-beacon-live.up.railway.app</a> (its own domain since 2026-10-12; the public address below is answered by <code>beacon-front</code>)</td>
+</tr>
+<tr class="even">
+<td><strong>Postgres</strong></td>
+<td>The live database (<code>postgres-ssl:18</code>)</td>
+<td>internal only, plus an on-demand TCP proxy</td>
+</tr>
+<tr class="odd">
+<td><strong>directus</strong></td>
+<td>Database admin UI over that same Postgres</td>
+<td><a href="https://directus-production-6b36.up.railway.app" rel="noopener">https://directus-production-6b36.up.railway.app</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>All three run in one Railway project, so the video can show the deployment graph, the app, and the database administration side by side.</p>
+<p><strong>Since 2026-10-12 the project has a fourth service, <code>beacon-front</code></strong>, built from <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/homepage-offline" title="open on GitHub" rel="noopener">homepage-offline/</a></code>. It owns the public address <a href="https://quest-beacon.up.railway.app" rel="noopener">quest-beacon.up.railway.app</a>: it passes every request through to <code>Quest-BEACON</code> while that service is up and shows a one-page status (API paths answer a JSON <code>503</code>) while it is off. Setup and settings: <a href="../../repo/homepage-offline/README.md.html"><code>homepage-offline/README.md</code></a>.</p>
+<h2 id="directus--database-administration-ui">Directus — database administration UI</h2>
+<p>Directus runs from the official <code>directus/directus:latest</code> image and is pointed at the <strong>same Postgres instance the application uses</strong>, via Railway's service reference <code>${{Postgres.DATABASE_URL}}</code> — so no credential is copied anywhere; Railway injects it at deploy time.</p>
+<ul>
+<li><strong>Admin UI:</strong> <a href="https://directus-production-6b36.up.railway.app/admin" rel="noopener">https://directus-production-6b36.up.railway.app/admin</a></li>
+<li><strong>Credentials:</strong> in the entrant's local <code>.env</code>-adjacent notes (never committed). Sign in at <code>/admin</code>.</li>
+<li>What it demonstrates on camera: the live schema, row-level data, and the fact that BEACON's persistence is a <strong>real relational database</strong>, not fixtures — browsable and editable by an operator with no SQL client installed.</li>
+</ul>
+<h3 id="configuration-railway-variables-on-the-directus-service">Configuration (Railway variables on the <code>directus</code> service)</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Value</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>DB_CLIENT</code></td>
+<td><code>pg</code></td>
+<td>PostgreSQL driver</td>
+</tr>
+<tr class="even">
+<td><code>DB_CONNECTION_STRING</code></td>
+<td><code>${{Postgres.DATABASE_URL}}</code></td>
+<td>service reference — no copied secret</td>
+</tr>
+<tr class="odd">
+<td><code>DB_SSL__REJECT_UNAUTHORIZED</code></td>
+<td><code>false</code></td>
+<td>Railway's Postgres uses a self-signed certificate</td>
+</tr>
+<tr class="even">
+<td><code>KEY</code> / <code>SECRET</code></td>
+<td>generated</td>
+<td>Directus session/token signing</td>
+</tr>
+<tr class="odd">
+<td><code>ADMIN_EMAIL</code> / <code>ADMIN_PASSWORD</code></td>
+<td>set at install</td>
+<td>creates the first admin <strong>only on a fresh database</strong></td>
+</tr>
+<tr class="even">
+<td><code>PUBLIC_URL</code></td>
+<td><strong><code>https://&lt;domain&gt;</code></strong> — full URL, scheme included</td>
+<td>see the gotcha below</td>
+</tr>
+<tr class="odd">
+<td><code>WEBSOCKETS_ENABLED</code></td>
+<td><code>true</code></td>
+<td>live updates in the admin UI</td>
+</tr>
+<tr class="even">
+<td><code>TELEMETRY</code></td>
+<td><code>false</code></td>
+<td>no outbound telemetry from the demo</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="three-gotchas-that-cost-real-time--all-fixed-recorded-so-they-are-not-re-hit">Three gotchas that cost real time — all fixed, recorded so they are not re-hit</h3>
+<ol type="1">
+<li><strong><code>PUBLIC_URL</code> must include the scheme.</strong> Railway's <code>${{RAILWAY_PUBLIC_DOMAIN}}</code> expands to a bare hostname. Directus builds its admin asset paths from <code>PUBLIC_URL</code>, so a scheme-less value makes every JS/CSS request 404 and the admin UI renders as a blank page with a console full of failed loads. Set the full <code>https://…</code> URL.</li>
+<li><strong><code>ADMIN_EMAIL</code> is read only when the database is empty.</strong> If the service ever boots against a database that already has <code>directus_*</code> tables, Directus logs <code>Database already initialized, skipping install</code> and <strong>creates no admin at all</strong> — so nobody can sign in, and changing the variable afterwards does nothing. Fix: drop the <code>directus_*</code> tables and let it bootstrap, or create the user via the Directus CLI.</li>
+<li><strong>Use a real top-level domain in <code>ADMIN_EMAIL</code>.</strong> Directus validates the address against the IANA TLD list on <em>every login</em>, so something like <code>admin@example.demo</code> is accepted at install and then rejected at sign-in with <code>"email" must be a valid email</code>.</li>
+</ol>
+<h3 id="making-beacons-tables-visible-in-directus">Making BEACON's tables visible in Directus</h3>
+<p>Directus only shows tables registered in its own data model, and its API <strong>refuses</strong> to register a table that already exists (<code>Collection "x" already exists</code>). Pre-existing tables are therefore registered by inserting their <code>directus_collections</code> rows directly:</p>
+<pre class="sql"><code>insert into directus_collections (collection, icon, note)
+values (&#39;incident&#39;, &#39;local_fire_department&#39;, &#39;BEACON — incident&#39;)
+on conflict (collection) do nothing;</code></pre>
+<p>All 19 original BEACON tables are registered this way, each with an icon.</p>
+<h3 id="the-five-operator-maintained-panel-tables-adr-041-migration-0010">The five OPERATOR-MAINTAINED panel tables (ADR-041; migration 0010)</h3>
+<p>These are the reason the Directus service exists at all. Nothing publishes relief stock, volunteer-team readiness or a shelter's occupancy — there is no feed to poll — so the dock panels read them from BEACON's own store and label them <code>DB</code> on the wire: <em>operator-maintained record</em>, never a live feed. An EM edits a row here and the panel reflects it on the next read; that round trip is the acceptance test for A12.</p>
+<p>Four tables are new in 0010; the fifth, <code>shelter</code>, has existed since 0000 and is reused rather than duplicated. Register them the same way:</p>
+<pre class="sql"><code>insert into directus_collections (collection, icon, note) values
+  (&#39;supply_lot&#39;,              &#39;inventory_2&#39;,    &#39;BEACON — relief supply stock (GET /supplies). Operator-maintained; served as DB.&#39;),
+  (&#39;volunteer_team&#39;,          &#39;groups&#39;,         &#39;BEACON — volunteer team units (GET /volunteer-teams). A tally and tags, never a roster.&#39;),
+  (&#39;damage_assessment_entry&#39;, &#39;broken_image&#39;,   &#39;BEACON — damage/needs observations (GET /damage-reports). report_status keeps the verified/unverified split structural.&#39;),
+  (&#39;ems_overlay_product&#39;,     &#39;satellite_alt&#39;,  &#39;BEACON — published Copernicus EMS products (GET /ems-overlay). LINK-ONLY: never mirrored.&#39;)
+on conflict (collection) do nothing;</code></pre>
+<p><code>shelter</code> is already registered (it is one of the original 19) — migration 0010 only adds its <code>domain_id</code> column, so nothing needs inserting for the shelter board.</p>
+<p><strong>What to tell the operator who edits these.</strong> Every row has a <code>domain_id</code>: the readable id (<code>supply-water-1l</code>, <code>team-alpha-3</code>, <code>shelter-civic-center</code>) the panel addresses the row by, and the one thing that must be unique and never blank. <code>updated_at</code> is maintained by a trigger and is what the panel serves as that row's freshness, so an edit re-dates the panel automatically. <code>region_id</code> is a curation scope only: the five panel routes carry no region parameter, so every row is served regardless of it.</p>
+<p><strong>A row that breaks an invariant is refused, twice.</strong> The CHECK constraints (a quantity with no unit, a negative headcount, a value outside a closed vocabulary) reject the edit in Directus, and the panel adapter re-runs the same domain factories on read — so a malformed row fails loudly at the boundary instead of rendering as a plausible-looking number.</p>
+<h3 id="what-a-seeding-agent-must-populate-the-exact-columns-the-panels-read">What a seeding agent must populate (the exact columns the panels read)</h3>
+<p>The panel adapter (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/persistence/panel-data.ts" title="open on GitHub" rel="noopener">src/adapters/persistence/panel-data.ts</a></code>) issues one plain <code>SELECT *</code> per table and re-runs the REAL domain factory on every row. Anything not listed is either DB-managed (<code>id</code>, <code>created_at</code>, <code>updated_at</code>) or curation-only (<code>region_id</code>). <strong><code>domain_id</code> is required and unique on all four new tables</strong>; on <code>shelter</code> it is nullable only because that table predates migration 0010.</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Table</th>
+<th>Required</th>
+<th>Optional</th>
+<th>Factory that validates the row</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>supply_lot</code></td>
+<td><code>domain_id</code></td>
+<td><code>quantity</code> (int ≥ 0), <code>unit</code> (<code>EACH</code>|<code>CASE</code>|<code>PALLET</code>|<code>LITRE</code>|<code>KILOGRAM</code>), <code>expires_at</code></td>
+<td><code>makeSupplyFields</code> — <strong>a <code>quantity</code> with no <code>unit</code> is refused</strong></td>
+</tr>
+<tr class="even">
+<td><code>volunteer_team</code></td>
+<td><code>domain_id</code></td>
+<td><code>callsign</code> (uppercase unit designator per <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/schemas/d6-volunteer-team.schema.json" title="open on GitHub" rel="noopener">schemas/d6-volunteer-team.schema.json</a></code>), <code>headcount</code> (int ≥ 0), <code>skills</code> (jsonb array of non-empty strings), <code>availability</code> (<code>AVAILABLE</code>|<code>COMMITTED</code>|<code>OFF_DUTY</code>)</td>
+<td><code>makeVolunteerTeamFields</code></td>
+</tr>
+<tr class="odd">
+<td><code>shelter</code></td>
+<td><code>domain_id</code>, <code>geom</code> (GeoJSON <strong>Point</strong>), <code>capacity</code> (int ≥ 0)</td>
+<td><code>occupancy</code> (int, <strong>≤ capacity</strong>), <code>status</code> (<code>OPEN</code>|<code>FULL</code>|<code>CLOSED</code>), <code>org</code></td>
+<td><code>makeShelter</code> — FULL ⇔ <code>occupancy == capacity</code></td>
+</tr>
+<tr class="even">
+<td><code>damage_assessment_entry</code></td>
+<td><code>domain_id</code> (the report id, e.g. <code>rep-001</code>), <code>incident_domain_id</code>, <code>report_status</code> (<code>UNVERIFIED</code>|<code>TRIAGED</code>|<code>VERIFIED</code>|<code>REJECTED</code>), <code>category</code> (<code>SOS</code>|<code>DAMAGE</code>|<code>NEED</code>)</td>
+<td><code>severity</code> (damage rows only), <code>need_kind</code> (<code>NEED</code> rows only), <code>site_count</code> (int ≥ 0)</td>
+<td><code>makeDamageAssessmentEntry</code></td>
+</tr>
+<tr class="odd">
+<td><code>ems_overlay_product</code></td>
+<td><code>domain_id</code> (the publisher's product id), <code>activation_code</code>, <code>product_type</code> (<code>DELINEATION</code>|<code>GRADING</code>), <code>area_of_interest</code>, <code>produced_at</code>, <code>provider</code>, <code>licence</code>, <code>view_url</code></td>
+<td>—</td>
+<td><code>makeDamageOverlayProduct</code> — every field is an INVARIANT; an unattributed or undated product cannot exist</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three rules that are easy to miss:</p>
+<ol type="1">
+<li><strong>A panel is all-or-nothing.</strong> If one row breaks an invariant the whole panel answers <code>422</code> naming the invariant. That is deliberate: rendering the other rows and silently dropping one would make a supply lot or a shelter disappear from the board without a word.</li>
+<li><strong><code>damage_assessment_entry</code> may hold several incidents; the panel shows one board at a time.</strong> The response carries exactly one assessment: the board of the incident in view (<code>?incidentId=</code>, sent by the page) when it has rows, otherwise the one the most rows belong to (ties broken by id). Each row is counted on its own incident's board only, and the other incidents are listed with their entry counts (<code>data.otherIncidents</code>, printed under the cards). Until 2026-12-08 a table with two incidents was refused with <code>409</code>, which the shipped reference rows always triggered. Rows for a finished activation can still be removed; nothing requires it.</li>
+<li><strong>An empty table is not an empty panel.</strong> A table with no rows degrades to the seeded fixture, labelled <code>meta.status: degraded</code> with a <code>SOURCE_DEGRADED</code> warning. So "I deleted every row and still see demo data" is the designed behaviour, not a cache — an empty shelter board and a board with no shelters look identical and mean opposite things (Art. XVI).</li>
+</ol>
+<p><code>updated_at</code> is the panel's freshness on the <code>DB</code> rung: the newest <code>updated_at</code> across a table's rows is what <code>provenance[].fetchedAt</code> and <code>freshness</code> report. Seeding rows with a backdated <code>updated_at</code> will backdate the panel.</p>
+<h2 id="database">Database</h2>
+<ul>
+<li>Engine: PostgreSQL 18 (<code>ghcr.io/railwayapp-templates/postgres-ssl:18</code>), TLS required.</li>
+<li>The app reaches it over Railway's private network; nothing is exposed publicly by default.</li>
+<li>For external access (a SQL client, a migration run from a laptop), add a proxy and remove it after:</li>
+</ul>
+<pre class="bash"><code>railway tcp-proxy create --service Postgres --port 5432   # returns host:port
+railway tcp-proxy list   --service Postgres
+railway tcp-proxy delete --service Postgres --proxy-id &lt;id&gt;</code></pre>
+<ul>
+<li><code>PostGIS is not installed</code> on this image. BEACON's default spatial engine is <strong>Turf (in-process)</strong>, which is why this does not affect the product; only <code>FEATURE_SPATIAL=postgis</code> would need a PostGIS image.</li>
+</ul>
+<h2 id="persistence-posture--as-currently-deployed">Persistence posture — as currently deployed</h2>
+<p><code>FEATURE_STORE=postgres</code> with <code>DATABASE_URL=${{Postgres.DATABASE_URL}}</code>, so the app and Directus share one database and anything done in the COP becomes a row an operator can open in Directus.</p>
+<p><strong>Migrations run automatically.</strong> Railway's <em>pre-deploy command</em> is <code>node <a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/scripts/migrate.mjs" title="open on GitHub" rel="noopener">scripts/migrate.mjs</a></code> — the production migrator that exists precisely because the runtime image prunes devDependencies, so <code>drizzle-kit</code> is unavailable there. It is idempotent and fail-fast: a broken migration blocks the deploy rather than shipping an app whose inserts would fail at runtime.</p>
+<blockquote>
+<p>Setting <code>FEATURE_STORE=postgres</code> <strong>without</strong> that pre-deploy step is a silent trap: the app boots, the COP loads, and only endpoints touching the store fail — <code>/sources</code> returns a <code>source_record</code> missing-table error. Migrate first.</p>
+</blockquote>
+<p><strong>Reference seed.</strong> <code>region</code> (5 zones), <code>shelter</code>, <code>app_user</code> (4 roles) and <code>source_record</code> are seeded from the project's own <code>buildSeed()</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/persistence/seed.ts" title="open on GitHub" rel="noopener">src/adapters/persistence/seed.ts</a></code>), generated rather than hand-written so the demo data can never drift from the code. Locally the same thing is <code>npm run demo:reset</code> with <code>FEATURE_STORE=postgres</code>. The operational tables (incidents, tasks, alerts, reports, audit) start empty by design and fill as the product is used — which is the loop worth filming.</p>
+<h2 id="recording-order-that-tells-the-clearest-story">Recording order that tells the clearest story</h2>
+<ol type="1">
+<li><strong>The product</strong> — the COP at the app URL, signed in, driving the golden path.</li>
+<li><strong>The deployment</strong> — the Railway project: three services, deploy history, green checks.</li>
+<li><strong>The database</strong> — Directus at <code>/admin</code>: the schema, then a table whose rows you just created in step 1. That closes the loop from operator action → durable, inspectable record.</li>
+</ol>
+<p><em>Related: <a href="../../repo/docs/CLOUD_DEPLOY_RAILWAY.md.html"><code>docs/CLOUD_DEPLOY_RAILWAY.md</code></a> (deploy runbook) · <a href="../../repo/docs/LIVE_PRODUCTION_GUIDE.md.html"><code>docs/LIVE_PRODUCTION_GUIDE.md</code></a> (running every source live) · <a href="../../repo/docs/OPERATOR_GUIDE.md.html"><code>docs/OPERATOR_GUIDE.md</code></a> (using the product).</em></p>
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>

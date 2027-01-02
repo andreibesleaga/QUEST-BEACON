@@ -1,0 +1,685 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ADR-031 — Region-generic composition: one config-driven path, coverage-matched enrichment, two aggregator adapters · BEACON — reference</title><style>
+:root{--bg:#fff;--fg:#1b1f24;--mut:#5b6672;--line:#d5dbe1;--link:#0b57d0;--code:#f2f4f7;--mark:#ffe58a;--bar:#f6f8fa;--warn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1317;--fg:#e3e8ee;--mut:#9aa6b2;--line:#2c3440;--link:#7fb0ff;--code:#1a2028;--mark:#6b5600;--bar:#151b22;--warn:#ff8a7a}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.bar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;gap:14px;align-items:center;padding:0 14px;background:var(--bar);border-bottom:1px solid var(--line);z-index:20;white-space:nowrap}
+.bar .links{display:flex;gap:14px;overflow-x:auto;flex:1;min-width:0;align-items:center;font-size:14px}
+.bar b{font-size:15px}.tag{font-size:11px;font-weight:700;color:#fff;background:var(--warn);border-radius:4px;padding:1px 6px;letter-spacing:.04em}
+#q{width:min(34vw,340px);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+#hits{position:fixed;top:48px;right:8px;width:min(94vw,720px);max-height:calc(100vh - 64px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:30;display:none;white-space:normal}
+#hits a{display:block;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--fg)}#hits a:hover,#hits a.on{background:var(--code);text-decoration:none}
+#hits .t{font-weight:600;color:var(--link)}#hits .s{font-size:13px;color:var(--mut)}#hits .k{font-size:11px;color:var(--mut);float:right;margin-left:8px}
+#hits .n{padding:10px 14px;color:var(--mut);font-size:14px}mark{background:var(--mark);color:inherit;padding:0 1px}
+main{max-width:1020px;margin:66px auto 90px;padding:0 20px}
+h1{font-size:1.7rem;line-height:1.25;margin:.6em 0 .5em}h2{font-size:1.32rem;margin:1.7em 0 .5em;padding-top:.3em;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:1.4em 0 .4em}h4{font-size:1rem}
+code{background:var(--code);padding:1px 4px;border-radius:4px;font:13.5px/1.45 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.tw{overflow-x:auto;margin:1em 0;border:1px solid var(--line);border-radius:6px}table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bar)}tr:last-child td{border-bottom:0}td:last-child,th:last-child{border-right:0}
+blockquote{margin:1em 0;padding:.1em 1em;border-left:3px solid var(--line);color:var(--mut)}img{max-width:100%;height:auto}
+.gh{font-size:11px;margin-left:3px;color:var(--mut);vertical-align:super}.ext::after{content:"↗";font-size:11px;color:var(--mut);vertical-align:super;margin-left:1px}
+.meta{color:var(--mut);font-size:14px;margin:.2em 0 1em}.meta a{margin-right:14px}
+details.toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:1em 0 1.6em;font-size:14.5px}details.toc summary{cursor:pointer;font-weight:600}
+details.toc ul{margin:.4em 0;padding-left:1.2em;columns:2;column-gap:28px}details.toc li{break-inside:avoid;margin:2px 0}details.toc li.l3{margin-left:1em;list-style:circle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:1em 0 1.6em;padding:0;list-style:none}
+.tiles a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;height:100%;color:var(--fg)}.tiles a:hover{border-color:var(--link);text-decoration:none}
+.tiles b{display:block;color:var(--link);font-size:1.05rem;margin-bottom:2px}.tiles span{font-size:13.5px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:12px 0}.card .no{float:right;color:var(--mut);font-size:13px}.card>:first-child{margin-top:.3em}.card p{margin:.5em 0}
+.card:target,li:target,figure:target,h2:target,h3:target{outline:2px solid var(--link);outline-offset:4px}
+figure{margin:1.4em 0}figure img{border:1px solid var(--line);border-radius:6px}figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+p.lead{font-size:1.2rem;line-height:1.4;margin:.4em 0 .6em}
+.c4pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;width:min(96vw,1800px);margin:1em 0 1.2em calc(50% - min(48vw,900px))}.c4pair figure{margin:0}.c4pair img{width:100%;display:block;background:#fff}@media(max-width:900px){.c4pair{grid-template-columns:1fr}}
+figure.slide{width:min(96vw,1800px);margin:1em 0 1.6em calc(50% - min(48vw,900px))}figure.slide img{width:100%;display:block}
+.cols{columns:2;column-gap:30px}.cols li{break-inside:avoid}
+footer{color:var(--mut);font-size:12.5px;margin-top:3em;border-top:1px solid var(--line);padding-top:.8em}
+@media(max-width:760px){details.toc ul,.cols{columns:1}#q{width:42vw}}
+@media print{.bar,#hits,details.toc,.gh{display:none!important}main{margin:0;max-width:none}a{color:inherit}.tw{overflow:visible;border:0}.ext::after{content:""}body{font-size:11pt}h2{break-after:avoid}}
+</style></head><body data-root="../../../../"><div class="bar"><b>BEACON — reference</b><span class="links"><a href="../../../../index.html">Start</a><a href="../../../../repo/index.html">Documents</a><a href="../../../../pictures.html">Pictures</a><a href="../../../../phase2/index.html">Phase 2</a><a href="../../../../ref/reference.html">How it runs today</a><a href="../../../../ref/reference-2.html">Questions and answers</a><a href="../../../../ref/reference-4.html">Numbers card</a></span><input id="q" type="search" placeholder="Search ( / )" autocomplete="off" aria-label="Search"></div><div id="hits"></div><main><p class="meta"><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/decisions/ADR-031-region-generic-composition.md" rel="noopener">open on GitHub</a><code>docs/architecture/decisions/ADR-031-region-generic-composition.md</code></p><details class="toc" open><summary>On this page (14)</summary><ul><li class="l2"><a href="#context">Context</a></li><li class="l3"><a href="#the-problem-with-verified-evidence">The problem, with verified evidence</a></li><li class="l3"><a href="#what-already-exists-and-must-be-preserved-verified--do-not-rebuild">What already exists and must be preserved (verified — do not rebuild)</a></li><li class="l2"><a href="#decision">Decision</a></li><li class="l3"><a href="#1-one-generic-config-driven-composition-path">1. One generic, config-driven composition path</a></li><li class="l3"><a href="#2-the-region-schema-precise--s03-turns-this-into-schemasregionsschemajson">2. The region schema (precise — S03 turns this into schemas/regions.schema.json)</a></li><li class="l3"><a href="#3-coverage-matching--graceful-degradation--per-region-offline-seeds">3. Coverage matching + graceful degradation + per-region offline seeds</a></li><li class="l3"><a href="#4-the-two-aggregator-adapters--what-makes-add-by-config-real">4. The two aggregator adapters — what makes add-by-config real</a></li><li class="l3"><a href="#5-the-five-shipped-zones-vs-the-extended-roadmap--and-what-demo-grade-honestly-means">5. The five shipped zones vs the EXTENDED roadmap — and what &quot;demo-grade&quot; honestly means</a></li><li class="l3"><a href="#6-migration-safety--us-ca-and-ro-must-be-observably-identical">6. Migration safety — us-ca and ro must be observably identical</a></li><li class="l2"><a href="#consequences">Consequences</a></li><li class="l2"><a href="#alternatives-considered">Alternatives considered</a></li><li class="l2"><a href="#verification">Verification</a></li><li class="l2"><a href="#implementation-complete-no-planned--wave-mw-b-master-plan-3">Implementation complete: No (planned — wave MW-B, master plan §3)</a></li></ul></details><h1 id="adr-031--region-generic-composition-one-config-driven-path-coverage-matched-enrichment-two-aggregator-adapters">ADR-031 — Region-generic composition: one config-driven path, coverage-matched enrichment, two aggregator adapters</h1>
+<ul>
+<li><strong>Status:</strong> Accepted (2026-07-26)</li>
+<li><strong>Deciders:</strong> Entrant + prod-architect (master-plan wave MW-A / MW-B)</li>
+<li><strong>Relates to:</strong> <a href="../../../../repo/docs/architecture/decisions/ADR-011-multi-region-registry.md.html" title="ADR-011: Multi-Region — Region-Registry Model (CA Live + 1 Non-US Cached; Global-Equivalent Adapters)">ADR-011</a> (multi-region registry — this ADR is its <em>completion</em>: <a href="../../../../repo/docs/architecture/decisions/ADR-011-multi-region-registry.md.html" title="ADR-011: Multi-Region — Region-Registry Model (CA Live + 1 Non-US Cached; Global-Equivalent Adapters)">ADR-011</a> decided the registry + adapter <code>coverage</code> model; that model was built but the composition root never consumed it generically), <a href="../../../../repo/docs/architecture/decisions/ADR-012-config-for-everything.md.html" title="ADR-012: Config-for-Everything — 12-Factor, Env-Driven Models/Providers/Keys/Flags, Fail-Fast Validation">ADR-012</a> (config-for-everything — a region becomes data, not a code branch), <a href="../../../../repo/docs/architecture/decisions/ADR-001-hexagonal-ports-and-adapters.md.html" title="ADR-001: Hexagonal Ports-and-Adapters + Anti-Corruption Layer as the Core">ADR-001</a> (hexagonal — the generic path lives in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/main" title="open on GitHub" rel="noopener">src/main</a></code>, the composition root, and adds no domain coupling), <a href="../../../../repo/docs/architecture/decisions/ADR-009-total-redundancy-offline-first.md.html" title="ADR-009: Total Redundancy &amp; Offline-First — Feature-Flagged Fallback Ladders on Every Layer">ADR-009</a>/<a href="../../../../repo/docs/architecture/decisions/ADR-024-phase-b-live-composition-durable-store.md.html" title="ADR-024 — Phase-B live composition + durable Postgres store">ADR-024</a> (total redundancy / live-composition — the LIVE→cache→recorded-mock ladder and <code>lkg:</code> keying that make a never-before-seen region safe to add), <a href="../../../../repo/docs/architecture/decisions/ADR-010-interop-cap-edxl-geojson.md.html" title="ADR-010: Interop Standards — CAP v1.2 + Full EDXL-RM Round-Trip + EDXL-SitRep + GeoJSON/OGC">ADR-010</a> (interop — GLIDE/GeoJSON cross-region identity; CAP relays), <a href="../../../../repo/docs/architecture/decisions/ADR-027-live-camera-sources.md.html" title="ADR-027 — Live camera sources as SourceAdapterPort&lt;CameraFeed&gt;">ADR-027</a> §7 (the "catalog is open by design" extensibility clause this ADR generalizes from sources to regions), <a href="../../../../repo/docs/architecture/decisions/ADR-030-i18n-architecture.md.html" title="ADR-030 — Localization: next-intl v4 without i18n routing, English-source catalogs, deterministic core untouched">ADR-030</a> (i18n — shipped zones promote <code>fil</code> + <code>el</code>; region <code>lang</code>/<code>tz</code> become live inputs), <a href="../../../../repo/docs/architecture/decisions/ADR-032-storm-hazard-family.md.html" title="ADR-032 — Storm hazard family: STORM incident type + TRACK/CONE/STORMSURGE geometry kinds">ADR-032</a> (STORM/TYPHOON hazard type — the Philippines zone's dependency), CONSTITUTION Art. XII (deterministic source of truth), Art. XV (adapter discipline / zero core change), Art. XVI (total redundancy — degrade, never dead-end)</li>
+<li><strong>Requirements:</strong> <code><a href="../../../../repo/docs/requirements/EARS_FINAL_VERSION.md.html">docs/requirements/EARS_FINAL_VERSION.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/requirements/EARS_FINAL_VERSION.md" title="open on GitHub" rel="noopener">↗</a></code> <a href="../../../../repo/docs/requirements/EARS_FINAL_VERSION.md.html#2-region-generic-zones-fr-zone---wave-mw-b">§2</a> — FR-ZONE-1…7 (FU-6, FU-7, FU-8, FEV-3, FEV-4, FST-2, FOP-2)</li>
+<li><strong>Threat model:</strong> <code><a href="../../../../repo/docs/architecture/THREAT_MODEL.md.html">docs/architecture/THREAT_MODEL.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/architecture/THREAT_MODEL.md" title="open on GitHub" rel="noopener">↗</a></code> TB4 — new rows required for each new egress host (<code>feeds.meteoalarm.org</code> — already present via <code>meteoalarm-ro</code>, now EU-wide; <strong><code>severeweather.wmo.int</code></strong> — new, WMO SWIC CAP relay; <strong><code>www.aemet.es</code></strong> — new, keyless AEMET CAP RSS), plus a region-config validation row (region ids and <code>bbox</code> are allowlisted/range-checked; a region entry is data, never a path or a code path) and a "relayed provenance" integrity note (a SWIC-relayed CAP is attributed to the relay <strong>and</strong> the originating authority, never laundered as first-party)</li>
+</ul>
+<h2 id="context">Context</h2>
+<p>BEACON claims "add a region by configuration, zero core change" (<a href="../../../../repo/docs/architecture/decisions/ADR-011-multi-region-registry.md.html" title="ADR-011: Multi-Region — Region-Registry Model (CA Live + 1 Non-US Cached; Global-Equivalent Adapters)">ADR-011</a>, FR-10, Art. XV). The claim is <strong>partially true</strong>: the registry, the per-region adapter wiring, the coverage model and the redundancy ladder all exist and work. What does not exist is a <em>generic consumer</em> of them. The composition root instead contains two hand-written, per-region enrichment paths, and the UI contains a hardcoded region list. So today a third region loads, is selectable only if someone edits a TSX array, and receives <strong>no adapter data at all</strong> — it falls through to <code>input</code> unchanged.</p>
+<p>MW-B must make the claim literally true, because everything after it depends on it: three new shipped zones (<code>ph</code>, <code>es</code>, <code>gr</code>), the prediction layer (MW-C) which runs on global inputs per region, the anticipatory-action EAP samples (MW-D) which are per-region configs, and the honest-limitations story judges will probe.</p>
+<h3 id="the-problem-with-verified-evidence">The problem, with verified evidence</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Hardcoded seam</th>
+<th>Evidence (<code>file:line</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><strong>Region ids are string constants in the composition root</strong></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/live-seed.ts#L35" title="open on GitHub" rel="noopener">src/main/live-seed.ts:35</a></code>–<code>:36</code>: <code>const US_CA = 'us-ca';</code> / <code>const RO = 'ro';</code></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><strong>ISO codes hardcoded — the coverage gate's key input is not read from config</strong></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/live-seed.ts#L44" title="open on GitHub" rel="noopener">src/main/live-seed.ts:44</a></code>–<code>:45</code>: <code>const ISO_BY_REGION: Readonly&lt;Record&lt;string,string&gt;&gt; = { [US_CA]: 'US', [RO]: 'RO' };</code> with the comment <em>"the domain Region has no iso"</em></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><strong>Bboxes hardcoded, duplicated from <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/regions.json" title="open on GitHub" rel="noopener">config/regions.json</a></code></strong></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/live-seed.ts#L46" title="open on GitHub" rel="noopener">src/main/live-seed.ts:46</a></code>–<code>:50</code> <code>FALLBACK_BBOX</code> ("kept in sync with <a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/regions.json" title="open on GitHub" rel="noopener">config/regions.json</a>" — i.e. a manual-sync duplication); a lookup miss silently falls back to <strong>California</strong>: <code>regionOf</code> <code>:127</code> <code>?? FALLBACK_BBOX[id] ?? FALLBACK_BBOX[US_CA]!</code></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><strong>Per-region news source lists hardcoded</strong></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/live-seed.ts#L40" title="open on GitHub" rel="noopener">src/main/live-seed.ts:40</a></code>–<code>:42</code>: <code>NEWS_IDS</code>, <code>CA_NEWS_IDS</code>, <code>RO_NEWS_IDS = [...NEWS_IDS, 'meteoalarm-ro']</code></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><strong>Four bespoke <code>enrich*</code> functions — the core defect</strong></td>
+<td><code>enrichCaIncident</code> <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/live-seed.ts#L320" title="open on GitHub" rel="noopener">src/main/live-seed.ts:320</a></code>–<code>:345</code>; <code>enrichRoIncident</code> <code>:347</code>–<code>:378</code>; <code>enrichCaMap</code> <code>:457</code>–<code>:487</code>; <code>enrichRoMap</code> <code>:489</code>–<code>:515</code>. Each hardcodes its own <code>fetchSlice(registry, '&lt;literal-id&gt;', region)</code> sequence, its own <code>NamedSlice[]</code> provenance list, and its own <code>LayerStamp[]</code> badge mapping.</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><strong>Two-branch dispatch — a third region is a silent no-op</strong></td>
+<td><code>enrichIncident</code> <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/live-seed.ts#L380" title="open on GitHub" rel="noopener">src/main/live-seed.ts:380</a></code>–<code>:384</code>: <code>if (base.regionId === US_CA) … if (base.regionId === RO) … return Promise.resolve(base);</code> and <code>assembleLiveMapSeed</code> <code>:527</code>: <code>id === US_CA ? await enrichCaMap(…) : id === RO ? await enrichRoMap(…) : input</code></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><strong>Camera source priority lists hardcoded per region</strong></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/live-seed.ts#L468" title="open on GitHub" rel="noopener">src/main/live-seed.ts:468</a></code> (<code>['caltrans-cctv','alertwildfire','dot511','windy-webcams']</code>), <code>:500</code> (<code>['cnadnr-ro','windy-webcams']</code>)</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><strong>The UI region list is a code array, not config</strong></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/page.tsx#L42" title="open on GitHub" rel="noopener">app/page.tsx:42</a></code>–<code>:45</code>: <code>const REGIONS: readonly RegionOption[] = [{ id:'us-ca', label:'California (US)' }, { id:'ro', label:'Romania (EU)' }];</code> consumed at <code>:158</code> (<code>&lt;RegionSelector regions={REGIONS} /&gt;</code>) and <code>:204</code> (<code>CommandPalette</code>). <code>RegionSelector</code> itself falls back to a single-entry default (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_components/map/RegionSelector.tsx#L26" title="open on GitHub" rel="noopener">app/_components/map/RegionSelector.tsx:26</a></code>).</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><strong><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/regions.json" title="open on GitHub" rel="noopener">config/regions.json</a></code> has no <code>iso</code> at all</strong></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/regions.json#L6" title="open on GitHub" rel="noopener">config/regions.json:6</a></code>–<code>:36</code> (<code>us-ca</code>) and <code>:37</code>–<code>:68</code> (<code>ro</code>) carry <code>id</code>, <code>name</code>, <code>scope</code>, <code>bbox</code>, <code>enabled_adapters</code>, <code>source_mode_overrides</code>, <code>lang</code>, <code>tz</code>, <code>units</code> — <strong>no <code>iso</code></strong>, which is precisely the field <code>COUNTRIES</code> coverage matching needs</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td><strong>The domain <code>Region</code> entity has no <code>iso</code>/<code>tz</code>/<code>lang</code></strong></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/region.ts#L11" title="open on GitHub" rel="noopener">src/domain/region.ts:11</a></code>–<code>:17</code> = <code>{id, name, scope, bbox, enabledAdapters}</code></td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td><strong><code>enabled_adapters</code> is parsed, persisted, drift-guarded — and consumed by nothing</strong></td>
+<td>parsed <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/persistence/region-registry.ts#L58" title="open on GitHub" rel="noopener">src/adapters/persistence/region-registry.ts:58</a></code>; on the domain entity <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/region.ts#L16" title="open on GitHub" rel="noopener">src/domain/region.ts:16</a></code>; persisted <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/persistence/seed.ts#L45" title="open on GitHub" rel="noopener">src/adapters/persistence/seed.ts:45</a></code>, <code>mappers.ts:197</code>/<code>:206</code>, <code>schema/core-tables.ts:43</code>. <code>buildAdapterRegistry</code> builds <strong>every</strong> manifest row regardless (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/adapter-registry.ts#L132" title="open on GitHub" rel="noopener">src/main/adapter-registry.ts:132</a></code>–<code>:141</code>), and the <code>enrich*</code> functions ignore the field entirely.</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td><strong><code>tz</code>, <code>lang</code>, <code>units</code> are parsed and consumed by nothing</strong></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/persistence/region-registry.ts#L61" title="open on GitHub" rel="noopener">src/adapters/persistence/region-registry.ts:61</a></code>–<code>:63</code> into <code>LoadedRegion</code> (<code>:17</code>–<code>:19</code>); <strong>no consumer anywhere in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src" title="open on GitHub" rel="noopener">src/</a></code> or <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/app" title="open on GitHub" rel="noopener">app/</a></code></strong> (grep). MW-A A1 built the <em>consumer side</em> — <code>IntlValue.timeZone</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/_lib/i18n.tsx#L29" title="open on GitHub" rel="noopener">app/_lib/i18n.tsx:29</a></code>) and <code>useFormat</code> (<code>:87</code>–<code>:90</code>) — but the root layout still passes the literal <code>'UTC'</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/layout.tsx#L42" title="open on GitHub" rel="noopener">app/layout.tsx:42</a></code>), with the comment at <code>:38</code>–<code>:39</code> explicitly deferring the region-tz override to this wave. Region <code>tz</code> reaching <code>IntlValue.timeZone</code> is <strong>MW-B B1 work</strong>, and it is what makes FU-8 true.</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td><strong>MeteoAlarm is RO-scoped in four independent places, though the upstream feed family is EU-wide</strong></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/sources/meteoalarm-ro/meteoalarm-ro-adapter.ts#L34" title="open on GitHub" rel="noopener">src/adapters/sources/meteoalarm-ro/meteoalarm-ro-adapter.ts:34</a></code> <code>DEFAULT_BASE_URL = 'https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-romania'</code>; <code>:40</code> <code>const RO_REGION: Region = { id:'ro', bbox:[20,43,30,48], iso:'RO' }</code>; <code>:55</code> <code>coverage = { kind:'COUNTRIES', iso:['RO'] }</code>; <code>:95</code> <code>fetchNews()</code> <strong>ignores the caller's region and always fetches <code>RO_REGION</code></strong>. Manifest row (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/adapters.json" title="open on GitHub" rel="noopener">config/adapters.json</a></code>) mirrors it: <code>coverage.iso:["RO"]</code>, <code>configPrefix:"METEOALARM_RO"</code>, fixture <code>meteoalarm-ro/romania-atom.xml</code>.</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td><strong><code>GET /regions</code> is specified but not served — the UI has no config-derived source to read</strong></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/api/openapi.yaml#L183" title="open on GitHub" rel="noopener">docs/api/openapi.yaml:183</a></code>–<code>:196</code>: <code>x-status: planned</code>, <em>"NOT YET SERVED (v1). <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/channels/http/routing.ts" title="open on GitHub" rel="noopener">src/adapters/channels/http/routing.ts</a></code> has no <code>/regions</code> (bare collection) route"</em>. Confirmed: <code>routing.ts:101</code>–<code>:110</code> matches only <code>/regions/:id/incidents</code>; the <code>Command</code> union (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/ports/interaction.ts#L69" title="open on GitHub" rel="noopener">src/ports/interaction.ts:69</a></code>–<code>:135</code>) has <strong>no <code>regions</code> verb</strong>; <code>RegionReadModel</code> is declared (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/application/interaction/command-router.ts#L70" title="open on GitHub" rel="noopener">src/application/interaction/command-router.ts:70</a></code>–<code>:72</code>) and injected (<code>:100</code>) but <strong>never consumed</strong> (<code>grep deps.regions</code> → zero hits); <code>RegionView</code> is only <code>{id, name}</code> (<code>:43</code>–<code>:46</code>).</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Plainly stated: "add a region by config" is currently only partially true.</strong> Adding a <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/regions.json" title="open on GitHub" rel="noopener">config/regions.json</a></code> entry today gets you: a validated domain <code>Region</code>, a dedicated per-region adapter registry with its own <code>RedundancyEngine</code> and mode overrides, and a drift-guard test. It does <strong>not</strong> get you: a selector entry, any adapter data (item 6), a correct ISO for coverage matching (items 2 and 9), a correct bbox (item 3 — you silently get California's), or any timezone/language behaviour (item 12).</p>
+<h3 id="what-already-exists-and-must-be-preserved-verified--do-not-rebuild">What already exists and must be preserved (verified — do not rebuild)</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Asset</th>
+<th>Evidence</th>
+<th>Role in the refactor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong><code>buildRegionRegistries</code></strong> — one wired adapter registry per region, each with that region's <code>source_mode_overrides</code> applied and its own <code>RedundancyEngine</code> so one region's override cannot bleed into another</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/live-composition.ts#L38" title="open on GitHub" rel="noopener">src/main/live-composition.ts:38</a></code>–<code>:49</code>, called at <code>:83</code>; unit-tested for override threading <strong>and</strong> isolation at <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/live-composition.test.ts#L95" title="open on GitHub" rel="noopener">src/main/live-composition.test.ts:95</a></code>–<code>:122</code></td>
+<td><strong>Kept verbatim.</strong> This is the correct per-region seam and needs no change.</td>
+</tr>
+<tr class="even">
+<td><strong>Per-region last-known-good keying</strong></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/_shared/last-known-good-cache.ts#L12" title="open on GitHub" rel="noopener">src/adapters/_shared/last-known-good-cache.ts:12</a></code>: <code>return `lkg:${adapterId}:${regionId}`;</code></td>
+<td><strong>Kept verbatim.</strong> A new region's cache is already namespaced — no cross-region cache poisoning when zones multiply.</td>
+</tr>
+<tr class="odd">
+<td><strong>The <code>Coverage</code> model + matcher</strong></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/_shared/contract.ts#L35" title="open on GitHub" rel="noopener">src/adapters/_shared/contract.ts:35</a></code>–<code>:38</code> (<code>GLOBAL</code> | <code>BBOX</code> | <code>COUNTRIES{iso[]}</code>); <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/_shared/coverage.ts#L6" title="open on GitHub" rel="noopener">src/adapters/_shared/coverage.ts:6</a></code>–<code>:10</code> <code>isCovered()</code>; the adapter-layer <code>Region</code> already carries optional <code>iso</code> (<code>contract.ts:29</code>–<code>:33</code>)</td>
+<td><strong>This is the engine of the refactor.</strong> It exists, it is correct, and nothing generic calls it.</td>
+</tr>
+<tr class="even">
+<td><strong><code>NOT_COVERED</code> as a first-class, non-error outcome</strong></td>
+<td><code>fetchSlice</code> <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/live-seed.ts#L100" title="open on GitHub" rel="noopener">src/main/live-seed.ts:100</a></code>: <code>covered: res.error.kind !== 'NOT_COVERED'</code>; <code>collectProvenance</code> <code>:112</code>–<code>:123</code> skips uncovered, retains seeded for covered-but-unserved</td>
+<td><strong>Kept.</strong> The graceful-degradation primitive is already right.</td>
+</tr>
+<tr class="odd">
+<td><strong>Mode precedence env &gt; region override &gt; manifest</strong></td>
+<td><code>resolveEntryEnv</code> <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/adapter-registry.ts#L149" title="open on GitHub" rel="noopener">src/main/adapter-registry.ts:149</a></code>–<code>:157</code></td>
+<td><strong>Kept.</strong></td>
+</tr>
+<tr class="even">
+<td><strong>The regions↔︎manifest drift guard already exists</strong></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/persistence/region-registry.test.ts#L57" title="open on GitHub" rel="noopener">src/adapters/persistence/region-registry.test.ts:57</a></code>–<code>:75</code> — asserts every <code>enabled_adapters</code> + <code>source_mode_overrides</code> id is a real manifest id</td>
+<td><strong>Kept and extended</strong> (see Verification <a href="../../../../repo/docs/architecture/decisions/ADR-031-region-generic-composition.md.html#4-the-two-aggregator-adapters--what-makes-add-by-config-real">§4</a>). The master plan lists this as new work; it is in fact already built.</td>
+</tr>
+<tr class="odd">
+<td><strong>Global-coverage adapters that light up any new zone for free</strong></td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/adapters.json" title="open on GitHub" rel="noopener">config/adapters.json</a></code> — <code>firms</code>, <code>gdacs</code>, <code>open-meteo</code>, <code>effis</code>, <code>glofas</code>, <code>worldpop</code>, <code>osm-overpass</code> all declare <code>coverage: {kind:'GLOBAL'}</code></td>
+<td>The substrate that makes an aggregator-plus-global-stack zone genuinely non-empty.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="decision">Decision</h2>
+<h3 id="1-one-generic-config-driven-composition-path">1. One generic, config-driven composition path</h3>
+<p>Replace the four bespoke <code>enrich*</code> functions and the two-branch dispatch (items 5–6) with <strong>one</strong> generic enrichment driven by the region registry plus adapter <code>coverage</code> and manifest metadata. The pipeline:</p>
+<pre><code>config/regions.json  ──loadRegionRegistry──▶  LoadedRegion[]   (extended: iso, tz, languages, bbox, sourceModeOverrides)
+                                                    │
+                                        buildRegionRegistries  (EXISTS — src/main/live-composition.ts:38)
+                                                    │              one registry + RedundancyEngine per region
+                                                    ▼
+   config/adapters.json ──coverage/port/entity──▶  ROLE RESOLUTION  (new, generic)
+                                                    │   for each derivation ROLE, pick the covering adapters
+                                                    ▼
+                                        assembleLiveCoreSeed / assembleLiveMapSeed  (generic, no region literals)
+                                                    │
+                                                    ▼
+                                     seed retained wherever nothing served (Art. XVI)</code></pre>
+<p><strong>Role resolution</strong> is the mechanism that removes the region literals. Each manifest row already declares <code>port</code> and <code>entity</code>; MW-B adds one optional <code>role</code> (and an optional <code>rolePriority</code>) so the composition root asks <em>"which adapters can serve the <code>hazard.hotspot</code> role for this region?"</em> instead of naming <code>firms</code>. Roles are a closed, typed set derived from the existing slice structure (<code>MapFetch</code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/live-seed.ts#L291" title="open on GitHub" rel="noopener">src/main/live-seed.ts:291</a></code>–<code>:301</code>):</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Role</th>
+<th>Today's hardcoded ids</th>
+<th>Layer badge</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>hazard.hotspot</code></td>
+<td><code>firms</code></td>
+<td><code>fire</code></td>
+</tr>
+<tr class="even">
+<td><code>hazard.perimeter</code></td>
+<td><code>nifc</code> (US) / <code>effis</code> (global)</td>
+<td><code>fire</code></td>
+</tr>
+<tr class="odd">
+<td><code>hazard.event</code></td>
+<td><code>gdacs</code></td>
+<td>— (provenance only)</td>
+</tr>
+<tr class="even">
+<td><code>gauge</code></td>
+<td><code>nwps</code> (US) / <code>glofas</code> (global)</td>
+<td><code>flood</code></td>
+</tr>
+<tr class="odd">
+<td><code>weather</code></td>
+<td><code>open-meteo</code>, <code>nws</code></td>
+<td><code>weather</code></td>
+</tr>
+<tr class="even">
+<td><code>infrastructure</code></td>
+<td><code>osm-overpass</code></td>
+<td><code>infra</code></td>
+</tr>
+<tr class="odd">
+<td><code>population</code></td>
+<td><code>census</code> (US, preferred) / <code>worldpop</code></td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><code>outage</code></td>
+<td><code>eagle-i</code></td>
+<td><code>outage</code></td>
+</tr>
+<tr class="odd">
+<td><code>telecom</code></td>
+<td><code>opencellid</code></td>
+<td><code>cell</code></td>
+</tr>
+<tr class="even">
+<td><code>floodzone</code></td>
+<td><code>nfhl</code></td>
+<td><code>floodzone</code></td>
+</tr>
+<tr class="odd">
+<td><code>camera</code></td>
+<td><code>caltrans-cctv</code>, <code>alertwildfire</code>, <code>dot511</code>, <code>cnadnr-ro</code>, <code>windy-webcams</code></td>
+<td><code>cameras</code></td>
+</tr>
+<tr class="even">
+<td><code>alerts.official</code></td>
+<td><code>meteoalarm-*</code> (RO today; EU after <a href="../../../../repo/docs/architecture/decisions/ADR-031-region-generic-composition.md.html#4-the-two-aggregator-adapters--what-makes-add-by-config-real">§4</a>), <code>wmo-swic</code> (new)</td>
+<td>— (news/intel)</td>
+</tr>
+<tr class="odd">
+<td><code>news</code></td>
+<td><code>gdelt</code>, <code>reliefweb</code>, <code>agency-rss</code>, <code>bluesky</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>For a region, the served adapter for a role = the highest-<code>rolePriority</code> adapter whose <code>coverage</code> matches that region <strong>and</strong> (if the region declares <code>enabled_adapters</code>) is enabled for it. This finally makes <code>enabled_adapters</code> load-bearing instead of decorative (item 11): declared as an <strong>optional allowlist</strong> — absent means "all coverage-matching adapters", present means "only these" — which is backward-compatible with both existing regions, since their lists already contain exactly the adapters their bespoke functions fetch.</p>
+<p>The existing merge/retain semantics are preserved unchanged and are the reason this is safe: <code>mergeHazards</code> (<code>:169</code>–<code>:177</code>), <code>servedOr</code> (<code>:156</code>–<code>:158</code>), <code>mergeCameras</code> (<code>:262</code>–<code>:273</code>), <code>buildLayerSources</code> (<code>:230</code>–<code>:239</code>), <code>collectProvenance</code> (<code>:112</code>–<code>:123</code>), <code>pickOutageNodeIds</code> (<code>:194</code>–<code>:206</code>), <code>choosePopulation</code> (<code>:214</code>–<code>:216</code>). <strong>Nothing about the redundancy ladder changes</strong> — only the <em>selection</em> of which adapter id fills which role moves from a literal to a lookup.</p>
+<h3 id="2-the-region-schema-precise--s03-turns-this-into-schemasregionsschemajson">2. The region schema (precise — S03 turns this into <code>schemas/regions.schema.json</code>)</h3>
+<p>There is <strong>no region JSON-Schema today</strong> (<code>ls <a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/schemas" title="open on GitHub" rel="noopener">schemas/</a></code> → <code>adapter-manifest.schema.json</code>, <code>cap-v1.2</code>, <code>edxl-rm</code>, <code>edxl-sitrep</code>, <code>policies</code>, <code>sitrep</code>, <code>source-ref</code>, <code>sustainability-v05</code>, <code>threshold-rule</code>, plus <code>schema.sql</code>/<code>MIGRATION_PLAN.md</code>/<code>adapter-contract.md</code> — no regions schema). MW-B/S03 creates one and validates <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/regions.json" title="open on GitHub" rel="noopener">config/regions.json</a></code> against it at boot, exactly as <code>loadManifest</code> already validates the adapter manifest against <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/schemas/adapter-manifest.schema.json" title="open on GitHub" rel="noopener">schemas/adapter-manifest.schema.json</a></code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/adapter-registry.ts#L87" title="open on GitHub" rel="noopener">src/main/adapter-registry.ts:87</a></code>, <code>:90</code>–<code>:100</code>).</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Type</th>
+<th>Req.</th>
+<th>Semantics / validation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td><code>string</code>, <code>^[a-z0-9]{2}(-[a-z0-9]+)*$</code></td>
+<td><strong>yes</strong></td>
+<td>registry key + cache-key component (<code>lkg:&lt;adapterId&gt;:&lt;regionId&gt;</code>) + URL path segment ⇒ strict pattern, <strong>allowlist-shaped, never a path</strong></td>
+</tr>
+<tr class="even">
+<td><code>name</code></td>
+<td><code>string</code>, non-empty</td>
+<td><strong>yes</strong></td>
+<td>enforced today by <code>makeRegion</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/region.ts#L39" title="open on GitHub" rel="noopener">src/domain/region.ts:39</a></code>–<code>:41</code>)</td>
+</tr>
+<tr class="odd">
+<td><code>scope</code></td>
+<td><code>"COMMUNITY"｜"STATE"｜"COUNTRY"</code></td>
+<td><strong>yes</strong></td>
+<td><code>REGION_SCOPES</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/region.ts#L8" title="open on GitHub" rel="noopener">src/domain/region.ts:8</a></code>), mirrors the <code>schema.sql</code> CHECK</td>
+</tr>
+<tr class="even">
+<td><code>bbox</code></td>
+<td><code>[number,number,number,number]</code></td>
+<td><strong>yes</strong></td>
+<td><code>[minLon,minLat,maxLon,maxLat]</code> WGS-84; <code>assertBBox</code> (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/domain/region.ts#L28" title="open on GitHub" rel="noopener">src/domain/region.ts:28</a></code>–<code>:36</code>) already rejects a min&gt;max corner; the schema additionally range-checks lon ∈ [-180,180], lat ∈ [-90,90]</td>
+</tr>
+<tr class="odd">
+<td><strong><code>iso</code></strong></td>
+<td><code>string</code>, <code>^[A-Z]{2}$</code> (ISO-3166-1 alpha-2)</td>
+<td><strong>yes (new)</strong></td>
+<td><strong>The field that makes <code>COUNTRIES</code> coverage work</strong> (<code>coverage.ts:9</code>). Required because a region without it silently loses every country-scoped adapter. Replaces the hardcoded <code>ISO_BY_REGION</code> (item 2). Sub-national regions carry their parent country's code (<code>us-ca</code> → <code>US</code>).</td>
+</tr>
+<tr class="even">
+<td><code>tz</code></td>
+<td>IANA tz identifier</td>
+<td><strong>yes (was optional)</strong></td>
+<td>Consumed by <code>Intl.DateTimeFormat</code> for every displayed timestamp and by CAP <code>effective</code>/<code>expires</code> (FU-8). Promoted to required because "no timezone" has no honest rendering.</td>
+</tr>
+<tr class="odd">
+<td><strong><code>languages</code></strong></td>
+<td><code>string[]</code> of BCP-47, ≥1, first = primary</td>
+<td><strong>yes (new)</strong></td>
+<td>Replaces the singular <code>lang</code>. Drives CAP multi-<code>&lt;info&gt;</code> (region language + English always, <a href="../../../../repo/docs/architecture/decisions/ADR-030-i18n-architecture.md.html" title="ADR-030 — Localization: next-intl v4 without i18n routing, English-source catalogs, deterministic core untouched">ADR-030</a> <a href="../../../../repo/docs/architecture/decisions/ADR-030-i18n-architecture.md.html#7-interop-multilingual-cap-edxl-language-fields">§7</a>), the non-blocking "switch to the region's language?" hint, and the coverage-completeness rule (a shipped zone's primary language must be a shipped locale — FR-ZONE-6). <code>lang</code> is accepted as a deprecated alias for one wave.</td>
+</tr>
+<tr class="even">
+<td><code>enabled_adapters</code></td>
+<td><code>string[]</code> of manifest ids</td>
+<td>optional</td>
+<td><strong>Now load-bearing</strong> (<a href="../../../../repo/docs/architecture/decisions/ADR-031-region-generic-composition.md.html#1-one-generic-config-driven-composition-path">§1</a>): present ⇒ allowlist; absent ⇒ all coverage-matching adapters. Every id must exist in the manifest (drift guard already enforces — <code>region-registry.test.ts:57</code>).</td>
+</tr>
+<tr class="odd">
+<td><code>source_mode_overrides</code></td>
+<td><code>Record&lt;manifestId, "LIVE"｜"CACHED"｜"MOCK"&gt;</code></td>
+<td>optional</td>
+<td>Already consumed via <code>buildRegionRegistries</code> → <code>resolveEntryEnv</code>; env still wins per row. Renamed <strong><code>sourceModeOverrides</code></strong> in the typed <code>LoadedRegion</code> (<code>region-registry.ts:17</code>) — the JSON key stays snake_case for backward compatibility.</td>
+</tr>
+<tr class="even">
+<td><code>seed</code></td>
+<td><code>string</code> (seed profile id) or <code>null</code></td>
+<td>optional</td>
+<td>Selects the offline seed profile (<a href="../../../../repo/docs/architecture/decisions/ADR-031-region-generic-composition.md.html#3-coverage-matching--graceful-degradation--per-region-offline-seeds">§3</a>). <code>null</code>/absent ⇒ the <strong>empty-but-labeled</strong> path.</td>
+</tr>
+<tr class="odd">
+<td><code>units</code></td>
+<td><code>"metric"</code></td>
+<td>optional, <strong>dormant</strong></td>
+<td>Units are <strong>universal SI, always labelled</strong> in every locale (<a href="../../../../repo/docs/architecture/decisions/ADR-030-i18n-architecture.md.html" title="ADR-030 — Localization: next-intl v4 without i18n routing, English-source catalogs, deterministic core untouched">ADR-030</a>, FU-3). See Finding 6.</td>
+</tr>
+<tr class="even">
+<td><code>$comment</code></td>
+<td><code>string</code></td>
+<td>optional</td>
+<td>already used (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/regions.json#L2" title="open on GitHub" rel="noopener">config/regions.json:2</a></code>, <code>:64</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="3-coverage-matching--graceful-degradation--per-region-offline-seeds">3. Coverage matching + graceful degradation + per-region offline seeds</h3>
+<p><strong>How an adapter declares coverage</strong> — unchanged, already correct (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/_shared/contract.ts#L35" title="open on GitHub" rel="noopener">src/adapters/_shared/contract.ts:35</a></code>–<code>:38</code>):</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Kind</th>
+<th>Matches when</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>GLOBAL</code></td>
+<td>always</td>
+<td><code>firms</code>, <code>gdacs</code>, <code>open-meteo</code>, <code>effis</code>, <code>glofas</code>, <code>worldpop</code>, <code>osm-overpass</code></td>
+</tr>
+<tr class="even">
+<td><code>BBOX</code></td>
+<td>the adapter bbox intersects <code>region.bbox</code> (<code>coverage.ts:8</code>, <code>bboxIntersects</code> <code>:13</code>–<code>:18</code>)</td>
+<td>sub-national feeds</td>
+</tr>
+<tr class="odd">
+<td><code>COUNTRIES</code></td>
+<td><code>region.iso ∈ coverage.iso</code> (<code>coverage.ts:9</code>)</td>
+<td><code>nfhl</code>/<code>eagle-i</code>/<code>census</code>/<code>nwps</code> (<code>US</code>), <code>meteoalarm-*</code> (EU list after <a href="../../../../repo/docs/architecture/decisions/ADR-031-region-generic-composition.md.html#4-the-two-aggregator-adapters--what-makes-add-by-config-real">§4</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Graceful degradation — the "no source covers this region" state (FOP-2, Art. XVI).</strong> Three distinct outcomes must be visually distinguishable, and none may be an empty dead-end:</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Case</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Role has ≥1 covering adapter that <strong>served</strong></td>
+<td>render data, mode-labelled LIVE/CACHED/MOCK + freshness (today's behaviour)</td>
+</tr>
+<tr class="even">
+<td>Role has a covering adapter that <strong>did not serve</strong> (primary down)</td>
+<td>retain the seeded/cached slice, label <strong>degraded</strong> — <code>collectProvenance</code> <code>:118</code>–<code>:119</code> already does this</td>
+</tr>
+<tr class="odd">
+<td>Role has <strong>no covering adapter</strong> for this region</td>
+<td>render an explicit, per-layer <strong>"no source covers this region for <code>&lt;layer&gt;</code>"</strong> state — the layer is listed, disabled, and captioned; <strong>never a blank or missing layer.</strong> This generalizes <a href="../../../../repo/docs/architecture/decisions/ADR-011-multi-region-registry.md.html" title="ADR-011: Multi-Region — Region-Registry Model (CA Live + 1 Non-US Cached; Global-Equivalent Adapters)">ADR-011</a>'s "not available in this region" (OP4) from a per-source to a per-role statement.</td>
+</tr>
+<tr class="even">
+<td><strong>No role</strong> has a covering adapter (a genuinely uncovered region)</td>
+<td>the region still opens, with a single region-level banner naming what is missing and what would fix it (add an adapter with matching coverage / add an <code>iso</code>) — an honest empty state, not a spinner or an error page</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Per-region offline seeds (FST-2).</strong> Two tiers, both driven by the <code>seed</code> field:</p>
+<ul>
+<li><strong>Rich seeds</strong> for the five shipped zones — a golden scenario each, so <code>SOURCE_*_MODE=MOCK</code> everywhere still produces a populated, correctly-labelled COP. <code>us-ca</code> and <code>ro</code> already have theirs (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/seed.ts" title="open on GitHub" rel="noopener">src/main/seed.ts</a></code>, <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/map-seed.ts" title="open on GitHub" rel="noopener">src/main/map-seed.ts</a></code>, consumed via <code>DEFAULT_SEED</code>/<code>DEFAULT_MAP_SEED</code> at <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/live-composition.ts#L74" title="open on GitHub" rel="noopener">src/main/live-composition.ts:74</a></code>–<code>:75</code>); <code>ph</code>, <code>es</code>, <code>gr</code> gain new ones in B4.</li>
+<li><strong>Empty-but-labeled</strong> for any config-added region with no seed: the generic path emits a structurally valid, entity-empty derivation input carrying the region's provenance skeleton and the degradation labels above. This is the difference between "add-by-config works" and "add-by-config returns <code>undefined</code>", and it is what makes the FR-ZONE-3 acceptance test possible.</li>
+</ul>
+<h3 id="4-the-two-aggregator-adapters--what-makes-add-by-config-real">4. The two aggregator adapters — what makes add-by-config <em>real</em></h3>
+<p>A generic composition path over a US-and-Romania adapter set would still light up nothing new. The two aggregators are the other half of the decision. Endpoints as verified in <code><a href="../../../../repo/docs/features/GLOBAL_ZONE_SOURCE_RESEARCH.md.html">docs/features/GLOBAL_ZONE_SOURCE_RESEARCH.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/features/GLOBAL_ZONE_SOURCE_RESEARCH.md" title="open on GitHub" rel="noopener">↗</a></code> (all live-probed 2026-07-18):</p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Adapter</th>
+<th>Endpoint</th>
+<th>Coverage</th>
+<th>Key</th>
+<th>Licence</th>
+<th>Shipped mode</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong><code>meteoalarm</code></strong> (widened from <code>meteoalarm-ro</code>)</td>
+<td><code>https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-&lt;country&gt;</code> (slug = English country name) — Atom embedding CAP v1.2 fields + links to full <code>application/cap+xml</code> (<code>GLOBAL_ZONE_SOURCE_RESEARCH.md:13</code>–<code>:19</code>)</td>
+<td><code>COUNTRIES</code> ≈ <strong>38 European countries</strong> (GR/ES/PT/IT verified; also Balkans, Scandinavia, RO)</td>
+<td><strong>none</strong></td>
+<td>CC BY 4.0 — attribution <em>"Data provided by EUMETNET members"</em></td>
+<td>CACHED (LIVE-capable)</td>
+</tr>
+<tr class="even">
+<td><strong><code>wmo-swic</code></strong> (new)</td>
+<td><code>https://severeweather.wmo.int/v2/cap-alerts/&lt;sourceId&gt;/rss.xml</code>, source list at <code>https://severeweather.wmo.int/json/sources.json</code> — RSS 2.0 + CAP 1.2 (<code>:20</code>–<code>:25</code>)</td>
+<td><code>COUNTRIES</code>, enumerated from <code>sources.json</code>; verified live: <code>cn-cma-xx</code> (China), <code>hk-hko-xx</code> (HK), <code>id-inatews-id</code> (Indonesia), <code>nz-nms-en</code> (NZ) (<code>:137</code>–<code>:141</code>)</td>
+<td><strong>none</strong></td>
+<td>WMO Unified Data Policy Res.1 core data (attribution; <strong>per-feed licence page absent — flagged</strong>, <code>:24</code>)</td>
+<td>CACHED</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two constraints carried from the research annex into the design: the <strong>RSS variant of MeteoAlarm is deprecated (2026-01-14) — Atom only</strong>, and the <strong>EDR API is Bearer-gated to members/re-distributors</strong> (<code>:17</code>–<code>:18</code>), so the keyless Atom family is the only compliant path. <strong>Turkey is not a MeteoAlarm member</strong> (<code>:18</code>) — a concrete example of the "no source covers this region" state being a real, reachable UI condition, not a theoretical one.</p>
+<p><strong>Widening <code>meteoalarm-ro</code> → <code>meteoalarm</code> is a migration, not a rewrite, and it is backward-compatible:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Concern</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Manifest id</td>
+<td><strong>The <code>meteoalarm-ro</code> id is retained</strong> as a deprecated alias row for one release, so <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/regions.json#L56" title="open on GitHub" rel="noopener">config/regions.json:56</a></code> / <code>:62</code> (<code>ro</code>'s <code>enabled_adapters</code> + <code>source_mode_overrides</code>) and the drift guard keep passing with no config edit. The new generic row is <code>meteoalarm</code>.</td>
+</tr>
+<tr class="even">
+<td>Coverage</td>
+<td><code>{kind:'COUNTRIES', iso:['RO']}</code> (<code>meteoalarm-ro-adapter.ts:55</code>) → the verified EU member list. The RO alias row keeps <code>['RO']</code>.</td>
+</tr>
+<tr class="odd">
+<td>URL</td>
+<td><code>DEFAULT_BASE_URL</code> (<code>:34</code>) becomes a <strong>template</strong> resolved from <code>region.iso</code> → country slug via a static, in-repo ISO→slug map (<strong>never</strong> string-built from user input — the slug set is an allowlist, THREAT_MODEL row).</td>
+</tr>
+<tr class="even">
+<td><code>RO_REGION</code> constant (<code>:40</code>)</td>
+<td><strong>Deleted.</strong> <code>fetchNews()</code> (<code>:95</code>) currently ignores its caller's region and always fetches Romania — the outward <code>NewsIntelPort</code> gains the region as a parameter (additive), and the <code>SourceAdapterPort.fetch(region)</code> path (<code>:73</code>) already receives the correct region.</td>
+</tr>
+<tr class="odd">
+<td>Config prefix</td>
+<td><code>SOURCE_METEOALARM_MODE</code>/<code>_URL</code> added; <strong><code>SOURCE_METEOALARM_RO_*</code> continues to be honoured</strong> for one release (documented in <code>CONFIGURATION.md</code> + <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/.env.example" title="open on GitHub" rel="noopener">.env.example</a></code>).</td>
+</tr>
+<tr class="even">
+<td>Fixtures + tests</td>
+<td><code>romania-atom.xml</code> is <strong>kept as-is</strong> and remains the RO fixture; per-country fixtures are added alongside. Every existing assertion in <code>meteoalarm-ro-adapter.test.ts</code> (incl. <code>:83</code> "COUNTRIES=[RO] rejects a non-RO region" and <code>:115</code> the identity/coverage assertion) stays green against the alias row — the widened adapter gets its own new test file.</td>
+</tr>
+<tr class="odd">
+<td>ACL</td>
+<td><code>meteoalarm-ro-acl.ts</code> is <strong>unchanged</strong>: the mapping decision (no geometry in the legacy feed ⇒ honest <code>NewsItem</code>, not a fabricated <code>HazardGeometry</code> — <code>meteoalarm-ro-acl.ts:10</code>–<code>:16</code>) is correct and country-independent. Upgrading to the linked <code>application/cap+xml</code> document for real geometry is recorded as post-v1.</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>wmo-swic</code> is a <strong>relay</strong>, and provenance must say so (FEV-4): each record is attributed to the relay <em>and</em> the originating authority (e.g. "PAGASA via WMO SWIC"), with the relay named as the provenance path. It is never presented as a first-party national feed.</p>
+<h3 id="5-the-five-shipped-zones-vs-the-extended-roadmap--and-what-demo-grade-honestly-means">5. The five shipped zones vs the EXTENDED roadmap — and what "demo-grade" honestly means</h3>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>Zone</th>
+<th>Depth</th>
+<th>Alert path</th>
+<th>Locale promoted</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>us-ca</code></td>
+<td><strong>full parity</strong> (exists)</td>
+<td><code>nws</code>, <code>agency-rss</code></td>
+<td><code>en</code> (core)</td>
+</tr>
+<tr class="even">
+<td><code>ro</code></td>
+<td><strong>full / live-capable</strong> (operator's region)</td>
+<td><code>meteoalarm</code> (RO), <code>agency-rss</code></td>
+<td><code>ro</code> (core, human-reviewed)</td>
+</tr>
+<tr class="odd">
+<td><code>ph</code></td>
+<td><strong>demo-grade</strong></td>
+<td>PAGASA via <code>wmo-swic</code></td>
+<td><strong><code>fil</code></strong></td>
+</tr>
+<tr class="even">
+<td><code>es</code></td>
+<td><strong>demo-grade</strong></td>
+<td>keyless AEMET CAP RSS + <code>meteoalarm</code> (ES)</td>
+<td><code>es</code> (core)</td>
+</tr>
+<tr class="odd">
+<td><code>gr</code></td>
+<td><strong>demo-grade</strong></td>
+<td><code>meteoalarm</code> (GR) + <code>effis</code> (already wired)</td>
+<td><strong><code>el</code></strong> (zero font cost — <a href="../../../../repo/docs/architecture/decisions/ADR-030-i18n-architecture.md.html" title="ADR-030 — Localization: next-intl v4 without i18n routing, English-source catalogs, deterministic core untouched">ADR-030</a> Finding 3)</td>
+</tr>
+</tbody>
+</table></div>
+<p>⇒ <strong>14 shipped locales</strong> = 12 core + <code>fil</code> + <code>el</code> (FR-ZONE-6, <a href="../../../../repo/docs/architecture/decisions/ADR-030-i18n-architecture.md.html" title="ADR-030 — Localization: next-intl v4 without i18n routing, English-source catalogs, deterministic core untouched">ADR-030</a> <a href="../../../../repo/docs/architecture/decisions/ADR-030-i18n-architecture.md.html#3-fourteen-shipped-locales-everything-else-is-add-by-config">§3</a>).</p>
+<p><strong>"Demo-grade" is a claim with a definition, not a hedge.</strong> For <code>ph</code>, <code>es</code>, <code>gr</code> it means exactly: the global-coverage stack (<code>firms</code>, <code>gdacs</code>, <code>effis</code>, <code>glofas</code>, <code>open-meteo</code>, <code>worldpop</code>, <code>osm-overpass</code>) plus one official-alert path plus a rich offline seed and a golden scenario — with <strong>no</strong> national gauge network, <strong>no</strong> national outage feed, <strong>no</strong> national flood-zone layer, and <strong>no</strong> curated camera set. Every absent role renders the explicit "no source covers this region" state from <a href="../../../../repo/docs/architecture/decisions/ADR-031-region-generic-composition.md.html#3-coverage-matching--graceful-degradation--per-region-offline-seeds">§3</a>, so the gap is visible in the product, not just in a footnote. <code>SOURCE_*_MODE</code> ships CACHED/MOCK for these zones and flips LIVE per deployment (<a href="../../../../repo/docs/architecture/decisions/ADR-027-live-camera-sources.md.html" title="ADR-027 — Live camera sources as SourceAdapterPort&lt;CameraFeed&gt;">ADR-027</a> <a href="../../../../repo/docs/architecture/decisions/ADR-031-region-generic-composition.md.html#5-the-five-shipped-zones-vs-the-extended-roadmap--and-what-demo-grade-honestly-means">§5</a> pattern). Every other researched zone stays <strong>EXTENDED roadmap</strong>: a region entry plus, optionally, one national adapter — zero core change, which is the whole point of this ADR.</p>
+<p><strong>Finding 7 — two of the three new zones have no verified source dossier.</strong> The master plan <a href="../../../../repo/docs/architecture/decisions/ADR-031-region-generic-composition.md.html#2-the-region-schema-precise--s03-turns-this-into-schemasregionsschemajson">§2</a>B cites "verified source sets in the research annex" for all five shipped zones. That is true for <strong>Spain</strong> (<code>GLOBAL_ZONE_SOURCE_RESEARCH.md:44</code>–<code>:55</code>: AEMET OpenData CAP + the <strong>keyless</strong> CAP RSS fallback <code>https://www.aemet.es/documentos_d/eltiempo/prediccion/avisos/rss/CAP_AFAE_RSS.xml</code> verified 200, DGT DATEX-II CC-BY, EFFIS already wired) but <strong>not</strong> for the Philippines or Greece: both are listed under <em>"REMAINING to research"</em> at <code>:7</code> and again in the resume instructions at <code>:120</code>–<code>:122</code> — <em>"Philippines (PAGASA/NOAH/MMDA)"</em> and <em>"Greece (HNMS/Civil Protection — probed, report undelivered)"</em>. What <strong>is</strong> verified and sufficient to start: Greece is inside MeteoAlarm's coverage (<code>:15</code> — "GR/ES/PT/IT verified") and inside EFFIS, so <code>gr</code> needs <strong>no new source research at all</strong> — the two aggregators plus the already-wired EFFIS cover it. The Philippines has <strong>no verified feed of any kind</strong>: the SWIC enumeration at <code>:137</code>–<code>:141</code> confirms ID/CN/NZ/HK and four Pacific entries, but <strong>PAGASA is not among the confirmed ids</strong>. ⇒ <strong>MW-B B3 must begin with a bounded live-probe spike: enumerate <code>sources.json</code> and confirm the PAGASA <code>sourceId</code> (and, failing that, a keyless PAGASA/NOAH alternative) before <code>ph</code> is claimed as shipped.</strong> If no compliant PH alert path is confirmed, the honest fallbacks in priority order are: (a) ship <code>ph</code> on the global stack + GDACS only, with the <code>alerts.official</code> role in the explicit no-coverage state, or (b) swap <code>ph</code> for a zone with a verified feed (Indonesia <code>id-inatews-id</code> is verified LIVE at <code>:144</code> and is WorldRiskReport rank 3). <strong>Neither the STORM type nor <code>fil</code> is wasted in case (a)</strong> — both remain justified by the zone itself.</p>
+<h3 id="6-migration-safety--us-ca-and-ro-must-be-observably-identical">6. Migration safety — <code>us-ca</code> and <code>ro</code> must be observably identical</h3>
+<p>This refactor touches the composition root, so the safety argument has to be explicit.</p>
+<ol type="1">
+<li><strong>The refactor is a lookup substitution, not a semantic change.</strong> Every merge/retain/provenance helper in <code>live-seed.ts</code> is kept byte-identical (<a href="../../../../repo/docs/architecture/decisions/ADR-031-region-generic-composition.md.html#1-one-generic-config-driven-composition-path">§1</a>). What changes is only <em>how the adapter id for a role is chosen</em>.</li>
+<li><strong>Role tables are seeded from today's literals.</strong> The <code>role</code>/<code>rolePriority</code> values assigned in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/adapters.json" title="open on GitHub" rel="noopener">config/adapters.json</a></code> are chosen so that role resolution for <code>us-ca</code> reproduces <code>enrichCaIncident</code> (<code>:320</code>–<code>:345</code>) and <code>enrichCaMap</code> (<code>:457</code>–<code>:487</code>) exactly — including the deliberate quirks: the <code>fire</code> layer badge stays <code>firms</code> even though <code>nifc</code> perimeters are merged in (documented rationale, <code>live-seed.ts:476</code>–<code>:479</code>), and <code>census</code> is preferred over <code>worldpop</code> for US population (<code>choosePopulation</code>, <code>:214</code>–<code>:216</code>). Likewise for <code>ro</code> vs <code>enrichRoIncident</code> (<code>:347</code>–<code>:378</code>) / <code>enrichRoMap</code> (<code>:489</code>–<code>:515</code>), including RO's <code>noWx</code> weather-fact suppression (<code>:363</code>) and <code>hazNone</code>/<code>outNone</code> (<code>:501</code>–<code>:502</code>).</li>
+<li><strong>A characterisation test is written BEFORE the refactor</strong> (TDD red): snapshot the full <code>CoreSeed</code> + <code>MapInputsSeed</code> for <code>us-ca</code> and <code>ro</code> under an all-MOCK deterministic registry, then assert the generic path produces the <em>same</em> structures. The existing <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/live-seed.test.ts" title="open on GitHub" rel="noopener">src/main/live-seed.test.ts</a></code> (which already loads the real <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/regions.json" title="open on GitHub" rel="noopener">config/regions.json</a></code>, <code>:17</code>/<code>:43</code>) and <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/live-composition.test.ts#L73" title="open on GitHub" rel="noopener">src/main/live-composition.test.ts:73</a></code>–<code>:91</code> (end-to-end per-region composition through the real config) are the starting points.</li>
+<li><strong><code>GET /regions</code> gets served</strong> (item 14), so the UI derives its region list from config instead of <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/app/page.tsx#L42" title="open on GitHub" rel="noopener">app/page.tsx:42</a></code> (FU-6): add a <code>regions</code> verb to the <code>Command</code> union, route it in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/channels/http/routing.ts" title="open on GitHub" rel="noopener">src/adapters/channels/http/routing.ts</a></code>, consume the already-injected <code>RegionReadModel</code> (<code>command-router.ts:70</code>/<code>:100</code>), and widen <code>RegionView</code> (<code>:43</code>–<code>:46</code>) from <code>{id, name}</code> to include <code>iso</code>, <code>tz</code>, <code>languages</code>, <code>bbox</code>. The openapi entry flips from <code>x-status: planned</code> to served. The client hook falls back to the current two-entry list if the call fails, so the COP never loses its selector (Art. XVI). <strong><code>RegionSelector</code>'s rendered labels for <code>us-ca</code>/<code>ro</code> must be unchanged</strong> ("California (US)", "Romania (EU)") or the four visual baselines break — so the config <code>name</code> values (<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/regions.json#L7" title="open on GitHub" rel="noopener">config/regions.json:7</a></code> "California (Flagship)", <code>:39</code> "Romania (EU Flood)") are <strong>not</strong> what renders; a <code>displayLabel</code> (or a catalog key, <a href="../../../../repo/docs/architecture/decisions/ADR-030-i18n-architecture.md.html" title="ADR-030 — Localization: next-intl v4 without i18n routing, English-source catalogs, deterministic core untouched">ADR-030</a> <a href="../../../../repo/docs/architecture/decisions/ADR-030-i18n-architecture.md.html#2-catalog-shape--the-two-part-registry-messageslocalejson-icu-catalogs-descriptors-in-config">§2</a>) supplies the toolbar label. This is a real trap and is called out here so B1 does not walk into it.</li>
+<li><strong>Visual-baseline policy.</strong> MW-B is allowed <strong>one</strong> regeneration, and it is spent on the <strong>STORM layer</strong> (master plan §5.3), not on this refactor. Any <code>us-ca</code>/<code>ro</code> visual diff produced by B1 is a <strong>defect</strong>.</li>
+<li><strong>Drift guards.</strong> The existing regions↔︎manifest test (<code>region-registry.test.ts:57</code>–<code>:75</code>) is extended to also assert: every region has a valid <code>iso</code>, <code>tz</code>, and ≥1 <code>languages</code> entry; every region's primary language is a shipped locale (the coverage-completeness rule, mechanised); every <code>role</code> referenced by the composition root exists on ≥1 manifest row; and <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/regions.json" title="open on GitHub" rel="noopener">config/regions.json</a></code> validates against the new <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/schemas/regions.schema.json" title="open on GitHub" rel="noopener">schemas/regions.schema.json</a></code>.</li>
+<li><strong>The new add-a-zone-by-config acceptance test (FR-ZONE-3 / FOP-2)</strong> joins the redundancy-acceptance family in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/gabbe.config.json" title="open on GitHub" rel="noopener">gabbe.config.json</a></code> <code>required_acceptance_tests</code> (protected-file escalation pre-announced, master plan §5.6): inject a <strong>synthetic</strong> region entry (e.g. <code>iso: 'PT'</code>, a valid bbox, no <code>enabled_adapters</code>, no <code>seed</code>) into an in-memory registry and assert (a) it appears in the selector, (b) coverage-matching global adapters populate it non-empty with correct mode labels, (c) roles with no covering adapter render the explicit no-coverage state, and (d) <strong>nothing outside <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/regions.json" title="open on GitHub" rel="noopener">config/regions.json</a></code> was modified</strong> — the last assertion is what actually proves "zero core change".</li>
+</ol>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li><strong>Positive.</strong> The pivotal enabler: after MW-B, a zone is a config entry, which is what MW-C (prediction per region), MW-D (per-region EAP configs, predicted-impact per zone) and the judges' "comprehensiveness" criterion all stand on. Two adapters buy official alerts for ~38 European countries plus the closed-portal set — a far better comprehensiveness-per-line-of-code ratio than N national adapters, and it converts <a href="../../../../repo/docs/architecture/decisions/ADR-011-multi-region-registry.md.html" title="ADR-011: Multi-Region — Region-Registry Model (CA Live + 1 Non-US Cached; Global-Equivalent Adapters)">ADR-011</a>'s <em>design</em> claim into a <em>demonstrable</em> one on camera (add a region live, watch it populate). Four duplicated ~30-line functions collapse into one path, so the next zone costs nothing and the next <em>role</em> is added once rather than per region. Five latent config fields (<code>iso</code> newly added, <code>tz</code>, <code>lang</code>, <code>enabled_adapters</code>, <code>units</code>) stop being decorative — dead config is a docs-truth liability, and MW-E's docs-truth lens would have flagged every one of them.</li>
+<li><strong>Negative / accepted — the blast radius is the composition root.</strong> <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/live-seed.ts" title="open on GitHub" rel="noopener">src/main/live-seed.ts</a></code> is the single file where every adapter meets every derivation input; a regression there is a regression in <em>every</em> layer of <em>every</em> region simultaneously, and it is exactly the kind of change that silently degrades provenance labels rather than crashing. This is accepted because (a) the four helper families that carry the actual semantics are preserved byte-identical, (b) the characterisation snapshots in §6.3 make any behavioural drift a hard test failure rather than a subtle label change, and (c) the alternative — adding <code>ph</code>/<code>es</code>/<code>gr</code> as three more bespoke <code>enrich*</code> pairs — would make the same file six branches long and would have to be undone before MW-C anyway. <strong>It is still the right call: every later wave is cheaper because of it, and the "add a region by config" claim is either true after MW-B or it is a false claim in the submission.</strong></li>
+<li><strong>Negative / accepted — role resolution introduces a new implicit-behaviour surface.</strong> "Which adapter served this role?" becomes a computed answer rather than a readable literal, which is harder to eyeball. Mitigated by the drift guards (§6.6), by <code>layerSources</code> already recording the serving adapter per layer (<code>buildLayerSources</code>, <code>live-seed.ts:230</code>–<code>:239</code>), and by keeping the role table small, closed and typed.</li>
+<li><strong>Negative / accepted — an aggregator is a single point of failure across ~38 countries.</strong> If <code>feeds.meteoalarm.org</code> degrades, every European zone's official-alert role degrades together. Mitigated by the per-region <code>lkg:&lt;adapterId&gt;:&lt;regionId&gt;</code> cache (already correct), the per-region circuit breakers, and the honest degraded labelling; national anchors (AEMET for <code>es</code>, EFFIS for fire) act as independent corroborators where they exist.</li>
+<li><strong>Negative / accepted — relayed provenance is one hop from the authority.</strong> A SWIC-relayed CAP is as fresh and as correct as the relay; the WMO feeds also lack per-feed licence pages (<code>GLOBAL_ZONE_SOURCE_RESEARCH.md:24</code>). Both facts are labelled in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/NOTICE" title="open on GitHub" rel="noopener">NOTICE</a></code> and <code><a href="../../../../repo/docs/audit/DATA_SOURCE_VERIFICATION.md.html">docs/audit/DATA_SOURCE_VERIFICATION.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/audit/DATA_SOURCE_VERIFICATION.md" title="open on GitHub" rel="noopener">↗</a></code>, and the relay is named in provenance (<a href="../../../../repo/docs/architecture/decisions/ADR-031-region-generic-composition.md.html#4-the-two-aggregator-adapters--what-makes-add-by-config-real">§4</a>).</li>
+<li><strong>Negative / accepted — demo-grade zones are shallow, and the UI says so.</strong> Three of five shipped zones have no national gauge/outage/flood-zone/camera coverage (<a href="../../../../repo/docs/architecture/decisions/ADR-031-region-generic-composition.md.html#5-the-five-shipped-zones-vs-the-extended-roadmap--and-what-demo-grade-honestly-means">§5</a>). The explicit no-coverage state makes this visible rather than hidden — which is the honest-limitations rubric item, not a weakness.</li>
+<li><strong>Risk — the Philippines alert path is unverified</strong> (Finding 7). Owned by a bounded B3 spike with two pre-decided fallbacks, so it cannot become a mid-wave scope crisis.</li>
+<li><strong>Neutral / cleanup.</strong> <strong>Finding 6:</strong> <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/regions.json#L35" title="open on GitHub" rel="noopener">config/regions.json:35</a></code> declares <code>us-ca</code> <code>"units": "imperial"</code>. Units are locked to <strong>universal SI, always labelled</strong> (<a href="../../../../repo/docs/architecture/decisions/ADR-030-i18n-architecture.md.html" title="ADR-030 — Localization: next-intl v4 without i18n routing, English-source catalogs, deterministic core untouched">ADR-030</a>, FU-3), and the field is consumed by nothing (item 12) — so today it is not merely dormant, it is <strong>actively misleading</strong> any reader of the config. MW-B sets it to <code>"metric"</code> (or removes it) and the schema restricts it to <code>"metric"</code>, with a <code>$comment</code> recording that units are intentionally not configurable. This is a docs-truth fix, not a behaviour change: current behaviour is already metric everywhere.</li>
+</ul>
+<h2 id="alternatives-considered">Alternatives considered</h2>
+<ul>
+<li><strong>Add <code>ph</code>/<code>es</code>/<code>gr</code> as three more bespoke <code>enrich*</code> function pairs</strong> (the pattern the code already establishes) — rejected. It is the cheapest single wave and the most expensive project: <code>live-seed.ts</code> grows to six branches and ~1000 lines, MW-C/MW-D must then multiply per branch, "add-by-config" stays a false claim, and the refactor still has to happen before the final audit — with three more callers to migrate.</li>
+<li><strong>A per-region plugin module</strong> (<code>src/main/regions/&lt;id&gt;.ts</code>, each exporting its own enrichment) — rejected. It is tidier than branches but still <em>code per region</em>, so adding a zone remains a code change requiring a release, which fails FR-ZONE-3/FOP-2 outright and defeats the on-camera demo.</li>
+<li><strong>N national adapters instead of the two aggregators</strong> (AEMET, IPMA, DPC, BMKG, PAGASA, HNMS, …) — rejected as the <em>v1 mechanism</em>, kept as the roadmap. Each is a separate licence, auth model, format, fixture set and breakage surface; the research annex documents a dozen with materially different quirks (token-gated ANA, WAF-blocked inaRISK needing a browser UA, GitHub-hosted DPC JSON with a 1000-file API truncation). Two keyless aggregators deliver most of the coverage at a fraction of the maintenance, and <a href="../../../../repo/docs/architecture/decisions/ADR-027-live-camera-sources.md.html" title="ADR-027 — Live camera sources as SourceAdapterPort&lt;CameraFeed&gt;">ADR-027</a> §7's extensibility clause means any national anchor can be added later with zero core change.</li>
+<li><strong>Deriving <code>iso</code> from the bbox by point-in-country lookup</strong> instead of adding the field — rejected: it needs a country-boundary dataset (repo weight, licence, Art. XVI offline cost), and it is <em>wrong</em> for sub-national and cross-border regions. A two-letter code in config is the honest, zero-cost answer.</li>
+<li><strong>Keeping the UI's hardcoded <code>REGIONS</code> array and just adding three rows</strong> — rejected: it fails FU-6 in the most literal way possible, and it guarantees the config and the selector will drift the first time a region is added. Serving <code>GET /regions</code> also retires a documented-but-unserved endpoint (<code>openapi.yaml:183</code>) and finally consumes the already-injected <code>RegionReadModel</code> — a docs-truth win MW-E would otherwise flag.</li>
+<li><strong>Renaming the <code>meteoalarm-ro</code> manifest id outright</strong> — rejected for one release: it would break <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/regions.json" title="open on GitHub" rel="noopener">config/regions.json</a></code>'s <code>ro</code> entry (<code>:56</code>, <code>:62</code>), the drift guard, the <code>SOURCE_METEOALARM_RO_*</code> env contract, and the adapter's existing tests in one commit. A deprecated alias row costs one manifest entry and keeps every gate green (<a href="../../../../repo/docs/architecture/decisions/ADR-031-region-generic-composition.md.html#4-the-two-aggregator-adapters--what-makes-add-by-config-real">§4</a>).</li>
+<li><strong>Fetching the full linked <code>application/cap+xml</code> document per MeteoAlarm entry to obtain real geometry</strong> — rejected for MW-B: it multiplies request volume per region and changes the ACL's honest no-geometry mapping decision (<code>meteoalarm-ro-acl.ts:10</code>–<code>:16</code>). Recorded as post-v1.</li>
+</ul>
+<h2 id="verification">Verification</h2>
+<div class="tw"><table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Gate / test</th>
+<th>Proves</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/live-seed.test.ts" title="open on GitHub" rel="noopener">src/main/live-seed.test.ts</a></code> — <strong>characterisation snapshots</strong>: <code>us-ca</code> and <code>ro</code> <code>CoreSeed</code> + <code>MapInputsSeed</code> byte-identical before/after the refactor under an all-MOCK deterministic registry</td>
+<td>FU-7, migration safety §6.3</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/e2e/visual.spec.ts" title="open on GitHub" rel="noopener">e2e/visual.spec.ts</a></code> — the four <code>cop-*-linux.png</code> baselines pass <strong>unchanged</strong> after B1 (the single MW-B regeneration is reserved for the STORM layer)</td>
+<td>master plan §5.3</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/tests/zones/add-a-zone.test.ts" title="open on GitHub" rel="noopener">tests/zones/add-a-zone.test.ts</a></code> — <strong>new acceptance test</strong>: a synthetic region entry appears in the selector, is populated non-empty by coverage-matching global adapters with correct mode labels, renders the explicit no-coverage state for uncovered roles, and requires <strong>no file change outside <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/regions.json" title="open on GitHub" rel="noopener">config/regions.json</a></code></strong></td>
+<td><strong>FR-ZONE-3 / FOP-2</strong></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/persistence/region-registry.test.ts" title="open on GitHub" rel="noopener">src/adapters/persistence/region-registry.test.ts</a></code> — extended drift guard: existing manifest-id integrity (<code>:57</code>–<code>:75</code>) <strong>plus</strong> every region has valid <code>iso</code>/<code>tz</code>/<code>languages</code>; every primary language ∈ shipped locale set; every composition role exists on ≥1 manifest row</td>
+<td>FU-6, FU-8, FR-ZONE-6</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/schemas/regions.schema.json" title="open on GitHub" rel="noopener">schemas/regions.schema.json</a></code> + a boot-validation test mirroring <code>loadManifest</code> (<code>adapter-registry.ts:90</code>) — the real <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/config/regions.json" title="open on GitHub" rel="noopener">config/regions.json</a></code> validates; malformed entries fail fast without throwing</td>
+<td><a href="../../../../repo/docs/architecture/decisions/ADR-031-region-generic-composition.md.html#2-the-region-schema-precise--s03-turns-this-into-schemasregionsschemajson">§2</a>, <a href="../../../../repo/docs/architecture/decisions/ADR-012-config-for-everything.md.html" title="ADR-012: Config-for-Everything — 12-Factor, Env-Driven Models/Providers/Keys/Flags, Fail-Fast Validation">ADR-012</a> fail-fast</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>src/adapters/_shared/coverage.test.ts</code> — role resolution: GLOBAL matches every region; <code>COUNTRIES</code> matches only on <code>iso</code>; a region <strong>without</strong> <code>iso</code> loses country-scoped adapters and gets the explicit no-coverage state (never a silent blank)</td>
+<td>FOP-2, Art. XVI</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/main/live-composition.test.ts" title="open on GitHub" rel="noopener">src/main/live-composition.test.ts</a></code> — per-region registry isolation and override threading still hold for <strong>five</strong> regions (extends <code>:95</code>–<code>:122</code>)</td>
+<td><a href="../../../../repo/docs/architecture/decisions/ADR-031-region-generic-composition.md.html#1-one-generic-config-driven-composition-path">§1</a>, no cross-region bleed</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/sources/meteoalarm" title="open on GitHub" rel="noopener">src/adapters/sources/meteoalarm/</a>*.test.ts</code> <strong>and</strong> the retained <code>meteoalarm-ro/*.test.ts</code> (incl. <code>:83</code>, <code>:115</code>) — widened adapter resolves the country slug from <code>iso</code> from a static allowlist; the RO alias row keeps its coverage, fixture and env prefix</td>
+<td><a href="../../../../repo/docs/architecture/decisions/ADR-031-region-generic-composition.md.html#4-the-two-aggregator-adapters--what-makes-add-by-config-real">§4</a> backward compatibility, FEV-3</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/sources/wmo-swic" title="open on GitHub" rel="noopener">src/adapters/sources/wmo-swic/</a>*.test.ts</code> — recorded-fixture CAP relay maps to canonical entities; provenance names <strong>both</strong> the relay and the originating authority</td>
+<td>FEV-4</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/tests/redundancy" title="open on GitHub" rel="noopener">tests/redundancy/</a>*</code> — the three mandatory acceptance tests (air-gapped, primary-down, AI-disabled) re-run per shipped zone: with all sources MOCK, each of the five zones renders a populated, correctly-labelled COP from its seed</td>
+<td><strong>FST-2</strong>, Art. XVI</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/src/adapters/channels/http/routing.test.ts" title="open on GitHub" rel="noopener">src/adapters/channels/http/routing.test.ts</a></code> + openapi lint (<code>npx @redocly/cli lint <a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/api/openapi.yaml" title="open on GitHub" rel="noopener">docs/api/openapi.yaml</a></code>) — <code>GET /regions</code> served, envelope carries <code>provenance[]</code> + <code>freshness</code>, <code>x-status: planned</code> removed, <code>RegionView</code> widened</td>
+<td>FU-6, item 14</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Formatting/alerting tests — every displayed timestamp uses <code>Intl.DateTimeFormat</code> in the region's <code>tz</code>; CAP <code>effective</code>/<code>expires</code> respect it; CAP carries the region's primary language <strong>plus English</strong></td>
+<td><strong>FU-8</strong>, <a href="../../../../repo/docs/architecture/decisions/ADR-030-i18n-architecture.md.html" title="ADR-030 — Localization: next-intl v4 without i18n routing, English-source catalogs, deterministic core untouched">ADR-030</a> <a href="../../../../repo/docs/architecture/decisions/ADR-030-i18n-architecture.md.html#7-interop-multilingual-cap-edxl-language-fields">§7</a></td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td><code>npx depcruise</code> + <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/tests/architecture" title="open on GitHub" rel="noopener">tests/architecture/</a>*</code> — role resolution lives in <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/main" title="open on GitHub" rel="noopener">src/main</a></code>/<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/adapters/_shared" title="open on GitHub" rel="noopener">src/adapters/_shared</a></code>; <strong>zero</strong> new edges into <code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/domain" title="open on GitHub" rel="noopener">src/domain</a></code>/<code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/tree/main/src/application" title="open on GitHub" rel="noopener">src/application</a></code></td>
+<td><a href="../../../../repo/docs/architecture/decisions/ADR-001-hexagonal-ports-and-adapters.md.html" title="ADR-001: Hexagonal Ports-and-Adapters + Anti-Corruption Layer as the Core">ADR-001</a> boundary</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td><code><a class="ext" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/NOTICE" title="open on GitHub" rel="noopener">NOTICE</a></code> + <code><a href="../../../../repo/docs/audit/DATA_SOURCE_VERIFICATION.md.html">docs/audit/DATA_SOURCE_VERIFICATION.md</a><a class="gh" href="https://github.com/andreibesleaga/QUEST-BEACON/blob/main/docs/audit/DATA_SOURCE_VERIFICATION.md" title="open on GitHub" rel="noopener">↗</a></code> + THREAT_MODEL — an entry per new source with licence and attribution (EUMETNET, WMO Res.1, AEMET), a row per new egress host, and the region-config validation row</td>
+<td>Art. XI/XIV, master plan <a href="../../../../repo/docs/architecture/decisions/ADR-031-region-generic-composition.md.html#4-the-two-aggregator-adapters--what-makes-add-by-config-real">§4</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="implementation-complete-no-planned--wave-mw-b-master-plan-3">Implementation complete: No (planned — wave MW-B, master plan §3)</h2>
+<p>Scope: <strong>B1</strong> engine-generic refactor (region schema + <code>iso</code>/<code>tz</code>/<code>languages</code>, role resolution, one generic enrichment path, <code>GET /regions</code> served, UI selector from config, characterisation snapshots first) → <strong>B2</strong> STORM/TYPHOON type + track/cone/surge + map layer (<strong>the single visual-baseline regeneration</strong>, <a href="../../../../repo/docs/architecture/decisions/ADR-032-storm-hazard-family.md.html" title="ADR-032 — Storm hazard family: STORM incident type + TRACK/CONE/STORMSURGE geometry kinds">ADR-032</a>) → <strong>B3</strong> the two aggregator adapters + the <strong>PAGASA-via-SWIC verification spike</strong> (Finding 7) + Mediterranean zone configs → <strong>B4</strong> shipped-zone seeds + golden scenarios + <code>fil</code>/<code>el</code> locale promotion + redundancy-acceptance rows. Findings 6 and 7 and migration trap §6.4 (the <code>RegionSelector</code> label) are inputs to B1/B3 and must be reflected in the S03 spec deltas and S04 task decomposition.</p>
+<footer>Built 02 Jan 2027, 12:24 by build_html.py. Everything on this page is from the public repository or the submitted documents.</footer></main><script>
+(function(){
+var q=document.getElementById('q'),box=document.getElementById('hits'),root=document.body.getAttribute('data-root'),idx=null,loading=false,sel=-1;
+function load(cb){if(idx){cb();return}if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search-index.js';
+ s.onload=function(){idx=window.SEARCH_INDEX||[];for(var i=0;i<idx.length;i++){idx[i].lt=idx[i].t.toLowerCase();idx[i].lx=idx[i].lt+' '+idx[i].x.toLowerCase()}cb()};
+ s.onerror=function(){box.innerHTML='<div class="n">The search index could not be loaded.</div>';box.style.display='block'};document.head.appendChild(s)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,terms){var out=esc(s);terms.forEach(function(t){if(!t)return;var re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');out=out.replace(re,'<mark>$1</mark>')});return out}
+function run(){var v=q.value.trim().toLowerCase();if(v.length<2){box.style.display='none';return}
+ var terms=v.split(/\s+/),res=[];
+ for(var i=0;i<idx.length;i++){var e=idx[i],ok=true,score=(9-e.k)*100;
+  for(var j=0;j<terms.length;j++){var t=terms[j];if(e.lx.indexOf(t)<0){ok=false;break}if(e.lt.indexOf(t)>=0)score+=60}
+  if(ok){if(e.lx.indexOf(v)>=0)score+=40;res.push([score,i])}}
+ res.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+ var html='';if(!res.length)html='<div class="n">Nothing found for “'+esc(q.value)+'”.</div>';
+ else{html='<div class="n">'+res.length+' place'+(res.length>1?'s':'')+(res.length>60?' — the first 60':'')+'</div>';
+  res.slice(0,60).forEach(function(r){var e=idx[r[1]],lx=e.x.toLowerCase(),p=lx.indexOf(terms[0]);if(p<0)p=0;
+   var a=Math.max(0,p-80),sn=(a>0?'…':'')+e.x.substr(a,220)+(a+220<e.x.length?'…':'');
+   html+='<a href="'+root+e.u+'"><span class="k">'+esc(e.g)+'</span><span class="t">'+mark(e.t,terms)+'</span><br><span class="s">'+mark(sn,terms)+'</span></a>'})}
+ box.innerHTML=html;box.style.display='block';sel=-1}
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){load(run)},120)});
+q.addEventListener('focus',function(){load(function(){if(q.value.trim().length>1)run()})});
+document.addEventListener('keydown',function(e){
+ if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Escape'){box.style.display='none';q.blur()}
+ else if(document.activeElement===q&&(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Enter')){var a=box.querySelectorAll('a');if(!a.length)return;
+  if(e.key==='Enter'){if(sel<0)sel=0;a[sel].click();return}
+  e.preventDefault();if(sel>=0)a[sel].classList.remove('on');sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[sel].classList.add('on');a[sel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&e.target!==q)box.style.display='none'});
+})();
+</script></body></html>
