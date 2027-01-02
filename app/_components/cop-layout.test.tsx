@@ -62,9 +62,14 @@ describe('CopLayout resize divider', () => {
     // Only the layout's own direction read is overridden; every other caller (a11y name) gets the real thing.
     vi.spyOn(window, 'getComputedStyle').mockImplementation((el: Element) => {
       const cs = real(el);
-      return el.tagName === 'ASIDE'
-        ? Object.defineProperty(cs, 'direction', { value: direction, configurable: true })
-        : cs;
+      if (el.tagName !== 'ASIDE') return cs;
+      return new Proxy(cs, {
+        get: (target, key) => {
+          if (key === 'direction') return direction;
+          const value: unknown = Reflect.get(target, key);
+          return typeof value === 'function' ? value.bind(target) : value;
+        },
+      });
     });
   });
   afterEach(() => vi.restoreAllMocks());

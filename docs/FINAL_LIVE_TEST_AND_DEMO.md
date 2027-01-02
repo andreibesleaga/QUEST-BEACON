@@ -153,7 +153,7 @@ npm run docker:up
 Use the npm script, not bare `docker compose up`: it renders your `.env` into the compose env-file
 first — bare compose skips that step and the stack falls back to the offline defaults.
 **VERIFY:** db healthy → migrate exit 0 → app on :3000; 19 tables; `GET /api/v1/status` 200 envelope;
-`.well-known/sustainability` 200. `FEATURE_STORE=postgres` is preset — submit an SOS report, restart the
+`.well-known/sustainability-data` 200 when `SUSTAINABILITY_DECLARATION` is set, else 404. `FEATURE_STORE=postgres` is preset — submit an SOS report, restart the
 app container, report survives (durable) and audit hash-chain intact.
 
 ### C. US-CA LIVE (keyless real egress)
@@ -293,7 +293,7 @@ DATA_SOURCE_COMPOSITION=adapters AUTH_DEV_TRUST_HEADER=on rm -rf .next && npm ru
 | 9a | **Live Views:** toggle "Live cameras" → click an ALERT fire-camera pin → live PTZ view opens in a new tab; then "Google Earth 3D" of the incident from the SitRep External-views panel | Innovation · Comprehensiveness · Timeliness |
 | 10 | Romania switch: same golden path, EU sources (portability beyond US) | Comprehensiveness |
 | 11 | Phone breakpoint + dark mode + keyboard-only pass (axe-clean) | Usability |
-| 12 | Close: `.well-known/sustainability`, audit hash-chain, "reproduce it: docker compose up + this file" | Trust/all |
+| 12 | Close: `.well-known/sustainability-data`, audit hash-chain, "reproduce it: docker compose up + this file" | Trust/all |
 
 ---
 

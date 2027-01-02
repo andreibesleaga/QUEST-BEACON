@@ -245,3 +245,37 @@ test('fields nominated by Connection are not forwarded in either direction', asy
     await close(dep.server);
   }
 });
+
+test('the privacy page and its style are answered here in both states, and say whom to call', async () => {
+  const dep = stubDeployment();
+  const depPort = await listen(dep.server);
+  for (const port of [null, depPort]) {
+    const f = await front(port);
+    try {
+      const res = await fetch(`${f.base}/privacy`);
+      assert.equal(res.status, 200);
+      assert.equal(res.headers.get('x-from'), null);
+      assert.match(res.headers.get('content-security-policy'), /default-src 'none'/);
+      const text = (await res.text()).replace(/\s+/g, ' ');
+      assert.match(text, /not an emergency service/);
+      assert.match(text, /call 112, 911 or your local emergency number/);
+      assert.match(text, /Andrei N\. Besleaga/);
+      const css = await fetch(`${f.base}/offline-assets/style.css`);
+      assert.match(css.headers.get('content-type'), /text\/css/);
+    } finally {
+      await close(f.server);
+    }
+  }
+  await close(dep.server);
+});
+
+test('the front page says it is not an emergency service and links the privacy page', async () => {
+  const f = await front(null);
+  try {
+    const text = (await (await fetch(`${f.base}/`)).text()).replace(/\s+/g, ' ');
+    assert.match(text, /not an emergency service\.<\/b> In danger, call 112, 911/);
+    assert.match(text, /href="\/privacy"/);
+  } finally {
+    await close(f.server);
+  }
+});

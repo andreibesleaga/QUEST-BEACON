@@ -1,11 +1,12 @@
 # BEACON — release. Supply-chain evidence (docs/CI_CD_PLAN.md §3 Phase 3, audit Pillar 6):
 #   build → CycloneDX SBOM → SLSA L2 provenance → Sigstore cosign keyless signature → signed GitHub Release.
 #
-# Gated by: a green ci.yml on the commit + a semver tag `vX.Y.Z`. Has NOT been executed (no remote/tag yet).
+# Gated by: a green ci.yml on the commit + a semver tag `vX.Y.Z`. State, January 2027: switched off on GitHub.
+#   Its runs on the v2.0.x tags failed, so no signed release exists; releases are made by hand from a tag.
 #
-# TODO(pin): replace every `@vN` with a full commit SHA before enabling — EXCEPT the SLSA generator
-#   reusable workflow, which MUST stay referenced by a semantic version TAG (it verifies its own ref;
-#   SHA-pinning it is unsupported). See .github/PINNING_CHECKLIST.md for the per-action list + this exception.
+# Every action is pinned to a full commit, with its version in a comment (2 January 2027).
+#   Checklist and the one exception: .github/PINNING_CHECKLIST.md.
+#   The SLSA generator reusable workflow stays on a version TAG: it verifies its own ref and refuses a commit.
 #
 # Artifact note: BEACON is a Next.js app, not a publishable library, so there is no `dist/*.tgz`. We sign
 # `npm pack` output (the versioned source+manifest tarball). Packaging the `.next` standalone build instead
@@ -29,8 +30,8 @@ jobs:
       digest: ${{ steps.hash.outputs.digest }}
       tarball: ${{ steps.pack.outputs.tarball }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -49,7 +50,7 @@ jobs:
         run: |
           echo "digest=$(sha256sum "${{ steps.pack.outputs.tarball }}" | base64 -w0)" >> "$GITHUB_OUTPUT"
       - name: Upload build artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: release-artifacts
           path: |
@@ -58,7 +59,7 @@ jobs:
           retention-days: 30
 
   provenance:
-    # SLSA Level 2 build provenance. Referenced by TAG on purpose (see header TODO(pin) exception).
+    # SLSA Level 2 build provenance. Referenced by TAG on purpose (see the exception in the header).
     needs: [build]
     permissions:
       id-token: write # OIDC — sign the provenance
@@ -77,18 +78,18 @@ jobs:
       id-token: write # OIDC — keyless cosign (Fulcio + Rekor)
       contents: write # create/attach the GitHub Release
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Download build artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: release-artifacts
-      - uses: sigstore/cosign-installer@v3
+      - uses: sigstore/cosign-installer@398d4b0eeef1380460a10c8013a76f728fb906ac # v3.10.1
       - name: Sign the tarball (keyless)
         run: |
           cosign sign-blob --yes "${{ needs.build.outputs.tarball }}" \
             --bundle beacon.cosign.bundle
       - name: Publish signed GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
         with:
           files: |
             ${{ needs.build.outputs.tarball }}

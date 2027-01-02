@@ -100,7 +100,7 @@ tags:
   - name: Sustainability
     description: |
       Out-of-band, machine-readable energy/carbon disclosure (ADR-020). Served at the origin root
-      `/.well-known/sustainability` (RFC 8615), NOT under `/api/v1`. Modeled/estimated values, heavily cached.
+      `/.well-known/sustainability-data` (RFC 8615), NOT under `/api/v1`. The operator's own declaration, served unchanged and cached.
   - name: System
     description: Operational health of source adapters — backs the stale/unavailable UI badge (role PUBLIC).
 
@@ -1851,85 +1851,61 @@ paths:
                       code: { type: string, const: NOT_FOUND }
                       message: { type: string }
 
-  /.well-known/sustainability:
+  /.well-known/sustainability-data:
     get:
-      operationId: getSustainabilityReport
+      operationId: getSustainabilityDeclaration
       tags: [Sustainability]
-      summary: Get the modeled energy/carbon sustainability report
+      summary: Get the operator's sustainability declaration
       description: |
         Optional out-of-core plugin / basic alignment example (non-blocking; not a core acceptance gate). ADR-020 / FR-14. Out-of-band, discoverable, machine-readable sustainability disclosure
-        (RFC 8615 well-known URI; RFC `draft-besleaga-green-sustainability-wellknown-05`).
+        (RFC 8615 well-known URI; Internet-Draft `draft-besleaga-sustainability-wellknown-12`).
 
-        **Served at the origin ROOT — `https://<host>/.well-known/sustainability` — OUTSIDE the
+        **Served at the origin ROOT — `https://<host>/.well-known/sustainability-data` — OUTSIDE the
         `/api/v1` base path** (the `servers` base does not apply to this path). It is intentionally
         out-of-band so it adds **zero** per-request overhead to the crisis hot path (Article XVI).
 
-        Values are **estimated / modeled (demo)**: `measurement-method` is `third-party-modeled` and
-        `methodology-uri` resolves to `docs/SUSTAINABILITY.md`. Numbers are deterministic/modeled —
-        never LLM-produced (Article XII). Aligns with GHG Protocol scopes, GSF Software Carbon
-        Intensity (ISO/IEC 21031:2024), and CSRD/ESRS-E1 optional fields.
-
-        A Basic response is a single `SustainabilityReport` object; an extended trend request
-        (`granularity`) returns an ARRAY of them (capped at 366 objects per the draft's DoS guidance).
-        Read-only and unauthenticated; gated by `SUSTAINABILITY_ENABLED` (CONFIGURATION §5a).
+        The body is the **operator's own declaration**, supplied whole in `SUSTAINABILITY_DECLARATION`
+        (CONFIGURATION §5a) and served unchanged, so a `signed` member still verifies. BEACON checks
+        the text against the draft's schema and computes no figure itself; no value is LLM-produced
+        (Article XII). Query parameters are ignored, as the draft allows for a static declaration.
+        Read-only and unauthenticated.
       x-required-role: PUBLIC
       x-served-at-origin-root: true
       security:
         - {}
       parameters:
-        - name: period
-          in: query
+        - name: If-None-Match
+          in: header
           required: false
-          description: |
-            OPTIONAL (extended). Reporting period to report on, RFC 3339 form `YYYY | YYYY-MM |
-            YYYY-MM-DD`. Basic level defaults to the most recently completed full calendar month.
-          schema: { type: string, pattern: '^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$' }
-        - name: granularity
-          in: query
-          required: false
-          description: |
-            OPTIONAL (extended). Slice the `period` into a trend; the response becomes an ARRAY of
-            `SustainabilityReport` objects (≤366; draft Array-Size limit).
-          schema: { type: string, enum: [daily, monthly, yearly] }
-        - name: target
-          in: query
-          required: false
-          description: |
-            OPTIONAL (extended). Report on a specific resource path instead of the whole origin;
-            echoed back as `target-path` on the object.
+          description: The entity tag of the declaration the consumer already holds.
           schema: { type: string }
       responses:
         '200':
           description: |
-            A modeled, schema-valid sustainability report — a single object (Basic) OR an array of
-            them (extended trend). Mirrors `schemas/sustainability-v05.schema.json`.
+            The declaration: a single object, or an array of them (several periods or targets).
+            Checked against `schemas/sustainability-data.jtd.json` before it is served.
 
-            **Caching:** the document is heavily cached (ADR-020 / draft Operational Considerations):
-            responses carry `Cache-Control: public, max-age=...`, `ETag`, and `Last-Modified`; clients
-            SHOULD honor them and avoid frequent re-fetches.
+            **Caching:** responses carry `Cache-Control: public, max-age=3600` and a strong `ETag`.
           headers:
             Cache-Control:
-              schema: { type: string, example: 'public, max-age=86400' }
+              schema: { type: string, example: 'public, max-age=3600' }
             ETag:
               schema: { type: string }
-            Last-Modified:
-              schema: { type: string }
+            Access-Control-Allow-Origin:
+              schema: { type: string, example: '*' }
           content:
-            application/json:
+            application/sustainability-data+json:
               schema:
                 oneOf:
-                  - $ref: '#/components/schemas/SustainabilityReport'
+                  - $ref: '#/components/schemas/SustainabilityDeclaration'
                   - type: array
-                    description: |
-                      Trend response (extended `granularity`). Capped at 366 objects per the draft's
-                      Array-Size Limits security consideration.
-                    minItems: 1
-                    maxItems: 366
-                    items: { $ref: '#/components/schemas/SustainabilityReport' }
-        '400': { $ref: '#/components/responses/BadRequest' }
+                    items: { $ref: '#/components/schemas/SustainabilityDeclaration' }
+        '304':
+          description: The consumer already holds the current declaration (`If-None-Match` matched). No body.
         '404':
-          description: Sustainability reporting disabled (`SUSTAINABILITY_ENABLED=off`) — the well-known URI is not served.
-        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+          description: No declaration is supplied (`SUSTAINABILITY_DECLARATION` is empty) — the well-known URI is not served.
+        '500':
+          description: The supplied text is not a declaration. It is not served; the error names the fault.
 
 components:
   securitySchemes:
@@ -3683,127 +3659,131 @@ components:
           description: Delta payload (generalized data only on the public channel — ST3).
 
     # ---------------------------------------------------------------------------
-    # Sustainability disclosure (ADR-020) — mirrors schemas/sustainability-v05.schema.json
+    # Sustainability declaration (ADR-020) — generated from schemas/sustainability-data.jtd.json
     # ---------------------------------------------------------------------------
 
-    SustainabilityReport:
+    SustainabilityDeclaration:
       type: object
       description: |
-        One modeled energy/carbon report object served at `GET /.well-known/sustainability`
-        (ADR-020; RFC `draft-besleaga-green-sustainability-wellknown-05`). Faithful to
-        `schemas/sustainability-v05.schema.json`. Mandatory fields per the draft's "Mandatory
-        Response Fields"; optional fields align with GHG Protocol scopes, GSF Software Carbon
-        Intensity (ISO/IEC 21031:2024 = `sci-score`), and CSRD/ESRS-E1. BEACON publishes
-        ESTIMATED / MODELED values (`measurement-method: third-party-modeled`,
-        `methodology-uri` → docs/SUSTAINABILITY.md). Unknown fields are permitted (forward
-        compatibility — clients MUST tolerate them).
-      additionalProperties: true
+        One declaration object of `draft-besleaga-sustainability-wellknown-12`, served at
+        `GET /.well-known/sustainability-data` (ADR-020). Generated from the draft's own schema,
+        `schemas/sustainability-data.jtd.json`, which is what the server checks. It is the operator's
+        text: BEACON computes none of these values. Members a later revision defines are permitted.
       required:
-        - version
-        - updated
-        - capabilities
-        - provider
-        - measurement-method
-        - methodology-uri
-        - reporting-period
-        - energy-consumption
-        - energy-unit
-        - carbon-footprint
-        - carbon-unit
+        [updated, capabilities, provider, measurement-method, methodology-uri, period, target]
+      additionalProperties: true
       properties:
-        version:
-          type: string
-          pattern: '^[0-9]+\.[0-9]+$'
-          description: Document schema version `major.minor` (e.g. '1.0', '1.1').
         updated:
           type: string
           format: date-time
-          description: RFC 3339 timestamp when the document was last updated (freshness anchor).
+          description: 'When the object was last changed (RFC 3339 date-time).'
         capabilities:
           type: string
           enum: [basic, extended]
-          description: Service level. `extended` indicates support for the optional query parameters.
+          description: '`basic`: the origin serves this document as it is. `extended`: the origin also answers the query parameters of the draft. BEACON serves the text unchanged and ignores query parameters.'
         provider:
           type: string
-          minLength: 1
-          description: Entity operating the origin and publishing the metadata (e.g. 'BEACON (sustain@beacon.local)').
+          description: 'The entity operating the origin, with a contact.'
         measurement-method:
           type: string
-          minLength: 1
-          description: |
-            Methodology label/reference (e.g. hardware-metered, hardware-estimated, cloud-billing,
-            third-party-modeled). BEACON publishes `third-party-modeled` for the demo.
+          enum: [hardware-metered, hardware-estimated, cloud-billing, third-party-modeled]
+          description: 'How the figures were obtained.'
         methodology-uri:
           type: string
-          format: uri-reference
-          minLength: 1
-          description: Link to the full calculation methodology. For BEACON this resolves to docs/SUSTAINABILITY.md.
-        reporting-period:
+          description: 'URI reference to the description of how the figures were made.'
+        period:
+          type: object
+          required: [start, end]
+          properties:
+            start: { type: string, format: date-time }
+            end: { type: string, format: date-time }
+          description: 'The period the object covers: `start` included, `end` excluded.'
+        target:
           type: string
-          pattern: '^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$'
-          description: Timeframe covered (RFC 3339 `YYYY | YYYY-MM | YYYY-MM-DD`; Basic defaults to the last full calendar month).
+          description: 'What the object is about: a host, a path that begins with "/", or a name.'
         energy-consumption:
           type: number
-          minimum: 0
-          description: Total energy consumed by the host (or target resource) during the reporting period.
+          description: 'Energy used in the period, in `energy-unit` (kWh when absent).'
         energy-unit:
           type: string
           enum: [Wh, kWh, MWh, GWh]
-          description: Fixed literal energy unit (draft).
+          description: 'Unit of `energy-consumption`.'
         carbon-footprint:
           type: number
-          minimum: 0
-          description: Total carbon impact expressed in `carbon-unit`.
+          description: 'Emissions in the period, in `carbon-unit` (gCO2e when absent).'
         carbon-unit:
           type: string
-          enum: [gCO2e, kgCO2e, mtCO2e]
-          description: Fixed literal carbon unit (draft).
-        target-path:
-          type: string
-          pattern: '^/'
-          description: OPTIONAL. The resource path requested as `target` (e.g. '/api/v1/incidents').
+          enum: [gCO2e, kgCO2e, tCO2e]
+          description: 'Unit of `carbon-footprint` and of the scope members.'
         carbon-accounting:
           type: string
           enum: [location-based, market-based]
-          description: OPTIONAL. GHG Protocol accounting basis (demo uses location-based).
+          description: 'GHG Protocol scope 2 accounting method.'
         scope-1:
           type: number
-          minimum: 0
-          description: OPTIONAL. Estimated Scope 1 (direct) carbon emissions (≈0 for BEACON — no direct combustion).
+          description: 'Scope 1 emissions, in `carbon-unit`.'
         scope-2:
           type: number
-          minimum: 0
-          description: OPTIONAL. Estimated Scope 2 (indirect / purchased-energy) carbon emissions.
+          description: 'Scope 2 emissions, in `carbon-unit`.'
         scope-3:
           type: number
-          minimum: 0
-          description: OPTIONAL. Estimated Scope 3 (value-chain) carbon emissions.
+          description: 'Scope 3 emissions, in `carbon-unit`.'
         sci-score:
           type: number
-          minimum: 0
-          description: OPTIONAL. Software Carbon Intensity per GSF / ISO/IEC 21031:2024 = ((E*I)+M)/R.
+          description: 'Software Carbon Intensity (ISO/IEC 21031:2024), in grams of CO2e per `functional-unit`, which is then present.'
         functional-unit:
           type: string
-          minLength: 1
-          description: OPTIONAL. SCI normalization unit (e.g. 'per-thousand-COP-requests'); documented in methodology-uri.
-        carbon-intensity-gCO2-per-kWh:
+          enum:
+            [
+              per-request,
+              per-transaction,
+              per-page-view,
+              per-session,
+              per-user,
+              per-job,
+              per-token,
+              per-inference,
+              per-gigabyte,
+              per-gigabyte-hour,
+              per-vcpu-hour,
+              per-device,
+            ]
+          description: 'The unit of `sci-score`.'
+        carbon-intensity-gCO2e-per-kWh:
           type: number
-          minimum: 0
-          description: OPTIONAL. Weighted grid carbon intensity in grams CO2 per kWh.
-        estimated-annual-emissions-kgCO2:
+          description: 'Grid carbon intensity used, in gCO2e per kWh.'
+        estimated-annual-emissions-kgCO2e:
           type: number
-          minimum: 0
-          description: OPTIONAL. Estimated annual emissions attributable to the origin (kg CO2e).
+          description: "The publisher's estimate of a year of emissions, in kgCO2e."
         renewable-energy:
           type: number
-          minimum: 0
-          maximum: 100
-          description: OPTIONAL. Percentage of energy from sustainable renewable sources (0–100).
+          description: 'Percentage of energy from renewable sources, 0 to 100.'
+        target-type:
+          type: string
+          enum:
+            [origin, path, organization, facility, service, product, device, tenant, data-source]
+          description: 'What kind of thing `target` names.'
         verifiable-attestation-uri:
           type: string
-          format: uri-reference
-          description: OPTIONAL. Link to a verifiable credential / attestation (anti-greenwashing). NOT proof of the metrics.
+          description: 'URI reference to a statement about the metrics, signed by a party other than the publisher.'
         disclosure-uri:
           type: string
-          format: uri-reference
-          description: OPTIONAL (schema 1.1+). Discovery link to a machine-readable disclosure index (e.g. carbon.txt). Not proof of the metrics.
+          description: 'URI reference to a published disclosure, such as a sustainability report.'
+        upstream:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            required: [declaration]
+            properties:
+              declaration:
+                { type: string, description: URI reference to the provider's declaration. }
+              role: { type: string, enum: [hosting, colocation, cloud, cdn, network, electricity] }
+          description: 'Declarations of the providers this target runs on.'
+        extensions:
+          type: object
+          additionalProperties: { type: object }
+          description: "The publisher's own data: each name is a URI, each value an object."
+        signed:
+          type: string
+          description: 'A JWS (compact serialization) whose payload is the other members of this object.'

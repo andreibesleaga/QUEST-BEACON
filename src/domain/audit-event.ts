@@ -1,7 +1,8 @@
 // BEACON — AUDIT_EVENT entity (E1·T-083). Append-only, tamper-evident hash chain (ADR-017/ADR-022, D-27).
-// Pure domain: no framework/HTTP/DB imports (F9). NB: NO node:crypto here — the domain uses a
-// deterministic string hash (FNV-1a over canonical JSON) so the chain is verifiable in pure TS.
-// The persistence adapter wraps this with real SHA-256 for cryptographic strength (see schema.sql).
+// Pure domain: no framework/HTTP/DB imports (F9). NB: NO node:crypto here — the link is SHA-256 over
+// canonical JSON from @noble/hashes (pure TypeScript, no I/O), so the chain verifies in any runtime.
+import { sha256 } from '@noble/hashes/sha2.js';
+import { bytesToHex, utf8ToBytes } from '@noble/hashes/utils.js';
 import type { AuditEventId, AppUserId } from './value-objects/ids.js';
 import { InvariantViolation } from './errors.js';
 
@@ -45,21 +46,14 @@ export interface MakeAuditEventInput extends AuditPayload {
   readonly prevHash?: string;
 }
 
-// ---- deterministic pure string hash (FNV-1a, 32-bit) -----------------------------------------
-// FNV-1a is fast, dependency-free and deterministic — adequate for the DOMAIN-level chain link.
-// Real cryptographic SHA-256 wrapping happens in the adapter (schema.sql: hash = H(prev_hash || row)).
-const FNV_OFFSET_BASIS = 0x811c9dc5;
-const FNV_PRIME = 0x01000193;
-
-function fnv1a(input: string): string {
-  let h = FNV_OFFSET_BASIS;
-  for (let i = 0; i < input.length; i++) {
-    h ^= input.charCodeAt(i);
-    // Multiply by the FNV prime in 32-bit space (Math.imul avoids float precision loss).
-    h = Math.imul(h, FNV_PRIME);
-  }
-  // Coerce to unsigned 32-bit and render as fixed 8-char hex so the chain is length-stable.
-  return (h >>> 0).toString(16).padStart(8, '0');
+// ---- SHA-256 of a string, as 64 hex characters -----------------------------------------------
+// Until January 2027 this was a 32-bit FNV-1a checksum, which catches accidents but not an attacker: a
+// matching forgery takes seconds to compute. A chain written before that date does not verify here; the
+// stores leave its rows as they are and start a new chain after it (`canContinueChain`).
+// What the chain still cannot show: a rewrite of the WHOLE chain by someone with write access to the store.
+// That needs the latest hash kept somewhere else.
+function digest(input: string): string {
+  return bytesToHex(sha256(utf8ToBytes(input)));
 }
 
 // Canonical JSON with recursively sorted keys → identical payloads always hash identically,
@@ -76,10 +70,18 @@ function canonicalize(value: unknown): string {
 
 /**
  * Deterministically derive an event's chain hash from its predecessor's hash and its payload.
- * hash = FNV1a( prevHash ?? '' || '|' || canonicalJSON(payload) ). Genesis events pass prevHash undefined.
+ * hash = SHA256( prevHash ?? '' || '|' || canonicalJSON(payload) ). Genesis events pass prevHash undefined.
  */
 export function linkHash(prevHash: string | undefined, payload: AuditPayload): string {
-  return fnv1a(`${prevHash ?? ''}|${canonicalize(payload)}`);
+  return digest(`${prevHash ?? ''}|${canonicalize(payload)}`);
+}
+
+/**
+ * Whether a new event may be chained onto this stored hash: only if this version's digest wrote it (64 hex
+ * characters). After an older, 8-character tail a new chain starts, so each chain verifies as a whole.
+ */
+export function canContinueChain(tailHash: string | null | undefined): tailHash is string {
+  return typeof tailHash === 'string' && /^[0-9a-f]{64}$/.test(tailHash);
 }
 
 function toPayload(input: AuditPayload): AuditPayload {
@@ -107,12 +109,10 @@ export function canonicalJson(value: unknown): string {
 
 /**
  * Deterministic digest of an arbitrary evidence record, using the SAME hash primitive as the chain link.
- * Pairs with `AuditPayload.evidenceDigest`. NB the domain hash is FNV-1a (see the file header): it detects
- * accidental and casual tampering, and the persistence layer wraps rows with real SHA-256 — that two-tier
- * posture is pre-existing and documented, not introduced here.
+ * Pairs with `AuditPayload.evidenceDigest`.
  */
 export function evidenceDigest(value: unknown): string {
-  return fnv1a(canonicalize(value));
+  return digest(canonicalize(value));
 }
 
 export function makeAuditEvent(input: MakeAuditEventInput): AuditEvent {

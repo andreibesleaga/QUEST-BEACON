@@ -3,6 +3,7 @@
 // envelope contract (data + non-empty provenance + freshness; citations on sitrep), the DomainError→status
 // mapping (400/403/404/409/422), RBAC, and the per-actor rate-limit 429.
 import type { Geometry } from '@/domain/value-objects/geo.js';
+import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import type { Envelope } from '@/ports/interaction.js';
 import { statusForError } from './error-mapping.js';
@@ -259,13 +260,39 @@ describe('handleHttp — system probes', () => {
     expect(res.body).toEqual({ role: 'PUBLIC' });
   });
 
-  it('GET /.well-known/sustainability serves the schema-valid plugin report', async () => {
-    const res = await handleHttp(
+  it("GET /.well-known/sustainability-data serves the operator's declaration, and 404 without one", async () => {
+    const withEnv = (env: Record<string, string>) =>
+      deps({ core: { clock: () => FIXED, newId: counterIds(), env } });
+    const declaration = readFileSync(
+      'fixtures/sustainability/declaration-draft-introduction.json',
+      'utf8',
+    ).trim();
+    const served = await handleHttp(
+      req({ method: 'GET', path: '/.well-known/sustainability-data' }),
+      withEnv({ SUSTAINABILITY_DECLARATION: declaration }),
+    );
+    expect(served.status).toBe(200);
+    expect(served.body).toBe(declaration);
+    const held = await handleHttp(
+      req({
+        method: 'GET',
+        path: '/.well-known/sustainability-data',
+        headers: { 'if-none-match': served.headers.etag },
+      }),
+      withEnv({ SUSTAINABILITY_DECLARATION: declaration }),
+    );
+    expect(held.status).toBe(304);
+    const none = await handleHttp(
+      req({ method: 'GET', path: '/.well-known/sustainability-data' }),
+      withEnv({}),
+    );
+    expect(none.status).toBe(404);
+    // The address of the older draft is gone.
+    const old = await handleHttp(
       req({ method: 'GET', path: '/.well-known/sustainability' }),
       deps(),
     );
-    expect(res.status).toBe(200);
-    expect((res.body as Record<string, unknown>)['measurement-method']).toBe('third-party-modeled');
+    expect(old.status).toBe(404);
   });
 });
 

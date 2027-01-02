@@ -21,7 +21,7 @@ const PROJECT_LINKS = [
   { label: 'README', href: `${REPOSITORY}#readme` },
   { label: 'Judge matrix', href: `${REPOSITORY}/blob/main/JUDGE_MATRIX.md` },
   { label: 'Operator guide', href: `${REPOSITORY}/blob/main/docs/OPERATOR_GUIDE.md` },
-  { label: 'Reference documentation', href: 'https://quest-beacon-reference.up.railway.app/' },
+  { label: 'Reference documentation', href: 'https://andreibesleaga.github.io/QUEST-BEACON/' },
 ] as const;
 
 export function ProjectLinks(): ReactNode {

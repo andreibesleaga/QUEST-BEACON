@@ -11,8 +11,9 @@ Please report suspected vulnerabilities **privately** — do not open a public i
   prefer otherwise.
 
 ## Scope
-BEACON is a **pre-release contest entry** (IEEE Response Quest 2026, Phase 3) — the implementation is
-complete and gated, but it has not been operated in a real deployment and carries no production warranty.
+BEACON is a **finished contest entry** (IEEE Response Quest 2026, Phase 3): the implementation is complete and
+gated, but it has not been operated by an emergency service and carries no production warranty. Since January 2027
+the repository is kept as it is; before a real deployment, update the dependencies and run the checks below again.
 In scope: the web app and API routes (`app/**`), the domain/application core and adapters (`src/**`),
 the AI-compliance gateway, and the interop surfaces (CAP v1.2 / EDXL-RM).
 Out of scope: third-party data providers' own services (report those upstream), and the gitignored
@@ -37,7 +38,7 @@ Stated precisely, because an over-claimed control is worse than a missing one.
 | **OSV-Scanner** (lockfile CVEs) | ✅ wired — same job |
 | **CycloneDX SBOM** + SHA-256 digests | ✅ wired — `.github/workflows/release.yml`. ⚠️ State on 2026-10-29: that workflow has failed at its SBOM step in all 6 runs so far (5 tags) and is disabled on GitHub, so no release carries an SBOM |
 | **cosign keyless signing** + SLSA-3 provenance | ✅ wired — `.github/workflows/release.yml`. ⚠️ Never reached: both jobs run after the SBOM step above, so no release is signed or carries provenance |
-| **SAST (CodeQL / Semgrep)** | ⛔ **NOT wired.** Planned only — see `.github/PINNING_CHECKLIST.md` and the header note in `ci.yml`. Do not read "SAST" into the security job; it is SCA + secrets, not static analysis. |
+| **SAST (CodeQL)** | ✅ on — GitHub's own default setup, since 24 November 2026 (JavaScript, TypeScript, Actions); it is not part of `ci.yml`, and its findings are on the Security tab (0 open on 2027-01-02). Semgrep is not wired; it was run once by hand in the review of 2027-01-02. |
 | **Container scanning (Trivy)** | ⛔ **NOT wired.** Planned; `.github/PINNING_CHECKLIST.md`. |
 
 ⚠️ The `security` job is **non-blocking** today (`continue-on-error: true`, `ci.yml:184`) — a deliberate
@@ -65,3 +66,15 @@ Re-run 2026-11-28: OSV-Scanner showed one advisory without an entry — GHSA-5fp
 cookie-scope forgery (Medium, test tooling only, fixed in 20.14.6). It is now listed with its reason;
 the entry for the withdrawn `braces` advisory was removed the same day. Ten accepted advisories remain,
 all in development tools.
+
+Security review 2027-01-02, before the repository was closed: virus scan, secret scan of the whole history,
+OSV-Scanner over the lockfile, Semgrep (OWASP Top Ten, security-audit, Dockerfile and GitHub Actions rules), and a
+reading of the authentication, gateway, audit and deployment code. Fixed: the audit chain's link is now SHA-256 (it
+was a 32-bit checksum); the Compose database port answers on the local machine only; the Kubernetes containers may
+not gain privileges; every GitHub Action except the SLSA generator is pinned to a commit. The secret scan's nine hits
+are three harmless lines (a test constant, the name of an environment variable, the name of a type). Dependencies:
+runtime **0**; whole tree **0 critical, 0 high**, and two accepted moderate advisories in Vitest's mocking package, which the
+tests use and the runtime image does not contain (`osv-scanner.toml`).
+Known limits that remain: the content-security policy allows inline scripts; the gateway's audit chain is held in
+memory and lost on restart; a hash chain shows an edited entry but not a complete rewrite by someone with write access
+to the store; the security job in CI reports without blocking; no penetration test has been made.

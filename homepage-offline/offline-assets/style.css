@@ -166,7 +166,7 @@ p {
   max-width: 62ch;
 }
 
-/* Contest status as label / value rows. */
+/* Status as label / value rows. */
 .status {
   margin: 0;
   display: grid;
@@ -205,6 +205,10 @@ p {
   display: grid;
   gap: 8px;
   max-width: 64ch;
+}
+
+.steps a {
+  color: var(--primary);
 }
 
 code {
@@ -319,4 +323,37 @@ code {
       box-shadow: 0 0 0 6px color-mix(in srgb, var(--warn) 12%, transparent);
     }
   }
+}
+
+/* The notice that this is not an emergency service: the first thing after the title, on both pages. */
+.notice {
+  margin: 0;
+  max-width: none;
+  padding: 12px 16px;
+  border: 1px solid var(--warn);
+  border-left-width: 6px;
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.foot a,
+.text a {
+  color: var(--primary);
+}
+
+/* Running text: the privacy page. */
+.text {
+  max-width: 76ch;
+}
+
+.text h2 {
+  margin-top: 26px;
+}
+
+.text h2:first-child {
+  margin-top: 0;
+}
+
+.text li + li {
+  margin-top: 10px;
 }

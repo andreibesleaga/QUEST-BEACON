@@ -442,6 +442,8 @@
     "emittedAlertWithHeadline": "Alerta {status} {id}: {headline} — pendiente de envío por una persona."
   },
   "sos": {
+    "notice": "Demostración, no un servicio de emergencias. Nadie está obligado a leer ni a responder un informe. En caso de peligro, llame al 112, al 911 o al número de emergencias local.",
+    "privacy": "Privacidad: qué ocurre con un informe",
     "errors": {
       "tooShort": "Describa la emergencia con al menos 10 caracteres.",
       "tooLong": "Mantenga la descripción por debajo de 2000 caracteres.",

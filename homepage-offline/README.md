@@ -6,7 +6,7 @@ A very small service that owns the public address of the BEACON deployment,
 - **When the full deployment is running**, every request is passed through to it unchanged. Visitors
   see BEACON itself; this service is invisible.
 - **When the full deployment is switched off**, the same address shows one page: what BEACON is,
-  where the contest stands, and how to have the deployment brought online. API paths answer a small
+  its final state, and how to have the deployment brought online. API paths answer a small
   JSON `503` instead of HTML.
 
 Nothing has to be switched by hand. Start or stop the deployment's services; this front notices
@@ -28,6 +28,7 @@ has finished warming up, so visitors are handed to the real app as early as poss
 | --------------------------- | ----------------------------------------------------------------------- |
 | `server.mjs`                | The service: probe, pass-through proxy, fallback page. Node core only. |
 | `server.test.mjs`           | Tests against a stub deployment (`node --test homepage-offline/server.test.mjs`).     |
+| `privacy.html` | The privacy notice of this public address, served at `/privacy` whether the deployment is on or off. |
 | `index.html` + `offline-assets/` | The one-screen page, its stylesheet, logo and screenshot. No script. |
 | `Dockerfile`                | `node:24-alpine`, copy and run. No build step, no `npm install`.       |
 | `railway.json`              | Build/deploy settings Railway reads from this directory.                |

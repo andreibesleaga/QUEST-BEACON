@@ -181,6 +181,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **"Not an emergency service" and a privacy page (2027-01-02).** The SOS form says, before its first field and in all 14
+  languages, that this is a demonstration and that a person in danger must call 112, 911 or the local number. The front
+  page and the README say the same. `/privacy` states what a report stores, the 30-day deletion and the outside servers.
+- **The project is complete (2027-01-02).** The README, `llms.txt`, the judge matrix, `SECURITY.md` and the front
+  page (`homepage-offline/`) say so: development has ended, the repository is kept as it is, the live deployment is
+  switched off and brought online on request, and the contest result is added when IEEE has published it.
+- **NASA's flood source follows the current product (2027-01-02).** NASA ended the MODIS listing that `lanceflood` read,
+  so its address answered 404 and the app showed the recorded sample. The default is now the VIIRS successor
+  (`VCDWD_L3_NRT`), with the same grid and fields; NASA's listing of that day was read without a skipped entry.
+- **Dependencies (2027-01-02).** Twenty-four minor and patch updates across the tree, and fixed versions of the test
+  tools: `happy-dom` 21, and overrides for `tinypool`, `glob`, `minimatch` and the `esbuild` under `drizzle-kit`. The
+  accepted advisories in `osv-scanner.toml` go from ten to two, both moderate and in Vitest's mocking package.
+
+- **Sustainability declaration at `/.well-known/sustainability-data`, revision -12 of the draft (2026-12-11).**
+  The endpoint follows `draft-besleaga-sustainability-wellknown-12`: new address, media type
+  `application/sustainability-data+json`, and the body is the **operator's own declaration**, supplied whole
+  in the new setting `SUSTAINABILITY_DECLARATION` and served unchanged, so a signed declaration still
+  verifies. BEACON checks the text against the draft's JSON Type Definition schema
+  (`schemas/sustainability-data.jtd.json`) and never serves a text that is not a declaration. It answers
+  `304` to a consumer that holds the current text and sends `Access-Control-Allow-Origin: *`.
+  **BEACON no longer publishes figures of its own**: the earlier report carried fixed values written in the
+  code. With no declaration supplied the address answers 404. A new `.gitleaks.toml` keeps the default
+  secret-scan rules and exempts one file, the public signed example in `fixtures/sustainability/`
+  (its `signed` member is a JWS signature over the example, not a credential).
 - **The "no live incident" notice sits above the situation report (2026-12-08).** It was a full-width block
   in the toolbar, between the menu line and the map, and pushed the search control onto a second line. It
   is now a compact note at the top of the SitRep tab; wording and conditions are unchanged
@@ -208,6 +232,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `config/regions.json` ids aligned to the manifest with a drift-guard test; reference CLI
   invocable via `npm run cli`; test hardening (fake timers, injectable clock, fixture provenance
   annotations, NASA Worldview bbox clamp).
+
+### Removed
+
+- **The draft-05 report (2026-12-11).** The address `/.well-known/sustainability`, the schema
+  `schemas/sustainability-v05.schema.json` and the settings `SUSTAINABILITY_ENABLED`,
+  `SUSTAINABILITY_PROVIDER`, `SUSTAINABILITY_MEASUREMENT_METHOD` and `SUSTAINABILITY_METHODOLOGY_URI`. A
+  deployment that sets them can delete them; they are read by nothing. Guide: `docs/SUSTAINABILITY.md`;
+  decision: ADR-020, amendment of 2026-12-11.
 
 ### Fixed
 
@@ -372,6 +404,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   exist in `config/regions.json` (the real default is `us-ca`).
 
 ### Security
+
+- **The audit chain is linked with SHA-256 (2027-01-02).** It used a 32-bit checksum, for which a matching forgery takes
+  seconds to compute, and two documents said that the persistence layer added SHA-256, which it did not. New dependency:
+  `@noble/hashes`, which has no dependencies of its own. A chain written by an earlier version does not verify with this
+  one; its rows stay as they are, and the next entry starts a new chain.
+- **The Compose database port answers on the local machine only (2027-01-02).** It was published on every network
+  interface with the default password that stands in the file.
+- **GitHub Actions pinned to commits; Kubernetes containers may not gain privileges (2027-01-02).** The whole review,
+  with the limits that remain, is in `SECURITY.md`.
 
 - **`npm audit` had drifted to 3 HIGH** — `brace-expansion`, `postcss`, `sharp` — all pre-existing
   transitive advisories whose only `npm audit fix` remedy was an absurd downgrade (`next@9.3.3`). Fixed

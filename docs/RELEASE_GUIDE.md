@@ -141,7 +141,7 @@ example file and the schema disagree. This table is the map; the reference text 
 | Anticipatory / outlook (§3b) | `FEATURE_ANTICIPATORY_PANEL` `NEXT_PUBLIC_FEATURE_ANTICIPATORY_PANEL` `NEXT_PUBLIC_FEATURE_OUTLOOK_PANEL` + EAP knobs | |
 | Live views / channels (§6b, §6c) | `FEATURE_CAMERAS` `FEATURE_EXTERNAL_VIEWS` `NEXT_PUBLIC_FEATURE_EXTERNAL_VIEWS` `FEATURE_CITIZEN_STREAM` `NEXT_PUBLIC_FEATURE_CITIZEN_STREAM` `CHANNEL_TELEGRAM_MODE` `TELEGRAM_BOT_TOKEN` `CHANNEL_WHATSAPP_MODE` `CHANNEL_CLI_ENABLED` | Telegram live means real humans |
 | Drill / demo (§3b, §6e) | `DRILL_MODE` `NEXT_PUBLIC_DRILL_MODE` `DEMO_AUTO_REPORT*` | never on a judged live deployment |
-| Sustainability (§5a) | the `SUSTAINABILITY_*` disclosure fields | `GET /.well-known/sustainability` |
+| Sustainability (§5a) | `SUSTAINABILITY_DECLARATION`, the operator's declaration | `GET /.well-known/sustainability-data` |
 | Script-only | `CHECK_LIVE_USER/PASS`, `RAILWAY_SERVICE`, `BEACON_BASE_URL`, `TOKEN_TTL`, `PROBE_ROLE`, `DATABASE_URL_TEST`, `BEACON_PG_INTEGRATION`, `OLLAMA_LIVE/MODEL` | read by scripts/tests, never by the app |
 
 ## 8. Rotation and incident response

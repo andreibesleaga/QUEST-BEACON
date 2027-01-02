@@ -35,6 +35,7 @@ spec:
         - name: migrate
           image: ghcr.io/YOUR_ORG/beacon:latest # the SAME image as the app; no third-party tool
           command: ['node', 'scripts/migrate.mjs']
+          securityContext: { allowPrivilegeEscalation: false, capabilities: { drop: ['ALL'] } }
           envFrom:
             - configMapRef: { name: beacon-config }
             - secretRef: { name: beacon-secrets }
@@ -42,6 +43,7 @@ spec:
         - name: app
           image: ghcr.io/YOUR_ORG/beacon:latest
           ports: [{ containerPort: 3000, name: http }]
+          securityContext: { allowPrivilegeEscalation: false, capabilities: { drop: ['ALL'] } }
           envFrom:
             - configMapRef: { name: beacon-config }
             - secretRef: { name: beacon-secrets }

@@ -6,7 +6,7 @@
 # Usage:
 #   docker compose -f infra/docker-compose.yml up -d --build
 #   curl -s http://localhost:3000/api/v1/health              # {"status":"ok"}
-#   curl -s http://localhost:3000/.well-known/sustainability # schema-valid cited report
+#   curl -s http://localhost:3000/.well-known/sustainability-data # the operator's declaration; 404 until SUSTAINABILITY_DECLARATION is set
 #   docker compose -f infra/docker-compose.yml down -v
 #
 # `.env` (repo root, gitignored) is OPTIONAL — every value has a safe default below.
@@ -19,7 +19,8 @@ services:
       POSTGRES_USER: beacon
       POSTGRES_PASSWORD: beacon
       POSTGRES_DB: beacon
-    ports: ['5432:5432']
+    # Loopback only: the password above is a published default, so the database must not answer on the network.
+    ports: ['127.0.0.1:5432:5432']
     volumes: ['beacon-pgdata:/var/lib/postgresql/data']
     healthcheck:
       test: ['CMD-SHELL', 'pg_isready -U beacon -d beacon']

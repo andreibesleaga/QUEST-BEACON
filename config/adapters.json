@@ -1080,7 +1080,7 @@
       "id": "lanceflood",
       "port": "NewsIntel",
       "entity": "NewsItem",
-      "source": "NASA LANCE MODIS NRT flood (MCDWD_L3_NRT)",
+      "source": "NASA LANCE NRT global flood product",
       "module": "@/adapters/sources/lanceflood/lanceflood-adapter",
       "coverage": {
         "kind": "GLOBAL"

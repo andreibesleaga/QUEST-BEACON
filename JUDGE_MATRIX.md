@@ -23,14 +23,14 @@ situational synthesis, human-gated alerting, evacuation routing and responder lo
 
 | | |
 |---|---|
-| **Live deployment** | https://quest-beacon.up.railway.app — production posture; online for the judging window and on request (sign-in accounts provided with the entry) |
+| **Live deployment** | https://quest-beacon.up.railway.app — production posture; switched off, online on request (sign-in accounts provided on request) |
 | **Repository** | https://github.com/andreibesleaga/QUEST-BEACON — **public**; not required — the uploaded archive is the complete, self-contained product |
 | **Reproduce locally** | `npm run docker:up` → http://localhost:3000 — full COP with **zero keys, zero egress, ~$0** |
 | **License / data** | Apache-2.0; 100 % open-source dependencies; free/open data sources only |
 | **Phase-2 concept score** | **4.48 / 5** (Review Committee 1, 10 evaluators) — advanced to Phase 3 |
 | **Entrant** | Andrei Nicolae Besleaga (individual entry, active IEEE member) |
 
-> **Access.** Repository: https://github.com/andreibesleaga/QUEST-BEACON (public) · Live deployment: https://quest-beacon.up.railway.app (brought online for the judging window and on request; the public picture needs no account, the operator sign-in accounts are supplied with the entry). No access is needed to evaluate: **the uploaded archive is the complete, self-contained product** — `docker compose -f infra/docker-compose.yml up -d --build` reproduces the full COP with zero keys and zero network.
+> **Access.** Repository: https://github.com/andreibesleaga/QUEST-BEACON (public) · Live deployment: https://quest-beacon.up.railway.app (switched off, brought online on request; the public picture needs no account, operator sign-in accounts are supplied on request). No access is needed to evaluate: **the uploaded archive is the complete, self-contained product** — `docker compose -f infra/docker-compose.yml up -d --build` reproduces the full COP with zero keys and zero network.
 
 > **Submission cut-off & living repository.** The product submitted to the contest is the repository
 > state at the submission tag — everything the judges evaluate is frozen there and reproducible from it.
@@ -56,7 +56,7 @@ on the live deployment right now.
 | CAP / EDXL interoperability | **CAP v1.2 + EDXL-RM + EDXL-SitRep round-trips**, schema-validated |
 | Push, don't poll | Real **SSE push ~1.7 s**; time-to-trustworthy-picture **~1 s** against a < 10 s budget |
 | Runs locally at near-zero cost | Runs **fully air-gapped** on one machine — the *same artifact* runs in the cloud |
-| Modular adapter core | Hexagonal boundaries **machine-enforced**, 0 violations across 929 modules |
+| Modular adapter core | Hexagonal boundaries **machine-enforced**, 0 violations across 936 modules |
 
 **And several things the brief never asked for**, each working in the live demo unless marked: early-warning,
 COP, cited synthesis and responder logistics on **one canonical model** (normally three or four separate
@@ -65,7 +65,7 @@ config · **live camera layers and external context deep-links** (novel data wit
 embedding, no key) · **cross-domain corroboration** (air quality corroborating fire) · a **governance
 drill mode that structurally cannot reach a real alert channel** (built and tested in code and enforced
 in CI; it has no screen or API route yet, so it is not part of the live demo) · **role-scoped geometry** enforced
-server-side · and a **`.well-known/sustainability` disclosure** an agency can audit programmatically.
+server-side · and a **`.well-known/sustainability-data` disclosure** an agency can audit programmatically.
 
 Full detail: **§7 What is genuinely new** · evidence per criterion: **§2**.
 
@@ -78,9 +78,9 @@ Full detail: **§7 What is genuinely new** · evidence per criterion: **§2**.
 | Data-source adapters | **45 registered** (id↔factory match test-asserted) · 41 consumed · 4 deliberately not (2 MOCK-only by design, 1 held, 1 covers another state — §7) |
 | Map layers | **15**: 14 data layers, each with its own LIVE/CACHED/MOCK freshness badge and a tooltip on every point (the accessible list fallback covers all 14), plus a satellite precipitation overlay (NASA GPM IMERG via NASA GIBS) labelled as an estimate several hours behind (ADR-048) |
 | Regions / locales | **5 zones** (US-CA, RO, ES, GR, PH) · **14 locales** incl. RTL (ar, ur) — region/locale are config, not code |
-| Tests | **5,517 unit/integration tests passed / 6 skipped** (exit 0, 2026-12-08) · Playwright e2e across **5 zones × 4 device projects** incl. axe WCAG 2.2 AA, visual baselines and a real offline reload |
+| Tests | **5,538 unit/integration tests passed / 6 skipped** (exit 0, 2027-01-02) · Playwright e2e across **5 zones × 4 device projects** incl. axe WCAG 2.2 AA, visual baselines and a real offline reload |
 | Coverage floors (CI-enforced) | domain + application **99/99/99/99** · main 97/79/96/97 · adapters 90/83/93/90 · app 89/86/89/89 — floors are never lowered (measured 96.0 % / 90.9 % overall, 2026-09-15) |
-| Architecture | Hexagonal ports & adapters, **0 boundary violations** (dependency-cruiser gate, 929 modules) · **50 ADR files** (001–048 + 008a; two files share the 036 number — a recorded finding) |
+| Architecture | Hexagonal ports & adapters, **0 boundary violations** (dependency-cruiser gate, 936 modules) · **50 ADR files** (001–048 + 008a; two files share the 036 number — a recorded finding) |
 | API | OpenAPI: **36 paths / 39 operations / 66 schemas**, zero `x-status: planned` — everything documented is served; the document is contract-tested (`npm run docs`) |
 | Time-to-Trustworthy-Picture | **< 10 s budget, measured ~1 s** per zone, phone included (`e2e/perf.spec.ts`) |
 | Real-time push | SSE delta in **~1.7 s** browser-proven (`e2e/sse-push.spec.ts`); 15 s polling is the labelled fallback |
@@ -145,7 +145,7 @@ Reproduce the gates yourself: `npm install && npx tsc --noEmit && npx eslint . &
 | Prediction layer: spread cone, crest × NFHL inundation, impact-over-time, escalation trend, suggested evacuation start — each with method, inputs, uncertainty | Shipped as a **first-order, honestly-labelled** prediction layer: every figure names its method, inputs and uncertainty; NFHL∩crest predicted impact; escalation trend; anticipatory triggers are fixture-fed and replayable — **no LLM produces any number** | prediction layer UI labels · trigger evaluator tests |
 | Ranked "areas needing immediate attention"; hazard-avoiding routing; shelter capacity vs demand | Deterministic weighted priority ranking (0.45/0.35/0.20); ORS road routing with hazard avoid-polygons + labelled offline heuristic fallback (the UI names its engine); shelter capacity widget + CSV export | SitRep priorities · route panel · logistics board |
 | Innovation: modular adapter core + classic-plus-AI decision intelligence with provenance and a human gate + local-first ~$0 deployment | All three delivered and **combined**, which is the white space: cited deterministic-AI synthesis × offline local-first × responder logistics × free data — reproducible by a judge with one command | this whole repo |
-| **Beyond the promise** | **Pre-positioning from predictions** (advisory, human decides); real **Telegram** broadcast channel post-approval; governance drill mode; `.well-known/sustainability` disclosure; live-camera + external-context views | logistics board · ADR-020 · scenario runbooks |
+| **Beyond the promise** | **Pre-positioning from predictions** (advisory, human decides); real **Telegram** broadcast channel post-approval; governance drill mode; `.well-known/sustainability-data` disclosure; live-camera + external-context views | logistics board · ADR-020 · scenario runbooks |
 
 ---
 
@@ -215,7 +215,7 @@ architecture: [docs/architecture/](docs/architecture/) · CI/CD standard: [docs/
 | Live-test runbooks | [docs/FINAL_LIVE_TEST_AND_DEMO.md](docs/FINAL_LIVE_TEST_AND_DEMO.md) (scenarios A–Y incl. every key needed) · [docs/E2E_TESTING_PLAYBOOK.md](docs/E2E_TESTING_PLAYBOOK.md) |
 | Security & threat model | [SECURITY.md](SECURITY.md) · [docs/SECURITY_BASELINE.md](docs/SECURITY_BASELINE.md) · [docs/architecture/THREAT_MODEL.md](docs/architecture/THREAT_MODEL.md) |
 | Responsible data & AI | [docs/RESPONSIBLE_DATA.md](docs/RESPONSIBLE_DATA.md) · compliance matrix in `docs/architecture/` |
-| Sustainability | `GET /.well-known/sustainability` (ADR-020) · [docs/SUSTAINABILITY.md](docs/SUSTAINABILITY.md) |
+| Sustainability | `GET /.well-known/sustainability-data` (ADR-020) · [docs/SUSTAINABILITY.md](docs/SUSTAINABILITY.md) |
 
 **Demo posture vs production posture**: the public demo deliberately runs a mixed ladder (some
 sources CACHED/MOCK) so it is reproducible offline, costs nothing, and cannot be broken by an upstream
@@ -254,7 +254,7 @@ and the whole thing runs air-gapped on one machine at ≈ $0. The integration **
 | 10 | **Region portability proven by a test**, not claimed | Adding a zone on another continent is a config entry | §7.9 |
 | 11 | **Honesty engineering** — machine-enforced | Architecture, drill isolation and unimplemented claims are all CI-gated | §7.10 |
 | 12 | **Live Views** + external context deep-links | Novel data discovery with zero scraping and zero embedding | §7.11 |
-| 13 | **Sustainability disclosure** in emergency software | `.well-known/sustainability` — a footprint an agency can audit | §7.12 |
+| 13 | **Sustainability disclosure** in emergency software | `.well-known/sustainability-data` — a footprint an agency can audit | §7.12 |
 | 14 | **Local-first ≈ $0**, cloud-identical | The same artifact runs air-gapped and in production | §7.13 |
 | 15 | **Agentic SDLC with a human gate on every action** | The build method demonstrates the pattern the product enforces | §7.14 |
 
@@ -383,7 +383,7 @@ a failing test if it stops being true.
 
 The rarest thing in this repository may be that **it is hard to lie in it**:
 
-- **Hexagonal boundaries** are machine-enforced (dependency-cruiser, 0 violations across 929 modules).
+- **Hexagonal boundaries** are machine-enforced (dependency-cruiser, 0 violations across 936 modules).
 - **Drill mode structurally cannot reach a live channel** — a dependency-cruiser rule fails the build if
   exercise/anticipatory code so much as imports a messaging transport. Practice without risk, by
   construction rather than by discipline.
@@ -407,8 +407,8 @@ rather than its documentation.
 
 ### 7.12 Sustainability disclosure in emergency software
 
-`GET /.well-known/sustainability` (ADR-020) publishes the deployment's own environmental disclosure at a
-machine-readable well-known URI. Emergency systems essentially never report their own footprint; making
+`GET /.well-known/sustainability-data` (ADR-020) publishes the deployment's own environmental disclosure, the
+operator's declaration, signed if the operator signs it, at a machine-readable well-known URI. Emergency systems essentially never report their own footprint; making
 it auditable — in a product whose ≈$0, single-machine profile is already a resource-efficiency argument —
 turns a claim into something a procuring agency can verify programmatically.
 

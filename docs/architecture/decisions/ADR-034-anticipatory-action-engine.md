@@ -242,9 +242,9 @@ Three independent reasons the engine **cannot** dispatch, task, or broadcast:
 
 Every evaluation, transition, activation, approval and stop appends to a hash-chained append-only log via
 `AuditChain.append` (`src/adapters/compliance/audit-chain.ts:53`), whose link is the **domain** hash
-(`linkHash`, `src/domain/audit-event.ts:73`; verified by `verifyAuditLink`, `:112`; FNV-1a over
-key-sorted canonical JSON at the domain level, SHA-256 wrapped by the persistence layer per
-`src/domain/audit-event.ts:1-4`). This is the same writer the CAP emitter already uses — `alert-sink.ts` appends
+(`linkHash`, `src/domain/audit-event.ts:73`; verified by `verifyAuditLink`, `:112`; SHA-256 over
+key-sorted canonical JSON; until January 2027 it was the 32-bit FNV-1a, and no layer added SHA-256 although this
+record said so). This is the same writer the CAP emitter already uses — `alert-sink.ts` appends
 `ALERT_EMIT` **before** recording the emission (`src/adapters/alerting/alert-sink.ts:72-86`) — so trigger
 decisions and alert emissions land in one verifiable chain, not two.
 

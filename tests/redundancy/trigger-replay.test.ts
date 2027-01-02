@@ -137,8 +137,10 @@ describe('replay determinism — the same event sequence produces the same state
       evaluations: first.evaluations,
       ledger: first.ledger,
     });
+    // January 2027: new value because the digest became SHA-256; with the old checksum put back in, the old value
+    // returned, so nothing the engine decides had changed.
     // Golden value. If this line has to change, something the engine decides changed — say what, and why.
-    expect(digest).toBe('a8a2602b');
+    expect(digest).toBe('72c659fec9c0df0cb2767f4b591ab560dbcb15d1cfd1f2dabf6522043536353d');
     expect(
       evidenceDigest({
         states: second.states,

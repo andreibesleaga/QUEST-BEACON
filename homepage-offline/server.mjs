@@ -19,7 +19,8 @@
 //
 // Environment: PORT (Railway sets it), UPSTREAM_URL, PROBE_TTL_MS (default 5000),
 // PROBE_TIMEOUT_MS (default 2500), UPSTREAM_CONNECT_TIMEOUT_MS (default 10000).
-// Own endpoints, answered here even when the deployment is up: GET /healthz.
+// Own endpoints, answered here even when the deployment is up: GET /healthz and GET /privacy. The privacy
+// notice covers this public address in both states, so it has one text and one owner.
 
 import http from 'node:http';
 import https from 'node:https';
@@ -30,6 +31,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = fileURLToPath(new URL('.', import.meta.url));
 const HEALTH_PATH = '/api/v1/health';
 const ASSET_PREFIX = '/offline-assets/';
+const PRIVACY_PATH = '/privacy';
 
 /** Request/response headers that belong to a single hop and must never be forwarded (RFC 9110 §7.6.1). */
 const HOP_BY_HOP = [
@@ -86,6 +88,7 @@ export function parseUpstream(raw) {
 /** Load the page and its assets once; they are small and never change while the process runs. */
 function loadStatic(root) {
   const page = readFileSync(join(root, 'index.html'));
+  const privacy = readFileSync(join(root, 'privacy.html'));
   const assets = new Map();
   const dir = join(root, 'offline-assets');
   for (const name of ['style.css', 'beacon-192.png', 'cop-california.jpg']) {
@@ -94,7 +97,7 @@ function loadStatic(root) {
       type: ASSET_TYPES[extname(name)],
     });
   }
-  return { page, assets };
+  return { page, privacy, assets };
 }
 
 /**
@@ -167,9 +170,9 @@ export function createServer(options = {}) {
     res.end(JSON.stringify(body));
   }
 
-  function servePage(req, res, status) {
+  function servePage(req, res, status, page = statics.page) {
     res.writeHead(status, PAGE_HEADERS);
-    res.end(req.method === 'HEAD' ? undefined : statics.page);
+    res.end(req.method === 'HEAD' ? undefined : page);
   }
 
   function serveAsset(req, res, asset) {
@@ -184,8 +187,6 @@ export function createServer(options = {}) {
   /** The deployment is down (or there is none): page for people, a small JSON 503 for programs. */
   function serveFallback(req, res, status = 200) {
     const pathname = new URL(req.url ?? '/', 'http://front.invalid').pathname;
-    const asset = statics.assets.get(pathname);
-    if (asset) return serveAsset(req, res, asset);
     if (pathname.startsWith('/api/')) {
       return json(
         res,
@@ -256,6 +257,11 @@ export function createServer(options = {}) {
       const mode = upstream ? (verdict.up ? 'up' : 'down') : 'none';
       return json(res, 200, { status: 'ok', service: 'beacon-front', upstream: mode });
     }
+    if (pathname === PRIVACY_PATH && (req.method === 'GET' || req.method === 'HEAD'))
+      return servePage(req, res, 200, statics.privacy);
+    // The privacy page needs its style and logo while the deployment is up too.
+    const asset = statics.assets.get(pathname);
+    if (asset) return serveAsset(req, res, asset);
     if (await upstreamIsUp()) return proxy(req, res);
     return serveFallback(req, res);
   }

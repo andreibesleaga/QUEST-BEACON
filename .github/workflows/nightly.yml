@@ -2,8 +2,8 @@
 # Phase 1 subset of docs/CI_CD_PLAN.md §3: re-run the full suite + build + a fresh dependency audit
 # on a schedule, so drift/flake shows up out-of-band from the PR lane.
 #
-# TODO(pin): replace every `@vN` with a full commit SHA before enabling on a protected branch
-#   (offline: SHAs not resolvable here). Checklist: .github/PINNING_CHECKLIST.md.
+# Every action is pinned to a full commit, with its version in a comment (2 January 2027).
+#   Checklist and the one exception: .github/PINNING_CHECKLIST.md.
 
 name: nightly
 
@@ -21,8 +21,8 @@ jobs:
     name: full test + build + audit
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: npm

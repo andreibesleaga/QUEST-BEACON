@@ -328,7 +328,25 @@ describe('makePgPublicReportStore — intake', () => {
   });
 });
 
+const PREV_HASH = linkHash(undefined, { action: 'TRIAGED', target: 'x', at: T.toISOString() });
+
 describe('makePgPublicReportStore — triage', () => {
+  it('starts a new chain after a row written with the old 32-bit checksum', async () => {
+    const old = { id: 'ae-old', action: 'TRIAGED', target: 'public_report:db-uuid-1|actor:x' };
+    const { db, captured } = makeFakeDb({
+      rows: new Map<unknown, readonly Row[]>([
+        [publicReport, [reportRow({ status: 'TRIAGED' })]],
+        [auditEvent, [{ ...old, at: T, hash: '1a2b3c4d', prevHash: null, createdAt: T }]],
+      ]),
+      onReturn: (t, v) => (t === publicReport ? reportRow({ status: v.status as string }) : v),
+    });
+    const store = makePgPublicReportStore(db, fixedClock, seqId());
+    await store.triage(asId<PublicReportId>('db-uuid-1'), 'VERIFIED', asId<AppUserId>('user-em'));
+    const audit = captured.inserts.find((i) => i.table === auditEvent)?.values;
+    expect(audit?.prevHash).toBeUndefined();
+    expect(audit?.hash).toMatch(/^[0-9a-f]{64}$/);
+  });
+
   it('advances TRIAGED→VERIFIED and appends a GENESIS hash-chained audit event (no prev)', async () => {
     const rows = new Map<unknown, readonly Row[]>([
       [publicReport, [reportRow({ status: 'TRIAGED' })]],
@@ -367,7 +385,7 @@ describe('makePgPublicReportStore — triage', () => {
             action: 'TRIAGED',
             target: 'public_report:db-uuid-1|actor:x',
             at: T,
-            hash: 'PREVHASH',
+            hash: PREV_HASH,
             prevHash: null,
             createdAt: T,
           },
@@ -383,9 +401,9 @@ describe('makePgPublicReportStore — triage', () => {
     await store.triage(asId<PublicReportId>('db-uuid-1'), 'REJECTED', actor);
     const audit = captured.inserts.find((i) => i.table === auditEvent)?.values;
     const target = `public_report:db-uuid-1|actor:${actor}`;
-    expect(audit?.prevHash).toBe('PREVHASH');
+    expect(audit?.prevHash).toBe(PREV_HASH);
     expect(audit?.hash).toBe(
-      linkHash('PREVHASH', { action: 'REJECTED', target, at: T.toISOString() }),
+      linkHash(PREV_HASH, { action: 'REJECTED', target, at: T.toISOString() }),
     );
   });
 

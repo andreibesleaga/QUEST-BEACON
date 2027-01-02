@@ -20,6 +20,11 @@
 // exposure computation: the F-06/F-48 failure class, and a fabricated number downstream (Art. XII). The
 // observed extent reaches the operator through the GIBS imagery overlay / vision layer instead.
 //
+// PRODUCT CHANGE (checked 2027-01-02): the address above answers 404; NASA lists the successor made from VIIRS,
+//   GET https://nrt3.modaps.eosdis.nasa.gov/api/v2/content/details/allData/5200/VCDWD_L3_NRT/Recent
+// with the same fields, the same 10°×10° grid (h00…h35, v01…v14) and names like
+// `VCDWD_L3_NRT.A2027001.h00v01.002.h5`. Both names are read; the recorded sample stays the MODIS one.
+//
 // TILE GRID (derived, then verified — not guessed): the product's LAADS DAAC title is "NRT Combined
 // Terra Aqua MODIS Daily L3 Global Water and Flood Map **Linear Lat Lon Grid** Day", i.e. a plain
 // geographic grid, and the live listing spans exactly h00…h35 (36 columns × 10° = 360°) with v01…v14
@@ -54,8 +59,10 @@ export interface LanceParseResult {
   readonly skipped: number;
 }
 
-// MCDWD_L3_NRT.A<YYYYDDD>.h<HH>v<VV>.<collection>.hdf — the published LANCE naming convention.
-const NAME_RE = /^MCDWD_L3_(?:F\d+C?_)?NRT\.A(\d{4})(\d{3})\.h(\d{2})v(\d{2})\.\d+\.hdf$/;
+// VCDWD_L3_NRT.A<YYYYDDD>.h<HH>v<VV>.<collection>.h5 (VIIRS, since NASA ended the MODIS listing) and
+// MCDWD_L3_NRT.….hdf (MODIS, the recorded sample): the published LANCE naming convention.
+const NAME_RE =
+  /^(?:VCDWD_L3_NRT\.A(?=.*\.h5$)|MCDWD_L3_(?:F\d+C?_)?NRT\.A(?=.*\.hdf$))(\d{4})(\d{3})\.h(\d{2})v(\d{2})\.\d+\.(?:h5|hdf)$/;
 
 /**
  * Parse a LANCE `content/details` listing, decoding each granule filename into its tile + composite day.
@@ -138,8 +145,10 @@ export const lanceMapper: AntiCorruptionMapper<LanceTileGranule, NewsItem> = {
 
 function summarize(raw: LanceTileGranule, tile: string): string {
   const [west, south, east, north] = tileBBox(raw.h, raw.v);
+  const viirs = raw.granule.name?.startsWith('VCDWD') === true;
+  const sensor = viirs ? 'VIIRS/NOAA-20+NOAA-21' : 'MODIS/Aqua+Terra';
   return (
-    `MODIS/Aqua+Terra 250 m near-real-time flood-water composite covering ${west},${south} to ${east},${north} — ` +
+    `${sensor} 250 m near-real-time flood-water composite covering ${west},${south} to ${east},${north} — ` +
     'availability and freshness only: the observed flood extent is inside the HDF raster and is NOT decoded ' +
     'here, so no flood geometry is claimed from this source (use the GIBS overlay / vision layer for the ' +
     `extent). Granule ${raw.granule.name ?? tile}; download requires an Earthdata Login token.`

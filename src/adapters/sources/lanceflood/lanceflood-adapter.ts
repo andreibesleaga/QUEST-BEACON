@@ -8,6 +8,9 @@
 //   `https://nrt3.modaps.eosdis.nasa.gov/api/v2/content/details/allData/61/MCDWD_L3_NRT/Recent`
 //   `?fields=all&formats=json`, Bearer token in the `Authorization` header.
 //
+// Since 2027-01-02 the default is the VIIRS successor, `…/allData/5200/VCDWD_L3_NRT/Recent`: the address
+// above answers 404 (see "PRODUCT CHANGE" in lanceflood-acl.ts).
+//
 // AUTH: an Earthdata Login (EDL) download token is REQUIRED for the live rung — `EARTHDATA_TOKEN`, free
 // via urs.earthdata.nasa.gov. The factory fail-fasts if LIVE is selected without it (adapter-contract §5),
 // so a token-less deployment degrades to CACHED/MOCK rather than silently returning nothing.
@@ -46,12 +49,12 @@ import type { LanceTileGranule } from './lanceflood-acl.js';
 import { lanceMapper, parseLanceGranules, tileIntersects } from './lanceflood-acl.js';
 
 const ADAPTER_ID = 'lanceflood';
-const SOURCE = 'NASA LANCE MODIS NRT flood (MCDWD_L3_NRT)';
+const SOURCE = 'NASA LANCE NRT global flood product';
 // NASA open data with an attribution request — identical treatment to FIRMS/EONET so the ask stays
 // visible in every provenance stamp (Art. XI).
 const LICENSE = 'NASA open / attribution requested';
 const DEFAULT_BASE_URL =
-  'https://nrt3.modaps.eosdis.nasa.gov/api/v2/content/details/allData/61/MCDWD_L3_NRT/Recent';
+  'https://nrt3.modaps.eosdis.nasa.gov/api/v2/content/details/allData/5200/VCDWD_L3_NRT/Recent';
 const MOCK_FIXTURE = 'granules.json';
 // Per-fetch cap on mapped advisories. A region rarely spans more than a handful of 10° tiles; this bounds
 // the pathological case (a whole-world query) without truncating any realistic region.

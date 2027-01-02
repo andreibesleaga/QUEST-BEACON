@@ -132,7 +132,7 @@ B=https://<your-host>
 curl -s $B/api/v1/health                                          # {"status":"ok"}
 curl -s "$B/api/v1/sources?regionId=us-ca" | jq '.data.sources[] | {sourceId, mode}'   # effective modes
 curl -s -H 'x-beacon-role: EM' -o /dev/null -w '%{http_code}\n' $B/api/v1/reports      # 403 — spoof dead
-curl -s $B/.well-known/sustainability | head -c 200                # the disclosure endpoint
+curl -s $B/.well-known/sustainability-data | head -c 200                # the operator's declaration (404 until SUSTAINABILITY_DECLARATION is set)
 ```
 First request per region after a cold start performs real upstream fetches (~30–60 s); everything after
 is sub-second. Warm both regions once before a demo.

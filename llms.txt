@@ -9,7 +9,8 @@
 > up -d --build`, ≈ $0) and identically in the cloud. This file is the entry point for AI agents and
 > tools: read it first, then the documents under "Read-first order".
 
-STATUS (2026-09-16, final product state): engineering is complete. The contest entry is frozen at the
+STATUS (January 2027, final product state): engineering is complete and the repository is kept as it is; the live
+deployment is switched off and brought online on request. The contest entry is frozen at the
 `v1.0.0-submission` tag; `main` carries the final verified product (this file describes `main`). Every
 figure below was machine-produced on the final commit and must be re-produced, not quoted, at the next
 release (`docs/RELEASE_GUIDE.md` §2). The latest audit, of the state on 2026-12-07, is
@@ -74,7 +75,7 @@ memory ledgers) outside the repository; their durable output is committed under 
   script stays in the private monorepo, so it fails in this repository) ·
   `npm run docs:redocly` (optional Redocly lint, not a dependency).
 
-## Architecture (hexagonal; boundaries enforced by dependency-cruiser, 0 violations across 929 modules)
+## Architecture (hexagonal; boundaries enforced by dependency-cruiser, 0 violations across 936 modules)
 
 - [src/domain/](src/domain/): pure entities/value-objects (Incident, HazardGeometry, Gauge, CameraFeed,
   PublicReport, SitRep, Alert, SourceRecord, Shelter, Resource, …). No framework imports. Factories
@@ -135,8 +136,8 @@ plus an ACL test.
   browser-fetched NASA GPM IMERG raster with a fixed "satellite estimate, hours behind" caveat (ADR-048).
 - **5 zones** (`us-ca`, `ro`, `es`, `gr`, `ph`) · **14 locales** (RTL: `ar`, `ur`); a zone or a locale
   is configuration, not code (`tests/zones/add-a-zone.test.ts`).
-- **vitest: 5,517 passed / 6 skipped, every floor met** · tsc 0 · eslint 0 · dependency-cruiser 0
-  violations / 929 modules (`depcruise src app`) · madge 0 cycles · Prettier clean.
+- **vitest: 5,538 passed / 6 skipped, every floor met** · tsc 0 · eslint 0 · dependency-cruiser 0
+  violations / 936 modules (`depcruise src app`) · madge 0 cycles · Prettier clean.
 - **OpenAPI: 36 paths / 39 operations / 66 schemas**, zero `x-status: planned`; every operation but the
   unauthenticated `/health` liveness probe declares its minimum role (`npm run docs`).
 - **Playwright: 220 passed / 32 skipped / 0 failed** across 4 device projects × 5 zones, including a real
@@ -146,7 +147,7 @@ plus an ACL test.
 - **npm audit, runtime dependencies (`--omit=dev`): 0 high / 0 critical** (2026-11-21). Test-tool
   advisories (Vitest 3's `tinypool`, `happy-dom`) are recorded with reasons in `osv-scanner.toml`.
 - CI (`.github/workflows/ci.yml`): static, unit + coverage floors, build, integration (real Postgres),
-  browser (Playwright), security (npm audit, gitleaks, OSV — non-blocking lane). No SAST or DAST job is
+  browser (Playwright), security (npm audit, gitleaks, OSV — non-blocking lane). SAST is GitHub's CodeQL default setup; no DAST job is
   wired (planned; `SECURITY.md`).
 
 ## Key docs
@@ -172,6 +173,6 @@ plus an ACL test.
 
 ## State
 
-Final product delivered 2026-09-16; nothing further is scheduled before the contest's judging period.
-After judging: `docs/features/ROADMAP-POST-V1.md` (queued offline writes, Valhalla/OSRM routing rungs,
+Final product delivered 2026-09-16, last maintained January 2027; nothing further is scheduled.
+If someone adopts or extends it, the prepared next steps are in `docs/features/ROADMAP-POST-V1.md` (queued offline writes, Valhalla/OSRM routing rungs,
 a production IdP, hifld merge-not-replace, the multilingual likelihood guard).
