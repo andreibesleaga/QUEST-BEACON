@@ -15,7 +15,7 @@
 | Geo (default) | **Turf.js** | MIT | point-in-polygon/buffer/intersect (ADR-005) |
 | Geo (scale flag) | **PostGIS** | GPL-2.0 (server ext., not linked) | behind SpatialPort flag |
 | Config + input validation | **Zod** | MIT | env schema + request DTOs; fail-fast boot (ADR-012) |
-| JSON-Schema validation | **Ajv** (+ ajv-formats) | MIT | CAP/EDXL/sustainability/manifest schemas (F15/F18) |
+| JSON-Schema validation | **Ajv** (+ ajv-formats) | MIT | CAP/EDXL/manifest JSON-Schemas (F15); the sustainability declaration's JSON Type Definition schema, with Ajv's own JTD build (F18) |
 | XML build/parse (EDXL) | **fast-xml-parser** | MIT | pure-JS, **XXE-safe by default** (no external entities/DTD); ADR-010/T2.4 |
 | Structured logging | **pino** | MIT | built-in redaction (PII-safe logs) |
 

@@ -6,7 +6,7 @@
 # Usage:
 #   docker compose -f infra/docker-compose.yml up -d --build
 #   curl -s http://localhost:3000/api/v1/health              # {"status":"ok"}
-#   curl -s http://localhost:3000/.well-known/sustainability # schema-valid cited report
+#   curl -s http://localhost:3000/.well-known/sustainability-data # the operator's declaration; 404 until SUSTAINABILITY_DECLARATION is set
 #   docker compose -f infra/docker-compose.yml down -v
 #
 # `.env` (repo root, gitignored) is OPTIONAL — every value has a safe default below.

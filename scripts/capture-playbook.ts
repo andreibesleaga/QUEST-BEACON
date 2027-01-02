@@ -58,8 +58,8 @@ dump('us-ca map', await call('GET', '/api/v1/regions/us-ca/map', 'RESPONDER'));
 hr('GET /api/v1/reports (VERIFIER — verifier queue)');
 dump('reports VERIFIER', await call('GET', '/api/v1/reports', 'VERIFIER'));
 
-hr('GET /.well-known/sustainability');
-dump('sustainability', await call('GET', '/.well-known/sustainability'));
+hr('GET /.well-known/sustainability-data');
+dump('sustainability', await call('GET', '/.well-known/sustainability-data'));
 
 // ── RO region (portability) ─────────────────────────────────────────────────
 hr('GET /api/v1/regions/ro/incidents');

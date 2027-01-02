@@ -15,14 +15,14 @@ RBAC + business logic. Tested deterministically without spinning up Next.js.
 | `rate-limit.ts` | Naive per-actor token bucket (injected clock → deterministic) |
 | `error-mapping.ts` | `DomainError.code` → HTTP status (SPEC §2.3); channel error envelope |
 | `routing.ts` | REST route → canonical `Command` mapping + body validation |
-| `sustainability.ts` | Standalone `/.well-known/sustainability` (schema-valid, cached, non-blocking) |
+| `sustainability.ts` | Standalone `/.well-known/sustainability-data`: the operator's declaration, schema-checked, served unchanged, cached, non-blocking |
 | `http-dispatcher.ts` | `handleHttp` + `createHttpDeps` / `getHttpDeps` (build core ONCE, reuse) |
 | `credentials.ts` | Named-user accounts from `AUTH_USERS` behind `POST /auth/login` (scrypt-derived keys, constant-time compare) |
 | `index.ts` | Barrel: the public exports of this channel |
 | `routes/` | Feature routes beside the core commands (`feature-router.ts` and one module per area: interop, logistics, panels, map, stream, queue, incidents, threshold rules, audit events, adapter health, incident summary) |
 
 The Next.js App-Router delegators (`app/api/v1/[...path]/route.ts`,
-`app/.well-known/sustainability/route.ts`) are trivial: `Request → HttpRequest → handleHttp → Response`.
+`app/.well-known/sustainability-data/route.ts`) are trivial: `Request → HttpRequest → handleHttp → Response`.
 
 ## Implemented routes (mapped onto the existing Command set)
 
@@ -38,7 +38,7 @@ The Next.js App-Router delegators (`app/api/v1/[...path]/route.ts`,
 | `POST /api/v1/alerts` `{incidentId,headline}` | `{verb:'alert:draft',…}` | VERIFIER | 201 |
 | `GET /api/v1/health` | — (liveness probe) | PUBLIC | 200 `{status:'ok'}` |
 | `GET /api/v1/me` | — (echoes resolved role) | PUBLIC | 200 `{role}` |
-| `GET /.well-known/sustainability` | — (plugin, origin-root) | PUBLIC | 200 (schema-valid) |
+| `GET /.well-known/sustainability-data` | — (plugin, origin-root) | PUBLIC | 200 (the declaration) · 304 · 404 (none supplied) |
 
 RBAC is enforced by the `command-router`'s `MIN_ROLE` gate (identical on every channel), so PUBLIC on
 `PATCH /reports` or `POST /alerts` returns **403** without any adapter-local check.

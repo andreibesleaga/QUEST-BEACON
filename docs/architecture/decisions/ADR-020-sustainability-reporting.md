@@ -140,3 +140,42 @@ Because:
 ## Review
 
 **Approved by:** prod-architect + human, 2026-06-29 · **Implementation complete:** Yes (Phase-B/C/D) · **Revisit:** on each v05 draft revision and whenever a deployment gains real metering (flip `measurement-method` to `hardware-metered`).
+
+---
+
+## Amendment, 2026-12-11 — revision -12 of the draft; the operator's own declaration
+
+**What changed.** The Internet-Draft this record follows moved from revision -05 to -12
+(`draft-besleaga-sustainability-wellknown-12`). The well-known URI is now `/.well-known/sustainability-data`,
+the media type is `application/sustainability-data+json`, and the document is a *declaration*: `period` is an
+object of two date-times, `target` is mandatory, `version` and `reporting-period` are gone, and an optional
+`signed` member carries a JWS over the other members.
+
+**Decision.** Option A stands (out-of-band well-known URI, zero per-request overhead), with two changes:
+
+1. BEACON serves the **operator's own declaration**, supplied whole in `SUSTAINABILITY_DECLARATION` and sent
+   unchanged, so a signature made by the operator still verifies. The four earlier settings
+   (`SUSTAINABILITY_ENABLED`, `_PROVIDER`, `_MEASUREMENT_METHOD`, `_METHODOLOGY_URI`) are removed: the
+   declaration carries those members itself, and an empty setting is "off".
+2. BEACON **publishes no figure of its own**. The earlier report carried fixed values written in the code,
+   labelled modeled, that came from no reading of any deployment. With no declaration supplied the address
+   now answers 404.
+
+**Why.** A product that cannot meter its host should not put numbers under an operator's name (the
+honest-limitations rule this record already cites). A declaration made by the operator with the draft's own
+publisher library is checked against every rule of the draft and can be signed; BEACON's part is to serve it.
+
+**How it is checked.** The text is validated against the draft's JSON Type Definition schema, copied unchanged
+into `schemas/sustainability-data.jtd.json` (it replaces `schemas/sustainability-v05.schema.json`). A text that
+is not a declaration is never served.
+
+**Not kept.** The old address `/.well-known/sustainability` is removed without a redirect: revision -05 and
+revision -12 documents are different formats, and a consumer of one cannot read the other.
+
+**When the draft changes again.** One schema file, three fixtures and the revision number in the documents:
+`docs/SUSTAINABILITY.md`, section "When the draft changes".
+
+**Files.** `src/adapters/channels/http/sustainability.ts` (+ test), `src/adapters/channels/http/routing.ts`,
+`app/.well-known/sustainability-data/route.ts`, `schemas/sustainability-data.jtd.json`,
+`fixtures/sustainability/`, `docs/SUSTAINABILITY.md`, `docs/architecture/CONFIGURATION.md` §5a,
+`docs/api/openapi.yaml`.

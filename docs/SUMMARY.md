@@ -118,7 +118,7 @@ Golden thread complete (FR→EARS→component→schema→test); Constitution Art
 remediated across four lenses (logic, security+AI+test/CI, semantic+simplification, architecture+diagrams).
 A final **external authoritative verification + anti-hallucination** pass (`docs/archive/audit/EXTERNAL_VERIFICATION.md`)
 cross-checked every standard/version/endpoint/license/model-id online — **0 fabricated facts, 0
-unpublished-source refs**; author-originated artifacts (IETF v05 draft, SFC profile 1.1) and committee-track
+unpublished-source refs**; author-originated artifacts (the IETF Internet-Draft, SFC profile 1.1) and committee-track
 ones (EDXL-SitRep CS02) are honestly labeled vs adopted standards.
 
 ## 3. How Phase 3 differs from the accepted Phase-2 concept
@@ -128,7 +128,7 @@ hard guarantees:
 | Area | Phase 2 (concept) | Phase 3 (spec base) |
 |---|---|---|
 | Stack | "illustrative", optional ("or") — one stray "NestJS" error | **Locked** Next.js/TS + feature-flagged scale rungs; NestJS voided (ADR-003) |
-| Contracts | route list, one sample CAP JSON, ER diagrams | **OpenAPI 3.1**, **9 JSON-Schemas** (CAP/EDXL-RM/EDXL-SitRep/source-ref/sitrep/threshold-rule/adapter-manifest/policies/sustainability), **19-table DDL**, adapter contract |
+| Contracts | route list, one sample CAP JSON, ER diagrams | **OpenAPI 3.1**, **9 schemas** (CAP/EDXL-RM/EDXL-SitRep/source-ref/sitrep/threshold-rule/adapter-manifest/policies as JSON-Schema; the sustainability declaration as JSON Type Definition), **19-table DDL**, adapter contract |
 | EDXL logistics | "ships lighter" (subset) | **Strengthened → full mutual-aid round-trip** (request/commit/response + correlation) |
 | Redundancy | "graceful degradation" mentioned | **Constitutional (Art. XVI)** fallback ladders on every layer + offline/air-gapped + **3 mandatory acceptance tests** |
 | AI grounding | "cited SitRep", anti-hallucination | **Structurally enforced**: SitRep schema requires non-empty `citations[]`; deterministic formulas (priority 0.45/0.35/0.20; the report-confidence blend 0.40/0.30/0.20/0.10 is defined, not yet applied at intake); works fully AI-off |

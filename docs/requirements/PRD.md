@@ -130,7 +130,7 @@ features or acceptance gates):
 
 | Plugin (out-of-core, non-blocking) | What it demonstrates | EARS | Status |
 |---|---|---|---|
-| **FR-14 · Sustainability-reporting plugin** — a minimal `GET /.well-known/sustainability` example (author's Internet-Draft v05 + author's SFC profile 1.1; recognized standards GSF SCI / CSRD), **modeled/estimated** energy+carbon | compliance + **sustainability** alignment (GSF SCI / CSRD), UN-SDG fit | EV12 (opt) | basic example only; not core; I-D/profile are author-originated (ADR-020) |
+| **FR-14 · Sustainability-reporting plugin** — a minimal `GET /.well-known/sustainability-data` example (author's Internet-Draft, revision -12 + author's SFC profile 1.1; recognized standards GSF SCI / CSRD) that serves the **operator's own declaration** of energy+carbon | compliance + **sustainability** alignment (GSF SCI / CSRD), UN-SDG fit | EV12 (opt) | basic example only; not core; I-D/profile are author-originated (ADR-020) |
 | **FR-16 · CAMARA `TelecomPort` plugin** — aggregate-only telecom signal; **MOCK now**, flag-to-live | **adapter/plugin extensibility** + innovative **mobile-API** usage (population density / connectivity), UN-SDG fit | OP6 | mock example only; live = post-v1 |
 
 ### 5.1 Ubiquitous (always applies)
@@ -176,11 +176,11 @@ features or acceptance gates):
   (or would exceed a per-incident/per-region cap), THE SYSTEM SHALL block the call and require human
   approval before dispatch (soft-within-budget, HARD-BLOCK over threshold/cap; safety always fail-closed).
   *(FR-15; ADR-018)*
-- **EV12 (optional plugin — out-of-core, non-blocking)** WHERE the sustainability plugin is enabled
-  (`SUSTAINABILITY_ENABLED`), WHEN `GET /.well-known/sustainability` is requested, THE SYSTEM SHALL return
-  a v05-conformant, schema-validated, **modeled/estimated** energy+carbon report (`measurement-method:
-  third-party-modeled`, `methodology-uri` → docs/SUSTAINABILITY.md) — a single object, or an array for a
-  `granularity` trend — heavily cached, zero per-request overhead. *(FR-14; ADR-020 — basic alignment
+- **EV12 (optional plugin — out-of-core, non-blocking)** WHERE the operator has supplied a declaration
+  (`SUSTAINABILITY_DECLARATION`), WHEN `GET /.well-known/sustainability-data` is requested, THE SYSTEM SHALL return
+  that declaration unchanged, checked against the schema of the Internet-Draft's revision -12 — a single
+  object, or an array of them — cached, zero per-request overhead; WHERE none is supplied THE SYSTEM SHALL
+  answer 404 and SHALL NOT publish a figure of its own. *(FR-14; ADR-020 — basic alignment
   example only, not a core acceptance gate.)*
 
 ### 5.3 State-driven (while in a state)
@@ -294,7 +294,7 @@ carries `provenance[]` + `freshness`; SitRep carries `citations[]`.
 | Observability | Decision/cost traces (OTel GenAI semconv); per-step attribution; AUDIT_LOG authoritative |
 | Compliance | Mandatory AI compliance proxy in front of every LLM/vision call (ADR-017); policy-as-code (`config/policies.yml`, fail-fast at boot); fail-closed safety; hash-chained append-only audit; EU AI Act Art.12 retention. Coverage map: `../architecture/COMPLIANCE_MATRIX.md` |
 | Observability / cost-attribution | OTel GenAI traces (`gen_ai.usage.*`), per-step cost attribution to `AUDIT_EVENT` (cost tokens-in/out/USD/model-tier); content capture off in prod (privacy); `OTEL_EXPORTER_OTLP_ENDPOINT` recommended in prod (ADR-022) |
-| Sustainability | Modeled energy/carbon disclosure at `GET /.well-known/sustainability` (ADR-020; author's Internet-Draft v05 + author's SFC profile 1.1 — *not adopted standards*; recognized standards GSF SCI / CSRD); estimated/modeled labeled, schema-validated, heavily cached, zero hot-path overhead; methodology `../SUSTAINABILITY.md` |
+| Sustainability | The operator's energy/carbon declaration at `GET /.well-known/sustainability-data` (ADR-020; author's Internet-Draft, revision -12 + author's SFC profile 1.1 — *not adopted standards*; recognized standards GSF SCI / CSRD); schema-checked, cached, zero hot-path overhead; no figure computed by BEACON; guide `../SUSTAINABILITY.md` |
 | Browser support | Chrome, Edge, Safari, Firefox |
 
 ## 11. Security & privacy considerations
@@ -314,27 +314,26 @@ stretch** (golden path must not depend on it).
 **Out-of-core OPTIONAL PLUGINS / basic alignment examples (FR-14 sustainability, FR-16 CAMARA, SFC
 profile 1.1) — NON-BLOCKING for the v1 demo.** These are *not* core features or acceptance gates; they
 are deliberately **basic, summarized examples** that ride BEACON's hexagonal adapter/plugin spine to
-**demonstrate alignment** — compliance + sustainability reporting (the `.well-known/sustainability`
-Internet-Draft v05 + the author's SFC profile 1.1; recognized standards GSF SCI / CSRD), adapter/plugin
+**demonstrate alignment** — compliance + sustainability reporting (the `.well-known/sustainability-data`
+Internet-Draft, revision -12 + the author's SFC profile 1.1; recognized standards GSF SCI / CSRD), adapter/plugin
 **extensibility**, innovative **mobile-API** usage (CAMARA population-density/connectivity), and
 **UN-SDG** fit. The demo passes its rubric/acceptance with the core FRs (FR-1…13 + FR-15 compliance proxy)
 alone; these plugins, if disabled, change nothing. (Contrast: the **AI compliance proxy + security/audit/
 governance matrix (FR-15)** and the **full test/CI matrix** are **core**, not examples.)
 
-> **Provenance (verified 2026-06-29):** the `.well-known/sustainability` **v05** spec
-> (`draft-besleaga-green-sustainability-wellknown-05`) is an **individual IETF Internet-Draft authored by
+> **Provenance (verified 2026-06-29; revision updated 2026-12-11):** the `.well-known/sustainability-data` spec
+> (`draft-besleaga-sustainability-wellknown-12`) is an **individual IETF Internet-Draft authored by
 > the project author** — *not an RFC, not an adopted IETF/WG standard* — and **SFC profile 1.1 is the
 > author's own profile**, not an adopted industry standard. They are included only as *author-originated
 > alignment examples*; the recognized standards BEACON actually maps to are **GSF SCI (ISO/IEC
-> 21031:2024)**, **GHG Protocol**, **CSRD/ESRS-E1**, and **RFC 8615**. Any "RFC v05" shorthand in this PRD
-> means "Internet-Draft v05." See ADR-020 for the authoritative provenance.
+> 21031:2024)**, **GHG Protocol**, **CSRD/ESRS-E1**, and **RFC 8615**. See ADR-020 for the authoritative provenance.
 
 **Post-v1 (v1.1) — wired but not live in the v1 demo:** **live CAMARA / GSMA Open Gateway telecom
 integration** (FR-16/OP6) ships as a MOCK-by-default `TelecomPort` plugin proving the zero-core-change
 plugin path; the live rung needs a commercial GSMA Open Gateway operator agreement and stays
-`SOURCE_CAMARA_MODE=mock` for v1 (ADR-021). **Real-metering sustainability** is also post-v1: the v1
-`GET /.well-known/sustainability` document is `third-party-modeled` (estimated); a deployment with
-authoritative datacenter metering can flip `measurement-method` to `hardware-metered` later (ADR-020).
+`SOURCE_CAMARA_MODE=mock` for v1 (ADR-021). **Real-metering sustainability** is also post-v1: BEACON meters nothing itself; the
+`GET /.well-known/sustainability-data` document is the operator's own declaration, and a deployment with
+authoritative datacenter metering states `measurement-method: hardware-metered` in it (ADR-020).
 
 **De-scoped from the Phase-2 optional-insights list (recorded honestly, not silently dropped):**
 the two distinct insights *"weather impact on operations"* and *"radio/TV broadcast outage"* are **out of

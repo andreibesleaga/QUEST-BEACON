@@ -65,7 +65,7 @@ config · **live camera layers and external context deep-links** (novel data wit
 embedding, no key) · **cross-domain corroboration** (air quality corroborating fire) · a **governance
 drill mode that structurally cannot reach a real alert channel** (built and tested in code and enforced
 in CI; it has no screen or API route yet, so it is not part of the live demo) · **role-scoped geometry** enforced
-server-side · and a **`.well-known/sustainability` disclosure** an agency can audit programmatically.
+server-side · and a **`.well-known/sustainability-data` disclosure** an agency can audit programmatically.
 
 Full detail: **§7 What is genuinely new** · evidence per criterion: **§2**.
 
@@ -145,7 +145,7 @@ Reproduce the gates yourself: `npm install && npx tsc --noEmit && npx eslint . &
 | Prediction layer: spread cone, crest × NFHL inundation, impact-over-time, escalation trend, suggested evacuation start — each with method, inputs, uncertainty | Shipped as a **first-order, honestly-labelled** prediction layer: every figure names its method, inputs and uncertainty; NFHL∩crest predicted impact; escalation trend; anticipatory triggers are fixture-fed and replayable — **no LLM produces any number** | prediction layer UI labels · trigger evaluator tests |
 | Ranked "areas needing immediate attention"; hazard-avoiding routing; shelter capacity vs demand | Deterministic weighted priority ranking (0.45/0.35/0.20); ORS road routing with hazard avoid-polygons + labelled offline heuristic fallback (the UI names its engine); shelter capacity widget + CSV export | SitRep priorities · route panel · logistics board |
 | Innovation: modular adapter core + classic-plus-AI decision intelligence with provenance and a human gate + local-first ~$0 deployment | All three delivered and **combined**, which is the white space: cited deterministic-AI synthesis × offline local-first × responder logistics × free data — reproducible by a judge with one command | this whole repo |
-| **Beyond the promise** | **Pre-positioning from predictions** (advisory, human decides); real **Telegram** broadcast channel post-approval; governance drill mode; `.well-known/sustainability` disclosure; live-camera + external-context views | logistics board · ADR-020 · scenario runbooks |
+| **Beyond the promise** | **Pre-positioning from predictions** (advisory, human decides); real **Telegram** broadcast channel post-approval; governance drill mode; `.well-known/sustainability-data` disclosure; live-camera + external-context views | logistics board · ADR-020 · scenario runbooks |
 
 ---
 
@@ -215,7 +215,7 @@ architecture: [docs/architecture/](docs/architecture/) · CI/CD standard: [docs/
 | Live-test runbooks | [docs/FINAL_LIVE_TEST_AND_DEMO.md](docs/FINAL_LIVE_TEST_AND_DEMO.md) (scenarios A–Y incl. every key needed) · [docs/E2E_TESTING_PLAYBOOK.md](docs/E2E_TESTING_PLAYBOOK.md) |
 | Security & threat model | [SECURITY.md](SECURITY.md) · [docs/SECURITY_BASELINE.md](docs/SECURITY_BASELINE.md) · [docs/architecture/THREAT_MODEL.md](docs/architecture/THREAT_MODEL.md) |
 | Responsible data & AI | [docs/RESPONSIBLE_DATA.md](docs/RESPONSIBLE_DATA.md) · compliance matrix in `docs/architecture/` |
-| Sustainability | `GET /.well-known/sustainability` (ADR-020) · [docs/SUSTAINABILITY.md](docs/SUSTAINABILITY.md) |
+| Sustainability | `GET /.well-known/sustainability-data` (ADR-020) · [docs/SUSTAINABILITY.md](docs/SUSTAINABILITY.md) |
 
 **Demo posture vs production posture**: the public demo deliberately runs a mixed ladder (some
 sources CACHED/MOCK) so it is reproducible offline, costs nothing, and cannot be broken by an upstream
@@ -254,7 +254,7 @@ and the whole thing runs air-gapped on one machine at ≈ $0. The integration **
 | 10 | **Region portability proven by a test**, not claimed | Adding a zone on another continent is a config entry | §7.9 |
 | 11 | **Honesty engineering** — machine-enforced | Architecture, drill isolation and unimplemented claims are all CI-gated | §7.10 |
 | 12 | **Live Views** + external context deep-links | Novel data discovery with zero scraping and zero embedding | §7.11 |
-| 13 | **Sustainability disclosure** in emergency software | `.well-known/sustainability` — a footprint an agency can audit | §7.12 |
+| 13 | **Sustainability disclosure** in emergency software | `.well-known/sustainability-data` — a footprint an agency can audit | §7.12 |
 | 14 | **Local-first ≈ $0**, cloud-identical | The same artifact runs air-gapped and in production | §7.13 |
 | 15 | **Agentic SDLC with a human gate on every action** | The build method demonstrates the pattern the product enforces | §7.14 |
 
@@ -407,8 +407,8 @@ rather than its documentation.
 
 ### 7.12 Sustainability disclosure in emergency software
 
-`GET /.well-known/sustainability` (ADR-020) publishes the deployment's own environmental disclosure at a
-machine-readable well-known URI. Emergency systems essentially never report their own footprint; making
+`GET /.well-known/sustainability-data` (ADR-020) publishes the deployment's own environmental disclosure, the
+operator's declaration, signed if the operator signs it, at a machine-readable well-known URI. Emergency systems essentially never report their own footprint; making
 it auditable — in a product whose ≈$0, single-machine profile is already a resource-efficiency argument —
 turns a claim into something a procuring agency can verify programmatically.
 

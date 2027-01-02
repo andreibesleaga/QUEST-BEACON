@@ -146,8 +146,8 @@ C4Container
   prompt-injection, blocked-command patterns) are **fail-closed**; availability degrades down the
   ADR-007/008 ladder (breaker-open → local/deterministic-only), never a dead-end (Art. XVI). Full
   control cross-walk in `./COMPLIANCE_MATRIX.md`.
-- **Public sustainability surface:** the API exposes `GET /.well-known/sustainability` (ADR-020,
-  RFC-v05, out-of-band, modeled/estimated, heavily cached) — a discoverable energy/carbon disclosure
+- **Public sustainability surface:** the API exposes `GET /.well-known/sustainability-data` (ADR-020,
+  Internet-Draft revision -12, out-of-band, the operator's own declaration, cached) — a discoverable energy/carbon disclosure
   with **zero per-request overhead** on the crisis hot path.
 
 ---
@@ -562,7 +562,7 @@ the build-time flag differs.
 | ADR-017 ai-compliance-proxy | Mandatory `AICompliancePort` reverse-proxy gateway in front of every LLM+Vision call (JWT→breaker→semantic-firewall→policy-as-code→PII-redact→hash-chained-audit→upstream); safety fail-closed, availability degrades the ladder | Accepted | THREAT §6/§10/§11; Art. IV/V/XII/XIII/XVI |
 | ADR-018 cost-guardrails-budget | 5 deterministic-floor guardrails + pre-step reservation + degrade→escalate→terminate breaker; soft within budget, hard-block + HITL above `escalation_threshold_usd`/cap; safety always fail-closed | Accepted | T1.6/T6.4; Art. X/XIII/XVI |
 | ADR-019 testing-cicd-standard | Full day-one testing + OpenSSF-aligned CI/CD matrix MANDATORY from S05 (unit/integration/contract/BDD/e2e/visual/property/metamorphic/mutation/chaos + evals; SBOM/SLSA/cosign) | Accepted | Art. I/V; PRD §6; SPEC §9 |
-| ADR-020 sustainability-reporting | `GET /.well-known/sustainability` (RFC v05, out-of-band, modeled/estimated; schema-validated) — zero per-request overhead | Accepted | Art. XII/XVI; green-software rubric |
+| ADR-020 sustainability-reporting | `GET /.well-known/sustainability-data` (Internet-Draft revision -12, out-of-band, the operator's own declaration; schema-checked) — zero per-request overhead | Accepted | Art. XII/XVI; green-software rubric |
 | ADR-021 camara-telecom-adapter | CAMARA / GSMA Open Gateway as a `TelecomPort` (P13) plugin, aggregate-only `TelecomSignal`, MOCK by default, flag-to-live | Accepted | Art. XIV/XVI; FR-10/OP2 |
 | ADR-022 observability-cost-attribution | OTel GenAI 5-level span hierarchy + cost-extended `AUDIT_EVENT` + opt-in verifier-agent + privacy sampling (content off in prod) | Accepted | Art. VI/XII/XIII; EU AI Act Art.12 |
 | ADR-023 multi-channel-interaction | Channel-agnostic core: CLI + messaging (Telegram/WhatsApp) as driving/driven adapters over the SAME use-cases via one `InteractionPort` + envelope; MOCK-default messaging; same provenance/HITL/firewall/responsible-data on every channel; zero core change | Accepted | Art. II/XII/XIII/XVI; FR-4/FR-13/FR-15 (backlog E10) |
@@ -616,7 +616,7 @@ data & no-PII-retention (Art. XIV). These are enforced as fitness functions belo
 | F15 | **CAP/EDXL conformance** — emitted CAP v1.2 + EDXL-RM/SitRep 1.0 validate against JSON-Schema before send; EDXL-RM round-trip import/export | PRD FR-9; U1 | Gate 4 |
 | F16 | **Compliance-proxy-enforced** — no LLM/Vision call reaches a provider adapter without a gateway stamp; the firewall/PII/policy/audit pipeline runs on every call and is fail-closed on safety (ADR-017) | Art. IV/V/XII; THREAT TB11 | Gate 4/7 |
 | F17 | **Budget-HITL-above-threshold** — an AI call whose reserved cost ≥ `escalation_threshold_usd` (or that exceeds a per-incident/region/org cap) is hard-blocked for human approval; within budget proceeds (ADR-018) | Art. X/XIII | Gate 7 |
-| F18 | **Sustainability-report-schema-valid** — `GET /.well-known/sustainability` validates against `schemas/sustainability-v05.schema.json` (single object or trend array) and is labeled modeled/estimated (ADR-020) | Art. XII; green-software rubric | Gate 4 |
+| F18 | **Sustainability-report-schema-valid** — `GET /.well-known/sustainability-data` serves only a declaration that validates against `schemas/sustainability-data.jtd.json` (single object or array) (ADR-020) | Art. XII; green-software rubric | Gate 4 |
 | F19 | **Per-step-cost-attribution-present** — every LLM/vision/adapter `AUDIT_EVENT` carries `cost_tokens_in/out`, `cost_usd`, `model_tier` (deterministic tokens × tier rate). **No OTel spans are emitted:** the observability adapter writes structured pino logs using OpenTelemetry GenAI FIELD NAMES, with no SDK, exporter or OTLP endpoint, so nothing reaches a tracing backend (corrected 2026-09-11 — the row previously promised spans "when an OTLP endpoint is set", and setting one does nothing). The hash-chained AUDIT_EVENT trail is authoritative without them (ADR-022) | Art. VI/XII; EU AI Act Art.12 | Gate 4 |
 
 ---
