@@ -41,6 +41,7 @@ import {
 } from '@/adapters/persistence/read-models.js';
 import type { AiEnv } from '@/adapters/ai/llm/ladder-config.js';
 import { loadConfig, type Env } from '@/config/index.js';
+import { DEFAULT_GOVERNANCE_CONFIG } from '@/application/governance/governance-config.js';
 import { buildComplianceAi } from './build-ai.js';
 import { withNarrationMemo } from '@/adapters/compliance/narration-memo.js';
 import { buildComplianceVision } from './build-vision.js';
@@ -148,6 +149,9 @@ interface StoreContext {
   readonly newId: (prefix: string) => string;
 }
 
+/** How long a public report is kept: `retention.publicReportRetentionDays` in config/governance.json. */
+const RETENTION_DAYS = DEFAULT_GOVERNANCE_CONFIG.retention.publicReportRetentionDays;
+
 /**
  * Resolve the store-bearing services. `FEATURE_STORE=postgres` moves the DURABLE, audit-critical data
  * (public reports + the hash-chained triage audit, regions, sources) onto Postgres; the incident COP ALWAYS
@@ -163,7 +167,8 @@ function resolveStore(config: Env, options: BuildCoreOptions, ctx: StoreContext)
       regions: makePgRegionReadModel(db),
       incidents: readModel,
       sources: makePgSourceReadModel(db),
-      reports: options.reportStore ?? makePgPublicReportStore(db, ctx.clock, ctx.newId),
+      reports:
+        options.reportStore ?? makePgPublicReportStore(db, ctx.clock, ctx.newId, RETENTION_DAYS),
       // ADR-039 — the SitRep history store finally gets a caller. It has been implemented and exported
       // since E3 and composed by NOTHING, which is why `sitrep`/`citation` were empty tables.
       sitrepHistory: makePgSitRepHistoryStore({ db }),
@@ -173,7 +178,7 @@ function resolveStore(config: Env, options: BuildCoreOptions, ctx: StoreContext)
     regions: readModel,
     incidents: readModel,
     sources: sourceReadModel(readModel),
-    reports: options.reportStore ?? new MemoryReportStore(ctx.clock, ctx.newId),
+    reports: options.reportStore ?? new MemoryReportStore(ctx.clock, ctx.newId, RETENTION_DAYS),
   };
 }
 

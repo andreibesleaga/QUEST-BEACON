@@ -408,7 +408,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **The audit chain is linked with SHA-256 (2027-01-02).** It used a 32-bit checksum, for which a matching forgery takes
   seconds to compute, and two documents said that the persistence layer added SHA-256, which it did not. New dependency:
   `@noble/hashes`, which has no dependencies of its own. A chain written by an earlier version does not verify with this
-  one; its rows stay as they are.
+  one; its rows stay as they are, and the next entry starts a new chain.
 - **The Compose database port answers on the local machine only (2027-01-02).** It was published on every network
   interface with the default password that stands in the file.
 - **GitHub Actions pinned to commits; Kubernetes containers may not gain privileges (2027-01-02).** The whole review,

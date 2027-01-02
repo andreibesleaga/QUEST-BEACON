@@ -20,7 +20,7 @@ gh api repos/actions/checkout/commits/v4 --jq '.sha'
 ### `.github/workflows/ci.yml`
 
 - [x] `actions/checkout@v4`
-- [x] `actions/setup-node@v4`
+- [x] `actions/setup-node@v7`
 - [x] `actions/upload-artifact@v4`
 - [x] `gitleaks/gitleaks-action@v2`
 - [ ] `google/osv-scanner-action@v2`
@@ -29,17 +29,17 @@ gh api repos/actions/checkout/commits/v4 --jq '.sha'
 ### `.github/workflows/nightly.yml`
 
 - [x] `actions/checkout@v4`
-- [x] `actions/setup-node@v4`
+- [x] `actions/setup-node@v7`
 
 ### `.github/workflows/release.yml`
 
 - [x] `actions/checkout@v4`
-- [x] `actions/setup-node@v4`
+- [x] `actions/setup-node@v7`
 - [x] `actions/upload-artifact@v4`
 - [x] `actions/download-artifact@v4`
 - [x] `sigstore/cosign-installer@v3`
 - [x] `softprops/action-gh-release@v2`
-- [ ] **EXCEPTION — do NOT SHA-pin:** `slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@v2.0.0`
+- [ ] **EXCEPTION — do NOT SHA-pin:** `slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@v2.1.0`
       — this reusable workflow verifies its own ref and **must** be referenced by an immutable semantic
       version tag, not a SHA (SHA-pinning it is unsupported and will fail). Keep it on a pinned `vX.Y.Z`
       tag and bump deliberately. (Confirm the exact latest tag when online.)

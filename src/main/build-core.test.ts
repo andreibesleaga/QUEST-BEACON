@@ -1,6 +1,7 @@
 // BEACON — composition-root tests (E-main). Deterministic: fixed injected clock (past), counter id minter,
 // default offline seed. Proves the wired core works air-gapped end-to-end via the single InteractionPort.
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { DEFAULT_GOVERNANCE_CONFIG } from '@/application/governance/governance-config.js';
 import { isOk } from '@/domain/shared/result.js';
 import { asId } from '@/domain/value-objects/ids.js';
 import type { IncidentId } from '@/domain/value-objects/ids.js';
@@ -243,7 +244,12 @@ describe('composition root — durable store (FEATURE_STORE=postgres, mocked db)
     expect(makeDb).toHaveBeenCalledWith(REAL_DATABASE_URL);
     expect(makePgRegionReadModel).toHaveBeenCalledWith(pg.db);
     expect(makePgSourceReadModel).toHaveBeenCalledWith(pg.db);
-    expect(makePgPublicReportStore).toHaveBeenCalledWith(pg.db, fixed.clock, fixed.newId);
+    expect(makePgPublicReportStore).toHaveBeenCalledWith(
+      pg.db,
+      fixed.clock,
+      fixed.newId,
+      DEFAULT_GOVERNANCE_CONFIG.retention.publicReportRetentionDays,
+    );
     expect(services.regions).toBe(pg.regionModel as unknown as RegionReadModel);
     expect(services.sources).toBe(pg.sourceModel as unknown as SourceReadModel);
     expect(services.reports).toBe(pg.reportStore as unknown as PublicReportPort);

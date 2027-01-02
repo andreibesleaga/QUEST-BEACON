@@ -20,7 +20,7 @@ import type {
   PublicReportId,
 } from '@/domain/value-objects/ids.js';
 import type { Geometry, PointGeometry } from '@/domain/value-objects/geo.js';
-import { makeAuditEvent } from '@/domain/audit-event.js';
+import { canContinueChain, makeAuditEvent } from '@/domain/audit-event.js';
 import { makePublicReport, transitionPublicReport } from '@/domain/public-report.js';
 import type { ConfidenceComponents, PublicReport } from '@/domain/public-report.js';
 import type { PublicReportIntake, PublicReportPort } from '@/ports/public-report.js';
@@ -302,7 +302,8 @@ class PgReportStore implements PgPublicReportStore {
   }
 
   // Append a hash-chained triage audit event (durable, tamper-evident). prevHash = the current triage
-  // chain tail; hash = linkHash(prevHash, payload) via the domain makeAuditEvent. The surrogate uuid PK
+  // chain tail, unless an earlier version wrote it (then a new chain starts); hash = linkHash(prevHash,
+  // payload) via the domain makeAuditEvent. The surrogate uuid PK
   // is DB-minted (not part of the hash). actor_id column stays NULL; the actor is carried in `target`.
   private async appendTriageAudit(
     id: PublicReportId,
@@ -320,7 +321,7 @@ class PgReportStore implements PgPublicReportStore {
       action: decision,
       target: `${TRIAGE_TARGET_PREFIX}${id}${ACTOR_SEP}${actorId}`,
       at: this.clock(),
-      ...(tail?.hash ? { prevHash: tail.hash } : {}),
+      ...(canContinueChain(tail?.hash) ? { prevHash: tail.hash } : {}),
     });
     await this.db.insert(auditEvent).values({
       action: event.action,

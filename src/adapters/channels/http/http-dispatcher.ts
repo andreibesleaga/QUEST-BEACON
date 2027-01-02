@@ -13,6 +13,7 @@ import { buildFeatureDeps, type FeatureSeed } from '@/main/feature-seed.js';
 import { DEFAULT_FEATURE_SEED } from '@/main/feature-seed.js';
 import { assembleLiveSeeds } from '@/main/live-composition.js';
 import { deriveDraftAlertProposals } from '@/application/derivation/derive-alerts.js';
+import { DEFAULT_GOVERNANCE_CONFIG } from '@/application/governance/governance-config.js';
 import type {
   LiveFeatureOverlay,
   LiveSeeds,
@@ -462,7 +463,8 @@ export interface CreateHttpDepsOptions {
   readonly heartbeatMs?: number;
 }
 
-const RETENTION_DAYS = 30;
+/** How long a public report is kept: `retention.publicReportRetentionDays` in config/governance.json. */
+const RETENTION_DAYS = DEFAULT_GOVERNANCE_CONFIG.retention.publicReportRetentionDays;
 const DAY_MS = 86_400_000;
 
 /** Metres in a kilometre. Named so the ONE conversion below reads as a unit change, not a magic factor. */
@@ -539,7 +541,7 @@ function makeReportStore(
   newId: (p: string) => string,
 ) {
   if (config.FEATURE_STORE === 'postgres')
-    return makePgPublicReportStore(makeDb(config.DATABASE_URL), clock, newId);
+    return makePgPublicReportStore(makeDb(config.DATABASE_URL), clock, newId, RETENTION_DAYS);
   const purgeAfter = new Date(Date.parse(clock()) + RETENTION_DAYS * DAY_MS).toISOString();
   return new MemoryReportStore(clock, newId, RETENTION_DAYS, defaultReportQueueSeed(purgeAfter));
 }

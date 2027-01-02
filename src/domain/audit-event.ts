@@ -48,7 +48,8 @@ export interface MakeAuditEventInput extends AuditPayload {
 
 // ---- SHA-256 of a string, as 64 hex characters -----------------------------------------------
 // Until January 2027 this was a 32-bit FNV-1a checksum, which catches accidents but not an attacker: a
-// matching forgery takes seconds to compute. A chain written before that date does not verify here.
+// matching forgery takes seconds to compute. A chain written before that date does not verify here; the
+// stores leave its rows as they are and start a new chain after it (`canContinueChain`).
 // What the chain still cannot show: a rewrite of the WHOLE chain by someone with write access to the store.
 // That needs the latest hash kept somewhere else.
 function digest(input: string): string {
@@ -73,6 +74,14 @@ function canonicalize(value: unknown): string {
  */
 export function linkHash(prevHash: string | undefined, payload: AuditPayload): string {
   return digest(`${prevHash ?? ''}|${canonicalize(payload)}`);
+}
+
+/**
+ * Whether a new event may be chained onto this stored hash: only if this version's digest wrote it (64 hex
+ * characters). After an older, 8-character tail a new chain starts, so each chain verifies as a whole.
+ */
+export function canContinueChain(tailHash: string | null | undefined): tailHash is string {
+  return typeof tailHash === 'string' && /^[0-9a-f]{64}$/.test(tailHash);
 }
 
 function toPayload(input: AuditPayload): AuditPayload {
