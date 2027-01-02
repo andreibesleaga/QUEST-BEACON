@@ -120,6 +120,22 @@ export function SosForm({ className, citizenStreamEnabled = false }: SosFormProp
       aria-label="Send an SOS report"
       data-testid="sos-form"
     >
+      {/* Read BEFORE the first field: somebody in danger must not take this form for a way to get help. */}
+      <div
+        role="note"
+        data-testid="sos-notice"
+        className="mb-3 rounded-lg border border-alert bg-surface-2 p-3 text-sm text-fg"
+      >
+        <p className="font-semibold">{t('notice')}</p>
+        <a
+          href="/privacy"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-1 inline-block py-1 text-xs text-fg underline underline-offset-2"
+        >
+          {t('privacy')}
+        </a>
+      </div>
       <div className="flex flex-col gap-1">
         <label htmlFor={textId} className="text-sm font-medium text-fg">
           What is happening?

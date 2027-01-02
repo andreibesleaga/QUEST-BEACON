@@ -442,6 +442,8 @@
     "emittedAlertWithHeadline": "Alerte {status} {id} : {headline} — en attente d’envoi par une personne."
   },
   "sos": {
+    "notice": "Démonstration, pas un service d’urgence. Personne n’est tenu de lire un signalement ou d’y répondre. En cas de danger, appelez le 112, le 911 ou le numéro d’urgence local.",
+    "privacy": "Confidentialité : que devient un signalement",
     "errors": {
       "tooShort": "Décrivez l''urgence en 10 caractères minimum.",
       "tooLong": "Limitez la description à moins de 2000 caractères.",

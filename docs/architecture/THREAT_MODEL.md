@@ -209,7 +209,7 @@ appname), DB credentials, SMS gateway creds, signing keys.
 
 | # | STRIDE | Attack | Impact | L | Mitigation → mapping |
 |---|---|---|---|---|---|
-| T9.1 | **T** | Attacker/insider edits or deletes audit entries to hide a false-alert approval | High | Med | **Append-only** store; tamper-evidence via **hash-chained** entries (each row hashes prev) / WORM; periodic integrity check. **NIST AU-9 (Protection of Audit Info)**, **OWASP A09 (Logging/Monitoring Failures)**. |
+| T9.1 | **T** | Attacker/insider edits or deletes audit entries to hide a false-alert approval | High | Med | **Append-only** store; tamper-evidence via **hash-chained** entries (each row holds the SHA-256 of itself and the one before; this shows an edited or missing entry, not a complete rewrite by someone with write access to the store) / WORM; periodic integrity check. **NIST AU-9 (Protection of Audit Info)**, **OWASP A09 (Logging/Monitoring Failures)**. |
 | T9.2 | **R** | Missing entry for a state change → action unattributable | High | Med | **Every** state-changing action writes `AUDIT_EVENT(actor, action, target, time)` — contract-tested (Q6 footer; Art. XIII). No write path bypasses audit. |
 | T9.3 | **I** | Audit log itself stores PII (free text, precise coords) | Med | Med | Audit records reference UUIDs + generalized fields only — **never** raw PII (Art. IV; §11). |
 | T9.4 | **D** | Audit write failure silently drops events | Med | Low | Audit write in same transaction as state change (fail-closed: no audit ⇒ no commit); alert on audit-pipeline failure. |

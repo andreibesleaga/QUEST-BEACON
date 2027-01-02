@@ -54,7 +54,7 @@ describe('LanceFloodAdapter mode-switch', () => {
     expect(res.value.records).toHaveLength(10);
     const first = res.value.records[0];
     expect(first?.provenance.mode).toBe('MOCK');
-    expect(first?.provenance.source).toBe('NASA LANCE MODIS NRT flood (MCDWD_L3_NRT)');
+    expect(first?.provenance.source).toBe('NASA LANCE NRT global flood product');
     expect(first?.provenance.license).toBe('NASA open / attribution requested');
     expect(first?.provenance.adapter).toBe('lanceflood');
   });
@@ -204,7 +204,7 @@ function seedFetchResult(fetchedAt: string): FetchResult<NewsItem> {
         entity,
         provenance: {
           id: asId<SourceId>('88888888-8888-4888-8888-888888888888'),
-          source: 'NASA LANCE MODIS NRT flood (MCDWD_L3_NRT)',
+          source: 'NASA LANCE NRT global flood product',
           adapter: 'lanceflood',
           fetchedAt,
           license: 'NASA open / attribution requested',

@@ -1,9 +1,7 @@
 # BEACON — PR-blocking CI. Phase 1 of docs/CI_CD_PLAN.md (only checks verified green on this tree).
 #
-# TODO(pin): replace every `@vN` below with a full commit SHA before enabling on a protected branch
-#   (offline: SHAs not resolvable here). Tracking checklist: .github/PINNING_CHECKLIST.md.
-#   Rationale: OpenSSF Scorecard "Pinned-Dependencies" / supply-chain integrity — a floating tag is
-#   mutable. Every third-party action is pinned to its MAJOR version tag as an interim measure.
+# Every action is pinned to a full commit, with its version in a comment (2 January 2027).
+#   Checklist and the one exception: .github/PINNING_CHECKLIST.md.
 #
 # Phase-2 gates NOT wired here (they need npm scripts / tools that do not exist yet — see
 # docs/CI_CD_PLAN.md §2/§3 and .github/PINNING_CHECKLIST.md): CodeQL + Semgrep (SAST),
@@ -32,8 +30,8 @@ jobs:
     name: static (type · lint · format · boundaries)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -53,8 +51,8 @@ jobs:
     name: unit (coverage ≥99% domain+application)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -62,7 +60,7 @@ jobs:
       - run: npm run test:coverage
       - name: Upload coverage report
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: coverage
           path: coverage
@@ -73,8 +71,8 @@ jobs:
     name: build (next build)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -102,8 +100,8 @@ jobs:
     env:
       DATABASE_URL: postgres://postgres:ci@localhost:5432/beacon
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -158,8 +156,8 @@ jobs:
     name: browser (playwright e2e · axe · perf)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -168,7 +166,7 @@ jobs:
       - run: npx playwright test
       - name: Upload Playwright report (on failure)
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: playwright-report
           path: playwright-report
@@ -189,10 +187,10 @@ jobs:
       # contents:read only, so the job must raise its own scope.
       pull-requests: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0 # gitleaks needs full history to scan commits
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -202,7 +200,7 @@ jobs:
         run: npm audit --omit=dev --audit-level=high
       - name: gitleaks (secret scan)
         continue-on-error: true
-        uses: gitleaks/gitleaks-action@v2
+        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9
         env:
           GITHUB_TOKEN: ${{ github.token }}
       # NOT `uses: google/osv-scanner-action@vN` — that repo's action.yml is a STUB with no `runs:`

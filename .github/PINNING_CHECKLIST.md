@@ -4,11 +4,8 @@
 > (`@v4`) is mutable and can be repointed at malicious code. Every third-party GitHub Action must be
 > pinned to a **full commit SHA** before CI runs on a protected branch.
 >
-> **Why not done here:** this environment is **offline** — commit SHAs are not resolvable. As promised
-> in `docs/CI_CD.md` §3, every action is pinned to its **major version tag** as an interim
-> measure and carries a `# TODO(pin)` comment. **No SHA in these workflows is fabricated.** Resolve each
-> SHA (`gh api /repos/<owner>/<repo>/commits/<tag> --jq .sha`, or the Action's release page) and replace
-> `@vN` → `@<40-char-sha>  # vN`, then tick the box.
+> **Done 2 January 2027.** Every action below is pinned to the commit its version tag named that day, read from
+> the GitHub API, with the version in a comment beside it. Dependabot updates both together.
 
 ## How to pin
 
@@ -22,26 +19,26 @@ gh api repos/actions/checkout/commits/v4 --jq '.sha'
 
 ### `.github/workflows/ci.yml`
 
-- [ ] `actions/checkout@v4`
-- [ ] `actions/setup-node@v4`
-- [ ] `actions/upload-artifact@v4`
-- [ ] `gitleaks/gitleaks-action@v2`
+- [x] `actions/checkout@v4`
+- [x] `actions/setup-node@v4`
+- [x] `actions/upload-artifact@v4`
+- [x] `gitleaks/gitleaks-action@v2`
 - [ ] `google/osv-scanner-action@v2`
 - [ ] `postgres:16` (service container image — pin to a digest: `postgres:16@sha256:<digest>`)
 
 ### `.github/workflows/nightly.yml`
 
-- [ ] `actions/checkout@v4`
-- [ ] `actions/setup-node@v4`
+- [x] `actions/checkout@v4`
+- [x] `actions/setup-node@v4`
 
 ### `.github/workflows/release.yml`
 
-- [ ] `actions/checkout@v4`
-- [ ] `actions/setup-node@v4`
-- [ ] `actions/upload-artifact@v4`
-- [ ] `actions/download-artifact@v4`
-- [ ] `sigstore/cosign-installer@v3`
-- [ ] `softprops/action-gh-release@v2`
+- [x] `actions/checkout@v4`
+- [x] `actions/setup-node@v4`
+- [x] `actions/upload-artifact@v4`
+- [x] `actions/download-artifact@v4`
+- [x] `sigstore/cosign-installer@v3`
+- [x] `softprops/action-gh-release@v2`
 - [ ] **EXCEPTION — do NOT SHA-pin:** `slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@v2.0.0`
       — this reusable workflow verifies its own ref and **must** be referenced by an immutable semantic
       version tag, not a SHA (SHA-pinning it is unsupported and will fail). Keep it on a pinned `vX.Y.Z`

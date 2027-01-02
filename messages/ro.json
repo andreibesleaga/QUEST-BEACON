@@ -442,6 +442,8 @@
     "emittedAlertWithHeadline": "Alertă {status} {id}: {headline} — în așteptarea trimiterii de către un operator uman."
   },
   "sos": {
+    "notice": "Demonstrație, nu un serviciu de urgență. Nimeni nu este obligat să citească sau să răspundă la un raport. În pericol, sunați la 112, 911 sau la numărul local de urgență.",
+    "privacy": "Confidențialitate: ce se întâmplă cu un raport",
     "errors": {
       "tooShort": "Descrieți urgența în cel puțin 10 caractere.",
       "tooLong": "Păstrați descrierea sub 2000 de caractere.",

@@ -130,4 +130,22 @@ describe('lanceMapper.toCanonical (golden round-trip over the recorded listing)'
       if (isAdapterError(e)) expect(e.kind).toBe('PARSE');
     }
   });
+
+  it('reads the VIIRS successor product and names its satellites', () => {
+    const entry = (name: string) => ({ name, downloadsLink: `https://example.test/${name}` });
+    const { granules, skipped } = parseLanceGranules(
+      JSON.stringify({
+        content: [
+          entry('VCDWD_L3_NRT.A2027001.h05v04.002.h5'),
+          entry('VCDWD_L3_NRT.A2027001.h05v04.002.hdf'),
+          entry('MCDWD_L3_NRT.A2026219.h05v04.061.h5'),
+        ],
+      }),
+    );
+    expect(skipped).toBe(2);
+    expect(granules).toMatchObject([{ h: 5, v: 4, dayIso: '2027-01-01' }]);
+    const item = lanceMapper.toCanonical(granules[0]!, ctx);
+    expect(item.summary).toContain('VIIRS/NOAA-20+NOAA-21 250 m');
+    expect(item.summary).not.toContain('MODIS');
+  });
 });

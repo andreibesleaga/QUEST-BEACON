@@ -442,6 +442,8 @@
     "emittedAlertWithHeadline": "Alertong {status} {id}: {headline} — naghihintay ng pagpapadala ng tao."
   },
   "sos": {
+    "notice": "Demonstrasyon ito, hindi serbisyong pang-emergency. Walang obligadong magbasa o sumagot sa ulat. Kung nasa panganib, tumawag sa 112, 911 o sa lokal na numerong pang-emergency.",
+    "privacy": "Privacy: ano ang nangyayari sa ulat",
     "errors": {
       "tooShort": "Ilarawan ang emergency sa hindi bababa sa 10 karakter.",
       "tooLong": "Panatilihin ang paglalarawan sa ilalim ng 2000 karakter.",

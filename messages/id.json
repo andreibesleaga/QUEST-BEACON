@@ -442,6 +442,8 @@
     "emittedAlertWithHeadline": "Peringatan {status} {id}: {headline} — menunggu pengiriman oleh manusia."
   },
   "sos": {
+    "notice": "Ini demonstrasi, bukan layanan darurat. Tidak ada yang wajib membaca atau menjawab laporan. Dalam bahaya, hubungi 112, 911, atau nomor darurat setempat.",
+    "privacy": "Privasi: apa yang terjadi pada laporan",
     "errors": {
       "tooShort": "Jelaskan keadaan darurat dalam minimal 10 karakter.",
       "tooLong": "Batasi deskripsi kurang dari 2000 karakter.",

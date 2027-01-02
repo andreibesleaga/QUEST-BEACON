@@ -441,6 +441,8 @@
     "emittedAlertWithHeadline": "{status} alert {id}: {headline} — awaiting human send."
   },
   "sos": {
+    "notice": "Demonstration, not an emergency service. Nobody is obliged to read or answer a report. In danger, call 112, 911 or your local emergency number.",
+    "privacy": "Privacy: what happens to a report",
     "errors": {
       "tooShort": "Describe the emergency in at least 10 characters.",
       "tooLong": "Keep the description under 2000 characters.",

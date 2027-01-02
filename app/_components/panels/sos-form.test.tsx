@@ -21,6 +21,18 @@ beforeEach(() => {
 });
 
 describe('SosForm', () => {
+  it('says, before the first field, that it is not an emergency service and whom to call', () => {
+    render(<SosForm />);
+    const notice = screen.getByRole('note');
+    expect(notice).toHaveTextContent(/not an emergency service/i);
+    expect(notice).toHaveTextContent(/112, 911 or your local emergency number/);
+    expect(
+      notice.compareDocumentPosition(screen.getByLabelText('What is happening?')) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(screen.getByRole('link', { name: /privacy/i })).toHaveAttribute('href', '/privacy');
+  });
+
   it('disables submit until the consent checkbox is checked', async () => {
     const user = userEvent.setup();
     render(<SosForm />);

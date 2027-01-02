@@ -18,6 +18,7 @@
 | 9 | **No scraping / ToS-protected platforms.** Free/open, license-compatible sources only (X/Twitter excluded; xView2 never bundled). | Art. XI · `NOTICE` · `docs/audit/DATA_SOURCE_VERIFICATION.md` |
 | 10 | **Accountable.** Every state change and AI call is written to the hash-chained, append-only audit trail. | ADR-022 · AUDIT_EVENT (prev_hash/hash) · F19 |
 | 11 | **Honest limitations.** Source limits (FIRMS ≠ perimeters; EAGLE-I county-granular; cache staleness) are stated in the UI and docs. | Art. XI · freshness badges (FR-2) · E8 T-355 |
+| 12 | **Not an emergency service.** The SOS form says so before its first field, with the numbers to call, and links the privacy page (`/privacy`). Whoever runs an installation for real use replaces both with their own text. | `app/_components/panels/sos-form.tsx` · `app/privacy/page.tsx` · `homepage-offline/privacy.html` · their tests |
 
 *Canonical enforcement detail: `agents/CONSTITUTION.md` Art. XI–XVI · `docs/architecture/COMPLIANCE_MATRIX.md`
 · `docs/architecture/THREAT_MODEL.md` §11 · fitness functions F1/F2/F3/F8/F12/F16 (TEST_PLAN).*

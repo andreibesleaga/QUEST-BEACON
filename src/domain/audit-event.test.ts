@@ -22,7 +22,7 @@ describe('makeAuditEvent', () => {
   it('creates a genesis event with a hash and no prevHash', () => {
     const e = makeAuditEvent({ id: id1, ...base });
     expect(e.prevHash).toBeUndefined();
-    expect(e.hash).toMatch(/^[0-9a-f]{8}$/);
+    expect(e.hash).toMatch(/^[0-9a-f]{64}$/);
   });
 
   it('rejects empty action / target and an invalid instant', () => {
@@ -104,33 +104,33 @@ describe('hash chain', () => {
     const payload = nested as unknown as AuditPayload;
     const h1 = linkHash(undefined, payload);
     const h2 = linkHash(undefined, { ...nested } as unknown as AuditPayload);
-    expect(h1).toMatch(/^[0-9a-f]{8}$/);
+    expect(h1).toMatch(/^[0-9a-f]{64}$/);
     expect(h1).toBe(h2); // deterministic across the null + array arms
   });
 });
 
 // ── The MW-D/D4 governance-ledger extension (ADR-034 §5): ONE additive optional field ────────────────
 describe('evidenceDigest extension (additive, provably non-breaking)', () => {
-  it('reproduces the PRE-CHANGE hash exactly when absent — every committed chain stays valid', () => {
-    // `f726467d` was produced by running the PRE-EXTENSION implementation (`git show HEAD:` of this module)
-    // against this exact payload; it is hard-coded on purpose, because recomputing it from the current code
-    // would make the assertion vacuous. This is what "provably non-breaking" means here: every audit hash
-    // already committed to disk still verifies, because `canonicalize` omits the absent optional key.
+  it('reproduces the committed hash exactly when absent — the optional key never enters the hash', () => {
+    // SHA-256 of `|{"action":"CREATE","at":"2026-07-06T00:00:00Z","target":"incident:i-1"}`, computed outside this
+    // code base with `sha256sum`; hard-coded on purpose, because recomputing it from the current code would make
+    // the assertion vacuous. (Before January 2027 the link was a 32-bit checksum and this value was `f726467d`.)
+    const COMMITTED = '58bf0b07d608f79ba526300f08fc5a996b03406ca083321ae22dea41da645a2e';
     expect(
       linkHash(undefined, { action: 'CREATE', target: 'incident:i-1', at: '2026-07-06T00:00:00Z' }),
-    ).toBe('f726467d');
+    ).toBe(COMMITTED);
     const e = makeAuditEvent({ id: id1, ...base });
-    expect(e.hash).toBe('f726467d');
+    expect(e.hash).toBe(COMMITTED);
     expect(Object.keys(e)).not.toContain('evidenceDigest');
     // Explicit `undefined` must also be omitted, not hashed as a key (canonicalize drops undefined).
     const absent: { evidenceDigest?: string } = {};
-    expect(makeAuditEvent({ id: id1, ...base, ...absent }).hash).toBe('f726467d');
+    expect(makeAuditEvent({ id: id1, ...base, ...absent }).hash).toBe(COMMITTED);
   });
 
   it('changes the hash when present, so the evidence is genuinely BOUND to the chain', () => {
     const withDigest = makeAuditEvent({ id: id1, ...base, evidenceDigest: 'cafebabe' });
     expect(withDigest.evidenceDigest).toBe('cafebabe');
-    expect(withDigest.hash).not.toBe('f726467d');
+    expect(withDigest.hash).not.toBe(makeAuditEvent({ id: id1, ...base }).hash);
     expect(verifyAuditLink(withDigest, undefined)).toBe(true);
     // Swapping the digest for a different evidence record breaks the link — this is the tamper detection.
     expect(verifyAuditLink({ ...withDigest, evidenceDigest: 'deadbeef' }, undefined)).toBe(false);
@@ -149,7 +149,7 @@ describe('evidenceDigest extension (additive, provably non-breaking)', () => {
       cutoff: '2026-07-05T22:00:00.000Z',
     };
     expect(evidenceDigest(evidence)).toBe(evidenceDigest({ ...evidence }));
-    expect(evidenceDigest(evidence)).toMatch(/^[0-9a-f]{8}$/);
+    expect(evidenceDigest(evidence)).toMatch(/^[0-9a-f]{64}$/);
     expect(evidenceDigest({ ...evidence, membersOverThreshold: 35 })).not.toBe(
       evidenceDigest(evidence),
     );

@@ -9,15 +9,26 @@
 
 ![IEEE Response Quest - BEACON COP](docs/screenshots/banner/quest-beacon.png)
 
+> ### Status, January 2027: complete
+> Development has ended and the repository is kept as it is: the last release is the finished product, with no
+> known critical or high security issue. The live deployment is switched off and can be brought online on request;
+> everything also runs on your own machine with one command and no keys. To adopt, pilot or extend BEACON, open an
+> [issue](https://github.com/andreibesleaga/QUEST-BEACON/issues) or write through https://andreibesleaga.com.
+> **BEACON is a demonstration, not an emergency service. In danger, call 112, 911 or your local emergency number.**
+> It is an independent project, not a product of IEEE and not endorsed by IEEE or by any emergency authority.
+> Privacy of the public address: https://quest-beacon.up.railway.app/privacy.
+>
+> The result of the IEEE Response Quest will be added here when IEEE has published it.
+
 > ### 🔎 Judges & first-time readers — start here: **[JUDGE_MATRIX.md](JUDGE_MATRIX.md)**
 > One page, built for a fast scan: what was promised vs what shipped, the five judging criteria with
 > evidence, production readiness, what's genuinely new, and the honest limitations. Everything below and
 > throughout `docs/` is the supporting detail behind it.
 
 > **Access.** Repository: https://github.com/andreibesleaga/QUEST-BEACON (public)
-> · Live deployment: https://quest-beacon.up.railway.app and the reference searchable full documentation website: https://quest-beacon-reference.up.railway.app (brought online for the judging window and on request; its public picture needs no account, and the operator sign-in accounts are supplied with the entry). No access is needed to evaluate: **the uploaded archive is the complete, self-contained product** — `docker compose -f infra/docker-compose.yml up -d --build` reproduces the full COP with zero keys and zero network.
+> · Live deployment: https://quest-beacon.up.railway.app and the reference searchable full documentation website: https://andreibesleaga.github.io/QUEST-BEACON/ (the deployment is switched off and brought online on request; its public picture needs no account, and operator sign-in accounts are supplied on request). No access is needed to evaluate: **the uploaded archive is the complete, self-contained product** — `docker compose -f infra/docker-compose.yml up -d --build` reproduces the full COP with zero keys and zero network.
 >
-> This repository contains the actively developed, latest version, expanding on the Phase 3 contest submission.
+> This repository contains the final version, which expands on the Phase 3 contest submission (tag `v1.0.0-submission`).
 >
 > **State on 7 December 2026.** One page states the product as it is today:
 > [docs/audit/FINAL-AUDIT-2026-12-07.md](docs/audit/FINAL-AUDIT-2026-12-07.md) — what is built and working, the 45
@@ -66,7 +77,7 @@ and reproducible on any machine with one command.
 | **45 source adapters** registered, 41 consumed | fire, flood, weather, alerts, infrastructure, outages, cell, air quality, population, news, vetted social, cameras |
 | **15 COP map layers** | 14 data layers, each with its own LIVE/CACHED/MOCK freshness badge, plus a satellite precipitation overlay labelled as an estimate (ADR-048) |
 | **5 regions · 14 locales** (RTL: ar, ur) | three continents, added by configuration — no code change |
-| **5,517 tests** passing, 0 boundary violations (929 modules) | plus Playwright across 5 zones × 4 devices, axe WCAG 2.2 AA, a real offline reload |
+| **5,537 tests** passing, 0 boundary violations (936 modules) | plus Playwright across 5 zones × 4 devices, axe WCAG 2.2 AA, a real offline reload |
 | **36 API paths**, zero documented-but-unserved | CAP v1.2 (JSON and XML) + EDXL-RM + EDXL-SitRep round-trips |
 | **≈ $0 to run** | free/open data, open-source stack, one machine or free-tier cloud |
 
@@ -79,7 +90,7 @@ front of every model call · real Telegram broadcast of human-approved alerts ·
 external context deep-links · a WCAG 2.2-AA crisis-first UI that works air-gapped · an installable,
 offline-capable browser app (flag, ADR-047) that keeps the last public picture and says when it was saved.
 
-**Repository:** https://github.com/andreibesleaga/QUEST-BEACON (public) · **Live deployment:** https://quest-beacon.up.railway.app — production posture, named-account sign-in, online for the judging window and on request. Not required: the uploaded archive is the complete product and runs locally with one command (below).
+**Repository:** https://github.com/andreibesleaga/QUEST-BEACON (public) · **Live deployment:** https://quest-beacon.up.railway.app — production posture, named-account sign-in, online on request. Not required: the uploaded archive is the complete product and runs locally with one command (below).
 
 *Where the detail lives:* per-source verdicts in
 [`docs/audit/DATA_SOURCE_VERIFICATION.md`](docs/audit/DATA_SOURCE_VERIFICATION.md) · the delivery history in
@@ -160,12 +171,12 @@ Backend Database is already populated with demo/mock/real data, and it can alway
 |---|---|---|
 | Lint | `./node_modules/.bin/eslint .` | **0** |
 | Types | `./node_modules/.bin/tsc --noEmit` | **0** |
-| Unit/integration | `./node_modules/.bin/vitest run` | **5498 passed / 6 skipped (5504), exit 0** (2026-12-07, in CI; one of them, `tests/architecture/dependency-tree.test.ts`, shells out to `npm ls --long --all` and fails on npm 11.16.0, whose long listing crashes on this tree — the tree itself is valid) |
+| Unit/integration | `./node_modules/.bin/vitest run` | **5537 passed / 6 skipped (5543), exit 0** (2027-01-02; one of them, `tests/architecture/dependency-tree.test.ts`, shells out to `npm ls --long --all` and fails on npm 11.16.0, whose long listing crashes on this tree — the tree itself is valid) |
 | Integration (real Postgres) | `npm run test:integration` | **18 passed** against PostgreSQL 16 (2026-09-11). Opt-in via `DATABASE_URL_TEST`; absent ⇒ skipped, so `npm test` and CI are unaffected. It applies the REAL migration files rather than pushing the schema, because the defect it was built for lived in a migration the schema definition knew nothing about |
-| …with coverage | `./node_modules/.bin/vitest run --coverage` | **green, every floor met (2026-11-21: 95.92 % statements / 91.03 % branches overall; 2026-09-15: 96.0 % / 90.9 %)** — and now enforced on every PR by CI. Its first CI run *failed* at 98.97% branch coverage against the 99% `src/application/**` floor: real drift accumulated since 2026-08-02, closed by covering `newsOutletProvenance`'s degrade branches. The floor was **not** lowered |
-| Architecture boundaries | `./node_modules/.bin/depcruise src app` | **0 violations across 929 modules** (2026-12-07) |
+| …with coverage | `./node_modules/.bin/vitest run --coverage` | **green, every floor met (2027-01-02: 95.98 % statements / 91.11 % branches overall; 2026-09-15: 96.0 % / 90.9 %)** — and now enforced on every PR by CI. Its first CI run *failed* at 98.97% branch coverage against the 99% `src/application/**` floor: real drift accumulated since 2026-08-02, closed by covering `newsOutletProvenance`'s degrade branches. The floor was **not** lowered |
+| Architecture boundaries | `./node_modules/.bin/depcruise src app` | **0 violations across 936 modules** (2027-01-02) |
 | API contract | `npm run docs` (`tests/api/openapi-contract.test.ts`) | **36 paths · 39 operations · 66 schemas**; every operation with an id, summary and responses; every operation but the unauthenticated `/health` liveness probe declares its minimum role; every `$ref` resolves (2026-09-15) |
-| Dependencies | `npm audit --omit=dev --audit-level=high` (what CI runs) | **exit 0 — 0 high / 0 critical in runtime dependencies** (re-measured **2026-11-21**, after `zod` 3 → 4 cleared the one runtime advisory). The full tree, test tools included, reports 2 critical and 1 high — `tinypool` under Vitest 3 and `happy-dom`, neither of which is installed in the runtime image — each recorded with its reason and an expiry in `osv-scanner.toml`; OSV-Scanner over the lockfile reports no unrecorded issue. History kept, because a gate that was red is a fact about the project: the unfiltered gate was **RED** on 2026-09-11: 2 critical (unauthenticated RCE in Next.js ×2, and an XSS sanitizer bypass in the library that renders the map) and 3 high. Cleared by patching the non-breaking set and taking `maplibre-gl` 5→6 for the critical, which needed a source change for its v6 named export. Recorded here rather than quietly re-measured, because a gate that was red is a fact about the project |
+| Dependencies | `npm audit --omit=dev --audit-level=high` (what CI runs) | **exit 0 — 0 high / 0 critical in runtime dependencies** (re-measured **2027-01-02**). The full tree, test tools included, has no critical or high advisory; two moderate ones in Vitest's mocking package, which the runtime image does not contain, are recorded with their reason and an expiry in `osv-scanner.toml`; OSV-Scanner over the lockfile reports no unrecorded issue. History kept, because a gate that was red is a fact about the project: the unfiltered gate was **RED** on 2026-09-11: 2 critical (unauthenticated RCE in Next.js ×2, and an XSS sanitizer bypass in the library that renders the map) and 3 high. Cleared by patching the non-breaking set and taking `maplibre-gl` 5→6 for the critical, which needed a source change for its v6 named export. Recorded here rather than quietly re-measured, because a gate that was red is a fact about the project |
 | Build | `./node_modules/.bin/next build` | ✅ (2026-11-21; client JavaScript 926.8 KB gzipped against the 950 KB ceiling in `e2e/perf.spec.ts`) |
 | Browser | `./node_modules/.bin/playwright test` | **220 passed / 32 skipped / 0 failed** (2026-12-07; 214 / 26 before the divider spec of that day), run on every PR by CI on a clean runner across 4 device projects × 5 zones, including a real offline reload through the service worker (`e2e/pwa-offline.spec.ts`). The 2026-08-10 "mid-re-baseline" state (5 moved visual baselines + 2 flake classes) is fully resolved: baselines re-minted, and the flakes root-caused to a stale reused web server (`reuseExistingServer` now off by default). Read the WebGL caveat above before quoting this |
 
@@ -176,7 +187,7 @@ be re-produced on the tagged commit; a stale gate figure in a README is precisel
 project has been fighting, and it has bitten here before** (`depcruise 0/723`, `301 files / 3615 tests`,
 `Playwright 86 passed` were all wrong at the time they were displayed).
 **Hexagonal boundaries are machine-enforced, not merely described** — the rules live in
-[`.dependency-cruiser.cjs`](.dependency-cruiser.cjs) and "0 violations across 929 modules" is the claim.
+[`.dependency-cruiser.cjs`](.dependency-cruiser.cjs) and "0 violations across 936 modules" is the claim.
 
 ## Repo layout note
 `docs/audit/` holds the current audit documents: the **latest audit** (`FINAL-AUDIT-2026-12-07.md`), the

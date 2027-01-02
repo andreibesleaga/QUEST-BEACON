@@ -2,7 +2,7 @@
 # Same pinned base image as the deployment (infra/Dockerfile).
 FROM node:24.18.0-alpine@sha256:4ba75f835bb8802193e4c114572113d4b26f95f6f094f4b5229d2a77773e0afc
 WORKDIR /app
-COPY package.json server.mjs index.html ./
+COPY package.json server.mjs index.html privacy.html ./
 COPY offline-assets ./offline-assets
 ENV NODE_ENV=production
 USER node

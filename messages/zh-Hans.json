@@ -442,6 +442,8 @@
     "emittedAlertWithHeadline": "{status} 警报 {id}：{headline}——等待人工发送。"
   },
   "sos": {
+    "notice": "这是演示，不是紧急救援服务。没有人有义务阅读或回复报告。遇到危险时，请拨打 112、911 或当地的紧急电话。",
+    "privacy": "隐私：报告会如何处理",
     "errors": {
       "tooShort": "请用至少 10 个字符描述紧急情况。",
       "tooLong": "描述请控制在 2000 个字符以内。",

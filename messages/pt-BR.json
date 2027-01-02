@@ -442,6 +442,8 @@
     "emittedAlertWithHeadline": "Alerta {status} {id}: {headline} — aguardando envio por uma pessoa."
   },
   "sos": {
+    "notice": "Demonstração, não é um serviço de emergência. Ninguém é obrigado a ler ou responder a um relato. Em perigo, ligue para 112, 911 ou o número de emergência local.",
+    "privacy": "Privacidade: o que acontece com um relato",
     "errors": {
       "tooShort": "Descreva a emergência com pelo menos 10 caracteres.",
       "tooLong": "Mantenha a descrição com menos de 2000 caracteres.",
